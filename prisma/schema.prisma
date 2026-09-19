@@ -1,0 +1,135 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum InstrumentType {
+  STOCK
+  ETF
+  FUND
+}
+
+enum Currency {
+  USD
+  TRY
+  EUR
+}
+
+enum OrderSide {
+  BUY
+  SELL
+}
+
+enum OrderType {
+  MARKET
+  LIMIT
+}
+
+enum TimeInForce {
+  DAY
+  GTC
+}
+
+enum OrderStatus {
+  NEW
+  PENDING
+  FILLED
+  REJECTED
+  CANCELLED
+}
+
+model User {
+  id         String   @id @default(uuid())
+  supabaseId String   @unique
+  email      String   @unique
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  wallets   Wallet[]
+  orders    Order[]
+  positions Position[]
+
+  @@map("users")
+}
+
+model Wallet {
+  id        String   @id @default(uuid())
+  userId    String
+  currency  Currency
+  balance   Decimal  @default(0) @db.Decimal(20, 8)
+  reserved  Decimal  @default(0) @db.Decimal(20, 8)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, currency])
+  @@map("wallets")
+}
+
+model Instrument {
+  id        String         @id @default(uuid())
+  exchange  String
+  symbol    String
+  type      InstrumentType
+  currency  Currency
+  name      String
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  orders    Order[]
+  positions Position[]
+
+  @@unique([exchange, symbol])
+  @@map("instruments")
+}
+
+model Order {
+  id             String      @id @default(uuid())
+  userId         String
+  instrumentId   String
+  side           OrderSide
+  type           OrderType
+  timeInForce    TimeInForce
+  quantity       Decimal     @db.Decimal(20, 8)
+  limitPrice     Decimal?    @db.Decimal(20, 8)
+  status         OrderStatus @default(NEW)
+  filledPrice    Decimal?    @db.Decimal(20, 8)
+  filledQuantity Decimal?    @db.Decimal(20, 8)
+  commission     Decimal?    @db.Decimal(20, 8)
+  realizedPnl    Decimal?    @db.Decimal(20, 8)
+  rejectReason   String?
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+  filledAt       DateTime?
+  cancelledAt    DateTime?
+
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  instrument Instrument @relation(fields: [instrumentId], references: [id])
+
+  @@index([status, instrumentId])
+  @@index([userId])
+  @@map("orders")
+}
+
+model Position {
+  id           String   @id @default(uuid())
+  userId       String
+  instrumentId String
+  quantity     Decimal  @default(0) @db.Decimal(20, 8)
+  avgCost      Decimal  @default(0) @db.Decimal(20, 8)
+  reserved     Decimal  @default(0) @db.Decimal(20, 8)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  instrument Instrument @relation(fields: [instrumentId], references: [id])
+
+  @@unique([userId, instrumentId])
+  @@map("positions")
+}
