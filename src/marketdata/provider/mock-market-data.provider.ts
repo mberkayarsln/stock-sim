@@ -21,6 +21,14 @@ export class MockMarketDataProvider implements MarketDataProvider {
     };
   }
 
+  async getQuotes(symbolIds: SymbolId[]): Promise<Map<string, Quote>> {
+    const result = new Map<string, Quote>();
+    for (const symbolId of symbolIds) {
+      result.set(symbolId.key, await this.getQuote(symbolId));
+    }
+    return result;
+  }
+
   async getCandles(
     symbolId: SymbolId,
     from: Date,

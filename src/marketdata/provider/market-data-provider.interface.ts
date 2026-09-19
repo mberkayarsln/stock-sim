@@ -23,6 +23,7 @@ export type Unsubscribe = () => void;
 
 export interface MarketDataProvider {
   getQuote(symbolId: SymbolId): Promise<Quote>;
+  getQuotes(symbolIds: SymbolId[]): Promise<Map<string, Quote>>;
   getCandles(
     symbolId: SymbolId,
     from: Date,

@@ -11,6 +11,7 @@ import { UserModule } from './user/user.module';
 import { MatchingModule } from './matching/matching.module';
 import { PortfolioModule } from './portfolio/portfolio.module';
 import { EducationModule } from './education/education.module';
+import { WatchlistModule } from './watchlist/watchlist.module';
 
 @Module({
   imports: [
@@ -33,6 +34,7 @@ import { EducationModule } from './education/education.module';
     MatchingModule,
     PortfolioModule,
     EducationModule,
+    WatchlistModule,
   ],
 })
 export class AppModule {}

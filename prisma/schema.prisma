@@ -53,6 +53,7 @@ model User {
   wallets   Wallet[]
   orders    Order[]
   positions Position[]
+  watchlist WatchlistItem[]
 
   @@map("users")
 }
@@ -82,11 +83,25 @@ model Instrument {
   createdAt DateTime       @default(now())
   updatedAt DateTime       @updatedAt
 
-  orders    Order[]
-  positions Position[]
+  orders        Order[]
+  positions     Position[]
+  watchlistItems WatchlistItem[]
 
   @@unique([exchange, symbol])
   @@map("instruments")
+}
+
+model WatchlistItem {
+  id           String   @id @default(uuid())
+  userId       String
+  instrumentId String
+  createdAt    DateTime @default(now())
+
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  instrument Instrument @relation(fields: [instrumentId], references: [id])
+
+  @@unique([userId, instrumentId])
+  @@map("watchlist_items")
 }
 
 model Order {
