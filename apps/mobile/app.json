@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "Stock Sim",
+    "slug": "stock-sim",
+    "scheme": "stocksim",
+    "version": "0.0.1",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "bundleIdentifier": "com.stocksim.app",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.stocksim.app"
+    },
+    "plugins": ["expo-router"],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
