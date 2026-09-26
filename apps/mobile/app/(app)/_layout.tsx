@@ -1,6 +1,7 @@
 import { Redirect, Stack } from 'expo-router';
 import { ActivityIndicator, View } from 'react-native';
 import { useAuth } from '@/auth/auth-provider';
+import { OrdersWatcher } from '@/components/orders-watcher';
 
 export default function AppLayout() {
   const { session, loading } = useAuth();
@@ -18,16 +19,20 @@ export default function AppLayout() {
   }
 
   return (
-    <Stack screenOptions={{ headerShown: false }}>
+    <>
+      <OrdersWatcher />
+      <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name="(tabs)" />
-      <Stack.Screen
-        name="instrument/[id]"
-        options={{ headerShown: true, title: '' }}
-      />
+      <Stack.Screen name="instrument/[id]" options={{ headerShown: false }} />
       <Stack.Screen
         name="order/[id]"
-        options={{ presentation: 'modal', headerShown: true, title: 'Order' }}
+        options={{ presentation: 'modal', headerShown: false }}
       />
-    </Stack>
+      <Stack.Screen
+        name="symbol-search"
+        options={{ presentation: 'modal', headerShown: false }}
+      />
+      </Stack>
+    </>
   );
 }
