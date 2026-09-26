@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9EBEF;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
+a{color:#00A38C;text-decoration:none}a:hover{color:#00C4A7}
+input::placeholder{color:inherit;opacity:.7}
+*::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion: reduce){*{transition:none !important}}
+</style>
+</helmet>
+<section style="padding:48px 56px 24px;display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;flex-direction:column;gap:4px">
+    <div style="font-size:24px;font-weight:600;color:#0D1421">Tur 4 — Sembol ekle</div>
+    <div style="font-size:15px;color:#5B6472;max-width:720px;text-wrap:pretty">Takip listesindeki + ile açılan sheet. Boşken sık arananlar gelir, yazınca tüm BIST'te arar. Ekle / Eklendi gerçekten çalışır; Tur 1'deki takip listesi buna göre güncellenir.</div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:48px">
+    <sc-for list="{{ themes4 }}" as="t" hint-placeholder-count="2">
+      <div id="{{ t.id }}" style="display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <div style="font-size:13px;font-weight:600;background:#0D1421;color:#FFFFFF;padding:4px 8px;border-radius:8px">{{ t.id }}</div>
+          <div style="font-size:15px;font-weight:500;color:#0D1421">{{ t.name }}</div>
+        </div>
+        <div data-screen-label="Sembol ekle" style="width:390px;height:844px;border-radius:52px;border:10px solid #111318;background:{{ t.dim }};color:{{ t.text }};overflow:hidden;display:flex;flex-direction:column;box-sizing:content-box">
+          <div style="height:47px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 28px 0 32px;color:#FFFFFF">
+            <div style="font-size:15px;font-weight:600;font-variant-numeric:tabular-nums">14:32</div>
+            <div style="width:24px;height:11px;border:1.5px solid #FFFFFF;border-radius:3px;padding:1px;box-sizing:border-box;opacity:.8"><div style="width:70%;height:100%;background:#FFFFFF;border-radius:1px"></div></div>
+          </div>
+          <div style="flex:1;min-height:0;margin-top:8px;background:{{ t.bg }};border-radius:12px 12px 0 0;display:flex;flex-direction:column">
+            <div style="flex:none;display:flex;justify-content:center;padding-top:6px"><div style="width:36px;height:5px;border-radius:3px;background:{{ t.border }}"></div></div>
+            <div style="flex:none;display:flex;align-items:center;justify-content:space-between;padding:4px 8px 0 16px">
+              <div style="display:flex;flex-direction:column">
+                <div style="font-size:20px;font-weight:600">Sembol ekle</div>
+                <div style="font-size:13px;color:{{ t.muted }};font-variant-numeric:tabular-nums">{{ t.countLabel }}</div>
+              </div>
+              <button style="height:44px;padding:0 8px;border:0;background:transparent;color:{{ t.brandText }};font:inherit;font-size:17px;font-weight:600;cursor:pointer">Bitti</button>
+            </div>
+            <div style="flex:none;padding:12px 16px">
+              <div style="display:flex;align-items:center;gap:8px;height:44px;padding:0 6px 0 12px;border-radius:12px;background:{{ t.surface }};border:1px solid {{ t.border }};color:{{ t.muted }}">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="5"></circle><line x1="11" y1="11" x2="14.5" y2="14.5"></line></svg>
+                <input value="{{ addQuery }}" onChange="{{ onAddSearch }}" placeholder="Sembol veya şirket ara" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:15px;color:{{ t.text }}">
+                <sc-if value="{{ hasAddQuery }}" hint-placeholder-val="{{ false }}">
+                  <button onClick="{{ clearAdd }}" aria-label="Temizle" style="width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:{{ t.muted }};font-size:18px;line-height:1;cursor:pointer">×</button>
+                </sc-if>
+              </div>
+            </div>
+            <div style="flex:none;padding:8px 16px;font-size:13px;font-weight:500;color:{{ t.muted }};border-bottom:1px solid {{ t.border }}">{{ addHeading }}</div>
+            <div style="flex:1;overflow-y:auto">
+              <sc-for list="{{ t.results }}" as="r" hint-placeholder-count="8">
+                <div style="display:flex;align-items:center;gap:12px;padding:8px 16px;border-bottom:1px solid {{ t.border }}">
+                  <div style="flex:1;display:flex;flex-direction:column;gap:2px;min-width:0">
+                    <div style="font-size:15px;font-weight:600">{{ r.sym }}</div>
+                    <div style="font-size:13px;color:{{ t.muted }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</div>
+                  </div>
+                  <div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none;font-variant-numeric:tabular-nums">
+                    <div style="font-size:15px;font-weight:500">{{ r.price }}</div>
+                    <div style="font-size:13px;font-weight:500;color:{{ r.chgColor }}">{{ r.chg }}</div>
+                  </div>
+                  <button onClick="{{ r.onToggle }}" aria-pressed="{{ r.pressed }}" style="width:88px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;border:0;background:transparent;padding:0;cursor:pointer;font:inherit">
+                    <div style="width:88px;height:34px;box-sizing:border-box;border-radius:10px;border:1px solid {{ r.btnBorder }};background:{{ r.btnBg }};color:{{ r.btnColor }};font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;transition:background-color 150ms">{{ r.btnLabel }}</div>
+                  </button>
+                </div>
+              </sc-for>
+              <sc-if value="{{ addEmpty }}" hint-placeholder-val="{{ false }}">
+                <div style="padding:48px 24px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center">
+                  <div style="font-size:17px;font-weight:600">“{{ addQuery }}” için sonuç yok</div>
+                  <div style="font-size:15px;color:{{ t.muted }};text-wrap:pretty">Sembolü (ör. THYAO) veya şirket adını kontrol et.</div>
+                </div>
+              </sc-if>
+            </div>
+          </div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</section>
+<section style="padding:48px 56px 24px;display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;flex-direction:column;gap:4px">
+    <div style="font-size:24px;font-weight:600;color:#0D1421">Tur 3 — Emirler ve Profil</div>
+    <div style="font-size:15px;color:#5B6472;max-width:720px;text-wrap:pretty">Bekleyen emir iptal edilince Geçmiş'e düşer. Profilde tema, değişim gösterimi (takip listesine bağlı), bildirim anahtarları ve hesap sıfırlama onayı çalışır.</div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:48px">
+    <sc-for list="{{ themes3 }}" as="t" hint-placeholder-count="2">
+      <div id="{{ t.id }}" style="display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <div style="font-size:13px;font-weight:600;background:#0D1421;color:#FFFFFF;padding:4px 8px;border-radius:8px">{{ t.id }}</div>
+          <div style="font-size:15px;font-weight:500;color:#0D1421">{{ t.name }}</div>
+        </div>
+        <div style="display:flex;gap:32px;flex-wrap:wrap">
+
+          <!-- ORDERS -->
+          <div data-screen-label="Emirler" style="width:390px;height:844px;border-radius:52px;border:10px solid #111318;background:{{ t.bg }};color:{{ t.text }};overflow:hidden;display:flex;flex-direction:column;box-sizing:content-box">
+            <div style="height:47px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 28px 0 32px">
+              <div style="font-size:15px;font-weight:600;font-variant-numeric:tabular-nums">14:32</div>
+              <div style="width:24px;height:11px;border:1.5px solid {{ t.text }};border-radius:3px;padding:1px;box-sizing:border-box;opacity:.8"><div style="width:70%;height:100%;background:{{ t.text }};border-radius:1px"></div></div>
+            </div>
+            <div style="flex:none;padding:8px 16px 12px;display:flex;flex-direction:column;gap:16px;border-bottom:1px solid {{ t.border }}">
+              <div style="font-size:24px;font-weight:600;letter-spacing:-0.01em">Emirler</div>
+              <div style="height:44px;box-sizing:border-box;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:{{ t.surface }};border-radius:12px;padding:3px">
+                <sc-for list="{{ t.ordTabs }}" as="o" hint-placeholder-count="2">
+                  <button onClick="{{ o.onClick }}" style="height:100%;padding:0;border-radius:9px;border:1.5px solid {{ o.border }};box-shadow:{{ o.shadow }};background:{{ o.bg }};color:{{ o.color }};font:inherit;font-size:15px;font-weight:500;cursor:pointer;font-variant-numeric:tabular-nums">{{ o.label }}</button>
+                </sc-for>
+              </div>
+            </div>
+            <div style="flex:1;overflow-y:auto">
+              <sc-if value="{{ t.isPending }}" hint-placeholder-val="{{ true }}">
+                <sc-for list="{{ t.pendingRows }}" as="r" hint-placeholder-count="3">
+                  <div style="padding:12px 16px;border-bottom:1px solid {{ t.border }};display:flex;justify-content:space-between;gap:12px">
+                    <div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+                      <div style="display:flex;align-items:center;gap:8px">
+                        <div style="font-size:11px;font-weight:600;letter-spacing:0.04em;color:{{ t.text }};background:{{ t.surface }};border:1px solid {{ t.border }};padding:2px 6px;border-radius:6px">{{ r.side }}</div>
+                        <div style="font-size:15px;font-weight:600">{{ r.sym }}</div>
+                      </div>
+                      <div style="font-size:13px;color:{{ t.muted }};font-variant-numeric:tabular-nums">{{ r.meta }}</div>
+                      <div style="font-size:13px;color:{{ t.muted }};font-variant-numeric:tabular-nums">{{ r.time }}</div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;flex:none">
+                      <div style="font-size:15px;font-weight:500;font-variant-numeric:tabular-nums">{{ r.amount }}</div>
+                      <button onClick="{{ r.onCancel }}" style="height:44px;margin:0 -8px -12px 0;padding:0 8px;border:0;background:transparent;color:{{ t.brandText }};font:inherit;font-size:15px;font-weight:500;cursor:pointer">İptal et</button>
+                    </div>
+                  </div>
+                </sc-for>
+                <sc-if value="{{ t.pendingEmpty }}" hint-placeholder-val="{{ false }}">
+                  <div style="padding:48px 24px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center">
+                    <div style="font-size:17px;font-weight:600">Bekleyen emrin yok</div>
+                    <div style="font-size:15px;color:{{ t.muted }};text-wrap:pretty">Limit emirlerin gerçekleşene kadar burada görünür.</div>
+                  </div>
+                </sc-if>
+              </sc-if>
+              <sc-if value="{{ t.isHistory }}" hint-placeholder-val="{{ false }}">
+                <sc-for list="{{ t.historyRows }}" as="r" hint-placeholder-count="4">
+                  <div style="padding:12px 16px;border-bottom:1px solid {{ t.border }};display:flex;justify-content:space-between;gap:12px">
+                    <div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+                      <div style="display:flex;align-items:center;gap:8px">
+                        <div style="font-size:11px;font-weight:600;letter-spacing:0.04em;color:{{ t.text }};background:{{ t.surface }};border:1px solid {{ t.border }};padding:2px 6px;border-radius:6px">{{ r.side }}</div>
+                        <div style="font-size:15px;font-weight:600">{{ r.sym }}</div>
+                      </div>
+                      <div style="font-size:13px;color:{{ t.muted }};font-variant-numeric:tabular-nums">{{ r.meta }}</div>
+                      <div style="display:flex;align-items:center;gap:6px;font-size:13px;font-variant-numeric:tabular-nums">
+                        <div style="width:6px;height:6px;border-radius:50%;background:{{ r.dot }}"></div>
+                        <div style="color:{{ r.statusColor }};font-weight:500">{{ r.status }}</div>
+                        <div style="color:{{ t.muted }}">· {{ r.time }}</div>
+                      </div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none;font-variant-numeric:tabular-nums">
+                      <div style="font-size:15px;font-weight:500;color:{{ r.amountColor }}">{{ r.amount }}</div>
+                      <sc-if value="{{ r.hasPnl }}" hint-placeholder-val="{{ false }}">
+                        <div style="font-size:13px;font-weight:500;color:{{ r.pnlColor }}">{{ r.pnl }}</div>
+                        <div style="font-size:11px;color:{{ t.muted }}">Gerçekleşen K/Z</div>
+                      </sc-if>
+                    </div>
+                  </div>
+                </sc-for>
+              </sc-if>
+            </div>
+            <div style="flex:none;height:78px;border-top:1px solid {{ t.border }};background:{{ t.bg }};display:grid;grid-template-columns:repeat(4,1fr);padding-top:8px;font-size:11px;font-weight:500">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:6px;color:{{ t.muted }}"><div style="width:18px;height:14px;display:flex;flex-direction:column;justify-content:space-between"><div style="height:2px;background:currentColor;border-radius:1px"></div><div style="height:2px;background:currentColor;border-radius:1px"></div><div style="height:2px;background:currentColor;border-radius:1px"></div></div>Takip</div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:6px;color:{{ t.muted }}"><div style="width:14px;height:14px;border:2px solid currentColor;border-radius:50%"></div>Portföy</div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:6px;color:{{ t.brand }}"><div style="width:14px;height:14px;border:2px solid currentColor;border-radius:4px"></div>Emirler</div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:6px;color:{{ t.muted }}"><div style="width:18px;height:18px;border-radius:50%;background:currentColor;opacity:.85"></div>Profil</div>
+            </div>
+          </div>
+
+          <!-- PROFILE -->
+          <div data-screen-label="Profil" style="width:390px;height:844px;border-radius:52px;border:10px solid #111318;background:{{ t.bg }};color:{{ t.text }};overflow:hidden;display:flex;flex-direction:column;box-sizing:content-box">
+            <div style="height:47px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 28px 0 32px">
+              <div style="font-size:15px;font-weight:600;font-variant-numeric:tabular-nums">14:32</div>
+              <div style="width:24px;height:11px;border:1.5px solid {{ t.text }};border-radius:3px;padding:1px;box-sizing:border-box;opacity:.8"><div style="width:70%;height:100%;background:{{ t.text }};border-radius:1px"></div></div>
+            </div>
+            <div style="flex:1;overflow-y:auto;padding:8px 16px 24px;display:flex;flex-direction:column;gap:24px">
+              <div style="font-size:24px;font-weight:600;letter-spacing:-0.01em">Profil</div>
+              <div style="display:flex;align-items:center;gap:12px">
+                <div style="width:56px;height:56px;border-radius:50%;background:{{ t.brandSubtle }};color:{{ t.brandText }};display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600;flex:none">EY</div>
+                <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+                  <div style="font-size:17px;font-weight:600">Ece Yılmaz</div>
+                  <div style="font-size:13px;color:{{ t.muted }}">ece.yilmaz@gmail.com</div>
+                </div>
+              </div>
+              <div style="background:{{ t.surface }};border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px">
+                <div style="display:flex;flex-direction:column;gap:4px">
+                  <div style="font-size:13px;color:{{ t.muted }}">Sanal hesap değeri</div>
+                  <div style="font-size:24px;font-weight:600;letter-spacing:-0.01em;font-variant-numeric:tabular-nums">{{ p.equity }}</div>
+                  <div style="font-size:13px;color:{{ t.muted }};font-variant-numeric:tabular-nums">Başlangıç ₺100.000,00 · 26 Ağu 2026</div>
+                </div>
+                <sc-if value="{{ t.resetIdle }}" hint-placeholder-val="{{ true }}">
+                  <button onClick="{{ t.askReset }}" style="height:44px;border-radius:12px;border:1px solid {{ t.border }};background:{{ t.bg }};color:{{ t.text }};font:inherit;font-size:15px;font-weight:600;cursor:pointer">Hesabı sıfırla</button>
+                </sc-if>
+                <sc-if value="{{ t.resetAsk }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;flex-direction:column;gap:12px;padding-top:12px;border-top:1px solid {{ t.border }}">
+                    <div style="font-size:15px;text-wrap:pretty">Tüm pozisyon ve emirlerin silinir, bakiyen ₺100.000'e döner. Bu işlem geri alınamaz.</div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                      <button onClick="{{ t.cancelReset }}" style="height:44px;border-radius:12px;border:1px solid {{ t.border }};background:{{ t.bg }};color:{{ t.text }};font:inherit;font-size:15px;font-weight:600;cursor:pointer">Vazgeç</button>
+                      <button onClick="{{ t.cancelReset }}" style="height:44px;border-radius:12px;border:0;background:{{ t.text }};color:{{ t.bg }};font:inherit;font-size:15px;font-weight:600;cursor:pointer">Sıfırla</button>
+                    </div>
+                  </div>
+                </sc-if>
+              </div>
+              <div style="display:flex;flex-direction:column">
+                <div style="font-size:13px;font-weight:500;color:{{ t.muted }};padding-bottom:4px">Görünüm</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid {{ t.border }}">
+                  <div style="font-size:15px">Tema</div>
+                  <div style="width:200px;height:44px;box-sizing:border-box;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:{{ t.surface }};border-radius:12px;padding:3px;flex:none">
+                    <sc-for list="{{ t.themeSeg }}" as="o" hint-placeholder-count="3">
+                      <button onClick="{{ o.onClick }}" style="height:100%;padding:0;border-radius:9px;border:1.5px solid {{ o.border }};box-shadow:{{ o.shadow }};background:{{ o.bg }};color:{{ o.color }};font:inherit;font-size:15px;font-weight:500;cursor:pointer">{{ o.label }}</button>
+                    </sc-for>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0">
+                  <div style="display:flex;flex-direction:column"><div style="font-size:15px">Değişim gösterimi</div><div style="font-size:13px;color:{{ t.muted }}">Takip listesinde</div></div>
+                  <div style="width:200px;height:44px;box-sizing:border-box;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:{{ t.surface }};border-radius:12px;padding:3px;flex:none">
+                    <sc-for list="{{ t.changeSeg }}" as="o" hint-placeholder-count="2">
+                      <button onClick="{{ o.onClick }}" style="height:100%;padding:0;border-radius:9px;border:1.5px solid {{ o.border }};box-shadow:{{ o.shadow }};background:{{ o.bg }};color:{{ o.color }};font:inherit;font-size:15px;font-weight:500;cursor:pointer">{{ o.label }}</button>
+                    </sc-for>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column">
+                <div style="font-size:13px;font-weight:500;color:{{ t.muted }};padding-bottom:4px">Bildirimler</div>
+                <sc-for list="{{ t.toggles }}" as="g" hint-placeholder-count="2">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid {{ t.border }}">
+                    <div style="display:flex;flex-direction:column;min-width:0"><div style="font-size:15px">{{ g.label }}</div><div style="font-size:13px;color:{{ t.muted }}">{{ g.hint }}</div></div>
+                    <button onClick="{{ g.onClick }}" role="switch" aria-checked="{{ g.on }}" aria-label="{{ g.label }}" style="width:51px;height:31px;border-radius:16px;border:0;padding:0;position:relative;background:{{ g.bg }};cursor:pointer;transition:background-color 200ms;flex:none">
+                      <div style="position:absolute;top:2px;left:{{ g.x }}px;width:27px;height:27px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,0.2);transition:left 200ms ease-out"></div>
+                    </button>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="display:flex;flex-direction:column">
+                <div style="font-size:13px;font-weight:500;color:{{ t.muted }};padding-bottom:4px">Diğer</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;height:48px;border-bottom:1px solid {{ t.border }};cursor:pointer"><div style="font-size:15px">Yardım ve destek</div><div style="font-size:20px;color:{{ t.muted }}">›</div></div>
+                <div style="display:flex;align-items:center;justify-content:space-between;height:48px;border-bottom:1px solid {{ t.border }};cursor:pointer"><div style="font-size:15px">Gizlilik ve kullanım koşulları</div><div style="font-size:20px;color:{{ t.muted }}">›</div></div>
+                <div style="display:flex;align-items:center;justify-content:space-between;height:48px"><div style="font-size:15px">Sürüm</div><div style="font-size:15px;color:{{ t.muted }};font-variant-numeric:tabular-nums">1.0.0</div></div>
+              </div>
+              <button style="height:48px;border-radius:12px;border:1px solid {{ t.border }};background:transparent;color:{{ t.text }};font:inherit;font-size:15px;font-weight:600;cursor:pointer;flex:none">Çıkış yap</button>
+            </div>
+            <div style="flex:none;height:78px;border-top:1px solid {{ t.border }};background:{{ t.bg }};display:grid;grid-template-columns:repeat(4,1fr);padding-top:8px;font-size:11px;font-weight:500">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:6px;color:{{ t.muted }}"><div style="width:18px;height:14px;display:flex;flex-direction:column;justify-content:space-between"><div style="height:2px;background:currentColor;border-radius:1px"></div><div style="height:2px;background:currentColor;border-radius:1px"></div><div style="height:2px;background:currentColor;border-radius:1px"></div></div>Takip</div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:6px;color:{{ t.muted }}"><div style="width:14px;height:14px;border:2px solid currentColor;border-radius:50%"></div>Portföy</div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:6px;color:{{ t.muted }}"><div style="width:14px;height:14px;border:2px solid currentColor;border-radius:4px"></div>Emirler</div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:6px;color:{{ t.brand }}"><div style="width:18px;height:18px;border-radius:50%;background:currentColor;opacity:.85"></div>Profil</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</section>
+<section style="padding:48px 56px 24px;display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;flex-direction:column;gap:4px">
+    <div style="font-size:24px;font-weight:600;color:#0D1421">Tur 2 — Hisse detay, Emir ve Giriş</div>
+    <div style="font-size:15px;color:#5B6472;max-width:720px;text-wrap:pretty">Grafikte mumlara dokununca OHLC okunur, zaman sekmeleri veriyi değiştirir. Emir ekranında yön, tip, süre ve miktar çalışır; Al ve Sat aynı nötr seçim diliyle ayrılır.</div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:48px">
+    <sc-for list="{{ themes2 }}" as="t" hint-placeholder-count="2">
+      <div id="{{ t.id }}" style="display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <div style="font-size:13px;font-weight:600;background:#0D1421;color:#FFFFFF;padding:4px 8px;border-radius:8px">{{ t.id }}</div>
+          <div style="font-size:15px;font-weight:500;color:#0D1421">{{ t.name }}</div>
+        </div>
+        <div style="display:flex;gap:32px;flex-wrap:wrap">
+
+          <!-- DETAIL -->
+          <div data-screen-label="Hisse detay" style="width:390px;height:844px;border-radius:52px;border:10px solid #111318;background:{{ t.bg }};color:{{ t.text }};overflow:hidden;display:flex;flex-direction:column;box-sizing:content-box">
+            <div style="height:47px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 28px 0 32px">
+              <div style="font-size:15px;font-weight:600;font-variant-numeric:tabular-nums">14:32</div>
+              <div style="width:24px;height:11px;border:1.5px solid {{ t.text }};border-radius:3px;padding:1px;box-sizing:border-box;opacity:.8"><div style="width:70%;height:100%;background:{{ t.text }};border-radius:1px"></div></div>
+            </div>
+            <div style="flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 8px">
+              <button aria-label="Geri" style="width:44px;height:44px;border:0;background:transparent;color:{{ t.text }};font-size:30px;line-height:1;cursor:pointer;font-family:inherit">‹</button>
+              <button aria-label="Takip listesinde" style="width:44px;height:44px;border:0;background:transparent;color:{{ t.brand }};font-size:22px;line-height:1;cursor:pointer;font-family:inherit">★</button>
+            </div>
+            <div style="flex:1;overflow-y:auto;display:flex;flex-direction:column">
+              <div style="padding:0 16px;display:flex;flex-direction:column;gap:4px">
+                <div style="display:flex;align-items:center;gap:8px">
+                  <div style="font-size:20px;font-weight:600">THYAO</div>
+                  <div style="font-size:11px;font-weight:500;color:{{ t.muted }};background:{{ t.surface }};padding:4px 10px;border-radius:8px">BIST</div>
+                </div>
+                <div style="font-size:15px;color:{{ t.muted }}">Türk Hava Yolları</div>
+                <div style="font-size:32px;font-weight:600;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;margin-top:8px">₺312,50</div>
+                <div style="display:flex;align-items:center;gap:8px;font-size:15px;font-variant-numeric:tabular-nums">
+                  <div style="display:flex;align-items:center;gap:4px;font-weight:500;color:{{ t.c.chgColor }}">{{ t.c.chg }}</div>
+                  <div style="font-size:13px;color:{{ t.muted }}">{{ t.c.period }}</div>
+                </div>
+              </div>
+              <div style="margin:16px 16px 8px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-variant-numeric:tabular-nums">
+                <div style="color:{{ t.muted }}">{{ t.c.selTime }}</div>
+                <div style="display:flex;gap:10px">
+                  <div><span style="color:{{ t.muted }}">A </span>{{ t.c.selO }}</div>
+                  <div><span style="color:{{ t.muted }}">Y </span>{{ t.c.selH }}</div>
+                  <div><span style="color:{{ t.muted }}">D </span>{{ t.c.selL }}</div>
+                  <div><span style="color:{{ t.muted }}">K </span><span style="color:{{ t.c.selColor }};font-weight:500">{{ t.c.selC }}</span></div>
+                </div>
+              </div>
+              <div style="position:relative;height:220px;margin:0 16px;flex:none;border-bottom:1px solid {{ t.border }}">
+                <div style="position:absolute;left:0;right:48px;top:8px;border-top:1px dashed {{ t.border }}"></div>
+                <div style="position:absolute;left:0;right:48px;top:110px;border-top:1px dashed {{ t.border }}"></div>
+                <div style="position:absolute;right:0;top:0;font-size:11px;color:{{ t.muted }};font-variant-numeric:tabular-nums">{{ t.c.axMax }}</div>
+                <div style="position:absolute;right:0;top:102px;font-size:11px;color:{{ t.muted }};font-variant-numeric:tabular-nums">{{ t.c.axMid }}</div>
+                <div style="position:absolute;right:0;bottom:4px;font-size:11px;color:{{ t.muted }};font-variant-numeric:tabular-nums">{{ t.c.axMin }}</div>
+                <div style="position:absolute;top:0;bottom:0;left:{{ t.c.crossX }}px;border-left:1px dashed {{ t.muted }};opacity:.7"></div>
+                <sc-for list="{{ t.c.candles }}" as="k" hint-placeholder-count="0">
+                  <div onClick="{{ k.onClick }}" style="position:absolute;top:0;bottom:0;left:{{ k.x }}px;width:{{ k.w }}px;cursor:crosshair">
+                    <sc-if value="{{ t.c.isCandle }}" hint-placeholder-val="{{ true }}">
+                      <div style="position:absolute;left:{{ k.wickL }}px;width:1px;top:{{ k.wt }}px;height:{{ k.wh }}px;background:{{ k.color }}"></div>
+                      <div style="position:absolute;left:{{ k.bodyL }}px;width:{{ k.bw }}px;top:{{ k.bt }}px;height:{{ k.bh }}px;background:{{ k.color }};border-radius:1px"></div>
+                    </sc-if>
+                  </div>
+                </sc-for>
+                <sc-if value="{{ t.c.isLine }}" hint-placeholder-val="{{ false }}">
+                  <svg width="310" height="220" viewBox="0 0 310 220" style="position:absolute;left:0;top:0;pointer-events:none;overflow:visible"><polyline points="{{ t.c.points }}" fill="none" stroke="{{ t.c.lineColor }}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></polyline></svg>
+                  <div style="position:absolute;left:{{ t.c.dotX }}px;top:{{ t.c.dotY }}px;width:8px;height:8px;border-radius:50%;background:{{ t.c.lineColor }};border:2px solid {{ t.bg }};pointer-events:none"></div>
+                </sc-if>
+              </div>
+              <div style="margin:12px 16px 0;display:grid;grid-template-columns:repeat(6,1fr) 36px;gap:4px;background:{{ t.surface }};border-radius:12px;padding:4px">
+                <sc-for list="{{ t.tabs }}" as="o" hint-placeholder-count="6">
+                  <button onClick="{{ o.onClick }}" style="height:28px;border:0;border-radius:8px;background:{{ o.bg }};color:{{ o.color }};font:inherit;font-size:13px;font-weight:600;cursor:pointer">{{ o.label }}</button>
+                </sc-for>
+                <button onClick="{{ toggleChart }}" aria-label="{{ t.c.toggleLabel }}" title="{{ t.c.toggleLabel }}" style="height:28px;border:0;border-left:1px solid {{ t.border }};border-radius:0 8px 8px 0;background:transparent;color:{{ t.muted }};cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0">
+                  <sc-if value="{{ t.c.isLine }}" hint-placeholder-val="{{ false }}">
+                    <div style="display:flex;align-items:center;gap:3px;height:16px">
+                      <div style="position:relative;width:5px;height:16px"><div style="position:absolute;left:2px;top:0;bottom:0;width:1px;background:currentColor"></div><div style="position:absolute;left:0;top:4px;width:5px;height:7px;background:currentColor;border-radius:1px"></div></div>
+                      <div style="position:relative;width:5px;height:16px"><div style="position:absolute;left:2px;top:2px;bottom:1px;width:1px;background:currentColor"></div><div style="position:absolute;left:0;top:6px;width:5px;height:6px;border:1px solid currentColor;box-sizing:border-box;border-radius:1px;background:{{ t.surface }}"></div></div>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ t.c.isCandle }}" hint-placeholder-val="{{ true }}">
+                    <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><polyline points="1,11 6,6 10,9 17,2"></polyline></svg>
+                  </sc-if>
+                </button>
+              </div>
+              <div style="margin:24px 16px 16px;display:grid;grid-template-columns:1fr 1fr;row-gap:16px;column-gap:24px;font-variant-numeric:tabular-nums">
+                <div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:13px;color:{{ t.muted }}">Günlük aralık</div><div style="font-size:15px">₺307,80 – ₺314,20</div></div>
+                <div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:13px;color:{{ t.muted }}">Hacim</div><div style="font-size:15px">₺8,42 Mr</div></div>
+                <div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:13px;color:{{ t.muted }}">52 hafta aralığı</div><div style="font-size:15px">₺248,10 – ₺336,75</div></div>
+                <div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:13px;color:{{ t.muted }}">Portföyünde</div><div style="font-size:15px">120 adet</div></div>
+              </div>
+            </div>
+            <div style="flex:none;padding:12px 16px 28px;border-top:1px solid {{ t.border }};display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <button style="height:52px;border-radius:12px;border:1px solid {{ t.border }};background:transparent;color:{{ t.text }};font:inherit;font-size:17px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer">Sat</button>
+              <button style="height:52px;border-radius:12px;border:0;background:{{ t.brand }};color:#FFFFFF;font:inherit;font-size:17px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer">Al</button>
+            </div>
+          </div>
+
+          <!-- ORDER -->
+          <div data-screen-label="Emir" style="width:390px;height:844px;border-radius:52px;border:10px solid #111318;background:{{ t.bg }};color:{{ t.text }};overflow:hidden;display:flex;flex-direction:column;box-sizing:content-box">
+            <div style="height:47px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 28px 0 32px">
+              <div style="font-size:15px;font-weight:600;font-variant-numeric:tabular-nums">14:32</div>
+              <div style="width:24px;height:11px;border:1.5px solid {{ t.text }};border-radius:3px;padding:1px;box-sizing:border-box;opacity:.8"><div style="width:70%;height:100%;background:{{ t.text }};border-radius:1px"></div></div>
+            </div>
+            <div style="flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 16px">
+              <div style="display:flex;flex-direction:column">
+                <div style="font-size:20px;font-weight:600">THYAO emri</div>
+                <div style="font-size:13px;color:{{ t.muted }};font-variant-numeric:tabular-nums">Son fiyat ₺312,50</div>
+              </div>
+              <button aria-label="Kapat" style="width:44px;height:44px;border:0;background:transparent;color:{{ t.muted }};font-size:26px;line-height:1;cursor:pointer;font-family:inherit">×</button>
+            </div>
+            <div style="flex:1;overflow-y:auto;padding:16px 16px 0;display:flex;flex-direction:column;gap:16px">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;background:{{ t.surface }};border-radius:12px;padding:4px">
+                <sc-for list="{{ t.sides }}" as="o" hint-placeholder-count="2">
+                  <button onClick="{{ o.onClick }}" style="height:52px;border-radius:8px;border:1.5px solid {{ o.border }};box-shadow:{{ o.shadow }};background:{{ o.bg }};color:{{ o.color }};font:inherit;font-size:17px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer">{{ o.label }}</button>
+                </sc-for>
+              </div>
+              <div style="display:flex;flex-direction:column">
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid {{ t.border }}">
+                  <div style="font-size:15px">Emir tipi</div>
+                  <div style="width:152px;height:44px;box-sizing:border-box;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:{{ t.surface }};border-radius:12px;padding:3px;flex:none">
+                    <sc-for list="{{ t.types }}" as="o" hint-placeholder-count="2">
+                      <button onClick="{{ o.onClick }}" style="height:100%;padding:0;border-radius:9px;border:1.5px solid {{ o.border }};box-shadow:{{ o.shadow }};background:{{ o.bg }};color:{{ o.color }};font:inherit;font-size:15px;font-weight:500;cursor:pointer">{{ o.label }}</button>
+                    </sc-for>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid {{ t.border }}">
+                  <div style="display:flex;flex-direction:column"><div style="font-size:15px">Süre</div><div style="font-size:13px;color:{{ t.muted }}">{{ t.tifHint }}</div></div>
+                  <div style="width:152px;height:44px;box-sizing:border-box;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:{{ t.surface }};border-radius:12px;padding:3px;flex:none">
+                    <sc-for list="{{ t.tifs }}" as="o" hint-placeholder-count="2">
+                      <button onClick="{{ o.onClick }}" style="height:100%;padding:0;border-radius:9px;border:1.5px solid {{ o.border }};box-shadow:{{ o.shadow }};background:{{ o.bg }};color:{{ o.color }};font:inherit;font-size:15px;font-weight:500;cursor:pointer">{{ o.label }}</button>
+                    </sc-for>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid {{ t.border }}">
+                  <div style="display:flex;flex-direction:column"><div style="font-size:15px">Miktar</div><div style="font-size:13px;color:{{ t.muted }};font-variant-numeric:tabular-nums">{{ t.qtyHint }}</div></div>
+                  <div style="width:152px;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:4px;flex:none">
+                    <button onClick="{{ t.dec }}" aria-label="Azalt" style="width:44px;height:44px;border-radius:12px;border:1px solid {{ t.border }};background:transparent;color:{{ t.text }};font:inherit;font-size:20px;cursor:pointer">−</button>
+                    <div style="text-align:center;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums">{{ t.qty }}</div>
+                    <button onClick="{{ t.inc }}" aria-label="Artır" style="width:44px;height:44px;border-radius:12px;border:1px solid {{ t.border }};background:transparent;color:{{ t.text }};font:inherit;font-size:20px;cursor:pointer">+</button>
+                  </div>
+                </div>
+                <sc-if value="{{ t.isLimit }}" hint-placeholder-val="{{ true }}">
+                  <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid {{ t.border }}">
+                    <div style="display:flex;flex-direction:column"><div style="font-size:15px">Limit fiyat</div><div style="font-size:13px;color:{{ t.muted }}">{{ t.limitHint }}</div></div>
+                    <div style="display:flex;align-items:center;gap:4px;height:44px;width:152px;flex:none;padding:0 12px;box-sizing:border-box;border-radius:12px;border:1px solid {{ t.border }};background:{{ t.surface }}">
+                      <span style="color:{{ t.muted }};font-size:17px">₺</span>
+                      <input value="{{ t.limit }}" onChange="{{ t.onLimit }}" inputmode="decimal" style="flex:1;min-width:0;border:0;outline:0;background:transparent;text-align:right;font:inherit;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;color:{{ t.text }}">
+                    </div>
+                  </div>
+                </sc-if>
+              </div>
+              <div style="background:{{ t.surface }};border-radius:16px;padding:4px 16px;display:flex;flex-direction:column;font-variant-numeric:tabular-nums">
+                <div style="display:flex;justify-content:space-between;padding:10px 0;font-size:15px"><div style="color:{{ t.muted }}">Tahmini tutar</div><div>{{ t.amt }}</div></div>
+                <div style="display:flex;justify-content:space-between;padding:10px 0;font-size:15px;border-bottom:1px solid {{ t.border }}"><div style="color:{{ t.muted }}">Komisyon (%0,04)</div><div>{{ t.comm }}</div></div>
+                <div style="display:flex;justify-content:space-between;padding:12px 0;font-size:17px;font-weight:600"><div>{{ t.totalLabel }}</div><div>{{ t.total }}</div></div>
+              </div>
+              <div style="font-size:13px;color:{{ t.muted }};text-wrap:pretty">{{ t.note }}</div>
+            </div>
+            <div style="flex:none;padding:12px 16px 28px">
+              <button style="width:100%;height:52px;border-radius:12px;border:0;background:{{ t.brand }};color:#FFFFFF;font:inherit;font-size:17px;font-weight:600;cursor:pointer">{{ t.submit }}</button>
+            </div>
+          </div>
+
+          <!-- LOGIN -->
+          <div data-screen-label="Giriş" style="width:390px;height:844px;border-radius:52px;border:10px solid #111318;background:{{ t.bg }};color:{{ t.text }};overflow:hidden;display:flex;flex-direction:column;box-sizing:content-box">
+            <div style="height:47px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 28px 0 32px">
+              <div style="font-size:15px;font-weight:600;font-variant-numeric:tabular-nums">14:32</div>
+              <div style="width:24px;height:11px;border:1.5px solid {{ t.text }};border-radius:3px;padding:1px;box-sizing:border-box;opacity:.8"><div style="width:70%;height:100%;background:{{ t.text }};border-radius:1px"></div></div>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;padding:24px 24px 32px;gap:24px">
+              <div style="display:flex;align-items:center;gap:8px">
+                <div style="width:28px;height:28px;border-radius:8px;background:{{ t.brand }}"></div>
+                <div style="font-size:17px;font-weight:600">Borsa Sim</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px">
+                <div style="font-size:32px;font-weight:600;letter-spacing:-0.02em;line-height:1.15;text-wrap:balance">Sanal parayla, gerçek piyasada.</div>
+                <div style="font-size:15px;color:{{ t.muted }};text-wrap:pretty">₺100.000 sanal bakiyeyle başla, BIST verisiyle risksiz pratik yap.</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <button style="height:52px;border-radius:12px;border:0;background:{{ t.text }};color:{{ t.bg }};font:inherit;font-size:17px;font-weight:600;cursor:pointer">Apple ile devam et</button>
+                <button style="height:52px;border-radius:12px;border:1px solid {{ t.border }};background:transparent;color:{{ t.text }};font:inherit;font-size:17px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px"><span style="font-weight:700">G</span>Google ile devam et</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;font-size:13px;color:{{ t.muted }}">
+                <div style="flex:1;height:1px;background:{{ t.border }}"></div>veya e-posta ile<div style="flex:1;height:1px;background:{{ t.border }}"></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:12px">
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <div style="font-size:13px;color:{{ t.muted }}">E-posta</div>
+                  <input type="email" placeholder="ad@ornek.com" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid {{ t.border }};background:{{ t.surface }};color:{{ t.text }};font:inherit;font-size:15px;outline-color:{{ t.brand }}">
+                </div>
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <div style="font-size:13px;color:{{ t.muted }}">Şifre</div>
+                  <div style="display:flex;align-items:center;height:48px;padding:0 6px 0 14px;border-radius:12px;border:1px solid {{ t.border }};background:{{ t.surface }}">
+                    <input type="{{ pwType }}" placeholder="En az 8 karakter" style="flex:1;min-width:0;border:0;outline:0;background:transparent;color:{{ t.text }};font:inherit;font-size:15px">
+                    <button onClick="{{ togglePw }}" style="height:36px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:{{ t.brandText }};font:inherit;font-size:15px;font-weight:500;cursor:pointer">{{ pwLabel }}</button>
+                  </div>
+                </div>
+                <a href="#" style="align-self:flex-end;font-size:15px;font-weight:500;color:{{ t.brandText }}">Şifremi unuttum</a>
+              </div>
+              <button style="height:52px;border-radius:12px;border:0;background:{{ t.brand }};color:#FFFFFF;font:inherit;font-size:17px;font-weight:600;cursor:pointer">Giriş yap</button>
+              <div style="flex:1"></div>
+              <div style="text-align:center;font-size:15px;color:{{ t.muted }}">Hesabın yok mu? <a href="#" style="color:{{ t.brandText }};font-weight:500">Kayıt ol</a></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</section>
+<section style="padding:48px 56px 72px;display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;flex-direction:column;gap:4px">
+    <div style="font-size:24px;font-weight:600;color:#0D1421">Tur 1 — Takip listesi ve Portföy</div>
+    <div style="font-size:15px;color:#5B6472;max-width:720px;text-wrap:pretty">Aynı ekranlar açık ve koyu temada. Arama çalışır, fiyat değişimine dokununca yüzde / tutar arasında geçer, fiyatlar simüle tick ile kısa renk flash'ı verir.</div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:48px">
+    <sc-for list="{{ themes }}" as="t" hint-placeholder-count="2">
+      <div id="{{ t.id }}" style="display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <div style="font-size:13px;font-weight:600;background:#0D1421;color:#FFFFFF;padding:4px 8px;border-radius:8px">{{ t.id }}</div>
+          <div style="font-size:15px;font-weight:500;color:#0D1421">{{ t.name }}</div>
+        </div>
+        <div style="display:flex;gap:32px;flex-wrap:wrap">
+
+          <!-- WATCHLIST -->
+          <div data-screen-label="Takip listesi" style="width:390px;height:844px;border-radius:52px;border:10px solid #111318;background:{{ t.bg }};color:{{ t.text }};overflow:hidden;display:flex;flex-direction:column;box-sizing:content-box">
+            <div style="height:47px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 28px 0 32px">
+              <div style="font-size:15px;font-weight:600;font-variant-numeric:tabular-nums">14:32</div>
+              <div style="width:24px;height:11px;border:1.5px solid {{ t.text }};border-radius:3px;padding:1px;box-sizing:border-box;opacity:.8"><div style="width:70%;height:100%;background:{{ t.text }};border-radius:1px"></div></div>
+            </div>
+            <div style="flex:none;padding:8px 16px 12px;display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <div style="font-size:24px;font-weight:600;letter-spacing:-0.01em">Takip listesi</div>
+                <button aria-label="Sembol ekle" style="width:40px;height:40px;border-radius:12px;border:1px solid {{ t.border }};background:transparent;color:{{ t.brand }};font-size:22px;font-weight:500;line-height:1;cursor:pointer;font-family:inherit">+</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border-radius:12px;background:{{ t.surface }};border:1px solid {{ t.border }};color:{{ t.muted }}">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="5"></circle><line x1="11" y1="11" x2="14.5" y2="14.5"></line></svg>
+                <input value="{{ query }}" onChange="{{ onSearch }}" placeholder="Sembol veya şirket ara" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:15px;color:{{ t.text }}">
+              </div>
+            </div>
+            <div style="flex:none;display:flex;justify-content:space-between;padding:4px 16px 8px;font-size:13px;color:{{ t.muted }};border-bottom:1px solid {{ t.border }}">
+              <div>Sembol</div><div>Fiyat</div>
+            </div>
+            <div style="flex:1;overflow-y:auto">
+              <sc-for list="{{ t.rows }}" as="r" hint-placeholder-count="8">
+                <div onClick="{{ r.onSelect }}" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:{{ r.rowBg }};border-bottom:1px solid {{ t.border }};cursor:pointer">
+                  <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+                    <div style="font-size:15px;font-weight:600">{{ r.sym }}</div>
+                    <div style="font-size:13px;color:{{ t.muted }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</div>
+                  </div>
+                  <div onClick="{{ toggleChange }}" style="display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none;font-variant-numeric:tabular-nums">
+                    <div style="font-size:15px;font-weight:500;padding:1px 6px;margin-right:-6px;border-radius:6px;background:{{ r.flashBg }};transition:background-color 500ms ease-out">{{ r.price }}</div>
+                    <div style="font-size:13px;font-weight:500;color:{{ r.chgColor }};display:flex;gap:4px;align-items:center">{{ r.chg }}</div>
+                  </div>
+                </div>
+              </sc-for>
+              <sc-if value="{{ t.empty }}" hint-placeholder-val="{{ false }}">
+                <div style="padding:40px 24px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center">
+                  <div style="font-size:17px;font-weight:600">“{{ query }}” listende yok</div>
+                  <div style="font-size:15px;color:{{ t.muted }};text-wrap:pretty">Tüm BIST sembollerinde ara ve takip listene ekle.</div>
+                  <button style="height:44px;padding:0 20px;border-radius:12px;border:0;background:{{ t.brand }};color:#FFFFFF;font:inherit;font-size:15px;font-weight:600;cursor:pointer">Sembol ara ve ekle</button>
+                </div>
+              </sc-if>
+            </div>
+            <div style="flex:none;height:78px;border-top:1px solid {{ t.border }};background:{{ t.bg }};display:grid;grid-template-columns:repeat(4,1fr);padding-top:8px;font-size:11px;font-weight:500">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:6px;color:{{ t.brand }}"><div style="width:18px;height:14px;display:flex;flex-direction:column;justify-content:space-between"><div style="height:2px;background:currentColor;border-radius:1px"></div><div style="height:2px;background:currentColor;border-radius:1px"></div><div style="height:2px;background:currentColor;border-radius:1px"></div></div>Takip</div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:6px;color:{{ t.muted }}"><div style="width:14px;height:14px;border:2px solid currentColor;border-radius:50%"></div>Portföy</div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:6px;color:{{ t.muted }}"><div style="width:14px;height:14px;border:2px solid currentColor;border-radius:4px"></div>Emirler</div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:6px;color:{{ t.muted }}"><div style="width:18px;height:18px;border-radius:50%;background:currentColor;opacity:.85"></div>Profil</div>
+            </div>
+          </div>
+
+          <!-- PORTFOLIO -->
+          <div data-screen-label="Portföy" style="width:390px;height:844px;border-radius:52px;border:10px solid #111318;background:{{ t.bg }};color:{{ t.text }};overflow:hidden;display:flex;flex-direction:column;box-sizing:content-box">
+            <div style="height:47px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 28px 0 32px">
+              <div style="font-size:15px;font-weight:600;font-variant-numeric:tabular-nums">14:32</div>
+              <div style="width:24px;height:11px;border:1.5px solid {{ t.text }};border-radius:3px;padding:1px;box-sizing:border-box;opacity:.8"><div style="width:70%;height:100%;background:{{ t.text }};border-radius:1px"></div></div>
+            </div>
+            <div style="flex:1;overflow-y:auto;display:flex;flex-direction:column">
+              <div style="padding:8px 16px 0;display:flex;align-items:center;justify-content:space-between">
+                <div style="font-size:24px;font-weight:600;letter-spacing:-0.01em">Portföy</div>
+                <div style="font-size:13px;font-weight:500;color:{{ t.brandText }};background:{{ t.brandSubtle }};padding:4px 8px;border-radius:8px">Sanal hesap</div>
+              </div>
+              <div style="padding:24px 16px 16px;display:flex;flex-direction:column;gap:4px">
+                <div style="font-size:13px;color:{{ t.muted }}">Toplam varlık</div>
+                <div style="font-size:32px;font-weight:600;letter-spacing:-0.02em;font-variant-numeric:tabular-nums">{{ p.equity }}</div>
+                <div style="display:flex;align-items:center;gap:8px;font-size:15px;font-variant-numeric:tabular-nums">
+                  <div style="display:flex;align-items:center;gap:4px;font-weight:500;color:{{ t.pTotalColor }}">{{ p.totalPnl }} ({{ p.totalPct }})</div>
+                  <div style="color:{{ t.muted }};font-size:13px">başlangıçtan beri</div>
+                </div>
+              </div>
+              <div style="padding:0 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                <div style="background:{{ t.surface }};border-radius:16px;padding:12px 16px;display:flex;flex-direction:column;gap:4px">
+                  <div style="font-size:13px;color:{{ t.muted }}">Nakit</div>
+                  <div style="font-size:17px;font-weight:500;font-variant-numeric:tabular-nums">{{ p.cash }}</div>
+                </div>
+                <div style="background:{{ t.surface }};border-radius:16px;padding:12px 16px;display:flex;flex-direction:column;gap:4px">
+                  <div style="font-size:13px;color:{{ t.muted }}">Yatırımlar</div>
+                  <div style="font-size:17px;font-weight:500;font-variant-numeric:tabular-nums">{{ p.invested }}</div>
+                </div>
+              </div>
+              <div style="margin:8px 16px 0;background:{{ t.surface }};border-radius:16px;padding:4px 16px;display:flex;flex-direction:column;font-variant-numeric:tabular-nums">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid {{ t.border }}">
+                  <div style="font-size:15px;color:{{ t.muted }}">Bugün</div>
+                  <div style="font-size:15px;font-weight:500;color:{{ t.pDayColor }}">{{ p.dayPnl }}</div>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid {{ t.border }}">
+                  <div style="font-size:15px;color:{{ t.muted }}">Gerçekleşmemiş K/Z</div>
+                  <div style="font-size:15px;font-weight:500;color:{{ t.pUnrColor }}">{{ p.unrPnl }}</div>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0">
+                  <div style="font-size:15px;color:{{ t.muted }}">Gerçekleşmiş K/Z</div>
+                  <div style="font-size:15px;font-weight:500;color:{{ t.pRealColor }}">{{ p.realPnl }}</div>
+                </div>
+              </div>
+              <div style="padding:24px 16px 8px;display:flex;align-items:baseline;justify-content:space-between">
+                <div style="font-size:20px;font-weight:600">Pozisyonlar</div>
+                <div style="font-size:13px;color:{{ t.muted }}">{{ p.count }} hisse</div>
+              </div>
+              <sc-for list="{{ t.positions }}" as="q" hint-placeholder-count="4">
+                <div style="padding:12px 16px;border-top:1px solid {{ t.border }};display:flex;flex-direction:column;gap:10px">
+                  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+                    <div style="display:flex;align-items:baseline;gap:8px;min-width:0">
+                      <div style="font-size:15px;font-weight:600">{{ q.sym }}</div>
+                      <div style="font-size:13px;color:{{ t.muted }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ q.name }}</div>
+                    </div>
+                    <div style="font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;flex:none">{{ q.value }}</div>
+                  </div>
+                  <div style="display:grid;grid-template-columns:0.7fr 1fr 1fr 1.3fr;gap:8px;font-variant-numeric:tabular-nums">
+                    <div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:11px;color:{{ t.muted }}">Adet</div><div style="font-size:13px">{{ q.qty }}</div></div>
+                    <div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:11px;color:{{ t.muted }}">Ort. maliyet</div><div style="font-size:13px">{{ q.avg }}</div></div>
+                    <div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:11px;color:{{ t.muted }}">Güncel</div><div style="font-size:13px;padding:0 4px;margin-left:-4px;border-radius:4px;align-self:flex-start;background:{{ q.flashBg }};transition:background-color 500ms ease-out">{{ q.price }}</div></div>
+                    <div style="display:flex;flex-direction:column;gap:2px;align-items:flex-end"><div style="font-size:11px;color:{{ t.muted }}">K/Z</div><div style="font-size:13px;font-weight:500;color:{{ q.color }};white-space:nowrap">{{ q.pnl }}</div><div style="font-size:11px;font-weight:500;color:{{ q.color }}">{{ q.pct }}</div></div>
+                  </div>
+                </div>
+              </sc-for>
+              <div style="height:16px;flex:none"></div>
+            </div>
+            <div style="flex:none;height:78px;border-top:1px solid {{ t.border }};background:{{ t.bg }};display:grid;grid-template-columns:repeat(4,1fr);padding-top:8px;font-size:11px;font-weight:500">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:6px;color:{{ t.muted }}"><div style="width:18px;height:14px;display:flex;flex-direction:column;justify-content:space-between"><div style="height:2px;background:currentColor;border-radius:1px"></div><div style="height:2px;background:currentColor;border-radius:1px"></div><div style="height:2px;background:currentColor;border-radius:1px"></div></div>Takip</div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:6px;color:{{ t.brand }}"><div style="width:14px;height:14px;border:2px solid currentColor;border-radius:50%"></div>Portföy</div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:6px;color:{{ t.muted }}"><div style="width:14px;height:14px;border:2px solid currentColor;border-radius:4px"></div>Emirler</div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:6px;color:{{ t.muted }}"><div style="width:18px;height:18px;border-radius:50%;background:currentColor;opacity:.85"></div>Profil</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;liveTicks&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;changeDisplay&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Yüzde&quot;,&quot;Tutar&quot;],&quot;default&quot;:&quot;Yüzde&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;segmentStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Kabartma&quot;,&quot;Koyu dolgu&quot;,&quot;Teal çizgi&quot;],&quot;default&quot;:&quot;Kabartma&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+const THEMES = [
+  { id:'1a', name:'Açık tema', bg:'#FFFFFF', surface:'#F7F8FA', border:'#E6E8EC', text:'#0D1421', muted:'#5B6472',
+    up:'#16C784', down:'#EA3943', brand:'#00C4A7', brandText:'#00A38C', brandSubtle:'rgba(0,196,167,0.12)',
+    upFlash:'rgba(22,199,132,0.22)', downFlash:'rgba(234,57,67,0.18)' },
+  { id:'1b', name:'Koyu tema', bg:'#0D1017', surface:'#161B24', border:'#252C38', text:'#EDEFF2', muted:'#8A94A6',
+    up:'#1FD190', down:'#F2545D', brand:'#00C4A7', brandText:'#00C4A7', brandSubtle:'rgba(0,196,167,0.12)',
+    upFlash:'rgba(31,209,144,0.22)', downFlash:'rgba(242,84,93,0.22)' }
+];
+const STOCKS = [
+  ['THYAO','Türk Hava Yolları',312.50,308.25],['ASELS','Aselsan',168.40,171.10],['GARAN','Garanti BBVA',128.90,127.40],
+  ['BIMAS','BİM Birleşik Mağazalar',548.00,541.50],['KCHOL','Koç Holding',172.30,172.30],['SISE','Şişecam',38.62,38.90],
+  ['EREGL','Ereğli Demir Çelik',26.84,26.52],['TUPRS','Tüpraş',162.10,164.00],['AKBNK','Akbank',64.35,63.80],['FROTO','Ford Otosan',1012.00,1024.00]
+];
+const POS = [['THYAO',120,298.40],['ASELS',150,174.20],['BIMAS',30,521.00],['SISE',400,38.62]];
+const START = 100000, REALIZED = 1250;
+const nf = new Intl.NumberFormat('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const intf = new Intl.NumberFormat('tr-TR');
+const money = x => '₺' + nf.format(Math.abs(x));
+const sMoney = x => Math.abs(x) < 0.005 ? money(0) : (x > 0 ? '+' : '−') + money(x);
+const sPct = x => Math.abs(x) < 0.005 ? '%0,00' : (x > 0 ? '+' : '−') + '%' + nf.format(Math.abs(x));
+const dir = x => Math.abs(x) < 0.005 ? 'flat' : x > 0 ? 'up' : 'down';
+const ARROW = { up:'▲', down:'▼', flat:'' };
+
+const TF = { '1G':{n:40,vol:0.0022,period:'bugün'}, '1H':{n:40,vol:0.006,period:'son 1 hafta'}, '1A':{n:30,vol:0.014,period:'son 1 ay'}, '3A':{n:45,vol:0.02,period:'son 3 ay'}, '1Y':{n:52,vol:0.035,period:'son 1 yıl'}, '5Y':{n:60,vol:0.07,period:'son 5 yıl'} };
+const STEP = { '1A':1, '3A':2, '1Y':7, '5Y':30 };
+const CACHE = {};
+function candles(tf){
+  if (CACHE[tf]) return CACHE[tf];
+  let seed = (tf.charCodeAt(0)*31 + tf.charCodeAt(1))*9301 + 49297; const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
+  const {n,vol} = TF[tf]; const out = []; let cur = 312.5;
+  for (let i=n-1;i>=0;i--){
+    const ret = (rnd()-0.47)*2*vol, c = cur, o = c/(1+ret);
+    const h = Math.max(o,c)*(1+rnd()*vol*0.6), l = Math.min(o,c)*(1-rnd()*vol*0.6);
+    let label;
+    if (tf==='1G'){ const m = 10*60 + i*12; label = String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'); }
+    else if (tf==='1H'){ const d = Math.floor(i/8), hr = 10 + i%8; label = ['Pzt','Sal','Çar','Per','Cum'][d]+' '+hr+':00'; }
+    else { const dt = new Date(2026,8,24); dt.setDate(dt.getDate() - (n-1-i)*STEP[tf]); label = dt.toLocaleDateString('tr-TR', tf==='5Y' ? {month:'short',year:'numeric'} : {day:'numeric',month:'short', year: tf==='1Y'?'numeric':undefined}); }
+    out.unshift({o,h,l,c,label}); cur = o;
+  }
+  return CACHE[tf] = out;
+}
+const THEMES2 = THEMES.map((t,i)=>({...t, id: i?'2b':'2a', raised: i?'#252C38':'#FFFFFF'}));
+const CASH = 8234;
+const parseTR = s => parseFloat(String(s).replace(/\./g,'').replace(',','.')) || 0;
+
+const PENDING = [
+  {id:1,side:'ALIŞ',sym:'THYAO',type:'Limit',tif:'Gün',qty:20,price:310.00,time:'Bugün 11:42'},
+  {id:2,side:'SATIŞ',sym:'ASELS',type:'Limit',tif:'GTC',qty:50,price:180.00,time:'23 Eyl 15:10'},
+  {id:3,side:'ALIŞ',sym:'EREGL',type:'Limit',tif:'GTC',qty:300,price:25.50,time:'22 Eyl 10:05'}
+];
+const HISTORY = [
+  {side:'ALIŞ',sym:'SISE',type:'Market',qty:400,price:38.62,time:'Bugün 10:14',status:'Gerçekleşti'},
+  {side:'SATIŞ',sym:'GARAN',type:'Limit',qty:100,price:130.00,time:'24 Eyl 16:02',status:'Gerçekleşti',pnl:1250},
+  {side:'ALIŞ',sym:'TUPRS',type:'Limit',qty:30,price:158.00,time:'24 Eyl 18:00',status:'Süresi doldu'},
+  {side:'ALIŞ',sym:'BIMAS',type:'Limit',qty:30,price:521.00,time:'18 Eyl 11:30',status:'Gerçekleşti'},
+  {side:'ALIŞ',sym:'ASELS',type:'Market',qty:150,price:174.20,time:'12 Eyl 14:48',status:'Gerçekleşti'},
+  {side:'SATIŞ',sym:'KCHOL',type:'Limit',qty:40,price:185.00,time:'10 Eyl 09:58',status:'İptal edildi'}
+];
+const EXTRA = [
+  ['YKBNK','Yapı ve Kredi Bankası',28.14,27.90],['PGSUS','Pegasus Hava Taşımacılığı',924.50,910.00],['TCELL','Turkcell',96.80,97.45],
+  ['SAHOL','Sabancı Holding',88.20,87.60],['TOASO','Tofaş Oto. Fab.',218.40,221.00],['ISCTR','İş Bankası (C)',13.44,13.30],
+  ['ENKAI','Enka İnşaat',64.10,63.95],['PETKM','Petkim',19.82,20.05],['KOZAL','Koza Altın',24.66,24.30],['ALARK','Alarko Holding',98.50,98.50],
+  ['TTKOM','Türk Telekom',52.35,51.80],['ARCLK','Arçelik',142.90,144.10],['HEKTS','Hektaş',4.18,4.22],['MGROS','Migros',512.00,505.50]
+];
+const ALL = [...STOCKS, ...EXTRA];
+const POPULAR = ['YKBNK','TCELL','PGSUS','SAHOL','ISCTR','TTKOM','ARCLK','MGROS'];
+class Component extends DCLogic {
+  turn4(){
+    const st = this.state, watch = st.watch ?? STOCKS.map(s=>s[0]);
+    const q = (st.addQuery || '').trim().toLocaleLowerCase('tr');
+    const src = q ? ALL.filter(s => s[0].toLocaleLowerCase('tr').includes(q) || s[1].toLocaleLowerCase('tr').includes(q))
+                  : POPULAR.map(s => ALL.find(x=>x[0]===s));
+    const col = (t,x) => x==='up'?t.up:x==='down'?t.down:t.muted;
+    return THEMES.map((t,ti) => ({ ...t, id: ti ? '4b' : '4a', dim: ti ? '#05070B' : '#3A3F47',
+      countLabel: `Takip listende ${watch.length} hisse`,
+      results: src.map(([s,name,p0,prev]) => { const price = st.prices[s] ?? p0, ch = price - prev, d = dir(ch), on = watch.includes(s);
+        return { sym:s, name, price:money(price), chg:sPct(ch/prev*100), chgColor:col(t,d), pressed:String(on),
+          btnLabel: on ? 'Eklendi' : 'Ekle', btnBg: on ? t.surface : 'transparent', btnColor: on ? t.muted : t.brandText,
+          btnBorder: on ? t.surface : t.border,
+          onToggle: () => this.setState(s2 => { const w = s2.watch ?? STOCKS.map(x=>x[0]); return { watch: w.includes(s) ? w.filter(x=>x!==s) : [...w, s] }; }) }; })
+    }));
+  }
+  turn3(){
+    const st = this.state, ss = this.props.segmentStyle ?? 'Kabartma';
+    const pending = st.pending ?? PENDING, history = st.history ?? HISTORY;
+    const setArr = (key, ti, val) => this.setState(s => { const a = [...(s[key] || [])]; a[ti] = val; return {[key]:a}; });
+    const get = (key, ti, def) => (st[key] || [])[ti] ?? def;
+    const col = (t,x) => x==='up'?t.up:x==='down'?t.down:t.muted;
+    const propAmt = this.props.changeDisplay === 'Tutar';
+    const showAmount = propAmt ? !st.showAmount : st.showAmount;
+    return THEMES.map((t,ti) => {
+      const dark = ti===1;
+      const A = ss==='Koyu dolgu' ? { bg:t.text, color:t.bg, border:'transparent', shadow:'none' }
+        : ss==='Teal çizgi' ? { bg:dark?'#252C38':'#FFFFFF', color:t.text, border:t.brand, shadow:'none' }
+        : { bg:dark?'#252C38':'#FFFFFF', color:t.text, border:'transparent', shadow: dark ? '0 1px 2px rgba(0,0,0,0.5)' : '0 1px 3px rgba(13,20,33,0.12), 0 1px 1px rgba(13,20,33,0.06)' };
+      const seg = (opts, cur, fn) => opts.map(o => { const lbl = o.label ?? o, key = o.key ?? o, a = key===cur;
+        return { label:lbl, bg:a?A.bg:'transparent', color:a?A.color:t.muted, border:a?A.border:'transparent', shadow:a?A.shadow:'none', onClick:()=>fn(key) }; });
+      const tab = get('ordTab', ti, 'Bekleyen');
+      const tg = (key, label, hint, def) => { const on = get(key, ti, def);
+        return { label, hint, on:String(on), bg: on ? t.brand : (dark?'#3A4250':'#D5D9E0'), x: on ? 22 : 2, onClick:()=>setArr(key, ti, !on) }; };
+      const reset = get('reset', ti, false);
+      return { ...t, id: dark ? '3b' : '3a',
+        ordTabs: seg([{key:'Bekleyen',label:`Bekleyen · ${pending.length}`},'Geçmiş'], tab, k=>setArr('ordTab', ti, k)),
+        isPending: tab==='Bekleyen', isHistory: tab==='Geçmiş', pendingEmpty: pending.length===0,
+        pendingRows: pending.map(o => ({ side:o.side, sym:o.sym, time:o.time, amount:money(o.qty*o.price),
+          meta:`${o.type} · ${o.tif} · ${intf.format(o.qty)} × ${money(o.price)}`,
+          onCancel:()=>this.setState(s => { const p = s.pending ?? PENDING, x = p.find(y=>y.id===o.id);
+            return { pending:p.filter(y=>y.id!==o.id), history:[{...x,status:'İptal edildi',time:'Şimdi'}, ...(s.history ?? HISTORY)] }; }) })),
+        historyRows: history.map(o => { const done = o.status==='Gerçekleşti';
+          return { side:o.side, sym:o.sym, time:o.time, status:o.status, amount:money(o.qty*o.price),
+            meta:`${o.type} · ${intf.format(o.qty)} × ${money(o.price)}`,
+            dot: done ? t.brand : t.muted, statusColor: done ? t.text : t.muted, amountColor: done ? t.text : t.muted,
+            hasPnl: o.pnl != null, pnl: sMoney(o.pnl || 0), pnlColor: col(t, dir(o.pnl || 0)) }; }),
+        themeSeg: seg(['Sistem','Açık','Koyu'], get('themePref', ti, 'Sistem'), k=>setArr('themePref', ti, k)),
+        changeSeg: seg(['Yüzde','Tutar'], showAmount ? 'Tutar' : 'Yüzde', k=>this.setState({ showAmount: (k==='Tutar') !== propAmt })),
+        toggles: [ tg('nFill','Emir gerçekleşince','Alış ve satış bildirimleri',true), tg('nAlert','Fiyat alarmları','Takip listendeki hisseler için',false) ],
+        resetIdle: !reset, resetAsk: reset, askReset:()=>setArr('reset', ti, true), cancelReset:()=>setArr('reset', ti, false) };
+    });
+  }
+  state = { query:'', selected:'THYAO', prices:Object.fromEntries(STOCKS.map(s=>[s[0],s[2]])), flash:{}, showAmount:false,
+    tf:'1G', sel:null, showPw:false,
+    orders:[{side:'Al',type:'Limit',tif:'Gün',qty:20,limit:'310,00'},{side:'Sat',type:'Market',tif:'GTC',qty:40,limit:'315,00'}] };
+  setOrder(i, patch){ this.setState(st => { const o=[...st.orders]; o[i]={...o[i],...patch}; return {orders:o}; }); }
+  turn2(){
+    const st = this.state, tf = st.tf, cs = candles(tf), n = cs.length, sel = st.sel==null||st.sel>=n ? n-1 : st.sel;
+    const W = 310, H = 220, pad = 8, slot = W/n, bw = Math.max(2, slot*0.6);
+    const max = Math.max(...cs.map(k=>k.h)), min = Math.min(...cs.map(k=>k.l));
+    const y = p => pad + (max-p)/(max-min)*(H-2*pad);
+    const ch = cs[n-1].c - cs[0].o, d = dir(ch), s = cs[sel], sd = s.c>=s.o?'up':'down';
+    const col = (t,x) => x==='up'?t.up:x==='down'?t.down:t.muted;
+    return THEMES2.map((t,ti) => {
+      const o = st.orders[ti], isAl = o.side==='Al', isLimit = o.type==='Limit';
+      const px = isLimit ? parseTR(o.limit) : 312.5, amt = o.qty*px, comm = amt*0.0004;
+      const maxQty = isAl ? Math.max(1, Math.floor(CASH/(px*1.0004 || 1))) : 120;
+      const ss = this.props.segmentStyle ?? 'Kabartma', dark = ti===1;
+      const segA = ss==='Koyu dolgu' ? { bg:t.text, color:t.bg, border:'transparent', shadow:'none' }
+        : ss==='Teal çizgi' ? { bg:t.raised, color:t.text, border:t.brand, shadow:'none' }
+        : { bg:t.raised, color:t.text, border:'transparent', shadow: dark ? '0 1px 2px rgba(0,0,0,0.5)' : '0 1px 3px rgba(13,20,33,0.12), 0 1px 1px rgba(13,20,33,0.06)' };
+      const seg = (opts, cur, key, icons) => opts.map(lbl => { const a = lbl===cur; return { label:lbl, icon: icons && icons[lbl],
+        bg: a ? segA.bg : 'transparent', color: a ? segA.color : t.muted, border: a ? segA.border : 'transparent', shadow: a ? segA.shadow : 'none', onClick:()=>this.setOrder(ti,{[key]:lbl, ...(key==='side'?{qty:Math.min(o.qty, lbl==='Sat'?120:o.qty)}:{})}) }; });
+      return { ...t,
+        c: { isCandle: st.chart!=='line', isLine: st.chart==='line',
+          toggleLabel: st.chart==='line' ? 'Mum grafiğe geç' : 'Çizgi grafiğe geç',
+          points: cs.map((k,i)=>`${(i*slot+slot/2).toFixed(1)},${y(k.c).toFixed(1)}`).join(' '),
+          lineColor: col(t,d), dotX: Math.round(sel*slot+slot/2)-4, dotY: Math.round(y(s.c))-4,
+          chg:`${sMoney(ch)} (${sPct(ch/cs[0].o*100)})`, arrow:ARROW[d], chgColor:col(t,d), period:TF[tf].period,
+          selTime:s.label, selO:nf.format(s.o), selH:nf.format(s.h), selL:nf.format(s.l), selC:nf.format(s.c), selColor:col(t,sd),
+          axMax:nf.format(max), axMid:nf.format((max+min)/2), axMin:nf.format(min), crossX: Math.round(sel*slot + slot/2),
+          candles: cs.map((k,i) => ({ x:i*slot, w:slot, bw, bodyL:(slot-bw)/2, wickL:slot/2-0.5,
+            bt:y(Math.max(k.o,k.c)), bh:Math.max(1, Math.abs(y(k.o)-y(k.c))), wt:y(k.h), wh:y(k.l)-y(k.h),
+            color: k.c>=k.o ? t.up : t.down, onClick:()=>this.setState({sel:i}) })) },
+        tabs: Object.keys(TF).map(k => ({ label:k, bg: k===tf ? t.brandSubtle : 'transparent', color: k===tf ? t.brandText : t.muted,
+          onClick:()=>this.setState({tf:k, sel:null}) })),
+        sides: seg(['Al','Sat'], o.side, 'side', {Al:'+', Sat:'−'}),
+        types: seg(['Market','Limit'], o.type, 'type'),
+        tifs: seg(['Gün','GTC'], o.tif, 'tif'),
+        tifHint: o.tif==='Gün' ? 'Seans sonunda iptal olur' : 'İptal edene kadar geçerli',
+        qty: intf.format(o.qty),
+        qtyHint: isAl ? `Nakit ${money(CASH)} · en fazla ${intf.format(maxQty)} adet` : `Portföyde 120 adet`,
+        inc: ()=>this.setOrder(ti,{qty:Math.min(maxQty,o.qty+1)}), dec: ()=>this.setOrder(ti,{qty:Math.max(1,o.qty-1)}),
+        isLimit, limit:o.limit, onLimit: e=>this.setOrder(ti,{limit:e.target.value}),
+        limitHint: isAl ? 'Bu fiyat veya altında alınır' : 'Bu fiyat veya üstünde satılır',
+        amt:money(amt), comm:money(comm), total:money(isAl?amt+comm:amt-comm),
+        totalLabel: isAl ? 'Toplam ödenecek' : 'Tahmini net gelir',
+        note: isLimit ? 'Limit emri, fiyat koşulu sağlanınca sanal hesabında gerçekleşir.' : 'Piyasa emri, son fiyattan simüle edilir; gerçek fiyat farklı olabilir.',
+        submit: isAl ? 'Alış emrini gönder' : 'Satış emrini gönder' };
+    });
+  }
+  componentDidMount(){
+    this.reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.timer = setInterval(() => {
+      if (this.props.liveTicks === false) return;
+      const s = STOCKS[Math.floor(Math.random()*STOCKS.length)][0];
+      const p = this.state.prices[s];
+      const step = (Math.random()*0.35+0.05)/100 * (Math.random()<0.5?-1:1);
+      const np = Math.round(p*(1+step)*100)/100;
+      if (np === p) return;
+      this.setState(st => ({ prices:{...st.prices,[s]:np}, flash: this.reduced ? st.flash : {...st.flash,[s]: np>p?'up':'down'} }));
+      if (!this.reduced) setTimeout(() => this.setState(st => { const f={...st.flash}; delete f[s]; return {flash:f}; }), 450);
+    }, 1800);
+  }
+  componentWillUnmount(){ clearInterval(this.timer); }
+  renderVals(){
+    const { query, selected, prices, flash } = this.state;
+    const showAmount = this.props.changeDisplay === 'Tutar' ? !this.state.showAmount : this.state.showAmount;
+    const q = query.trim().toLocaleLowerCase('tr');
+    const list = (this.state.watch ?? STOCKS.map(s=>s[0])).map(s => ALL.find(x=>x[0]===s)).filter(s => !q || s[0].toLocaleLowerCase('tr').includes(q) || s[1].toLocaleLowerCase('tr').includes(q));
+    const col = (t,d) => d==='up'?t.up:d==='down'?t.down:t.muted;
+    const fl = (t,s) => flash[s]==='up'?t.upFlash:flash[s]==='down'?t.downFlash:'transparent';
+
+    let invested=0, cost=0, day=0;
+    const posRaw = POS.map(([s,qty,avg]) => {
+      const st = STOCKS.find(x=>x[0]===s), price = prices[s];
+      invested += qty*price; cost += qty*avg; day += qty*(price-st[3]);
+      const pnl = qty*(price-avg), pct = (price/avg-1)*100;
+      return { s, name:st[1], qty, avg, price, pnl, pct, d:dir(pnl) };
+    });
+    const cash = START - cost + REALIZED, equity = cash + invested, total = equity - START, unr = invested - cost;
+    const p = { equity:money(equity), cash:money(cash), invested:money(invested), totalPnl:sMoney(total), totalPct:sPct(total/START*100),
+      totalArrow:ARROW[dir(total)], dayPnl:sMoney(day), unrPnl:sMoney(unr), realPnl:sMoney(REALIZED), count:POS.length };
+
+    const themes = THEMES.map(t => ({ ...t,
+      pTotalColor:col(t,dir(total)), pDayColor:col(t,dir(day)), pUnrColor:col(t,dir(unr)), pRealColor:col(t,dir(REALIZED)),
+      empty: list.length===0,
+      rows: list.map(([s,name,p0,prev]) => {
+        const price = prices[s] ?? p0, ch = price-prev, d = dir(ch);
+        return { sym:s, name, price:money(price), chg: showAmount ? sMoney(ch) : sPct(ch/prev*100), arrow:ARROW[d]||'•',
+          chgColor:col(t,d), flashBg:fl(t,s), rowBg: selected===s ? t.brandSubtle : 'transparent',
+          onSelect:()=>this.setState({selected:s}) };
+      }),
+      positions: posRaw.map(x => ({ sym:x.s, name:x.name, qty:intf.format(x.qty), avg:money(x.avg), price:money(x.price),
+        value:money(x.qty*x.price), pnl:sMoney(x.pnl), pct:sPct(x.pct), arrow:ARROW[x.d], color:col(t,x.d), flashBg:fl(t,x.s) }))
+    }));
+    return { themes, p, query, themes2: this.turn2(), themes3: this.turn3(), themes4: this.turn4(),
+      addQuery: this.state.addQuery || '', hasAddQuery: !!(this.state.addQuery || '').trim(),
+      addHeading: (this.state.addQuery || '').trim() ? 'Sonuçlar' : 'Sık aranan',
+      addEmpty: !!(this.state.addQuery || '').trim() && ALL.every(s => !(s[0]+' '+s[1]).toLocaleLowerCase('tr').includes(this.state.addQuery.trim().toLocaleLowerCase('tr'))),
+      onAddSearch: e => this.setState({ addQuery: e.target.value }), clearAdd: () => this.setState({ addQuery: '' }),
+      pwType: this.state.showPw ? 'text' : 'password', pwLabel: this.state.showPw ? 'Gizle' : 'Göster',
+      toggleChart: () => this.setState(st=>({chart: st.chart==='line' ? 'candle' : 'line'})),
+      togglePw: () => this.setState(st=>({showPw:!st.showPw})),
+      onSearch: e => this.setState({ query:e.target.value }),
+      toggleChange: e => { e.stopPropagation(); this.setState(st=>({showAmount:!st.showAmount})); } };
+  }
+}
+</script>
+</body>
+</html>
