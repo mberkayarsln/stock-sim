@@ -1,6 +1,11 @@
+import { ConfigService } from '@nestjs/config';
 import { Currency } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
 import { IdentityBridgeService } from './identity-bridge.service';
+
+const config = {
+  getOrThrow: () => 100000,
+} as unknown as ConfigService;
 
 describe('IdentityBridgeService', () => {
   it('returns existing user without creating', async () => {
@@ -15,7 +20,7 @@ describe('IdentityBridgeService', () => {
       $transaction: jest.fn(),
     } as unknown as PrismaService;
 
-    const svc = new IdentityBridgeService(prisma);
+    const svc = new IdentityBridgeService(prisma, config);
     const result = await svc.resolve('sb1', 'a@b.com');
 
     expect(result).toEqual({
@@ -42,15 +47,16 @@ describe('IdentityBridgeService', () => {
       $transaction: jest.fn((cb: any) => cb(tx)),
     } as unknown as PrismaService;
 
-    const svc = new IdentityBridgeService(prisma);
+    const svc = new IdentityBridgeService(prisma, config);
     const result = await svc.resolve('sb2', 'c@d.com');
 
     expect(result.userId).toBe('u2');
     expect(userCreate).toHaveBeenCalledWith({
       data: { supabaseId: 'sb2', email: 'c@d.com' },
     });
-    expect(walletCreate).toHaveBeenCalledWith({
-      data: { userId: 'u2', currency: Currency.USD },
-    });
+    const walletData = walletCreate.mock.calls[0][0].data;
+    expect(walletData.userId).toBe('u2');
+    expect(walletData.currency).toBe(Currency.USD);
+    expect(walletData.balance.toString()).toBe('100000');
   });
 });

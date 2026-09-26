@@ -1,7 +1,7 @@
 import { Decimal } from 'decimal.js';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
-import { MarketDataProvider } from '../marketdata/provider/market-data-provider.interface';
+import { MarketQuoteService } from '../marketdata/quote/market-quote.service';
 import { PortfolioService } from './portfolio.service';
 
 const pd = (v: string) => new Prisma.Decimal(v);
@@ -24,14 +24,25 @@ function setup(opts: {
     },
   } as unknown as PrismaService;
 
-  const provider = {
-    getQuote:
-      opts.quote === 'throw'
-        ? jest.fn().mockRejectedValue(new Error('no data'))
-        : jest.fn().mockResolvedValue({ price: new Decimal(opts.quote ?? '120') }),
-  } as unknown as MarketDataProvider;
+  const marketQuote = {
+    getQuoteChanges: jest.fn().mockResolvedValue(
+      opts.quote === 'throw' || opts.quote === undefined
+        ? new Map()
+        : new Map([
+            [
+              'XNAS:AAPL',
+              {
+                price: new Decimal(opts.quote),
+                at: new Date(),
+                change: new Decimal('5'),
+                changePercent: new Decimal('4'),
+              },
+            ],
+          ]),
+    ),
+  } as unknown as MarketQuoteService;
 
-  return { service: new PortfolioService(prisma, provider), provider };
+  return { service: new PortfolioService(prisma, marketQuote) };
 }
 
 const applePos = {

@@ -1,8 +1,11 @@
-import { Order } from '@prisma/client';
+import { Instrument, Order } from '@prisma/client';
 
 export interface OrderView {
   id: string;
   instrumentId: string;
+  symbol: string | null;
+  exchange: string | null;
+  currency: string | null;
   side: string;
   type: string;
   timeInForce: string;
@@ -19,10 +22,16 @@ export interface OrderView {
   cancelledAt: string | null;
 }
 
-export function toOrderView(order: Order): OrderView {
+export function toOrderView(
+  order: Order,
+  instrument?: Instrument | null,
+): OrderView {
   return {
     id: order.id,
     instrumentId: order.instrumentId,
+    symbol: instrument?.symbol ?? null,
+    exchange: instrument?.exchange ?? null,
+    currency: instrument?.currency ?? null,
     side: order.side,
     type: order.type,
     timeInForce: order.timeInForce,

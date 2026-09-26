@@ -11,12 +11,14 @@ import { AlpacaAssetSource } from './assets/alpaca-asset-source';
 import { NullAssetSource } from './assets/null-asset-source';
 import { PriceGateway } from './gateway/price.gateway';
 import { GatewaySubscriptionRegistry } from './gateway/gateway-subscription.registry';
+import { MarketQuoteService } from './quote/market-quote.service';
 
 @Module({
   imports: [UserModule],
   providers: [
     PriceGateway,
     GatewaySubscriptionRegistry,
+    MarketQuoteService,
     {
       provide: MARKET_DATA_PROVIDER,
       inject: [ConfigService],
@@ -43,6 +45,11 @@ import { GatewaySubscriptionRegistry } from './gateway/gateway-subscription.regi
     },
     { provide: MARKET_CALENDAR, useClass: UsMarketCalendar },
   ],
-  exports: [MARKET_DATA_PROVIDER, MARKET_CALENDAR, ASSET_SOURCE],
+  exports: [
+    MARKET_DATA_PROVIDER,
+    MARKET_CALENDAR,
+    ASSET_SOURCE,
+    MarketQuoteService,
+  ],
 })
 export class MarketDataModule {}

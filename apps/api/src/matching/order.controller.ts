@@ -61,6 +61,6 @@ export class OrderController {
       filter = status as OrderStatus;
     }
     const orders = await this.orders.listOrders(user.userId, filter);
-    return orders.map(toOrderView);
+    return orders.map((o) => toOrderView(o, o.instrument));
   }
 }

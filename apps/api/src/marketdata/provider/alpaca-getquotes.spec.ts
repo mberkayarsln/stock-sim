@@ -8,6 +8,7 @@ const config = {
     const map: Record<string, string | number> = {
       ALPACA_DATA_URL: 'https://data.alpaca.markets',
       ALPACA_FEED: 'sip',
+      ALPACA_SIP_DELAY_MS: 960000,
       ALPACA_KEY_ID: 'key',
       ALPACA_SECRET_KEY: 'secret',
       ALPACA_POLL_MS: 300000,
@@ -16,36 +17,35 @@ const config = {
   },
 } as unknown as ConfigService;
 
-function mockFetch(body: unknown): void {
-  global.fetch = jest.fn().mockResolvedValue({
-    ok: true,
-    status: 200,
-    json: async () => body,
-    text: async () => JSON.stringify(body),
-  }) as unknown as typeof fetch;
+function tradesFor(symbol: string, price: number) {
+  return {
+    symbol,
+    trades: [{ t: '2026-09-16T13:45:00Z', p: price, s: 1, x: 'V' }],
+    next_page_token: null,
+  };
 }
 
-describe('AlpacaMarketDataProvider.getQuotes (batch)', () => {
+describe('AlpacaMarketDataProvider.getQuotes (parallel delayed)', () => {
   afterEach(() => jest.restoreAllMocks());
 
-  it('requests the multi-symbol endpoint and maps by symbolId key', async () => {
-    mockFetch({
-      trades: {
-        AAPL: { t: '2026-09-16T13:45:00Z', p: 231.27, s: 1, x: 'V' },
-        MSFT: { t: '2026-09-16T13:45:01Z', p: 410.5, s: 1, x: 'V' },
-      },
-    });
-    const provider = new AlpacaMarketDataProvider(config);
+  it('resolves a quote per symbol via delayed history', async () => {
+    global.fetch = jest.fn().mockImplementation((url: string) => {
+      const price = url.includes('/AAPL/') ? 231.27 : 410.5;
+      const body = tradesFor(url.includes('/AAPL/') ? 'AAPL' : 'MSFT', price);
+      return Promise.resolve({
+        ok: true,
+        status: 200,
+        json: async () => body,
+        text: async () => JSON.stringify(body),
+      });
+    }) as unknown as typeof fetch;
 
+    const provider = new AlpacaMarketDataProvider(config);
     const quotes = await provider.getQuotes([
       SymbolId.of('XNAS', 'AAPL'),
       SymbolId.of('XNAS', 'MSFT'),
     ]);
 
-    const url = (global.fetch as jest.Mock).mock.calls[0][0] as string;
-    expect(url).toBe(
-      'https://data.alpaca.markets/v2/stocks/trades/latest?symbols=AAPL,MSFT&feed=sip',
-    );
     expect(quotes.get('XNAS:AAPL')!.price.equals(new Decimal('231.27'))).toBe(
       true,
     );
@@ -54,12 +54,26 @@ describe('AlpacaMarketDataProvider.getQuotes (batch)', () => {
     );
   });
 
-  it('omits symbols with no returned trade', async () => {
-    mockFetch({
-      trades: { AAPL: { t: '2026-09-16T13:45:00Z', p: 100, s: 1, x: 'V' } },
-    });
-    const provider = new AlpacaMarketDataProvider(config);
+  it('omits a symbol whose request fails', async () => {
+    global.fetch = jest.fn().mockImplementation((url: string) => {
+      if (url.includes('/NOPE/')) {
+        return Promise.resolve({
+          ok: false,
+          status: 404,
+          json: async () => ({}),
+          text: async () => 'not found',
+        });
+      }
+      const body = tradesFor('AAPL', 100);
+      return Promise.resolve({
+        ok: true,
+        status: 200,
+        json: async () => body,
+        text: async () => JSON.stringify(body),
+      });
+    }) as unknown as typeof fetch;
 
+    const provider = new AlpacaMarketDataProvider(config);
     const quotes = await provider.getQuotes([
       SymbolId.of('XNAS', 'AAPL'),
       SymbolId.of('XNAS', 'NOPE'),
@@ -69,11 +83,8 @@ describe('AlpacaMarketDataProvider.getQuotes (batch)', () => {
     expect(quotes.has('XNAS:NOPE')).toBe(false);
   });
 
-  it('returns empty map for empty input without calling the API', async () => {
-    mockFetch({ trades: {} });
+  it('returns empty map for empty input', async () => {
     const provider = new AlpacaMarketDataProvider(config);
-    const quotes = await provider.getQuotes([]);
-    expect(quotes.size).toBe(0);
-    expect(global.fetch).not.toHaveBeenCalled();
+    expect((await provider.getQuotes([])).size).toBe(0);
   });
 });

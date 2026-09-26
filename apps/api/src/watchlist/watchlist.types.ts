@@ -1,6 +1,3 @@
-import { InstrumentView } from '../instrument/instrument-view';
+import { QuotedInstrumentView } from '../instrument/instrument-view';
 
-export interface WatchlistItemView extends InstrumentView {
-  lastPrice: string | null;
-  lastPriceAt: string | null;
-}
+export type WatchlistItemView = QuotedInstrumentView;

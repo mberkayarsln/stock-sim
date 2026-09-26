@@ -1,6 +1,7 @@
 import { Global, Module } from '@nestjs/common';
 import { ConfigModule as NestConfigModule } from '@nestjs/config';
 import { validateEnv } from './env.validation';
+import { AppConfigController } from './app-config.controller';
 
 @Global()
 @Module({
@@ -11,5 +12,6 @@ import { validateEnv } from './env.validation';
       validate: validateEnv,
     }),
   ],
+  controllers: [AppConfigController],
 })
 export class ConfigModule {}

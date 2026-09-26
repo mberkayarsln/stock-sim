@@ -12,8 +12,13 @@ import {
   MARKET_DATA_PROVIDER,
   MarketDataProvider,
 } from '../marketdata/provider/market-data-provider.interface';
+import { MarketQuoteService } from '../marketdata/quote/market-quote.service';
 import { InstrumentService } from './instrument.service';
-import { InstrumentView } from './instrument-view';
+import {
+  InstrumentView,
+  QuotedInstrumentView,
+  quoteFields,
+} from './instrument-view';
 import { SearchInstrumentsDto } from './dto/search-instruments.dto';
 import { CandlesQueryDto } from './dto/candles-query.dto';
 
@@ -33,6 +38,7 @@ const DEFAULT_LOOKBACK_MS = 30 * 24 * 60 * 60 * 1000;
 export class InstrumentController {
   constructor(
     private readonly instruments: InstrumentService,
+    private readonly marketQuote: MarketQuoteService,
     @Inject(MARKET_DATA_PROVIDER)
     private readonly provider: MarketDataProvider,
   ) {}
@@ -40,6 +46,24 @@ export class InstrumentController {
   @Get()
   search(@Query() query: SearchInstrumentsDto): Promise<InstrumentView[]> {
     return this.instruments.search(query.search, query.limit);
+  }
+
+  @Get(':id')
+  async detail(@Param('id') id: string): Promise<QuotedInstrumentView> {
+    const instrument = await this.instruments.findById(id);
+    if (!instrument) {
+      throw new NotFoundException('Instrument not found');
+    }
+    const qc = await this.marketQuote.getQuoteChange(instrument.symbolId);
+    return {
+      id: instrument.id,
+      exchange: instrument.symbolId.exchange,
+      symbol: instrument.symbolId.symbol,
+      name: instrument.name,
+      type: instrument.type,
+      currency: instrument.currency,
+      ...quoteFields(qc),
+    };
   }
 
   @Get(':id/candles')

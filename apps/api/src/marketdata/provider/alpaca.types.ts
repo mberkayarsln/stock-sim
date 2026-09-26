@@ -14,6 +14,12 @@ export interface AlpacaLatestTradesResponse {
   trades: Record<string, AlpacaTrade>;
 }
 
+export interface AlpacaHistoricalTradesResponse {
+  symbol: string;
+  trades: AlpacaTrade[] | null;
+  next_page_token: string | null;
+}
+
 export interface AlpacaBar {
   t: string;
   o: number;

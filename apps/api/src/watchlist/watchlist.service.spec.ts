@@ -1,8 +1,7 @@
 import { Decimal } from 'decimal.js';
 import { PrismaService } from '../prisma/prisma.service';
 import { InstrumentService } from '../instrument/instrument.service';
-import { MarketDataProvider } from '../marketdata/provider/market-data-provider.interface';
-import { SymbolId } from '../instrument/domain/symbol-id';
+import { MarketQuoteService } from '../marketdata/quote/market-quote.service';
 import { WatchlistService } from './watchlist.service';
 
 const appleRow = {
@@ -14,7 +13,14 @@ const appleRow = {
   currency: 'USD',
 };
 
-function setup(opts: { items?: any[]; quoteThrows?: boolean } = {}) {
+const appleQuote = {
+  price: new Decimal('231.27'),
+  at: new Date('2026-09-16T13:45:00Z'),
+  change: new Decimal('11.27'),
+  changePercent: new Decimal('5.1227'),
+};
+
+function setup(opts: { items?: any[] } = {}) {
   const prisma = {
     watchlistItem: {
       findMany: jest.fn().mockResolvedValue(opts.items ?? []),
@@ -30,47 +36,37 @@ function setup(opts: { items?: any[]; quoteThrows?: boolean } = {}) {
     findById: jest.fn().mockResolvedValue({ id: 'i1' }),
   } as unknown as InstrumentService;
 
-  const provider = {
-    getQuotes: opts.quoteThrows
-      ? jest.fn().mockRejectedValue(new Error('down'))
-      : jest.fn().mockResolvedValue(
-          new Map([
-            [
-              'XNAS:AAPL',
-              {
-                symbolId: SymbolId.of('XNAS', 'AAPL'),
-                price: new Decimal('231.27'),
-                at: new Date('2026-09-16T13:45:00Z'),
-              },
-            ],
-          ]),
-        ),
-  } as unknown as MarketDataProvider;
+  const marketQuote = {
+    getQuoteChanges: jest
+      .fn()
+      .mockResolvedValue(new Map([['XNAS:AAPL', appleQuote]])),
+    getQuoteChange: jest.fn().mockResolvedValue(appleQuote),
+  } as unknown as MarketQuoteService;
 
   return {
-    service: new WatchlistService(prisma, instruments, provider),
+    service: new WatchlistService(prisma, instruments, marketQuote),
     prisma,
     instruments,
+    marketQuote,
   };
 }
 
 describe('WatchlistService', () => {
-  it('lists items enriched with last quote', async () => {
+  it('lists items enriched with quote and change', async () => {
     const { service } = setup({ items: [{ instrument: appleRow }] });
     const [view] = await service.list('u1');
     expect(view.symbol).toBe('AAPL');
     expect(view.lastPrice).toBe('231.27');
-    expect(view.lastPriceAt).toBe('2026-09-16T13:45:00.000Z');
+    expect(view.change).toBe('11.27');
+    expect(view.changePercent).toBe('5.1227');
   });
 
-  it('returns null price when quote feed fails', async () => {
-    const { service } = setup({
-      items: [{ instrument: appleRow }],
-      quoteThrows: true,
-    });
+  it('leaves quote fields null when no quote', async () => {
+    const { service, marketQuote } = setup({ items: [{ instrument: appleRow }] });
+    (marketQuote.getQuoteChanges as jest.Mock).mockResolvedValue(new Map());
     const [view] = await service.list('u1');
     expect(view.lastPrice).toBeNull();
-    expect(view.lastPriceAt).toBeNull();
+    expect(view.change).toBeNull();
   });
 
   it('rejects adding an unknown instrument', async () => {
@@ -79,7 +75,7 @@ describe('WatchlistService', () => {
     await expect(service.add('u1', 'x')).rejects.toThrow('Instrument not found');
   });
 
-  it('adds via upsert (idempotent) and returns view with quote', async () => {
+  it('adds via upsert and returns view with quote', async () => {
     const { service, prisma } = setup();
     const view = await service.add('u1', 'i1');
     expect(prisma.watchlistItem.upsert).toHaveBeenCalledTimes(1);

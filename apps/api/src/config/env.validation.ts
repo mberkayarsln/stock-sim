@@ -16,8 +16,10 @@ export const envSchema = z.object({
   ALPACA_DATA_URL: z.string().url().default('https://data.alpaca.markets'),
   ALPACA_TRADING_URL: z.string().url().default('https://api.alpaca.markets'),
   ALPACA_FEED: z.enum(['sip', 'iex']).default('sip'),
+  ALPACA_SIP_DELAY_MS: z.coerce.number().int().nonnegative().default(960000),
   ALPACA_POLL_MS: z.coerce.number().int().positive().default(300000),
-  COMMISSION_RATE: z.coerce.number().positive().default(0.001),
+  COMMISSION_RATE: z.coerce.number().positive().default(0.0004),
+  STARTING_CASH: z.coerce.number().nonnegative().default(100000),
 });
 
 export type Env = z.infer<typeof envSchema>;

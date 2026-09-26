@@ -11,8 +11,7 @@ import {
 } from './market-data-provider.interface';
 import {
   AlpacaBarsResponse,
-  AlpacaLatestTradeResponse,
-  AlpacaLatestTradesResponse,
+  AlpacaHistoricalTradesResponse,
 } from './alpaca.types';
 import { QuotePoller } from './quote-poller';
 
@@ -23,12 +22,14 @@ export class AlpacaMarketDataProvider
   private readonly logger = new Logger(AlpacaMarketDataProvider.name);
   private readonly baseUrl: string;
   private readonly feed: string;
+  private readonly delayMs: number;
   private readonly headers: Record<string, string>;
   private readonly poller: QuotePoller;
 
   constructor(config: ConfigService) {
     this.baseUrl = config.getOrThrow<string>('ALPACA_DATA_URL');
     this.feed = config.getOrThrow<string>('ALPACA_FEED');
+    this.delayMs = config.getOrThrow<number>('ALPACA_SIP_DELAY_MS');
     this.headers = {
       'APCA-API-KEY-ID': config.getOrThrow<string>('ALPACA_KEY_ID'),
       'APCA-API-SECRET-KEY': config.getOrThrow<string>('ALPACA_SECRET_KEY'),
@@ -48,42 +49,41 @@ export class AlpacaMarketDataProvider
   }
 
   async getQuote(symbolId: SymbolId): Promise<Quote> {
+    const end = new Date(Date.now() - this.delayMs).toISOString();
+    const params = new URLSearchParams({
+      feed: this.feed,
+      end,
+      limit: '1',
+      sort: 'desc',
+    });
     const url = `${this.baseUrl}/v2/stocks/${encodeURIComponent(
       symbolId.symbol,
-    )}/trades/latest?feed=${this.feed}`;
-    const data = await this.get<AlpacaLatestTradeResponse>(url);
+    )}/trades?${params.toString()}`;
+    const data = await this.get<AlpacaHistoricalTradesResponse>(url);
+    const trade = data.trades?.[0];
+    if (!trade) {
+      throw new Error(`No delayed trade for ${symbolId.key}`);
+    }
     return {
       symbolId,
-      price: new Decimal(String(data.trade.p)),
-      at: new Date(data.trade.t),
+      price: new Decimal(String(trade.p)),
+      at: new Date(trade.t),
     };
   }
 
   async getQuotes(symbolIds: SymbolId[]): Promise<Map<string, Quote>> {
     const result = new Map<string, Quote>();
-    if (symbolIds.length === 0) {
-      return result;
-    }
-    const bySymbol = new Map<string, SymbolId>();
-    symbolIds.forEach((s) => bySymbol.set(s.symbol, s));
-
-    const symbols = [...bySymbol.keys()].map((s) => encodeURIComponent(s));
-    const url = `${this.baseUrl}/v2/stocks/trades/latest?symbols=${symbols.join(
-      ',',
-    )}&feed=${this.feed}`;
-    const data = await this.get<AlpacaLatestTradesResponse>(url);
-
-    for (const [symbol, trade] of Object.entries(data.trades ?? {})) {
-      const symbolId = bySymbol.get(symbol);
-      if (!symbolId) {
-        continue;
-      }
-      result.set(symbolId.key, {
-        symbolId,
-        price: new Decimal(String(trade.p)),
-        at: new Date(trade.t),
-      });
-    }
+    await Promise.all(
+      symbolIds.map(async (symbolId) => {
+        try {
+          result.set(symbolId.key, await this.getQuote(symbolId));
+        } catch (error) {
+          this.logger.warn(
+            `Quote failed for ${symbolId.key}: ${String(error)}`,
+          );
+        }
+      }),
+    );
     return result;
   }
 
@@ -93,10 +93,16 @@ export class AlpacaMarketDataProvider
     to: Date,
     timeframe = '1Day',
   ): Promise<Candle[]> {
+    const cappedTo = new Date(
+      Math.min(to.getTime(), Date.now() - this.delayMs),
+    );
+    if (cappedTo.getTime() <= from.getTime()) {
+      return [];
+    }
     const params = new URLSearchParams({
       timeframe,
       start: from.toISOString(),
-      end: to.toISOString(),
+      end: cappedTo.toISOString(),
       feed: this.feed,
       limit: '10000',
     });

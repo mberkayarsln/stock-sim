@@ -19,6 +19,7 @@ export interface CurrencySummary {
   marketValue: string;
   unrealizedPnl: string;
   realizedPnl: string;
+  todayPnl: string;
   cash: string;
   equity: string;
   valuedCount: number;

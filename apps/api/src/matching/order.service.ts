@@ -87,9 +87,10 @@ export class OrderService {
     return order;
   }
 
-  async listOrders(userId: string, status?: OrderStatus): Promise<Order[]> {
+  async listOrders(userId: string, status?: OrderStatus) {
     return this.prisma.order.findMany({
       where: { userId, ...(status ? { status } : {}) },
+      include: { instrument: true },
       orderBy: { createdAt: 'desc' },
     });
   }

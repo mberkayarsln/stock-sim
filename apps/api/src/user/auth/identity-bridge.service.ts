@@ -1,11 +1,15 @@
 import { Injectable } from '@nestjs/common';
-import { Currency } from '@prisma/client';
+import { ConfigService } from '@nestjs/config';
+import { Currency, Prisma } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
 import { AuthenticatedUser } from './authenticated-user';
 
 @Injectable()
 export class IdentityBridgeService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly config: ConfigService,
+  ) {}
 
   async resolve(supabaseId: string, email: string): Promise<AuthenticatedUser> {
     const existing = await this.prisma.user.findUnique({
@@ -24,7 +28,13 @@ export class IdentityBridgeService {
         data: { supabaseId, email },
       });
       await tx.wallet.create({
-        data: { userId: user.id, currency: Currency.USD },
+        data: {
+          userId: user.id,
+          currency: Currency.USD,
+          balance: new Prisma.Decimal(
+            String(this.config.getOrThrow<number>('STARTING_CASH')),
+          ),
+        },
       });
       return user;
     });
