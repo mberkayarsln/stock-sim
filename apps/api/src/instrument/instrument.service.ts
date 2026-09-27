@@ -30,6 +30,15 @@ export class InstrumentService {
     return toView(row);
   }
 
+  async findBySymbols(symbols: string[]): Promise<InstrumentView[]> {
+    const upper = [...new Set(symbols.map((s) => s.trim().toUpperCase()))].filter(Boolean);
+    if (upper.length === 0) {
+      return [];
+    }
+    const rows = await this.prisma.instrument.findMany({ where: { symbol: { in: upper } } });
+    return rows.map(toView);
+  }
+
   async search(query: string, limit: number): Promise<InstrumentView[]> {
     const q = query.trim();
     const rows = await this.prisma.instrument.findMany({

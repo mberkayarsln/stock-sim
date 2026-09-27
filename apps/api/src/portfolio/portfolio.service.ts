@@ -20,10 +20,12 @@ export class PortfolioService {
       include: { instrument: true },
     });
 
+    const quotes = await this.quotes.getQuotes(rows.map((r) => r.instrument.symbol));
+    const priceBySymbol = new Map(quotes.map((q) => [q.symbol.toUpperCase(), q.price]));
+
     const views: PositionView[] = [];
     for (const row of rows) {
-      const quote = await this.quotes.getQuote(row.instrument.symbol);
-      const price = quote?.price ?? null;
+      const price = priceBySymbol.get(row.instrument.symbol.toUpperCase()) ?? null;
       const marketValue = price ? price.times(row.quantity) : null;
       const unrealized = price ? price.minus(row.avgCost).times(row.quantity) : null;
       views.push({
@@ -57,14 +59,17 @@ export class PortfolioService {
       return entry;
     };
 
+    const quotes = await this.quotes.getQuotes(positions.map((p) => p.instrument.symbol));
+    const priceBySymbol = new Map(quotes.map((q) => [q.symbol.toUpperCase(), q.price]));
+
     for (const position of positions) {
-      const quote = await this.quotes.getQuote(position.instrument.symbol);
-      if (!quote) {
+      const price = priceBySymbol.get(position.instrument.symbol.toUpperCase());
+      if (!price) {
         continue;
       }
       const entry = bucket(position.instrument.currency);
-      entry.positionsValue = entry.positionsValue.plus(quote.price.times(position.quantity));
-      entry.unrealized = entry.unrealized.plus(quote.price.minus(position.avgCost).times(position.quantity));
+      entry.positionsValue = entry.positionsValue.plus(price.times(position.quantity));
+      entry.unrealized = entry.unrealized.plus(price.minus(position.avgCost).times(position.quantity));
     }
 
     const currencies = new Set<Currency>([...wallets.map((w) => w.currency), ...values.keys()]);

@@ -21,4 +21,26 @@ export class MarketQuoteService {
     }
     return snapshot;
   }
+
+  async getQuotes(symbols: string[]): Promise<Quote[]> {
+    const wanted = [...new Set(symbols.map((s) => s.toUpperCase()))];
+    const result: Quote[] = [];
+    const missing: string[] = [];
+    for (const symbol of wanted) {
+      const cached = this.cache.get(symbol);
+      if (cached) {
+        result.push(cached);
+      } else {
+        missing.push(symbol);
+      }
+    }
+    if (missing.length > 0) {
+      const fetched = await this.provider.getSnapshots(missing);
+      for (const quote of fetched) {
+        this.cache.set(quote);
+        result.push(quote);
+      }
+    }
+    return result;
+  }
 }

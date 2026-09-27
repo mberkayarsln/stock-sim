@@ -1,49 +1,31 @@
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Line } from 'react-native-svg';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { formatNumber, currencySymbol } from '@/format/money';
-import { useInstrumentSearch, useQuote } from '@/api/hooks';
+import { useInstrumentsBySymbols, useQuotes } from '@/api/hooks';
 import { POPULAR_SYMBOLS } from '@/api/config';
 import { useSymbolSubscription } from '@/ws/use-symbol-subscription';
-import { useLivePrice } from '@/ws/price-store';
-
-function DiscoverRow({ symbol }: { symbol: string }) {
-  const theme = useTheme();
-  const c = theme.colors;
-  const search = useInstrumentSearch(symbol);
-  const instrument = (search.data ?? []).find((i) => i.symbol === symbol) ?? (search.data ?? [])[0];
-  const quote = useQuote(symbol);
-  const live = useLivePrice(symbol);
-  const price = live?.price ?? quote.data?.price ?? null;
-
-  if (!instrument) {
-    return null;
-  }
-
-  return (
-    <Pressable
-      style={[styles.row, { borderBottomColor: c.border }]}
-      onPress={() => router.push(`/(app)/instrument/${instrument.id}`)}
-    >
-      <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
-        <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>{instrument.symbol}</AppText>
-        <AppText variant="caption" color="muted" numberOfLines={1}>{instrument.name}</AppText>
-      </View>
-      <AppText variant="bodyMedium" tabular style={{ fontWeight: '500' }}>
-        {price ? `${currencySymbol(instrument.currency)}${formatNumber(price)}` : '—'}
-      </AppText>
-    </Pressable>
-  );
-}
+import { usePriceStore } from '@/ws/price-store';
 
 export default function DiscoverScreen() {
   const theme = useTheme();
   const c = theme.colors;
   const insets = useSafeAreaInsets();
-  useSymbolSubscription(POPULAR_SYMBOLS);
+
+  const instruments = useInstrumentsBySymbols(POPULAR_SYMBOLS);
+  const list = instruments.data ?? [];
+  useSymbolSubscription(list.map((i) => i.symbol));
+
+  const quotes = useQuotes(POPULAR_SYMBOLS);
+  const livePrices = usePriceStore((s) => s.prices);
+  const quoteMap = new Map((quotes.data ?? []).map((q) => [q.symbol.toUpperCase(), q.price]));
+  const priceOf = (symbol: string) =>
+    livePrices[symbol.toUpperCase()]?.price ?? quoteMap.get(symbol.toUpperCase()) ?? null;
+
+  const ordered = POPULAR_SYMBOLS.map((s) => list.find((i) => i.symbol === s)).filter(Boolean) as typeof list;
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
@@ -63,11 +45,31 @@ export default function DiscoverScreen() {
         </View>
 
         <AppText variant="emphasis" style={styles.secTitle}>Popüler</AppText>
-        <View style={{ borderTopWidth: 1, borderTopColor: c.border }}>
-          {POPULAR_SYMBOLS.map((symbol) => (
-            <DiscoverRow key={symbol} symbol={symbol} />
-          ))}
-        </View>
+
+        {instruments.isLoading ? (
+          <ActivityIndicator style={{ marginTop: 32 }} />
+        ) : (
+          <View style={{ borderTopWidth: 1, borderTopColor: c.border }}>
+            {ordered.map((s) => {
+              const price = priceOf(s.symbol);
+              return (
+                <Pressable
+                  key={s.id}
+                  style={[styles.row, { borderBottomColor: c.border }]}
+                  onPress={() => router.push(`/(app)/instrument/${s.id}`)}
+                >
+                  <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
+                    <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>{s.symbol}</AppText>
+                    <AppText variant="caption" color="muted" numberOfLines={1}>{s.name}</AppText>
+                  </View>
+                  <AppText variant="bodyMedium" tabular style={{ fontWeight: '500' }}>
+                    {price ? `${currencySymbol(s.currency)}${formatNumber(price)}` : '—'}
+                  </AppText>
+                </Pressable>
+              );
+            })}
+          </View>
+        )}
       </ScrollView>
     </View>
   );

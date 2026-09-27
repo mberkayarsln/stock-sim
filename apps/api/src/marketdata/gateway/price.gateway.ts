@@ -107,6 +107,9 @@ export class PriceGateway implements OnGatewayConnection, OnGatewayDisconnect {
 
   @OnEvent(PRICE_TICK)
   onTick(quote: Quote): void {
+    if (!this.server) {
+      return;
+    }
     this.server.to(quote.symbol.toUpperCase()).emit('price', toMessage(quote));
   }
 }

@@ -5,6 +5,7 @@ export interface MarketDataProvider {
   subscribe(symbols: string[]): void;
   unsubscribe(symbols: string[]): void;
   getSnapshot(symbol: string): Promise<Quote | null>;
+  getSnapshots(symbols: string[]): Promise<Quote[]>;
   getBars(symbol: string, timeframe: string, start: string, limit: number): Promise<Candle[]>;
 }
 

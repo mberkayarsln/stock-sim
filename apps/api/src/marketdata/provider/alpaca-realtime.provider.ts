@@ -73,6 +73,40 @@ export class AlpacaRealtimeProvider implements MarketDataProvider, OnModuleDestr
     return { symbol: sym, price: new Prisma.Decimal(String(body.trade.p)), at: new Date(body.trade.t) };
   }
 
+  async getSnapshots(symbols: string[]): Promise<Quote[]> {
+    if (symbols.length === 0) {
+      return [];
+    }
+    const syms = symbols.map((s) => s.toUpperCase());
+    const params = new URLSearchParams({ symbols: syms.join(','), feed: this.config.ALPACA_FEED });
+    const url = `${this.config.ALPACA_DATA_URL}/v2/stocks/snapshots?${params.toString()}`;
+    const response = await fetch(url, {
+      headers: {
+        'APCA-API-KEY-ID': this.config.ALPACA_KEY_ID,
+        'APCA-API-SECRET-KEY': this.config.ALPACA_SECRET_KEY,
+      },
+    });
+    if (!response.ok) {
+      this.logger.warn(`Snapshots failed (${response.status})`);
+      return [];
+    }
+    const body = (await response.json()) as Record<
+      string,
+      { latestTrade?: { p: number; t: string } }
+    >;
+    const quotes: Quote[] = [];
+    for (const [symbol, snap] of Object.entries(body)) {
+      if (snap.latestTrade) {
+        quotes.push({
+          symbol,
+          price: new Prisma.Decimal(String(snap.latestTrade.p)),
+          at: new Date(snap.latestTrade.t),
+        });
+      }
+    }
+    return quotes;
+  }
+
   async getBars(symbol: string, timeframe: string, start: string, limit: number): Promise<Candle[]> {
     const sym = symbol.toUpperCase();
     const params = new URLSearchParams({

@@ -27,6 +27,16 @@ export class MarketController {
     private readonly candles: MarketCandlesService,
   ) {}
 
+  @Get('quotes')
+  async getQuotes(@Query('symbols') symbols?: string): Promise<QuoteView[]> {
+    const list = (symbols ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+    if (list.length === 0) {
+      return [];
+    }
+    const quotes = await this.quotes.getQuotes(list);
+    return quotes.map((q) => ({ symbol: q.symbol, price: q.price.toString(), at: q.at.toISOString() }));
+  }
+
   @Get('quotes/:symbol')
   async getQuote(@Param('symbol') symbol: string): Promise<QuoteView> {
     const quote = await this.quotes.getQuote(symbol);

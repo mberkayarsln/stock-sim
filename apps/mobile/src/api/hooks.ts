@@ -24,6 +24,25 @@ export function useInstrumentSearch(query: string) {
   });
 }
 
+export function useInstrumentsBySymbols(symbols: string[]) {
+  const key = [...symbols].map((s) => s.toUpperCase()).sort().join(',');
+  return useQuery({
+    queryKey: ['instruments', 'lookup', key],
+    queryFn: () => apiFetch<InstrumentView[]>(`/instruments/lookup?symbols=${encodeURIComponent(key)}`),
+    enabled: key.length > 0,
+  });
+}
+
+export function useQuotes(symbols: string[]) {
+  const key = [...symbols].map((s) => s.toUpperCase()).sort().join(',');
+  return useQuery({
+    queryKey: ['quotes', key],
+    queryFn: () => apiFetch<QuoteView[]>(`/market/quotes?symbols=${encodeURIComponent(key)}`),
+    enabled: key.length > 0,
+    refetchInterval: 15000,
+  });
+}
+
 export function useInstrument(id: string) {
   return useQuery({
     queryKey: ['instruments', id],

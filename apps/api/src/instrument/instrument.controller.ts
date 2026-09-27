@@ -14,6 +14,12 @@ export class InstrumentController {
     return this.instruments.search(query.q, query.limit);
   }
 
+  @Get('lookup')
+  lookup(@Query('symbols') symbols?: string): Promise<InstrumentView[]> {
+    const list = (symbols ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+    return this.instruments.findBySymbols(list);
+  }
+
   @Get(':id')
   findById(@Param('id') id: string): Promise<InstrumentView> {
     return this.instruments.findById(id);
