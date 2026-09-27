@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -40,6 +40,19 @@ export default function LessonScreen() {
     if (detail.task) s.push({ kind: 'task', task: detail.task });
     return s;
   }, [detail]);
+
+  const review = detail?.completed ?? false;
+
+  useEffect(() => {
+    const step = steps[stepIndex];
+    if (review && step?.kind === 'quiz') {
+      setSelected(step.quiz.correct);
+      setAnswered(true);
+    } else {
+      setSelected(null);
+      setAnswered(false);
+    }
+  }, [stepIndex, review, steps]);
 
   if (!detail) {
     return (
@@ -86,8 +99,6 @@ export default function LessonScreen() {
       return;
     }
     setStepIndex((i) => i + 1);
-    setSelected(null);
-    setAnswered(false);
   }
 
   function goTask(target: string) {
