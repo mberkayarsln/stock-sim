@@ -3,6 +3,7 @@ import { apiFetch } from './client';
 import {
   CandleView,
   InstrumentView,
+  NotificationView,
   OrderView,
   PlaceOrderInput,
   PortfolioSummary,
@@ -113,5 +114,29 @@ export function useRemoveWatchlist() {
     mutationFn: (instrumentId: string) =>
       apiFetch<void>(`/watchlist/${instrumentId}`, { method: 'DELETE' }),
     onSuccess: () => qc.invalidateQueries({ queryKey: ['watchlist'] }),
+  });
+}
+
+export function useNotifications() {
+  return useQuery({
+    queryKey: ['notifications'],
+    queryFn: () => apiFetch<NotificationView[]>('/notifications'),
+    refetchInterval: 30000,
+  });
+}
+
+export function useMarkAllNotificationsRead() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => apiFetch<void>('/notifications/read-all', { method: 'POST' }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['notifications'] }),
+  });
+}
+
+export function useMarkNotificationRead() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => apiFetch<void>(`/notifications/${id}/read`, { method: 'POST' }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['notifications'] }),
   });
 }

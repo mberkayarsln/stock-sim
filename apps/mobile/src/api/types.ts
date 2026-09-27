@@ -88,3 +88,15 @@ export interface PositionView {
   marketValue: string | null;
   unrealizedPnl: string | null;
 }
+
+export type NotificationKind = 'order' | 'alert' | 'expired' | 'info';
+
+export interface NotificationView {
+  id: string;
+  kind: NotificationKind;
+  title: string;
+  body: string;
+  read: boolean;
+  orderId: string | null;
+  createdAt: string;
+}

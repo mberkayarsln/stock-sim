@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
-import { notifications as seed, type MockNotification, type NotificationKind } from '@/mock/data';
+import { useMarkAllNotificationsRead, useMarkNotificationRead, useNotifications } from '@/api/hooks';
+import { NotificationKind, NotificationView } from '@/api/types';
 
 const FILTERS = [
   { value: 'all', label: 'Tümü' },
@@ -21,6 +22,22 @@ function matches(kind: NotificationKind, f: Filter) {
   return kind === 'alert' || kind === 'info';
 }
 
+const DAY = 24 * 60 * 60 * 1000;
+
+function groupFor(iso: string): string {
+  const age = Date.now() - new Date(iso).getTime();
+  if (age < DAY) return 'Bugün';
+  if (age < 7 * DAY) return 'Bu hafta';
+  return 'Daha önce';
+}
+
+function timeFor(iso: string): string {
+  const d = new Date(iso);
+  const p = (n: number) => String(n).padStart(2, '0');
+  if (Date.now() - d.getTime() < DAY) return `${p(d.getHours())}:${p(d.getMinutes())}`;
+  return `${p(d.getDate())}.${p(d.getMonth() + 1)}`;
+}
+
 function Icon({ kind, color }: { kind: NotificationKind; color: string }) {
   const p = { stroke: color, strokeWidth: 1.8, fill: 'none' as const, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
   if (kind === 'order') return <Svg width={18} height={18} viewBox="0 0 20 20"><Path d="M4.5 10.5l3.5 3.5 7.5-8" {...p} /></Svg>;
@@ -33,28 +50,28 @@ export default function NotificationsScreen() {
   const theme = useTheme();
   const c = theme.colors;
   const insets = useSafeAreaInsets();
-  const [items, setItems] = useState<MockNotification[]>(seed);
+  const notificationsQ = useNotifications();
+  const markAll = useMarkAllNotificationsRead();
+  const markOne = useMarkNotificationRead();
   const [filter, setFilter] = useState<Filter>('all');
 
-  const unread = items.filter((n) => n.unread).length;
+  const items = notificationsQ.data ?? [];
+  const unread = items.filter((n) => !n.read).length;
   const visible = items.filter((n) => matches(n.kind, filter));
 
   const groups = useMemo(() => {
     const order: string[] = [];
-    const map = new Map<string, MockNotification[]>();
+    const map = new Map<string, NotificationView[]>();
     for (const n of visible) {
-      if (!map.has(n.group)) { map.set(n.group, []); order.push(n.group); }
-      map.get(n.group)!.push(n);
+      const g = groupFor(n.createdAt);
+      if (!map.has(g)) { map.set(g, []); order.push(g); }
+      map.get(g)!.push(n);
     }
     return order.map((g) => ({ title: g, items: map.get(g)! }));
   }, [visible]);
 
   const iconStyle = (kind: NotificationKind) =>
     kind === 'expired' ? { bg: c.surface, color: c.muted } : { bg: c.brandSubtle, color: c.brandText };
-
-  function open(id: string) {
-    setItems((prev) => prev.map((n) => (n.id === id ? { ...n, unread: false } : n)));
-  }
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
@@ -65,7 +82,7 @@ export default function NotificationsScreen() {
           </Svg>
         </Pressable>
         {unread > 0 ? (
-          <Pressable onPress={() => setItems((prev) => prev.map((n) => ({ ...n, unread: false })))} style={styles.readAll} hitSlop={6}>
+          <Pressable onPress={() => markAll.mutate()} style={styles.readAll} hitSlop={6}>
             <AppText variant="bodyMedium" color="brandText">Tümünü okundu say</AppText>
           </Pressable>
         ) : null}
@@ -82,11 +99,7 @@ export default function NotificationsScreen() {
             {FILTERS.map((f) => {
               const selected = f.value === filter;
               return (
-                <Pressable
-                  key={f.value}
-                  onPress={() => setFilter(f.value)}
-                  style={[styles.segBtn, selected ? [{ backgroundColor: c.raised }, theme.segmentShadow] : null]}
-                >
+                <Pressable key={f.value} onPress={() => setFilter(f.value)} style={[styles.segBtn, selected ? [{ backgroundColor: c.raised }, theme.segmentShadow] : null]}>
                   <AppText variant="caption" style={{ fontWeight: '500', color: selected ? c.text : c.muted }}>{f.label}</AppText>
                 </Pressable>
               );
@@ -94,25 +107,27 @@ export default function NotificationsScreen() {
           </View>
         </View>
 
-        {groups.length > 0 ? (
+        {notificationsQ.isLoading ? (
+          <ActivityIndicator style={{ marginTop: 32 }} />
+        ) : groups.length > 0 ? (
           groups.map((g) => (
             <View key={g.title}>
               <AppText variant="caption" color="muted" style={styles.groupTitle}>{g.title}</AppText>
               {g.items.map((n) => {
                 const ic = iconStyle(n.kind);
                 return (
-                  <Pressable key={n.id} style={styles.rowWrap} onPress={() => open(n.id)}>
+                  <Pressable key={n.id} style={styles.rowWrap} onPress={() => { if (!n.read) markOne.mutate(n.id); }}>
                     <View style={[styles.avatar, { backgroundColor: ic.bg }]}>
                       <Icon kind={n.kind} color={ic.color} />
                     </View>
                     <View style={[styles.rowInner, { borderBottomColor: c.border }]}>
                       <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
-                        <AppText variant="bodyMedium" style={{ fontWeight: n.unread ? '600' : '500' }}>{n.title}</AppText>
+                        <AppText variant="bodyMedium" style={{ fontWeight: n.read ? '500' : '600' }}>{n.title}</AppText>
                         <AppText variant="caption" color="muted" tabular>{n.body}</AppText>
                       </View>
                       <View style={{ alignItems: 'flex-end', gap: 8, paddingTop: 2 }}>
-                        <AppText variant="caption" color="muted" tabular>{n.time}</AppText>
-                        {n.unread ? <View style={[styles.dot, { backgroundColor: c.brand }]} /> : <View style={styles.dot} />}
+                        <AppText variant="caption" color="muted" tabular>{timeFor(n.createdAt)}</AppText>
+                        {!n.read ? <View style={[styles.dot, { backgroundColor: c.brand }]} /> : <View style={styles.dot} />}
                       </View>
                     </View>
                   </Pressable>
@@ -123,7 +138,7 @@ export default function NotificationsScreen() {
         ) : (
           <View style={styles.empty}>
             <AppText variant="emphasis">Bildirim yok</AppText>
-            <AppText variant="body" color="muted" style={{ textAlign: 'center' }}>Yeni hareketler burada görünür.</AppText>
+            <AppText variant="body" color="muted" style={{ textAlign: 'center' }}>Emir hareketlerin burada görünür.</AppText>
           </View>
         )}
       </ScrollView>
