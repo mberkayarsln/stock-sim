@@ -93,15 +93,11 @@ export interface ProfileView {
   email: string;
   firstName: string | null;
   lastName: string | null;
-  phone: string | null;
-  birthDate: string | null;
 }
 
 export interface UpdateProfileInput {
   firstName?: string;
   lastName?: string;
-  phone?: string;
-  birthDate?: string;
 }
 
 export type NotificationKind = 'order' | 'alert' | 'expired' | 'info';

@@ -50,8 +50,6 @@ export class UserService {
       email: user.email,
       firstName: user.firstName,
       lastName: user.lastName,
-      phone: user.phone,
-      birthDate: user.birthDate,
     };
   }
 
@@ -61,16 +59,12 @@ export class UserService {
       data: {
         firstName: dto.firstName,
         lastName: dto.lastName,
-        phone: dto.phone,
-        birthDate: dto.birthDate,
       },
     });
     return {
       email: user.email,
       firstName: user.firstName,
       lastName: user.lastName,
-      phone: user.phone,
-      birthDate: user.birthDate,
     };
   }
 }

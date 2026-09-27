@@ -16,8 +16,6 @@ export default function PersonalInfoScreen() {
 
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [birth, setBirth] = useState('');
   const [dirty, setDirty] = useState(false);
   const [saved, setSaved] = useState(false);
 
@@ -25,8 +23,6 @@ export default function PersonalInfoScreen() {
     if (profile.data) {
       setFirstName(profile.data.firstName ?? '');
       setLastName(profile.data.lastName ?? '');
-      setPhone(profile.data.phone ?? '');
-      setBirth(profile.data.birthDate ?? '');
     }
   }, [profile.data]);
 
@@ -37,7 +33,7 @@ export default function PersonalInfoScreen() {
   };
 
   async function save() {
-    await update.mutateAsync({ firstName, lastName, phone, birthDate: birth });
+    await update.mutateAsync({ firstName, lastName });
     setDirty(false);
     setSaved(true);
   }
@@ -71,8 +67,6 @@ export default function PersonalInfoScreen() {
                 <AppText variant="body" color="muted" numberOfLines={1}>{profile.data?.email ?? ''}</AppText>
               </View>
             </View>
-            <Field label="Telefon" value={phone} onChange={edit(setPhone)} inputStyle={inputStyle} muted={c.muted} keyboardType="phone-pad" />
-            <Field label="Doğum tarihi" value={birth} onChange={edit(setBirth)} inputStyle={inputStyle} muted={c.muted} hint="YYYY-AA-GG" hintColor={c.muted} />
           </View>
 
           {saved ? (
