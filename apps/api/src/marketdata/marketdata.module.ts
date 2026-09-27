@@ -1,14 +1,22 @@
 import { Module } from '@nestjs/common';
 import { PriceCache } from './price-cache';
+import { MarketQuoteService } from './market-quote.service';
+import { MarketController } from './market.controller';
 import { AlpacaRealtimeProvider } from './provider/alpaca-realtime.provider';
 import { MARKET_DATA_PROVIDER } from './provider/market-data-provider.interface';
+import { PriceGateway } from './gateway/price.gateway';
+import { SubscriptionRegistry } from './gateway/subscription.registry';
 
 @Module({
+  controllers: [MarketController],
   providers: [
     PriceCache,
+    MarketQuoteService,
+    SubscriptionRegistry,
+    PriceGateway,
     AlpacaRealtimeProvider,
     { provide: MARKET_DATA_PROVIDER, useExisting: AlpacaRealtimeProvider },
   ],
-  exports: [PriceCache, MARKET_DATA_PROVIDER],
+  exports: [PriceCache, MarketQuoteService, MARKET_DATA_PROVIDER],
 })
 export class MarketDataModule {}
