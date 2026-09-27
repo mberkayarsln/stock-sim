@@ -17,7 +17,7 @@ Bu bir borsa simülasyon mobil uygulaması. Gerçek piyasa verisiyle çalışan,
 - **DB:** Supabase Postgres + Prisma ORM
 - **Auth:** Supabase Auth + Google/Apple sosyal giriş
 - **Mobil:** React Native
-- **ABD verisi:** Alpaca free tier (15 dk delayed SIP feed)
+- **ABD verisi:** Alpaca IEX feed (gerçek zamanlı, ücretsiz). Websocket stream. Not: IEX kapsamı tüm konsolide piyasayı değil IEX borsasını yansıtır.
 
 ## Değişmez kurallar
 
@@ -25,8 +25,8 @@ Bu bir borsa simülasyon mobil uygulaması. Gerçek piyasa verisiyle çalışan,
 - **İş mantığı backend'de, client doğrudan DB'ye yazmaz.** Bakiye, portföy, fill mantığı asla client'a açılmaz. Client → NestJS → Supabase Postgres. Supabase "yönetilen Postgres + auth" olarak kullanılır, BaaS olarak değil. RLS ikincil savunma hattıdır.
 - **Modül sınırları katı.** Modüller yalnızca açık export/interface ve event (EventEmitter2) üzerinden konuşur; birbirinin iç sınıfına dokunmaz.
 - **Atomik fill.** Emir fill olduğunda emir durumu + portföy pozisyonu + nakit bakiye tek `prisma.$transaction` içinde güncellenir. Kısmi güncelleme PnL'i bozar.
-- **Look-ahead bias yok.** Bir emrin fill kararı yalnızca emir oluşturulduğu andan SONRA gelen fiyat verisine dayanır. Geçmiş candle/backfill fill tetikleyemez.
-- **Tek fiyat kaynağı.** Değerleme ve fill hep aynı feed'den (delayed SIP). Karışık kaynak (bir yerde canlı, bir yerde gecikmeli) yasak.
+- **Look-ahead bias yok.** Bir emrin fill kararı yalnızca emir oluşturulduğu andan itibaren gelen fiyat verisine dayanır. Market emir emir anındaki en güncel tick'ten anında fill olur; limit emir sonraki tick'lerde tetiklenir. Geçmiş candle/backfill fill tetikleyemez.
+- **Tek fiyat kaynağı.** Değerleme ve fill hep aynı gerçek zamanlı feed'den (Alpaca IEX). Karışık kaynak (bir yerde canlı, bir yerde gecikmeli/farklı feed) yasak.
 
 ## Modül sınırları
 

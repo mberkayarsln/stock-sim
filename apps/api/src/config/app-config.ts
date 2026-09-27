@@ -17,8 +17,7 @@ export class AppConfig implements Env {
   ALPACA_DATA_URL!: string;
   ALPACA_TRADING_URL!: string;
   ALPACA_FEED!: string;
-  ALPACA_POLL_MS!: number;
-  ALPACA_SIP_DELAY_MS!: number;
+  ALPACA_STREAM_URL!: string;
 
   COMMISSION_RATE!: number;
   STARTING_CASH!: number;
