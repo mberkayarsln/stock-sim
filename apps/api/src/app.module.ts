@@ -12,6 +12,7 @@ import { InstrumentModule } from './instrument/instrument.module';
 import { MatchingModule } from './matching/matching.module';
 import { PortfolioModule } from './portfolio/portfolio.module';
 import { WatchlistModule } from './watchlist/watchlist.module';
+import { NotificationsModule } from './notifications/notifications.module';
 import { EducationModule } from './education/education.module';
 
 @Module({
@@ -32,6 +33,7 @@ import { EducationModule } from './education/education.module';
     PortfolioModule,
     MatchingModule,
     WatchlistModule,
+    NotificationsModule,
     EducationModule,
     HealthModule,
   ],

@@ -1,5 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { OnEvent } from '@nestjs/event-emitter';
+import { EventEmitter2, OnEvent } from '@nestjs/event-emitter';
 import { Cron } from '@nestjs/schedule';
 import { Currency, Order, OrderSide, OrderType, Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
@@ -11,6 +11,7 @@ import { PRICE_TICK } from '../marketdata/events';
 import { Quote } from '../marketdata/domain/quote';
 import { MarketCalendar } from './calendar/market-calendar';
 import { FillExecutor } from './fill-executor';
+import { ORDER_EXPIRED, ORDER_REJECTED } from './events';
 import { limitFillPrice } from './limit-condition';
 
 @Injectable()
@@ -24,6 +25,7 @@ export class MatchingOrchestrator {
     private readonly fills: FillExecutor,
     private readonly cash: AccountCashService,
     private readonly positions: PositionService,
+    private readonly emitter: EventEmitter2,
   ) {}
 
   private rate(): Prisma.Decimal {
@@ -61,6 +63,7 @@ export class MatchingOrchestrator {
     });
     for (const order of orders) {
       await this.prisma.$transaction((tx) => this.cancelWithReserves(tx, order, order.instrument.currency));
+      this.emitter.emit(ORDER_EXPIRED, { orderId: order.id, userId: order.userId });
     }
     if (orders.length > 0) {
       this.logger.log(`Expired ${orders.length} DAY orders`);
@@ -105,6 +108,7 @@ export class MatchingOrchestrator {
       const available = await this.cash.availableWithin(tx, order.userId, currency);
       if (available.lessThan(total)) {
         await tx.order.update({ where: { id: order.id }, data: { status: 'REJECTED', rejectReason: 'Insufficient funds' } });
+        this.emitter.emit(ORDER_REJECTED, { orderId: order.id, userId: order.userId });
         return;
       }
       await this.fills.fillBuy(tx, order, price, currency);
@@ -112,6 +116,7 @@ export class MatchingOrchestrator {
       const availableQty = await this.positions.availableWithin(tx, order.userId, order.instrumentId);
       if (availableQty.lessThan(order.quantity)) {
         await tx.order.update({ where: { id: order.id }, data: { status: 'REJECTED', rejectReason: 'Insufficient position' } });
+        this.emitter.emit(ORDER_REJECTED, { orderId: order.id, userId: order.userId });
         return;
       }
       await this.fills.fillSell(tx, order, price, currency);

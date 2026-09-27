@@ -1,4 +1,5 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { EventEmitter2 } from '@nestjs/event-emitter';
 import { Currency, OrderSide, OrderType, Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { PrismaTx } from '../common/prisma/transaction';
@@ -11,6 +12,7 @@ import { PositionService } from '../portfolio/position/position.service';
 import { MarketQuoteService } from '../marketdata/market-quote.service';
 import { MarketCalendar } from './calendar/market-calendar';
 import { FillExecutor } from './fill-executor';
+import { ORDER_REJECTED } from './events';
 import { PlaceOrderDto } from './dto/place-order.dto';
 import { OrderView } from './order-view';
 import { toOrderView } from './order.mapper';
@@ -26,6 +28,7 @@ export class OrderService {
     private readonly cash: AccountCashService,
     private readonly positions: PositionService,
     private readonly fills: FillExecutor,
+    private readonly emitter: EventEmitter2,
   ) {}
 
   private rate(): Prisma.Decimal {
@@ -116,7 +119,11 @@ export class OrderService {
       return order.id;
     });
 
-    return this.getById(userId, orderId);
+    const view = await this.getById(userId, orderId);
+    if (view.status === 'REJECTED') {
+      this.emitter.emit(ORDER_REJECTED, { orderId, userId });
+    }
+    return view;
   }
 
   async cancel(userId: string, orderId: string): Promise<OrderView> {

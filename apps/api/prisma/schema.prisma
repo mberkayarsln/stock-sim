@@ -43,6 +43,12 @@ enum OrderStatus {
   CANCELLED
 }
 
+enum NotificationKind {
+  ORDER_FILLED
+  ORDER_REJECTED
+  ORDER_EXPIRED
+}
+
 model User {
   id         String   @id @default(uuid())
   supabaseId String   @unique
@@ -50,10 +56,11 @@ model User {
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 
-  wallets   Wallet[]
-  orders    Order[]
-  positions Position[]
-  watchlist WatchlistItem[]
+  wallets       Wallet[]
+  orders        Order[]
+  positions     Position[]
+  watchlist     WatchlistItem[]
+  notifications Notification[]
 
   @@map("users")
 }
@@ -130,6 +137,22 @@ model Order {
   @@index([status, instrumentId])
   @@index([userId])
   @@map("orders")
+}
+
+model Notification {
+  id        String           @id @default(uuid())
+  userId    String
+  kind      NotificationKind
+  title     String
+  body      String
+  read      Boolean          @default(false)
+  orderId   String?
+  createdAt DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("notifications")
 }
 
 model Position {
