@@ -60,13 +60,26 @@ model User {
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 
-  wallets       Wallet[]
-  orders        Order[]
-  positions     Position[]
-  watchlist     WatchlistItem[]
-  notifications Notification[]
+  wallets        Wallet[]
+  orders         Order[]
+  positions      Position[]
+  watchlist      WatchlistItem[]
+  notifications  Notification[]
+  lessonProgress LessonProgress[]
 
   @@map("users")
+}
+
+model LessonProgress {
+  id          String   @id @default(uuid())
+  userId      String
+  lessonId    String
+  completedAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+  @@map("lesson_progress")
 }
 
 model Wallet {
