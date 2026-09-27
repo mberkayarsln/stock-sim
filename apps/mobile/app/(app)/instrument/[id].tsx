@@ -9,7 +9,7 @@ import { formatNumber, currencySymbol } from '@/format/money';
 import { PERIOD_LABEL, Timeframe, TIMEFRAMES } from '@/format/timeframe';
 import {
   useAddWatchlist,
-  useCandles,
+  useAllCandles,
   useInstrument,
   usePositions,
   useQuote,
@@ -34,7 +34,7 @@ export default function InstrumentDetail() {
 
   const [timeframe, setTimeframe] = useState<Timeframe>('1G');
   const [chartType, setChartType] = useState<ChartType>('line');
-  const candlesQ = useCandles(symbol, timeframe);
+  const allCandles = useAllCandles(symbol);
   const quote = useQuote(symbol);
   const live = useLivePrice(symbol);
   useSymbolSubscription(symbol ? [symbol] : []);
@@ -47,7 +47,8 @@ export default function InstrumentDetail() {
   const positions = usePositions();
   const positionQty = Number((positions.data ?? []).find((p) => p.instrumentId === id)?.quantity ?? '0');
 
-  const candles = candlesQ.data ?? [];
+  const candles = allCandles.byTimeframe[timeframe];
+  const candlesLoading = allCandles.loading[timeframe];
   const first = candles[0];
   const lastCandle = candles[candles.length - 1];
   const price = live?.price ?? quote.data?.price ?? lastCandle?.c ?? null;
@@ -100,7 +101,7 @@ export default function InstrumentDetail() {
           </View>
 
           <View style={{ marginHorizontal: 16, marginTop: 12, borderBottomWidth: 1, borderBottomColor: c.border }}>
-            {candlesQ.isLoading ? (
+            {candlesLoading ? (
               <View style={{ height: 220, alignItems: 'center', justifyContent: 'center' }}>
                 <ActivityIndicator />
               </View>

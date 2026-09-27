@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiFetch } from './client';
 import {
   CandleView,
@@ -13,7 +13,7 @@ import {
   UpdateProfileInput,
   WatchlistItemView,
 } from './types';
-import { Timeframe } from '@/format/timeframe';
+import { Timeframe, TIMEFRAMES } from '@/format/timeframe';
 
 export function useInstrumentSearch(query: string) {
   const q = query.trim();
@@ -66,6 +66,23 @@ export function useCandles(symbol: string | undefined, timeframe: Timeframe) {
     queryFn: () => apiFetch<CandleView[]>(`/market/candles/${symbol}?timeframe=${timeframe}`),
     enabled: !!symbol,
   });
+}
+
+export function useAllCandles(symbol: string | undefined) {
+  const results = useQueries({
+    queries: TIMEFRAMES.map((tf) => ({
+      queryKey: ['candles', symbol, tf],
+      queryFn: () => apiFetch<CandleView[]>(`/market/candles/${symbol}?timeframe=${tf}`),
+      enabled: !!symbol,
+    })),
+  });
+  const byTimeframe = {} as Record<Timeframe, CandleView[]>;
+  const loading = {} as Record<Timeframe, boolean>;
+  TIMEFRAMES.forEach((tf, i) => {
+    byTimeframe[tf] = results[i].data ?? [];
+    loading[tf] = results[i].isLoading;
+  });
+  return { byTimeframe, loading };
 }
 
 export function usePortfolio() {
