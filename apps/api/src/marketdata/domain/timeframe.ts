@@ -11,12 +11,12 @@ interface TimeframeConfig {
 }
 
 const CONFIG: Record<Timeframe, TimeframeConfig> = {
-  '1G': { alpaca: '5Min', spanMs: DAY, limit: 200 },
-  '1H': { alpaca: '1Hour', spanMs: 7 * DAY, limit: 200 },
-  '1A': { alpaca: '1Day', spanMs: 30 * DAY, limit: 60 },
-  '3A': { alpaca: '1Day', spanMs: 90 * DAY, limit: 120 },
-  '1Y': { alpaca: '1Day', spanMs: 365 * DAY, limit: 400 },
-  '5Y': { alpaca: '1Week', spanMs: 5 * 365 * DAY, limit: 300 },
+  '1G': { alpaca: '5Min', spanMs: 5 * DAY, limit: 78 },
+  '1H': { alpaca: '1Hour', spanMs: 14 * DAY, limit: 42 },
+  '1A': { alpaca: '1Day', spanMs: 45 * DAY, limit: 22 },
+  '3A': { alpaca: '1Day', spanMs: 130 * DAY, limit: 66 },
+  '1Y': { alpaca: '1Day', spanMs: 400 * DAY, limit: 252 },
+  '5Y': { alpaca: '1Week', spanMs: 6 * 365 * DAY, limit: 260 },
 };
 
 export interface ResolvedTimeframe {

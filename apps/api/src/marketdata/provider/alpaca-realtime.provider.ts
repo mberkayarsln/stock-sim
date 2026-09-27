@@ -81,7 +81,7 @@ export class AlpacaRealtimeProvider implements MarketDataProvider, OnModuleDestr
       limit: String(limit),
       feed: this.config.ALPACA_FEED,
       adjustment: 'raw',
-      sort: 'asc',
+      sort: 'desc',
     });
     const url = `${this.config.ALPACA_DATA_URL}/v2/stocks/${sym}/bars?${params.toString()}`;
     const response = await fetch(url, {
@@ -97,14 +97,16 @@ export class AlpacaRealtimeProvider implements MarketDataProvider, OnModuleDestr
     const body = (await response.json()) as {
       bars?: { t: string; o: number; h: number; l: number; c: number; v: number }[];
     };
-    return (body.bars ?? []).map((bar) => ({
-      t: new Date(bar.t),
-      o: new Prisma.Decimal(String(bar.o)),
-      h: new Prisma.Decimal(String(bar.h)),
-      l: new Prisma.Decimal(String(bar.l)),
-      c: new Prisma.Decimal(String(bar.c)),
-      v: new Prisma.Decimal(String(bar.v)),
-    }));
+    return (body.bars ?? [])
+      .map((bar) => ({
+        t: new Date(bar.t),
+        o: new Prisma.Decimal(String(bar.o)),
+        h: new Prisma.Decimal(String(bar.h)),
+        l: new Prisma.Decimal(String(bar.l)),
+        c: new Prisma.Decimal(String(bar.c)),
+        v: new Prisma.Decimal(String(bar.v)),
+      }))
+      .reverse();
   }
 
   onModuleDestroy(): void {
