@@ -3,10 +3,10 @@ import { Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
+import { supabase } from '@/auth/supabase';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { useToast } from '@/components/toast';
-import { linkedAccounts, loginSessions } from '@/mock/data';
 
 function Toggle({ on, onToggle }: { on: boolean; onToggle: () => void }) {
   const theme = useTheme();
@@ -23,29 +23,34 @@ export default function SecurityScreen() {
   const insets = useSafeAreaInsets();
   const toast = useToast();
 
-  const [current, setCurrent] = useState('');
   const [next, setNext] = useState('');
   const [confirm, setConfirm] = useState('');
   const [show, setShow] = useState(false);
+  const [pending, setPending] = useState(false);
   const [face, setFace] = useState(true);
   const [twoFa, setTwoFa] = useState(false);
-  const [linked, setLinked] = useState(linkedAccounts);
-  const [sessions, setSessions] = useState(loginSessions);
 
   const rules = [
     { label: 'En az 8 karakter', ok: next.length >= 8 },
     { label: 'Bir rakam', ok: /\d/.test(next) },
     { label: 'Bir büyük harf', ok: /[A-ZÇĞİÖŞÜ]/.test(next) },
   ];
-  const valid = current.length > 0 && rules.every((r) => r.ok) && next === confirm;
+  const valid = rules.every((r) => r.ok) && next === confirm && !pending;
 
-  function submit() {
-    setCurrent(''); setNext(''); setConfirm('');
+  async function submit() {
+    setPending(true);
+    const { error } = await supabase.auth.updateUser({ password: next });
+    setPending(false);
+    if (error) {
+      toast.show(`Hata: ${error.message}`);
+      return;
+    }
+    setNext('');
+    setConfirm('');
     toast.show('Şifren güncellendi');
   }
 
   const pwInputStyle = [styles.pwInput, { color: c.text }];
-  const others = sessions.filter((s) => !s.current).length;
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
@@ -60,12 +65,10 @@ export default function SecurityScreen() {
       <ScrollView contentContainerStyle={{ paddingBottom: 24 }}>
         <View style={styles.sectionHead}>
           <AppText variant="caption" color="muted" style={{ fontWeight: '500' }}>Şifreyi değiştir</AppText>
-          <AppText variant="caption" color="muted">Son değişiklik 3 ay önce</AppText>
         </View>
 
         <View style={{ paddingHorizontal: 16, gap: 12 }}>
           {[
-            { label: 'Mevcut şifre', value: current, set: setCurrent },
             { label: 'Yeni şifre', value: next, set: setNext },
             { label: 'Yeni şifre tekrar', value: confirm, set: setConfirm },
           ].map((f) => (
@@ -102,11 +105,7 @@ export default function SecurityScreen() {
             </Pressable>
           </View>
 
-          <Pressable
-            onPress={submit}
-            disabled={!valid}
-            style={[styles.submit, { backgroundColor: valid ? c.brand : c.surface }]}
-          >
+          <Pressable onPress={submit} disabled={!valid} style={[styles.submit, { backgroundColor: valid ? c.brand : c.surface }]}>
             <AppText variant="bodyMedium" style={{ fontWeight: '600', color: valid ? '#FFFFFF' : c.muted }}>Şifreyi güncelle</AppText>
           </Pressable>
         </View>
@@ -116,55 +115,6 @@ export default function SecurityScreen() {
           <ToggleRow label="Yüz ile giriş" hint="Face ID ile hızlı giriş" on={face} onToggle={() => setFace((v) => !v)} border />
           <ToggleRow label="İki adımlı doğrulama" hint="Girişte SMS kodu iste" on={twoFa} onToggle={() => setTwoFa((v) => !v)} border />
         </View>
-
-        <AppText variant="caption" color="muted" style={styles.groupHead}>Bağlı hesaplar</AppText>
-        <View style={{ borderTopWidth: 1, borderTopColor: c.border }}>
-          {linked.map((l) => (
-            <View key={l.id} style={[styles.linkedRow, { borderBottomColor: c.border }]}>
-              <View style={{ gap: 2, minWidth: 0 }}>
-                <AppText variant="body">{l.name}</AppText>
-                <AppText variant="caption" color="muted">{l.sub}</AppText>
-              </View>
-              <Pressable
-                onPress={() => setLinked((prev) => prev.map((x) => x.id === l.id ? { ...x, connected: !x.connected, sub: x.connected ? 'Bağlı değil' : 'Bağlandı' } : x))}
-                hitSlop={6}
-                style={styles.linkBtn}
-              >
-                <AppText variant="bodyMedium" style={{ color: l.connected ? c.down : c.brandText }}>
-                  {l.connected ? 'Bağlantıyı kes' : 'Bağla'}
-                </AppText>
-              </Pressable>
-            </View>
-          ))}
-        </View>
-
-        <AppText variant="caption" color="muted" style={styles.groupHead}>Açık oturumlar</AppText>
-        <View style={{ borderTopWidth: 1, borderTopColor: c.border }}>
-          {sessions.map((s) => (
-            <View key={s.id} style={[styles.sessionRow, { borderBottomColor: c.border }]}>
-              <View style={{ gap: 2, minWidth: 0 }}>
-                <AppText variant="body">{s.device}</AppText>
-                <AppText variant="caption" style={{ color: s.current ? c.brandText : c.muted }}>{s.sub}</AppText>
-              </View>
-              {!s.current ? (
-                <Pressable onPress={() => setSessions((prev) => prev.filter((x) => x.id !== s.id))} hitSlop={6} style={styles.linkBtn}>
-                  <AppText variant="bodyMedium" color="brandText">Çıkış yap</AppText>
-                </Pressable>
-              ) : null}
-            </View>
-          ))}
-        </View>
-
-        {others > 0 ? (
-          <View style={{ padding: 16 }}>
-            <Pressable
-              onPress={() => setSessions((prev) => prev.filter((x) => x.current))}
-              style={[styles.endAll, { borderColor: c.border }]}
-            >
-              <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>Diğer tüm oturumlardan çık</AppText>
-            </Pressable>
-          </View>
-        ) : null}
       </ScrollView>
     </View>
   );
@@ -195,10 +145,6 @@ const styles = StyleSheet.create({
   submit: { height: 48, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   groupHead: { paddingHorizontal: 16, paddingTop: 32, paddingBottom: 8, fontWeight: '500' },
   toggleRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 10 },
-  linkedRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, minHeight: 52, paddingLeft: 16, paddingRight: 8, borderBottomWidth: 1 },
-  sessionRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, minHeight: 56, paddingLeft: 16, paddingRight: 8, borderBottomWidth: 1 },
-  linkBtn: { height: 44, paddingHorizontal: 8, justifyContent: 'center' },
-  endAll: { height: 48, borderRadius: 12, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   switch: { width: 51, height: 31, borderRadius: 16, justifyContent: 'center' },
   knob: { position: 'absolute', top: 2, width: 27, height: 27, borderRadius: 14, backgroundColor: '#FFFFFF' },
 });
