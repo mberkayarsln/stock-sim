@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import { supabase } from '@/auth/supabase';
+import { useAuth } from '@/auth/auth-provider';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { useToast } from '@/components/toast';
@@ -22,6 +23,11 @@ export default function SecurityScreen() {
   const c = theme.colors;
   const insets = useSafeAreaInsets();
   const toast = useToast();
+  const { session } = useAuth();
+
+  const provider = (session?.user.app_metadata?.provider as string | undefined) ?? 'email';
+  const isEmailUser = provider === 'email';
+  const providerLabel = provider === 'google' ? 'Google' : provider === 'apple' ? 'Apple' : provider;
 
   const [next, setNext] = useState('');
   const [confirm, setConfirm] = useState('');
@@ -63,6 +69,16 @@ export default function SecurityScreen() {
       </View>
 
       <ScrollView contentContainerStyle={{ paddingBottom: 24 }}>
+        {!isEmailUser ? (
+          <>
+            <AppText variant="caption" color="muted" style={styles.groupHead}>Giriş yöntemi</AppText>
+            <View style={[styles.infoCard, { backgroundColor: c.surface }]}>
+              <AppText variant="bodyMedium" style={{ fontWeight: '500' }}>{providerLabel} ile giriş yapıyorsun</AppText>
+              <AppText variant="caption" color="muted">Şifre gerekmez — hesabın {providerLabel} tarafından doğrulanır.</AppText>
+            </View>
+          </>
+        ) : (
+          <>
         <View style={styles.sectionHead}>
           <AppText variant="caption" color="muted" style={{ fontWeight: '500' }}>Şifreyi değiştir</AppText>
         </View>
@@ -109,6 +125,8 @@ export default function SecurityScreen() {
             <AppText variant="bodyMedium" style={{ fontWeight: '600', color: valid ? '#FFFFFF' : c.muted }}>Şifreyi güncelle</AppText>
           </Pressable>
         </View>
+          </>
+        )}
 
         <AppText variant="caption" color="muted" style={styles.groupHead}>Giriş güvenliği</AppText>
         <View style={{ borderTopWidth: 1, borderTopColor: c.border }}>
@@ -137,6 +155,7 @@ const styles = StyleSheet.create({
   nav: { height: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 8 },
   back: { width: 44, height: 44, alignItems: 'flex-start', justifyContent: 'center' },
   sectionHead: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', paddingHorizontal: 16, paddingTop: 24, paddingBottom: 8 },
+  infoCard: { marginHorizontal: 16, padding: 16, borderRadius: 16, gap: 4 },
   pwWrap: { flexDirection: 'row', alignItems: 'center', height: 48, paddingLeft: 14, paddingRight: 6, borderRadius: 12, borderWidth: 1 },
   pwInput: { flex: 1, minWidth: 0, fontSize: 15 },
   rulesRow: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 },
