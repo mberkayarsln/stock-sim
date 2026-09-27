@@ -29,7 +29,7 @@ export class SupabaseTokenVerifier {
         {
           issuer: this.config.SUPABASE_JWT_ISSUER,
           audience: this.config.SUPABASE_JWT_AUD,
-          algorithms: ['RS256'],
+          algorithms: ['RS256', 'ES256'],
         },
         (err, decoded) => {
           if (err || !decoded || typeof decoded === 'string') {

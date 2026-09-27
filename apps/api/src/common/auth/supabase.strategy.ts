@@ -22,7 +22,7 @@ export class SupabaseStrategy extends PassportStrategy(Strategy, 'supabase') {
       }),
       issuer: config.SUPABASE_JWT_ISSUER,
       audience: config.SUPABASE_JWT_AUD,
-      algorithms: ['RS256'],
+      algorithms: ['RS256', 'ES256'],
     });
   }
 
