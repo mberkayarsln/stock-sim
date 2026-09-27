@@ -53,6 +53,10 @@ model User {
   id         String   @id @default(uuid())
   supabaseId String   @unique
   email      String   @unique
+  firstName  String?
+  lastName   String?
+  phone      String?
+  birthDate  String?
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 

@@ -1,7 +1,9 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { Currency, Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { AppConfig } from '../config/app-config';
+import { UpdateProfileDto } from './dto/update-profile.dto';
+import { ProfileView } from './profile.view';
 
 @Injectable()
 export class UserService {
@@ -28,5 +30,38 @@ export class UserService {
     });
 
     return { id: user.id };
+  }
+
+  async getProfile(userId: string): Promise<ProfileView> {
+    const user = await this.prisma.user.findUnique({ where: { id: userId } });
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+    return {
+      email: user.email,
+      firstName: user.firstName,
+      lastName: user.lastName,
+      phone: user.phone,
+      birthDate: user.birthDate,
+    };
+  }
+
+  async updateProfile(userId: string, dto: UpdateProfileDto): Promise<ProfileView> {
+    const user = await this.prisma.user.update({
+      where: { id: userId },
+      data: {
+        firstName: dto.firstName,
+        lastName: dto.lastName,
+        phone: dto.phone,
+        birthDate: dto.birthDate,
+      },
+    });
+    return {
+      email: user.email,
+      firstName: user.firstName,
+      lastName: user.lastName,
+      phone: user.phone,
+      birthDate: user.birthDate,
+    };
   }
 }
