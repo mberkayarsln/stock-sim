@@ -3,9 +3,12 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { Stack } from 'expo-router';
+import { QueryClientProvider } from '@tanstack/react-query';
 import { ThemeProvider } from '@/theme/theme-provider';
 import { ToastProvider } from '@/components/toast';
 import { AuthProvider } from '@/auth/auth-provider';
+import { SocketProvider } from '@/ws/socket';
+import { queryClient } from '@/api/query-client';
 
 export default function RootLayout() {
   return (
@@ -14,8 +17,12 @@ export default function RootLayout() {
         <ThemeProvider>
           <ToastProvider>
             <AuthProvider>
-              <StatusBar style="auto" />
-              <Stack screenOptions={{ headerShown: false }} />
+              <QueryClientProvider client={queryClient}>
+                <SocketProvider>
+                  <StatusBar style="auto" />
+                  <Stack screenOptions={{ headerShown: false }} />
+                </SocketProvider>
+              </QueryClientProvider>
             </AuthProvider>
           </ToastProvider>
         </ThemeProvider>

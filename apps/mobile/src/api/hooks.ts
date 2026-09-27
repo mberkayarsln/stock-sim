@@ -1,0 +1,117 @@
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { apiFetch } from './client';
+import {
+  CandleView,
+  InstrumentView,
+  OrderView,
+  PlaceOrderInput,
+  PortfolioSummary,
+  PositionView,
+  QuoteView,
+  WatchlistItemView,
+} from './types';
+import { Timeframe } from '@/format/timeframe';
+
+export function useInstrumentSearch(query: string) {
+  const q = query.trim();
+  return useQuery({
+    queryKey: ['instruments', 'search', q],
+    queryFn: () => apiFetch<InstrumentView[]>(`/instruments/search?q=${encodeURIComponent(q)}`),
+    enabled: q.length > 0,
+  });
+}
+
+export function useInstrument(id: string) {
+  return useQuery({
+    queryKey: ['instruments', id],
+    queryFn: () => apiFetch<InstrumentView>(`/instruments/${id}`),
+    enabled: !!id,
+  });
+}
+
+export function useQuote(symbol: string | undefined) {
+  return useQuery({
+    queryKey: ['quote', symbol],
+    queryFn: () => apiFetch<QuoteView>(`/market/quotes/${symbol}`),
+    enabled: !!symbol,
+    refetchInterval: 15000,
+  });
+}
+
+export function useCandles(symbol: string | undefined, timeframe: Timeframe) {
+  return useQuery({
+    queryKey: ['candles', symbol, timeframe],
+    queryFn: () => apiFetch<CandleView[]>(`/market/candles/${symbol}?timeframe=${timeframe}`),
+    enabled: !!symbol,
+  });
+}
+
+export function usePortfolio() {
+  return useQuery({
+    queryKey: ['portfolio'],
+    queryFn: () => apiFetch<PortfolioSummary>('/portfolio'),
+  });
+}
+
+export function usePositions() {
+  return useQuery({
+    queryKey: ['positions'],
+    queryFn: () => apiFetch<PositionView[]>('/portfolio/positions'),
+  });
+}
+
+export function useOrders() {
+  return useQuery({
+    queryKey: ['orders'],
+    queryFn: () => apiFetch<OrderView[]>('/orders'),
+  });
+}
+
+export function usePlaceOrder() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (input: PlaceOrderInput) =>
+      apiFetch<OrderView>('/orders', { method: 'POST', body: JSON.stringify(input) }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['orders'] });
+      qc.invalidateQueries({ queryKey: ['portfolio'] });
+      qc.invalidateQueries({ queryKey: ['positions'] });
+    },
+  });
+}
+
+export function useCancelOrder() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => apiFetch<OrderView>(`/orders/${id}`, { method: 'DELETE' }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['orders'] });
+      qc.invalidateQueries({ queryKey: ['portfolio'] });
+    },
+  });
+}
+
+export function useWatchlist() {
+  return useQuery({
+    queryKey: ['watchlist'],
+    queryFn: () => apiFetch<WatchlistItemView[]>('/watchlist'),
+  });
+}
+
+export function useAddWatchlist() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (instrumentId: string) =>
+      apiFetch<WatchlistItemView>('/watchlist', { method: 'POST', body: JSON.stringify({ instrumentId }) }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['watchlist'] }),
+  });
+}
+
+export function useRemoveWatchlist() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (instrumentId: string) =>
+      apiFetch<void>(`/watchlist/${instrumentId}`, { method: 'DELETE' }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['watchlist'] }),
+  });
+}

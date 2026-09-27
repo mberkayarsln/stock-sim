@@ -1,21 +1,23 @@
+export type Currency = 'USD' | 'TRY' | 'EUR';
+export type InstrumentType = 'STOCK' | 'ETF' | 'FUND';
+
 export interface InstrumentView {
   id: string;
   exchange: string;
   symbol: string;
+  mic: string;
+  type: InstrumentType;
+  currency: Currency;
   name: string;
-  type: string;
-  currency: string;
 }
 
-export interface QuotedInstrumentView extends InstrumentView {
-  lastPrice: string | null;
-  lastPriceAt: string | null;
-  change: string | null;
-  changePercent: string | null;
-}
+export type WatchlistItemView = InstrumentView;
 
-export type WatchlistItemView = QuotedInstrumentView;
-export type InstrumentDetailView = QuotedInstrumentView;
+export interface QuoteView {
+  symbol: string;
+  price: string;
+  at: string;
+}
 
 export interface CandleView {
   t: string;
@@ -29,19 +31,14 @@ export interface CandleView {
 export type OrderSide = 'BUY' | 'SELL';
 export type OrderType = 'MARKET' | 'LIMIT';
 export type TimeInForce = 'DAY' | 'GTC';
-export type OrderStatus =
-  | 'NEW'
-  | 'PENDING'
-  | 'FILLED'
-  | 'REJECTED'
-  | 'CANCELLED';
+export type OrderStatus = 'NEW' | 'PENDING' | 'FILLED' | 'REJECTED' | 'CANCELLED';
 
 export interface OrderView {
   id: string;
   instrumentId: string;
-  symbol: string | null;
-  exchange: string | null;
-  currency: string | null;
+  symbol: string;
+  exchange: string;
+  currency: Currency;
   side: OrderSide;
   type: OrderType;
   timeInForce: TimeInForce;
@@ -67,41 +64,27 @@ export interface PlaceOrderInput {
   limitPrice?: string;
 }
 
-export interface CurrencySummary {
-  currency: string;
-  cost: string;
-  marketValue: string;
-  unrealizedPnl: string;
-  realizedPnl: string;
-  todayPnl: string;
+export interface CurrencyBucket {
+  currency: Currency;
   cash: string;
+  reserved: string;
+  positionsValue: string;
   equity: string;
-  valuedCount: number;
-  unvaluedCount: number;
-  unvaluedSymbols: string[];
-  complete: boolean;
+  unrealizedPnl: string;
 }
 
 export interface PortfolioSummary {
-  byCurrency: CurrencySummary[];
+  byCurrency: CurrencyBucket[];
 }
 
 export interface PositionView {
   instrumentId: string;
-  exchange: string;
   symbol: string;
-  name: string;
-  currency: string;
+  exchange: string;
+  currency: Currency;
   quantity: string;
   avgCost: string;
-  currentPrice: string | null;
+  price: string | null;
   marketValue: string | null;
   unrealizedPnl: string | null;
-  unrealizedPct: string | null;
-  valued: boolean;
-}
-
-export interface AppConfig {
-  commissionRate: string;
-  startingCash: string;
 }
