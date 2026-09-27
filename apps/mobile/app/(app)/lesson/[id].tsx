@@ -91,6 +91,7 @@ export default function LessonScreen() {
   }
 
   function goTask(target: string) {
+    complete.mutate(id);
     const route = TARGET_ROUTE[target];
     if (route) router.replace(route as never);
   }
