@@ -35,7 +35,11 @@ export class InstrumentService {
     if (upper.length === 0) {
       return [];
     }
-    const rows = await this.prisma.instrument.findMany({ where: { symbol: { in: upper } } });
+    const rows = await this.prisma.instrument.findMany({
+      where: { symbol: { in: upper } },
+      distinct: ['symbol'],
+      orderBy: [{ symbol: 'asc' }, { exchange: 'asc' }],
+    });
     return rows.map(toView);
   }
 
@@ -48,7 +52,8 @@ export class InstrumentService {
           { name: { contains: q, mode: 'insensitive' } },
         ],
       },
-      orderBy: [{ symbol: 'asc' }],
+      distinct: ['symbol'],
+      orderBy: [{ symbol: 'asc' }, { exchange: 'asc' }],
       take: limit,
     });
     return rows.map(toView);
