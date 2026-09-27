@@ -22,7 +22,7 @@ export default function SearchScreen() {
 
   function open(item: InstrumentView) {
     setRecent((r) => [item, ...r.filter((x) => x.id !== item.id)].slice(0, 8));
-    router.push(`/(app)/instrument/${item.id}`);
+    router.push(`/(app)/instrument/${item.id}?symbol=${item.symbol}`);
   }
 
   const rows = hasQuery ? results : recent;

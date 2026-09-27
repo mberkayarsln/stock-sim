@@ -109,7 +109,7 @@ export default function HomeScreen() {
               <Pressable
                 key={p.instrumentId}
                 style={[styles.posRow, { borderBottomColor: c.border }]}
-                onPress={() => router.push(`/(app)/instrument/${p.instrumentId}`)}
+                onPress={() => router.push(`/(app)/instrument/${p.instrumentId}?symbol=${p.symbol}`)}
               >
                 <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
                   <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>{p.symbol}</AppText>

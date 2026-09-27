@@ -23,11 +23,12 @@ export default function InstrumentDetail() {
   const theme = useTheme();
   const c = theme.colors;
   const insets = useSafeAreaInsets();
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const params = useLocalSearchParams<{ id: string; symbol?: string }>();
+  const id = params.id;
 
   const instrumentQ = useInstrument(id);
   const item = instrumentQ.data;
-  const symbol = item?.symbol;
+  const symbol = item?.symbol ?? params.symbol;
   const currency = item?.currency ?? 'USD';
   const sym = currencySymbol(currency);
 

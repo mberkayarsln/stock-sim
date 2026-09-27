@@ -28,7 +28,7 @@ function WatchRow({ item, onRemove }: { item: InstrumentView; onRemove: (id: str
     >
       <Pressable
         style={[styles.rowWrap, { backgroundColor: c.bg }]}
-        onPress={() => router.push(`/(app)/instrument/${item.id}`)}
+        onPress={() => router.push(`/(app)/instrument/${item.id}?symbol=${item.symbol}`)}
       >
         <View style={[styles.mono, { backgroundColor: c.surface, borderColor: c.border }]}>
           <AppText variant="micro" color="muted" style={{ fontWeight: '600' }}>{item.symbol.slice(0, 4)}</AppText>

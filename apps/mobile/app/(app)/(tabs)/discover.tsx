@@ -56,7 +56,7 @@ export default function DiscoverScreen() {
                 <Pressable
                   key={s.id}
                   style={[styles.row, { borderBottomColor: c.border }]}
-                  onPress={() => router.push(`/(app)/instrument/${s.id}`)}
+                  onPress={() => router.push(`/(app)/instrument/${s.id}?symbol=${s.symbol}`)}
                 >
                   <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
                     <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>{s.symbol}</AppText>
