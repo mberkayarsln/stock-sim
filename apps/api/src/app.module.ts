@@ -11,6 +11,7 @@ import { MarketDataModule } from './marketdata/marketdata.module';
 import { InstrumentModule } from './instrument/instrument.module';
 import { MatchingModule } from './matching/matching.module';
 import { PortfolioModule } from './portfolio/portfolio.module';
+import { WatchlistModule } from './watchlist/watchlist.module';
 import { EducationModule } from './education/education.module';
 
 @Module({
@@ -30,6 +31,7 @@ import { EducationModule } from './education/education.module';
     MarketDataModule,
     PortfolioModule,
     MatchingModule,
+    WatchlistModule,
     EducationModule,
     HealthModule,
   ],
