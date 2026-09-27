@@ -1,8 +1,8 @@
-import { Alert, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { ScrollView, Swipeable } from 'react-native-gesture-handler';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Circle, Path } from 'react-native-svg';
+import Svg, { Path } from 'react-native-svg';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { formatNumber, currencySymbol } from '@/format/money';
@@ -58,33 +58,12 @@ export default function WatchlistScreen() {
 
   useSymbolSubscription(items.map((i) => i.symbol));
 
-  function openMenu() {
-    if (items.length === 0) {
-      return;
-    }
-    Alert.alert(
-      'Takip listesi',
-      'Listedeki tüm hisseler kaldırılsın mı?',
-      [
-        { text: 'Vazgeç', style: 'cancel' },
-        { text: 'Tümünü kaldır', style: 'destructive', onPress: () => items.forEach((i) => remove.mutate(i.id)) },
-      ],
-    );
-  }
-
   return (
     <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
       <View style={styles.topBar}>
         <Pressable onPress={() => router.back()} style={styles.iconBtn} hitSlop={6}>
           <Svg width={22} height={22} viewBox="0 0 20 20" fill="none" stroke={c.text} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
             <Path d="M16 10H4M9 5l-5 5 5 5" />
-          </Svg>
-        </Pressable>
-        <Pressable style={styles.iconBtn} hitSlop={6} onPress={openMenu}>
-          <Svg width={20} height={20} viewBox="0 0 20 20" fill={c.muted}>
-            <Circle cx={4} cy={10} r={1.6} />
-            <Circle cx={10} cy={10} r={1.6} />
-            <Circle cx={16} cy={10} r={1.6} />
           </Svg>
         </Pressable>
       </View>
