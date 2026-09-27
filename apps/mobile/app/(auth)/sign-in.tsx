@@ -8,6 +8,7 @@ import {
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { router } from 'expo-router';
 import { supabase } from '@/auth/supabase';
 import { signInWithApple, signInWithProvider, OAuthProvider } from '@/auth/oauth';
 import { useTheme } from '@/theme/theme-provider';
@@ -58,16 +59,6 @@ export default function SignIn() {
     }
   }
 
-  async function signUp() {
-    setLoading(true);
-    const { data, error } = await supabase.auth.signUp({
-      email: email.trim(),
-      password,
-    });
-    if (error) toast.show(error.message);
-    else if (!data.session) toast.show('Kayıt oldu — e-posta doğrulaması gerekebilir.');
-    setLoading(false);
-  }
 
   return (
     <View
@@ -161,7 +152,7 @@ export default function SignIn() {
       </Pressable>
 
       <View style={{ flex: 1 }} />
-      <Pressable onPress={signUp} style={{ alignItems: 'center' }}>
+      <Pressable onPress={() => router.push('/(auth)/sign-up')} style={{ alignItems: 'center' }}>
         <AppText variant="body" color="muted">
           Hesabın yok mu? <AppText color="brandText" style={{ fontWeight: '500' }}>Kayıt ol</AppText>
         </AppText>

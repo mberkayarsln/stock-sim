@@ -127,11 +127,11 @@ export default function SettingsScreen() {
 
         <View>
           <AppText variant="caption" color="muted" style={styles.secLabel}>Diğer</AppText>
-          <Pressable style={[styles.link, { borderBottomWidth: 1, borderBottomColor: c.border }]} onPress={() => toast.show('Yakında')}>
+          <Pressable style={[styles.link, { borderBottomWidth: 1, borderBottomColor: c.border }]} onPress={() => router.push('/(app)/help')}>
             <AppText variant="body">Yardım ve destek</AppText>
             <AppText style={{ fontSize: 20, color: c.muted }}>›</AppText>
           </Pressable>
-          <Pressable style={[styles.link, { borderBottomWidth: 1, borderBottomColor: c.border }]} onPress={() => toast.show('Yakında')}>
+          <Pressable style={[styles.link, { borderBottomWidth: 1, borderBottomColor: c.border }]} onPress={() => router.push('/(app)/legal')}>
             <AppText variant="body">Gizlilik ve kullanım koşulları</AppText>
             <AppText style={{ fontSize: 20, color: c.muted }}>›</AppText>
           </Pressable>

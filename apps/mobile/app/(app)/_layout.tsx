@@ -28,6 +28,8 @@ export default function AppLayout() {
       <Stack.Screen name="settings" />
       <Stack.Screen name="personal-info" />
       <Stack.Screen name="security" />
+      <Stack.Screen name="help" />
+      <Stack.Screen name="legal" />
     </Stack>
   );
 }
