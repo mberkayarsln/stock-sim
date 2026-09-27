@@ -12,11 +12,20 @@ export class UserService {
     private readonly config: AppConfig,
   ) {}
 
-  async ensureUser(supabaseId: string, email: string): Promise<{ id: string }> {
+  async ensureUser(
+    supabaseId: string,
+    email: string,
+    meta?: { firstName?: string; lastName?: string },
+  ): Promise<{ id: string }> {
+    const existing = await this.prisma.user.findUnique({ where: { supabaseId } });
+    const backfill =
+      existing && !existing.firstName && meta?.firstName
+        ? { firstName: meta.firstName, lastName: meta.lastName }
+        : {};
     const user = await this.prisma.user.upsert({
       where: { supabaseId },
-      update: { email },
-      create: { supabaseId, email },
+      update: { email, ...backfill },
+      create: { supabaseId, email, firstName: meta?.firstName, lastName: meta?.lastName },
     });
 
     await this.prisma.wallet.upsert({

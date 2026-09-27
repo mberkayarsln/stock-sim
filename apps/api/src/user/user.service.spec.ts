@@ -4,12 +4,15 @@ import { PrismaService } from '../prisma/prisma.service';
 import { AppConfig } from '../config/app-config';
 
 describe('UserService', () => {
-  let prisma: { user: { upsert: jest.Mock }; wallet: { upsert: jest.Mock } };
+  let prisma: { user: { findUnique: jest.Mock; upsert: jest.Mock }; wallet: { upsert: jest.Mock } };
   let service: UserService;
 
   beforeEach(() => {
     prisma = {
-      user: { upsert: jest.fn().mockResolvedValue({ id: 'u1' }) },
+      user: {
+        findUnique: jest.fn().mockResolvedValue(null),
+        upsert: jest.fn().mockResolvedValue({ id: 'u1' }),
+      },
       wallet: { upsert: jest.fn().mockResolvedValue({}) },
     };
     const config = Object.assign(new AppConfig(), { STARTING_CASH: 100000 });
