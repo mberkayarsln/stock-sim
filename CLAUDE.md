@@ -54,8 +54,8 @@ src/
 
 ## Faz durumu
 
-- [ ] Faz 0 — İskelet & temeller (ŞU AN BURADA)
-- [ ] Faz 1 — Çekirdek trading (ABD, Stock/ETF)
+- [x] Faz 0 — İskelet & temeller
+- [ ] Faz 1 — Çekirdek trading (ABD, Stock/ETF) (ŞU AN BURADA)
 - [ ] Faz 2 — Eğitim üstyapısı
 - [ ] Faz 3 — BIST (veri lisansı ön koşul)
 - [ ] Faz 4 — Fonlar
