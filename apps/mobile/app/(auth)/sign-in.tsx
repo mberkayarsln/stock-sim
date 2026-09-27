@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { supabase } from '@/auth/supabase';
+import { signInWithProvider, OAuthProvider } from '@/auth/oauth';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { useToast } from '@/components/toast';
@@ -31,6 +32,14 @@ export default function SignIn() {
     });
     if (error) toast.show(error.message);
     setLoading(false);
+  }
+
+  async function oauth(provider: OAuthProvider) {
+    try {
+      await signInWithProvider(provider);
+    } catch (e) {
+      toast.show(`Giriş hatası: ${String(e)}`);
+    }
   }
 
   async function signUp() {
@@ -68,13 +77,13 @@ export default function SignIn() {
       <View style={{ gap: 8 }}>
         <Pressable
           style={[styles.btn, { backgroundColor: c.text }]}
-          onPress={() => toast.show('Apple ile giriş — yakında')}
+          onPress={() => oauth('apple')}
         >
           <AppText variant="emphasis" style={{ color: c.bg }}> Apple ile devam et</AppText>
         </Pressable>
         <Pressable
           style={[styles.btn, styles.outline, { borderColor: c.border }]}
-          onPress={() => toast.show('Google ile giriş — yakında')}
+          onPress={() => oauth('google')}
         >
           <AppText variant="emphasis" style={{ fontWeight: '700' }}>G</AppText>
           <AppText variant="emphasis">  Google ile devam et</AppText>
