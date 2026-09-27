@@ -1,6 +1,7 @@
 import { Injectable, Logger, OnModuleDestroy } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { AppConfig } from '../../config/app-config';
+import { Candle } from '../domain/candle';
 import { Quote } from '../domain/quote';
 import { PriceCache } from '../price-cache';
 import { MarketDataProvider } from './market-data-provider.interface';
@@ -70,6 +71,40 @@ export class AlpacaRealtimeProvider implements MarketDataProvider, OnModuleDestr
       return null;
     }
     return { symbol: sym, price: new Prisma.Decimal(String(body.trade.p)), at: new Date(body.trade.t) };
+  }
+
+  async getBars(symbol: string, timeframe: string, start: string, limit: number): Promise<Candle[]> {
+    const sym = symbol.toUpperCase();
+    const params = new URLSearchParams({
+      timeframe,
+      start,
+      limit: String(limit),
+      feed: this.config.ALPACA_FEED,
+      adjustment: 'raw',
+      sort: 'asc',
+    });
+    const url = `${this.config.ALPACA_DATA_URL}/v2/stocks/${sym}/bars?${params.toString()}`;
+    const response = await fetch(url, {
+      headers: {
+        'APCA-API-KEY-ID': this.config.ALPACA_KEY_ID,
+        'APCA-API-SECRET-KEY': this.config.ALPACA_SECRET_KEY,
+      },
+    });
+    if (!response.ok) {
+      this.logger.warn(`Bars ${sym} failed (${response.status})`);
+      return [];
+    }
+    const body = (await response.json()) as {
+      bars?: { t: string; o: number; h: number; l: number; c: number; v: number }[];
+    };
+    return (body.bars ?? []).map((bar) => ({
+      t: new Date(bar.t),
+      o: new Prisma.Decimal(String(bar.o)),
+      h: new Prisma.Decimal(String(bar.h)),
+      l: new Prisma.Decimal(String(bar.l)),
+      c: new Prisma.Decimal(String(bar.c)),
+      v: new Prisma.Decimal(String(bar.v)),
+    }));
   }
 
   onModuleDestroy(): void {

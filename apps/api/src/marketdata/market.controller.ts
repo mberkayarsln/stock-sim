@@ -1,6 +1,8 @@
-import { Controller, Get, NotFoundException, Param, UseGuards } from '@nestjs/common';
+import { Controller, Get, NotFoundException, Param, Query, UseGuards } from '@nestjs/common';
 import { SupabaseAuthGuard } from '../common/auth/supabase-auth.guard';
 import { MarketQuoteService } from './market-quote.service';
+import { MarketCandlesService } from './market-candles.service';
+import { CandlesQueryDto } from './dto/candles-query.dto';
 
 interface QuoteView {
   symbol: string;
@@ -8,10 +10,22 @@ interface QuoteView {
   at: string;
 }
 
+interface CandleView {
+  t: string;
+  o: string;
+  h: string;
+  l: string;
+  c: string;
+  v: string;
+}
+
 @Controller('market')
 @UseGuards(SupabaseAuthGuard)
 export class MarketController {
-  constructor(private readonly quotes: MarketQuoteService) {}
+  constructor(
+    private readonly quotes: MarketQuoteService,
+    private readonly candles: MarketCandlesService,
+  ) {}
 
   @Get('quotes/:symbol')
   async getQuote(@Param('symbol') symbol: string): Promise<QuoteView> {
@@ -20,5 +34,21 @@ export class MarketController {
       throw new NotFoundException(`No quote for ${symbol}`);
     }
     return { symbol: quote.symbol, price: quote.price.toString(), at: quote.at.toISOString() };
+  }
+
+  @Get('candles/:symbol')
+  async getCandles(
+    @Param('symbol') symbol: string,
+    @Query() query: CandlesQueryDto,
+  ): Promise<CandleView[]> {
+    const candles = await this.candles.getCandles(symbol, query.timeframe);
+    return candles.map((candle) => ({
+      t: candle.t.toISOString(),
+      o: candle.o.toString(),
+      h: candle.h.toString(),
+      l: candle.l.toString(),
+      c: candle.c.toString(),
+      v: candle.v.toString(),
+    }));
   }
 }
