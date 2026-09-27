@@ -26,6 +26,14 @@ export class AccountCashService {
     return wallet.balance.minus(wallet.reserved);
   }
 
+  async availableWithin(tx: PrismaTx, userId: string, currency: Currency): Promise<Prisma.Decimal> {
+    const wallet = await tx.wallet.findUnique({ where: { userId_currency: { userId, currency } } });
+    if (!wallet) {
+      return D(0);
+    }
+    return wallet.balance.minus(wallet.reserved);
+  }
+
   async debit(tx: PrismaTx, userId: string, currency: Currency, amount: Prisma.Decimal): Promise<void> {
     await tx.wallet.update({
       where: { userId_currency: { userId, currency } },

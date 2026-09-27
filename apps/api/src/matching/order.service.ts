@@ -1,0 +1,172 @@
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { Currency, OrderSide, OrderType, Prisma } from '@prisma/client';
+import { PrismaService } from '../prisma/prisma.service';
+import { PrismaTx } from '../common/prisma/transaction';
+import { D } from '../common/prisma/decimal';
+import { AppConfig } from '../config/app-config';
+import { InstrumentService } from '../instrument/instrument.service';
+import { behaviorFor } from '../instrument/domain/instrument-behavior';
+import { AccountCashService } from '../portfolio/account/account-cash.service';
+import { PositionService } from '../portfolio/position/position.service';
+import { MarketQuoteService } from '../marketdata/market-quote.service';
+import { MarketCalendar } from './calendar/market-calendar';
+import { FillExecutor } from './fill-executor';
+import { PlaceOrderDto } from './dto/place-order.dto';
+import { OrderView } from './order-view';
+import { toOrderView } from './order.mapper';
+
+@Injectable()
+export class OrderService {
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly config: AppConfig,
+    private readonly instruments: InstrumentService,
+    private readonly quotes: MarketQuoteService,
+    private readonly calendar: MarketCalendar,
+    private readonly cash: AccountCashService,
+    private readonly positions: PositionService,
+    private readonly fills: FillExecutor,
+  ) {}
+
+  private rate(): Prisma.Decimal {
+    return new Prisma.Decimal(this.config.COMMISSION_RATE);
+  }
+
+  async place(userId: string, dto: PlaceOrderDto): Promise<OrderView> {
+    const instrument = await this.instruments.findById(dto.instrumentId);
+    const currency = instrument.currency;
+    const quantity = behaviorFor(instrument.type).normalizeQuantity(D(dto.quantity));
+    if (!quantity.greaterThan(0)) {
+      throw new BadRequestException('Quantity must be positive');
+    }
+
+    const limit = dto.type === OrderType.LIMIT ? D(dto.limitPrice!) : null;
+    if (dto.type === OrderType.LIMIT && (!limit || !limit.greaterThan(0))) {
+      throw new BadRequestException('limitPrice is required for limit orders');
+    }
+
+    const sessionOpen = this.calendar.isOpen(new Date());
+    let marketFillPrice: Prisma.Decimal | null = null;
+    if (dto.type === OrderType.MARKET && sessionOpen) {
+      const quote = await this.quotes.getQuote(instrument.symbol);
+      marketFillPrice = quote?.price ?? null;
+    }
+
+    const orderId = await this.prisma.$transaction(async (tx) => {
+      const order = await tx.order.create({
+        data: {
+          userId,
+          instrumentId: dto.instrumentId,
+          side: dto.side,
+          type: dto.type,
+          timeInForce: dto.timeInForce,
+          quantity,
+          limitPrice: limit,
+          status: 'NEW',
+        },
+      });
+
+      if (dto.type === OrderType.MARKET) {
+        if (!sessionOpen) {
+          await tx.order.update({ where: { id: order.id }, data: { status: 'PENDING' } });
+          return order.id;
+        }
+        if (!marketFillPrice) {
+          await this.reject(tx, order.id, 'No market price available');
+          return order.id;
+        }
+        if (dto.side === OrderSide.BUY) {
+          const notional = marketFillPrice.times(quantity);
+          const total = notional.plus(notional.times(this.rate()));
+          const available = await this.cash.availableWithin(tx, userId, currency);
+          if (available.lessThan(total)) {
+            await this.reject(tx, order.id, 'Insufficient funds');
+            return order.id;
+          }
+          await this.fills.fillBuy(tx, order, marketFillPrice, currency);
+        } else {
+          const availableQty = await this.positions.availableWithin(tx, userId, dto.instrumentId);
+          if (availableQty.lessThan(quantity)) {
+            await this.reject(tx, order.id, 'Insufficient position');
+            return order.id;
+          }
+          await this.fills.fillSell(tx, order, marketFillPrice, currency);
+        }
+        return order.id;
+      }
+
+      if (dto.side === OrderSide.BUY) {
+        const notional = limit!.times(quantity);
+        const blocked = notional.plus(notional.times(this.rate()));
+        const available = await this.cash.availableWithin(tx, userId, currency);
+        if (available.lessThan(blocked)) {
+          await this.reject(tx, order.id, 'Insufficient funds');
+          return order.id;
+        }
+        await this.cash.reserve(tx, userId, currency, blocked);
+      } else {
+        const availableQty = await this.positions.availableWithin(tx, userId, dto.instrumentId);
+        if (availableQty.lessThan(quantity)) {
+          await this.reject(tx, order.id, 'Insufficient position');
+          return order.id;
+        }
+        await this.positions.reserve(tx, userId, dto.instrumentId, quantity);
+      }
+      await tx.order.update({ where: { id: order.id }, data: { status: 'PENDING' } });
+      return order.id;
+    });
+
+    return this.getById(userId, orderId);
+  }
+
+  async cancel(userId: string, orderId: string): Promise<OrderView> {
+    const order = await this.prisma.order.findFirst({ where: { id: orderId, userId } });
+    if (!order) {
+      throw new NotFoundException('Order not found');
+    }
+    if (order.status !== 'PENDING' && order.status !== 'NEW') {
+      throw new BadRequestException('Only pending orders can be cancelled');
+    }
+    const instrument = await this.instruments.findById(order.instrumentId);
+    const currency = instrument.currency;
+
+    await this.prisma.$transaction(async (tx) => {
+      if (order.type === OrderType.LIMIT && order.limitPrice) {
+        if (order.side === OrderSide.BUY) {
+          const notional = order.limitPrice.times(order.quantity);
+          const blocked = notional.plus(notional.times(this.rate()));
+          await this.cash.release(tx, userId, currency, blocked);
+        } else {
+          await this.positions.release(tx, userId, order.instrumentId, order.quantity);
+        }
+      }
+      await tx.order.update({ where: { id: orderId }, data: { status: 'CANCELLED', cancelledAt: new Date() } });
+    });
+
+    return this.getById(userId, orderId);
+  }
+
+  async list(userId: string): Promise<OrderView[]> {
+    const orders = await this.prisma.order.findMany({
+      where: { userId },
+      include: { instrument: true },
+      orderBy: { createdAt: 'desc' },
+    });
+    return orders.map(toOrderView);
+  }
+
+  async getById(userId: string, orderId: string): Promise<OrderView> {
+    const order = await this.prisma.order.findFirst({
+      where: { id: orderId, userId },
+      include: { instrument: true },
+    });
+    if (!order) {
+      throw new NotFoundException('Order not found');
+    }
+    return toOrderView(order);
+  }
+
+  private reject(tx: PrismaTx, orderId: string, reason: string): Promise<unknown> {
+    return tx.order.update({ where: { id: orderId }, data: { status: 'REJECTED', rejectReason: reason } });
+  }
+}

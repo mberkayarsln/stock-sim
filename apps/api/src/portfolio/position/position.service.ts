@@ -18,6 +18,16 @@ export class PositionService {
     return this.prisma.position.findMany({ where: { userId } });
   }
 
+  async availableWithin(tx: PrismaTx, userId: string, instrumentId: string): Promise<Prisma.Decimal> {
+    const position = await tx.position.findUnique({
+      where: { userId_instrumentId: { userId, instrumentId } },
+    });
+    if (!position) {
+      return new Prisma.Decimal(0);
+    }
+    return position.quantity.minus(position.reserved);
+  }
+
   async applyBuy(
     tx: PrismaTx,
     userId: string,
