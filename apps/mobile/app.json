@@ -9,14 +9,16 @@
     "newArchEnabled": true,
     "ios": {
       "bundleIdentifier": "com.stocksim.app",
-      "supportsTablet": true
+      "supportsTablet": true,
+      "usesAppleSignIn": true
     },
     "android": {
       "package": "com.stocksim.app"
     },
     "plugins": [
       "expo-router",
-      "expo-web-browser"
+      "expo-web-browser",
+      "expo-apple-authentication"
     ],
     "experiments": {
       "typedRoutes": true

@@ -1,10 +1,44 @@
 import * as WebBrowser from 'expo-web-browser';
+import * as AppleAuthentication from 'expo-apple-authentication';
+import * as Crypto from 'expo-crypto';
 import { makeRedirectUri } from 'expo-auth-session';
 import { supabase } from './supabase';
 
 WebBrowser.maybeCompleteAuthSession();
 
 export type OAuthProvider = 'google' | 'apple';
+
+export async function signInWithApple(): Promise<boolean> {
+  const rawNonce = Crypto.randomUUID();
+  const hashedNonce = await Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, rawNonce);
+
+  const credential = await AppleAuthentication.signInAsync({
+    requestedScopes: [
+      AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
+      AppleAuthentication.AppleAuthenticationScope.EMAIL,
+    ],
+    nonce: hashedNonce,
+  });
+
+  if (!credential.identityToken) {
+    throw new Error('Apple kimlik doğrulaması başarısız');
+  }
+
+  const { error } = await supabase.auth.signInWithIdToken({
+    provider: 'apple',
+    token: credential.identityToken,
+    nonce: rawNonce,
+  });
+  if (error) throw error;
+
+  if (credential.fullName?.givenName) {
+    const name = [credential.fullName.givenName, credential.fullName.familyName].filter(Boolean).join(' ');
+    if (name) {
+      await supabase.auth.updateUser({ data: { full_name: name } });
+    }
+  }
+  return true;
+}
 
 export async function signInWithProvider(provider: OAuthProvider): Promise<boolean> {
   const redirectTo = makeRedirectUri({ scheme: 'stocksim', path: 'auth-callback' });

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   ActivityIndicator,
+  Platform,
   Pressable,
   StyleSheet,
   TextInput,
@@ -8,7 +9,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { supabase } from '@/auth/supabase';
-import { signInWithProvider, OAuthProvider } from '@/auth/oauth';
+import { signInWithApple, signInWithProvider, OAuthProvider } from '@/auth/oauth';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { useToast } from '@/components/toast';
@@ -39,6 +40,21 @@ export default function SignIn() {
       await signInWithProvider(provider);
     } catch (e) {
       toast.show(`Giriş hatası: ${String(e)}`);
+    }
+  }
+
+  async function apple() {
+    if (Platform.OS !== 'ios') {
+      return oauth('apple');
+    }
+    try {
+      await signInWithApple();
+    } catch (e) {
+      const code = (e as { code?: string }).code;
+      if (code === 'ERR_REQUEST_CANCELED') {
+        return;
+      }
+      toast.show(`Apple giriş hatası: ${String(e)}`);
     }
   }
 
@@ -77,7 +93,7 @@ export default function SignIn() {
       <View style={{ gap: 8 }}>
         <Pressable
           style={[styles.btn, { backgroundColor: c.text }]}
-          onPress={() => oauth('apple')}
+          onPress={apple}
         >
           <AppText variant="emphasis" style={{ color: c.bg }}> Apple ile devam et</AppText>
         </Pressable>
