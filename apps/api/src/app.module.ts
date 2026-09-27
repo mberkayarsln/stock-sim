@@ -1,9 +1,16 @@
 import { Module } from '@nestjs/common';
+import { EventEmitterModule } from '@nestjs/event-emitter';
 import { LoggerModule } from 'nestjs-pino';
 import { AppConfigModule } from './config/config.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { HealthModule } from './health/health.module';
 import { AuthModule } from './common/auth/auth.module';
+import { UserModule } from './user/user.module';
+import { MarketDataModule } from './marketdata/marketdata.module';
+import { InstrumentModule } from './instrument/instrument.module';
+import { MatchingModule } from './matching/matching.module';
+import { PortfolioModule } from './portfolio/portfolio.module';
+import { EducationModule } from './education/education.module';
 
 @Module({
   imports: [
@@ -12,9 +19,16 @@ import { AuthModule } from './common/auth/auth.module';
         transport: process.env.NODE_ENV === 'production' ? undefined : { target: 'pino-pretty' },
       },
     }),
+    EventEmitterModule.forRoot(),
     AppConfigModule,
     PrismaModule,
     AuthModule,
+    UserModule,
+    InstrumentModule,
+    MarketDataModule,
+    PortfolioModule,
+    MatchingModule,
+    EducationModule,
     HealthModule,
   ],
 })
