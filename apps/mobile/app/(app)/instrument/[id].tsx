@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@/theme/theme-provider';
@@ -19,6 +19,7 @@ import {
 } from '@/api/hooks';
 import { useSymbolSubscription } from '@/ws/use-symbol-subscription';
 import { useLivePrice } from '@/ws/price-store';
+import { Skeleton } from '@/components/skeleton';
 
 export default function InstrumentDetail() {
   const theme = useTheme();
@@ -78,7 +79,12 @@ export default function InstrumentDetail() {
       </View>
 
       {!item ? (
-        <ActivityIndicator style={{ marginTop: 40 }} />
+        <View style={{ paddingHorizontal: 16, paddingTop: 8, gap: 12 }}>
+          <Skeleton width={110} height={22} />
+          <Skeleton width={170} height={13} />
+          <Skeleton width={150} height={34} radius={10} style={{ marginTop: 8 }} />
+          <Skeleton height={220} radius={12} style={{ marginTop: 16 }} />
+        </View>
       ) : (
         <ScrollView contentContainerStyle={{ paddingBottom: 8 }}>
           <View style={{ paddingHorizontal: 16, gap: 4 }}>
@@ -104,8 +110,8 @@ export default function InstrumentDetail() {
 
           <View style={{ marginHorizontal: 16, marginTop: 12, borderBottomWidth: 1, borderBottomColor: c.border }}>
             {candlesLoading ? (
-              <View style={{ height: 220, alignItems: 'center', justifyContent: 'center' }}>
-                <ActivityIndicator />
+              <View style={{ height: 220, justifyContent: 'center' }}>
+                <Skeleton height={200} radius={12} />
               </View>
             ) : (
               <PriceChart candles={candles} type={chartType} />

@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { useProfile, useUpdateProfile } from '@/api/hooks';
+import { Skeleton } from '@/components/skeleton';
 
 export default function PersonalInfoScreen() {
   const theme = useTheme();
@@ -53,7 +54,13 @@ export default function PersonalInfoScreen() {
       </View>
 
       {profile.isLoading ? (
-        <ActivityIndicator style={{ marginTop: 40 }} />
+        <View style={{ paddingHorizontal: 16, paddingTop: 20, gap: 16 }}>
+          <View style={{ flexDirection: 'row', gap: 12 }}>
+            <View style={{ flex: 1, gap: 6 }}><Skeleton width={40} height={12} /><Skeleton height={48} radius={12} /></View>
+            <View style={{ flex: 1, gap: 6 }}><Skeleton width={50} height={12} /><Skeleton height={48} radius={12} /></View>
+          </View>
+          <View style={{ gap: 6 }}><Skeleton width={60} height={12} /><Skeleton height={48} radius={12} /></View>
+        </View>
       ) : (
         <ScrollView contentContainerStyle={{ paddingBottom: 24, flexGrow: 1 }}>
           <View style={{ paddingHorizontal: 16, paddingTop: 20, gap: 16 }}>

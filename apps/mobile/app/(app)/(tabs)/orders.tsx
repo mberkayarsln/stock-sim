@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { formatNumber, currencySymbol } from '@/format/money';
 import { useCancelOrder, useOrders } from '@/api/hooks';
 import { OrderView } from '@/api/types';
+import { ListRowSkeleton } from '@/components/skeleton';
 
 type Tab = 'pending' | 'history';
 
@@ -66,7 +67,7 @@ export default function OrdersScreen() {
         refreshControl={<RefreshControl refreshing={orders.isFetching} onRefresh={() => orders.refetch()} />}
       >
         {orders.isLoading ? (
-          <ActivityIndicator style={{ marginTop: 40 }} />
+          <ListRowSkeleton count={5} />
         ) : tab === 'pending' ? (
           pending.length === 0 ? (
             <Empty title="Bekleyen emrin yok" desc="Limit emirlerin gerçekleşene kadar burada görünür." />

@@ -11,6 +11,7 @@ import { STARTING_CASH, currencyName } from '@/api/config';
 import { useSymbolSubscription } from '@/ws/use-symbol-subscription';
 import { usePriceStore } from '@/ws/price-store';
 import { useAuth } from '@/auth/auth-provider';
+import { Skeleton, ListRowSkeleton } from '@/components/skeleton';
 
 export default function HomeScreen() {
   const theme = useTheme();
@@ -71,10 +72,10 @@ export default function HomeScreen() {
         <View style={styles.equity}>
           <AppText variant="caption" color="muted">Sanal hesap değeri</AppText>
           {portfolio.isLoading ? (
-            <>
-              <AppText style={[styles.big, { color: c.muted }]} tabular>—</AppText>
-              <View style={{ height: 18 }} />
-            </>
+            <View style={{ gap: 10, paddingVertical: 4 }}>
+              <Skeleton width={200} height={38} radius={10} />
+              <Skeleton width={150} height={13} />
+            </View>
           ) : (
             <>
               <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
@@ -108,7 +109,10 @@ export default function HomeScreen() {
           ))}
         </View>
 
-        <AppText variant="emphasis" tabular style={styles.secTitle}>Varlıklarım · {positions.length}</AppText>
+        <AppText variant="emphasis" tabular style={styles.secTitle}>Varlıklarım{positionsQ.isLoading ? '' : ` · ${positions.length}`}</AppText>
+        {positionsQ.isLoading ? (
+          <ListRowSkeleton count={3} />
+        ) : (
         <View style={{ borderTopWidth: 1, borderTopColor: c.border }}>
           {positions.map((p) => {
             const price = priceOf(p.symbol, p.price);
@@ -140,6 +144,7 @@ export default function HomeScreen() {
             );
           })}
         </View>
+        )}
 
         <AppText variant="emphasis" style={[styles.secTitle, { paddingTop: 28 }]}>Listeler</AppText>
         <View style={{ borderTopWidth: 1, borderBottomWidth: 1, borderColor: c.border }}>

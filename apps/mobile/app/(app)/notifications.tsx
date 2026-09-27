@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Path } from 'react-native-svg';
@@ -7,6 +7,7 @@ import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { useMarkAllNotificationsRead, useMarkNotificationRead, useNotifications } from '@/api/hooks';
 import { NotificationKind, NotificationView } from '@/api/types';
+import { ListRowSkeleton } from '@/components/skeleton';
 
 const FILTERS = [
   { value: 'all', label: 'Tümü' },
@@ -108,7 +109,7 @@ export default function NotificationsScreen() {
         </View>
 
         {notificationsQ.isLoading ? (
-          <ActivityIndicator style={{ marginTop: 32 }} />
+          <ListRowSkeleton count={5} />
         ) : groups.length > 0 ? (
           groups.map((g) => (
             <View key={g.title}>

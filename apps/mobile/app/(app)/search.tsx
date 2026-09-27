@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Line } from 'react-native-svg';
@@ -7,6 +7,7 @@ import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { useInstrumentSearch } from '@/api/hooks';
 import { InstrumentView } from '@/api/types';
+import { ListRowSkeleton } from '@/components/skeleton';
 
 export default function SearchScreen() {
   const theme = useTheme();
@@ -65,7 +66,7 @@ export default function SearchScreen() {
           </View>
         ) : null}
 
-        {hasQuery && search.isLoading ? <ActivityIndicator style={{ marginTop: 24 }} /> : null}
+        {hasQuery && search.isLoading ? <ListRowSkeleton count={6} /> : null}
 
         {rows.length > 0 ? (
           <View style={{ borderTopWidth: 1, borderTopColor: c.border }}>

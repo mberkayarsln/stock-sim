@@ -1,4 +1,4 @@
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Line } from 'react-native-svg';
@@ -9,6 +9,7 @@ import { useInstrumentsBySymbols, useQuotes } from '@/api/hooks';
 import { POPULAR_SYMBOLS } from '@/api/config';
 import { useSymbolSubscription } from '@/ws/use-symbol-subscription';
 import { usePriceStore } from '@/ws/price-store';
+import { ListRowSkeleton } from '@/components/skeleton';
 
 export default function DiscoverScreen() {
   const theme = useTheme();
@@ -47,7 +48,7 @@ export default function DiscoverScreen() {
         <AppText variant="emphasis" style={styles.secTitle}>Popüler</AppText>
 
         {instruments.isLoading ? (
-          <ActivityIndicator style={{ marginTop: 32 }} />
+          <ListRowSkeleton count={8} />
         ) : (
           <View style={{ borderTopWidth: 1, borderTopColor: c.border }}>
             {ordered.map((s) => {
