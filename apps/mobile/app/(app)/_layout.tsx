@@ -46,6 +46,8 @@ export default function AppLayout() {
       <Stack.Screen name="watchlist" />
       <Stack.Screen name="notifications" />
       <Stack.Screen name="instrument/[id]" />
+      <Stack.Screen name="lesson/[id]" options={{ presentation: 'modal' }} />
+      <Stack.Screen name="badges" />
       <Stack.Screen name="search" options={{ presentation: 'modal' }} />
       <Stack.Screen name="order/[id]" options={{ presentation: 'modal' }} />
       <Stack.Screen name="settings" />

@@ -100,6 +100,75 @@ export interface UpdateProfileInput {
   lastName?: string;
 }
 
+export interface LessonCard {
+  title: string;
+  body: string;
+}
+
+export interface QuizQuestion {
+  question: string;
+  options: string[];
+  correct: number;
+  explanation: string;
+}
+
+export interface LessonTask {
+  type: string;
+  description: string;
+  target: string;
+}
+
+export interface LessonListItem {
+  id: string;
+  code: string;
+  title: string;
+  duration: number;
+  completed: boolean;
+  locked: boolean;
+  current: boolean;
+}
+
+export interface LevelView {
+  n: number;
+  title: string;
+  sub: string;
+  soon: boolean;
+  locked: boolean;
+  lessonCount: number;
+  completedCount: number;
+  lessons: LessonListItem[];
+}
+
+export interface ContinueView {
+  lessonId: string;
+  levelTitle: string;
+  code: string;
+  title: string;
+  goal: string;
+  steps: number;
+}
+
+export interface EducationOverview {
+  streak: number;
+  completedCount: number;
+  totalCount: number;
+  continue: ContinueView | null;
+  levels: LevelView[];
+}
+
+export interface LessonDetail {
+  id: string;
+  code: string;
+  levelTitle: string;
+  title: string;
+  goal: string;
+  duration: number;
+  cards: LessonCard[];
+  quiz: QuizQuestion[];
+  task: LessonTask | null;
+  completed: boolean;
+}
+
 export type NotificationKind = 'order' | 'alert' | 'expired' | 'info';
 
 export interface NotificationView {

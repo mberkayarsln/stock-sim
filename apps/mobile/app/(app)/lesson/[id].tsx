@@ -1,0 +1,231 @@
+import { useMemo, useState } from 'react';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { router, useLocalSearchParams } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Svg, { Path } from 'react-native-svg';
+import { useTheme } from '@/theme/theme-provider';
+import { AppText } from '@/components/app-text';
+import { useCompleteLesson, useLesson } from '@/api/hooks';
+import { LessonCard, QuizQuestion, LessonTask } from '@/api/types';
+
+type Step =
+  | { kind: 'card'; card: LessonCard }
+  | { kind: 'quiz'; quiz: QuizQuestion; index: number; total: number }
+  | { kind: 'task'; task: LessonTask };
+
+const TARGET_ROUTE: Record<string, string> = {
+  discover: '/(app)/(tabs)/discover',
+  watchlist: '/(app)/watchlist',
+  orders: '/(app)/(tabs)/orders',
+};
+
+export default function LessonScreen() {
+  const theme = useTheme();
+  const c = theme.colors;
+  const insets = useSafeAreaInsets();
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const lessonQ = useLesson(id);
+  const complete = useCompleteLesson();
+
+  const [stepIndex, setStepIndex] = useState(0);
+  const [selected, setSelected] = useState<number | null>(null);
+  const [answered, setAnswered] = useState(false);
+  const [done, setDone] = useState(false);
+
+  const detail = lessonQ.data;
+  const steps: Step[] = useMemo(() => {
+    if (!detail) return [];
+    const s: Step[] = detail.cards.map((card) => ({ kind: 'card', card }));
+    detail.quiz.forEach((quiz, i) => s.push({ kind: 'quiz', quiz, index: i, total: detail.quiz.length }));
+    if (detail.task) s.push({ kind: 'task', task: detail.task });
+    return s;
+  }, [detail]);
+
+  if (!detail) {
+    return (
+      <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top, alignItems: 'center', justifyContent: 'center' }}>
+        <ActivityIndicator />
+      </View>
+    );
+  }
+
+  if (done) {
+    return (
+      <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
+        <View style={{ flex: 1, paddingHorizontal: 24, paddingTop: 72, gap: 32 }}>
+          <View style={{ gap: 16 }}>
+            <View style={[styles.doneIcon, { backgroundColor: c.brandSubtle }]}>
+              <Svg width={28} height={28} viewBox="0 0 20 20" fill="none" stroke={c.brandText} strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round"><Path d="M4.5 10.5l3.5 3.5 7.5-8" /></Svg>
+            </View>
+            <View style={{ gap: 6 }}>
+              <AppText style={styles.doneTitle}>Ders tamamlandı</AppText>
+              <AppText variant="emphasis" color="muted" style={{ fontWeight: '400' }}>{detail.code} {detail.title}</AppText>
+            </View>
+          </View>
+        </View>
+        <View style={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 28 }}>
+          <Pressable style={[styles.primary, { backgroundColor: c.brand }]} onPress={() => router.back()}>
+            <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>Öğren'e dön</AppText>
+          </Pressable>
+        </View>
+      </View>
+    );
+  }
+
+  const step = steps[stepIndex];
+  const isLast = stepIndex === steps.length - 1;
+
+  function finish() {
+    complete.mutate(id);
+    setDone(true);
+  }
+
+  function goNext() {
+    if (isLast) {
+      finish();
+      return;
+    }
+    setStepIndex((i) => i + 1);
+    setSelected(null);
+    setAnswered(false);
+  }
+
+  function goTask(target: string) {
+    const route = TARGET_ROUTE[target];
+    if (route) router.replace(route as never);
+  }
+
+  return (
+    <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
+      <View style={styles.top}>
+        <Pressable onPress={() => router.back()} hitSlop={8} style={styles.close}>
+          <AppText style={{ fontSize: 24, color: c.text, lineHeight: 26 }}>×</AppText>
+        </Pressable>
+        <View style={styles.progress}>
+          {steps.map((_, i) => (
+            <View key={i} style={[styles.progressSeg, { backgroundColor: i <= stepIndex ? c.brand : c.border }]} />
+          ))}
+        </View>
+        <AppText variant="caption" color="muted" tabular style={{ minWidth: 36, textAlign: 'right' }}>{stepIndex + 1}/{steps.length}</AppText>
+      </View>
+
+      <ScrollView contentContainerStyle={{ padding: 24, gap: 20, flexGrow: 1 }}>
+        {step.kind === 'card' ? (
+          <>
+            <AppText variant="caption" color="muted">{detail.code} {detail.title} · {detail.duration} dk</AppText>
+            <View style={{ gap: 12 }}>
+              <AppText style={styles.bigTitle}>{step.card.title}</AppText>
+              <AppText variant="emphasis" style={{ fontWeight: '400', lineHeight: 25 }}>{step.card.body}</AppText>
+            </View>
+          </>
+        ) : step.kind === 'quiz' ? (
+          <QuizStep
+            step={step}
+            selected={selected}
+            answered={answered}
+            onSelect={(i) => { setSelected(i); setAnswered(true); }}
+          />
+        ) : (
+          <>
+            <AppText variant="caption" color="muted">Görev</AppText>
+            <AppText style={styles.quizTitle}>{step.task.description}</AppText>
+            <View style={[styles.taskBox, { backgroundColor: c.surface }]}>
+              <View style={[styles.taskDot, { borderColor: c.muted }]} />
+              <View style={{ flex: 1, gap: 2 }}>
+                <AppText variant="bodyMedium" style={{ fontWeight: '500' }}>Bekliyor</AppText>
+                <AppText variant="caption" color="muted">Emrin gerçekleşince görev kendiliğinden tamamlanır.</AppText>
+              </View>
+            </View>
+            <AppText variant="body" color="muted" style={{ lineHeight: 23 }}>Görev dersi bloklamaz. Dersi şimdi bitirebilirsin; seans kapalıysa emrin seans açılınca işleme girer.</AppText>
+          </>
+        )}
+      </ScrollView>
+
+      <View style={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 24, gap: 8 }}>
+        <AppText variant="caption" color="muted" style={{ textAlign: 'center' }}>Yatırım tavsiyesi değildir.</AppText>
+        {step.kind === 'task' ? (
+          <>
+            <Pressable style={[styles.primary, { backgroundColor: c.brand }]} onPress={() => goTask(step.task.target)}>
+              <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>Göreve git</AppText>
+            </Pressable>
+            <Pressable style={[styles.secondary, { borderColor: c.border }]} onPress={finish}>
+              <AppText variant="emphasis">Dersi bitir</AppText>
+            </Pressable>
+          </>
+        ) : step.kind === 'quiz' ? (
+          <Pressable
+            style={[styles.primary, { backgroundColor: c.brand, opacity: answered && selected === step.quiz.correct ? 1 : 0.4 }]}
+            disabled={!(answered && selected === step.quiz.correct)}
+            onPress={goNext}
+          >
+            <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>{isLast ? 'Dersi bitir' : 'Devam'}</AppText>
+          </Pressable>
+        ) : (
+          <View style={{ flexDirection: 'row', gap: 8 }}>
+            <Pressable style={[styles.secondary, { flex: 1, borderColor: c.border, opacity: stepIndex === 0 ? 0.4 : 1 }]} disabled={stepIndex === 0} onPress={() => setStepIndex((i) => Math.max(0, i - 1))}>
+              <AppText variant="emphasis">Geri</AppText>
+            </Pressable>
+            <Pressable style={[styles.primary, { flex: 2, backgroundColor: c.brand }]} onPress={goNext}>
+              <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>{isLast ? 'Dersi bitir' : 'İleri'}</AppText>
+            </Pressable>
+          </View>
+        )}
+      </View>
+    </View>
+  );
+}
+
+function QuizStep({ step, selected, answered, onSelect }: { step: { quiz: QuizQuestion; index: number; total: number }; selected: number | null; answered: boolean; onSelect: (i: number) => void }) {
+  const theme = useTheme();
+  const c = theme.colors;
+  const correct = answered && selected === step.quiz.correct;
+  const wrong = answered && selected !== step.quiz.correct;
+
+  return (
+    <>
+      <AppText variant="caption" color="muted">Soru {step.index + 1} / {step.total}</AppText>
+      <AppText style={styles.quizTitle}>{step.quiz.question}</AppText>
+      <View style={{ gap: 8 }}>
+        {step.quiz.options.map((opt, i) => {
+          const isSel = selected === i;
+          const isCorrect = answered && i === step.quiz.correct;
+          const border = isCorrect ? c.brand : isSel && wrong ? c.down : c.border;
+          return (
+            <Pressable key={i} onPress={() => onSelect(i)} disabled={correct} style={[styles.option, { borderColor: border }]}>
+              <AppText variant="emphasis" style={{ flex: 1, fontWeight: '400' }}>{opt}</AppText>
+              {isCorrect ? <AppText variant="bodyMedium" color="brandText" style={{ fontWeight: '700' }}>✓</AppText> : isSel && wrong ? <AppText variant="bodyMedium" style={{ color: c.down, fontWeight: '700' }}>×</AppText> : null}
+            </Pressable>
+          );
+        })}
+      </View>
+      {wrong ? (
+        <View style={[styles.explain, { backgroundColor: c.surface }]}>
+          <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>Tam değil, bir daha dene</AppText>
+          <AppText variant="body" color="muted" style={{ lineHeight: 22 }}>{step.quiz.explanation}</AppText>
+        </View>
+      ) : correct ? (
+        <View style={[styles.explain, { backgroundColor: c.brandSubtle }]}>
+          <AppText variant="bodyMedium" color="brandText" style={{ fontWeight: '600' }}>Doğru</AppText>
+          <AppText variant="body" style={{ lineHeight: 22 }}>{step.quiz.explanation}</AppText>
+        </View>
+      ) : null}
+    </>
+  );
+}
+
+const styles = StyleSheet.create({
+  top: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingLeft: 8, paddingRight: 16, height: 44 },
+  close: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  progress: { flex: 1, flexDirection: 'row', gap: 4 },
+  progressSeg: { flex: 1, height: 4, borderRadius: 2 },
+  bigTitle: { fontSize: 28, fontWeight: '600', letterSpacing: -0.56, lineHeight: 33 },
+  quizTitle: { fontSize: 24, fontWeight: '600', letterSpacing: -0.24, lineHeight: 29 },
+  option: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56, paddingHorizontal: 16, paddingVertical: 12, borderRadius: 12, borderWidth: 1.5 },
+  explain: { padding: 16, borderRadius: 12, gap: 6 },
+  taskBox: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderRadius: 12 },
+  taskDot: { width: 24, height: 24, borderRadius: 12, borderWidth: 1.5, borderStyle: 'dashed' },
+  primary: { height: 52, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  secondary: { height: 52, borderRadius: 12, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  doneIcon: { width: 56, height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center' },
+  doneTitle: { fontSize: 32, fontWeight: '600', letterSpacing: -0.64, lineHeight: 37 },
+});

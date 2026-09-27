@@ -8,6 +8,7 @@ import { AppText } from './app-text';
 const LABELS: Record<string, string> = {
   home: 'Ana sayfa',
   discover: 'Keşfet',
+  learn: 'Öğren',
   orders: 'Emirler',
   profile: 'Profil',
 };
@@ -26,6 +27,14 @@ function Icon({ name, color }: { name: string; color: string }) {
       <Svg width={20} height={20} viewBox="0 0 20 20">
         <Circle cx={9} cy={9} r={6} {...p} />
         <Line x1={13.5} y1={13.5} x2={17} y2={17} {...p} />
+      </Svg>
+    );
+  }
+  if (name === 'learn') {
+    return (
+      <Svg width={20} height={20} viewBox="0 0 20 20">
+        <Path d="M2.5 4.5c2.5-1 5-1 7.5.5v11c-2.5-1.5-5-1.5-7.5-.5z" {...p} strokeLinejoin="round" />
+        <Path d="M17.5 4.5c-2.5-1-5-1-7.5.5v11c2.5-1.5 5-1.5 7.5-.5z" {...p} strokeLinejoin="round" />
       </Svg>
     );
   }

@@ -3,7 +3,9 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiFetch } from './client';
 import {
   CandleView,
+  EducationOverview,
   InstrumentView,
+  LessonDetail,
   NotificationView,
   OrderView,
   PlaceOrderInput,
@@ -167,6 +169,29 @@ export function useUpdateProfile() {
     mutationFn: (input: UpdateProfileInput) =>
       apiFetch<ProfileView>('/me', { method: 'PATCH', body: JSON.stringify(input) }),
     onSuccess: (data) => qc.setQueryData(['profile'], data),
+  });
+}
+
+export function useEducationOverview() {
+  return useQuery({
+    queryKey: ['education', 'overview'],
+    queryFn: () => apiFetch<EducationOverview>('/education/overview'),
+  });
+}
+
+export function useLesson(id: string) {
+  return useQuery({
+    queryKey: ['education', 'lesson', id],
+    queryFn: () => apiFetch<LessonDetail>(`/education/lessons/${id}`),
+    enabled: !!id,
+  });
+}
+
+export function useCompleteLesson() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => apiFetch<{ completed: boolean }>(`/education/lessons/${id}/complete`, { method: 'POST' }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['education'] }),
   });
 }
 
