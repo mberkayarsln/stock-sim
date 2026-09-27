@@ -54,8 +54,25 @@ export class InstrumentService {
       },
       distinct: ['symbol'],
       orderBy: [{ symbol: 'asc' }, { exchange: 'asc' }],
-      take: limit,
+      take: 100,
     });
-    return rows.map(toView);
+
+    const upper = q.toUpperCase();
+    const score = (symbol: string): number => {
+      if (symbol === upper) return 0;
+      if (symbol.startsWith(upper)) return 1;
+      if (symbol.includes(upper)) return 2;
+      return 3;
+    };
+
+    return rows
+      .map(toView)
+      .sort((a, b) => {
+        const diff = score(a.symbol) - score(b.symbol);
+        if (diff !== 0) return diff;
+        if (a.symbol.length !== b.symbol.length) return a.symbol.length - b.symbol.length;
+        return a.symbol.localeCompare(b.symbol);
+      })
+      .slice(0, limit);
   }
 }
