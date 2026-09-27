@@ -1,0 +1,21 @@
+import { Controller, Get, Param, Query, UseGuards } from '@nestjs/common';
+import { SupabaseAuthGuard } from '../common/auth/supabase-auth.guard';
+import { InstrumentService } from './instrument.service';
+import { SearchInstrumentsDto } from './dto/search-instruments.dto';
+import { InstrumentView } from './instrument.view';
+
+@Controller('instruments')
+@UseGuards(SupabaseAuthGuard)
+export class InstrumentController {
+  constructor(private readonly instruments: InstrumentService) {}
+
+  @Get('search')
+  search(@Query() query: SearchInstrumentsDto): Promise<InstrumentView[]> {
+    return this.instruments.search(query.q, query.limit);
+  }
+
+  @Get(':id')
+  findById(@Param('id') id: string): Promise<InstrumentView> {
+    return this.instruments.findById(id);
+  }
+}

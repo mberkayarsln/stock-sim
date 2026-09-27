@@ -1,0 +1,47 @@
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { PrismaService } from '../prisma/prisma.service';
+import { InstrumentView } from './instrument.view';
+import { toView } from './instrument.mapper';
+
+@Injectable()
+export class InstrumentService {
+  constructor(private readonly prisma: PrismaService) {}
+
+  async findById(id: string): Promise<InstrumentView> {
+    const row = await this.prisma.instrument.findUnique({ where: { id } });
+    if (!row) {
+      throw new NotFoundException(`Instrument ${id} not found`);
+    }
+    return toView(row);
+  }
+
+  async findBySymbol(exchange: string, symbol: string): Promise<InstrumentView> {
+    const row = await this.prisma.instrument.findUnique({
+      where: {
+        exchange_symbol: {
+          exchange: exchange.trim().toUpperCase(),
+          symbol: symbol.trim().toUpperCase(),
+        },
+      },
+    });
+    if (!row) {
+      throw new NotFoundException(`Instrument ${exchange}:${symbol} not found`);
+    }
+    return toView(row);
+  }
+
+  async search(query: string, limit: number): Promise<InstrumentView[]> {
+    const q = query.trim();
+    const rows = await this.prisma.instrument.findMany({
+      where: {
+        OR: [
+          { symbol: { contains: q, mode: 'insensitive' } },
+          { name: { contains: q, mode: 'insensitive' } },
+        ],
+      },
+      orderBy: [{ symbol: 'asc' }],
+      take: limit,
+    });
+    return rows.map(toView);
+  }
+}
