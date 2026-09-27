@@ -1,223 +1,149 @@
 import { useState } from 'react';
-import {
-  ActivityIndicator,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  View,
-} from 'react-native';
+import { Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import {
-  useConfig,
-  useInstrument,
-  usePlaceOrder,
-  usePortfolio,
-  usePositions,
-} from '@/api/hooks';
-import { OrderSide, OrderType, TimeInForce } from '@/api/types';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
-import { Card } from '@/components/card';
-import { Button } from '@/components/button';
-import { Input } from '@/components/input';
-import { SegmentControl } from '@/components/segment-control';
 import { useToast } from '@/components/toast';
-import { formatMoney } from '@/format/money';
+import { formatNumber } from '@/format/money';
+import { account, positionQty, stockById } from '@/mock/data';
+
+const CURRENCY = '₺';
+const COMMISSION_RATE = 0.0004;
+
+type Side = 'BUY' | 'SELL';
+type Type = 'MARKET' | 'LIMIT';
+type Tif = 'DAY' | 'GTC';
 
 export default function OrderScreen() {
   const theme = useTheme();
+  const c = theme.colors;
   const insets = useSafeAreaInsets();
   const params = useLocalSearchParams<{ id: string; side?: string }>();
   const id = params.id;
-
-  const instrument = useInstrument(id);
-  const config = useConfig();
-  const portfolio = usePortfolio();
-  const positions = usePositions();
-  const place = usePlaceOrder();
+  const item = stockById(id);
   const toast = useToast();
 
-  const [side, setSide] = useState<OrderSide>(
-    params.side === 'SELL' ? 'SELL' : 'BUY',
-  );
-  const [type, setType] = useState<OrderType>('MARKET');
-  const [tif, setTif] = useState<TimeInForce>('DAY');
+  const [side, setSide] = useState<Side>(params.side === 'SELL' ? 'SELL' : 'BUY');
+  const [type, setType] = useState<Type>('MARKET');
+  const [tif, setTif] = useState<Tif>('DAY');
   const [qty, setQty] = useState(1);
-  const [limitPrice, setLimitPrice] = useState('');
+  const [limit, setLimit] = useState('');
 
-  const item = instrument.data;
-  if (instrument.isLoading || !item) {
-    return (
-      <View style={[styles.center, { backgroundColor: theme.colors.bg }]}>
-        <ActivityIndicator />
-      </View>
-    );
+  if (!item) {
+    return <View style={{ flex: 1, backgroundColor: c.bg }} />;
   }
 
-  const currency = item.currency;
-  const rate = Number(config.data?.commissionRate ?? '0.001');
-  const lastPrice = Number(item.lastPrice ?? '0');
-  const refPrice =
-    type === 'LIMIT' && Number(limitPrice) > 0 ? Number(limitPrice) : lastPrice;
-
-  const cash = Number(
-    portfolio.data?.byCurrency.find((c) => c.currency === currency)?.cash ?? '0',
-  );
-  const positionQty = Number(
-    positions.data?.find((p) => p.instrumentId === id)?.quantity ?? '0',
-  );
-  const maxQty =
-    side === 'BUY'
-      ? refPrice > 0
-        ? Math.floor(cash / (refPrice * (1 + rate)))
-        : 0
-      : Math.floor(positionQty);
+  const lastPrice = item.price;
+  const refPrice = type === 'LIMIT' && Number(limit) > 0 ? Number(limit) : lastPrice;
+  const cash = account.cashTRY;
+  const owned = positionQty(id);
+  const maxQty = side === 'BUY'
+    ? refPrice > 0 ? Math.floor(cash / (refPrice * (1 + COMMISSION_RATE))) : 0
+    : owned;
 
   const notional = refPrice * qty;
-  const commission = notional * rate;
+  const commission = notional * COMMISSION_RATE;
   const total = side === 'BUY' ? notional + commission : notional - commission;
 
-  const limitInvalid = type === 'LIMIT' && !(Number(limitPrice) > 0);
-  const canSubmit = qty >= 1 && !limitInvalid && !place.isPending;
+  const limitInvalid = type === 'LIMIT' && !(Number(limit) > 0);
+  const canSubmit = qty >= 1 && !limitInvalid;
 
-  async function submit() {
-    try {
-      const order = await place.mutateAsync({
-        instrumentId: id,
-        side,
-        type,
-        timeInForce: tif,
-        quantity: String(qty),
-        limitPrice: type === 'LIMIT' ? limitPrice : undefined,
-      });
-      if (order.status === 'REJECTED') {
-        toast.show(
-          `Emir reddedildi${
-            order.rejectReason ? `: ${order.rejectReason}` : ''
-          }`,
-        );
-        return;
-      }
-      toast.show('Emir iletildi · sonraki fiyat güncellemesinde gerçekleşir');
-      router.back();
-    } catch (e) {
-      toast.show(`Hata: ${String(e)}`);
-    }
+  function submit() {
+    toast.show(
+      type === 'MARKET'
+        ? 'Emir iletildi · sonraki fiyat güncellemesinde gerçekleşir'
+        : 'Limit emri iletildi',
+    );
+    router.back();
   }
 
-  const qtyHelper =
-    side === 'BUY'
-      ? `Nakit ${formatMoney(cash, currency)} · en fazla ${maxQty} adet`
-      : `Portfoyde ${maxQty} adet`;
+  const money = (n: number) => `${CURRENCY}${formatNumber(n)}`;
+  const qtyHint = side === 'BUY'
+    ? `Nakit ${money(cash)} · en fazla ${maxQty} adet`
+    : `Portföyde ${owned} adet`;
+  const tifHint = tif === 'DAY' ? 'Gün sonunda geçersiz' : 'İptal edilene dek';
 
   return (
-    <View
-      style={[
-        styles.container,
-        { backgroundColor: theme.colors.bg, paddingTop: insets.top + 8 },
-      ]}
-    >
+    <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
       <View style={styles.header}>
         <View>
-          <AppText variant="section">{item.symbol} emri</AppText>
-          <AppText variant="caption" color="muted" tabular>
-            Son fiyat {item.lastPrice ? formatMoney(item.lastPrice, currency) : '—'}
-          </AppText>
+          <AppText variant="section">{item.sym} emri</AppText>
+          <AppText variant="caption" color="muted" tabular>Son fiyat {money(lastPrice)}</AppText>
         </View>
-        <Pressable onPress={() => router.back()} hitSlop={12}>
-          <AppText variant="section" color="muted">
-            ×
-          </AppText>
+        <Pressable onPress={() => router.back()} hitSlop={12} style={styles.close}>
+          <AppText style={{ fontSize: 26, color: c.muted, lineHeight: 28 }}>×</AppText>
         </Pressable>
       </View>
 
-      <ScrollView contentContainerStyle={{ gap: 16, paddingBottom: 24 }}>
-        <SegmentControl
-          options={[
-            { label: 'Al', value: 'BUY' },
-            { label: 'Sat', value: 'SELL' },
-          ]}
-          value={side}
-          onChange={setSide}
-        />
-
-        <View style={styles.formRow}>
-          <AppText variant="body">Emir tipi</AppText>
-          <SegmentControl
-            options={[
-              { label: 'Market', value: 'MARKET' },
-              { label: 'Limit', value: 'LIMIT' },
-            ]}
-            value={type}
-            onChange={setType}
-            height={44}
-            style={styles.control}
-          />
-        </View>
-
-        <View style={styles.formRow}>
-          <AppText variant="body">Süre</AppText>
-          <SegmentControl
-            options={[
-              { label: 'Gün', value: 'DAY' },
-              { label: 'GTC', value: 'GTC' },
-            ]}
-            value={tif}
-            onChange={setTif}
-            height={44}
-            style={styles.control}
-          />
+      <ScrollView contentContainerStyle={{ padding: 16, paddingTop: 0, gap: 16 }}>
+        <View style={[styles.sides, { backgroundColor: c.surface }]}>
+          {(['BUY', 'SELL'] as const).map((s) => {
+            const selected = s === side;
+            return (
+              <Pressable
+                key={s}
+                onPress={() => setSide(s)}
+                style={[
+                  styles.sideBtn,
+                  { borderColor: selected ? c.brand : 'transparent', backgroundColor: selected ? c.raised : 'transparent' },
+                  selected ? theme.segmentShadow : null,
+                ]}
+              >
+                <AppText variant="emphasis" style={{ color: selected ? c.text : c.muted }}>{s === 'BUY' ? 'Al' : 'Sat'}</AppText>
+              </Pressable>
+            );
+          })}
         </View>
 
         <View>
-          <View style={styles.formRow}>
-            <AppText variant="body">Miktar</AppText>
+          <Row border label="Emir tipi">
+            <MiniSeg
+              options={[{ v: 'MARKET', l: 'Piyasa' }, { v: 'LIMIT', l: 'Limit' }]}
+              value={type}
+              onChange={(v) => setType(v as Type)}
+            />
+          </Row>
+          <Row border label="Süre" hint={tifHint}>
+            <MiniSeg
+              options={[{ v: 'DAY', l: 'Gün' }, { v: 'GTC', l: 'GTC' }]}
+              value={tif}
+              onChange={(v) => setTif(v as Tif)}
+            />
+          </Row>
+          <Row border label="Miktar" hint={qtyHint}>
             <View style={styles.stepper}>
-              <Pressable
-                style={[styles.stepBtn, { borderColor: theme.colors.border }]}
-                onPress={() => setQty((q) => Math.max(1, q - 1))}
-              >
-                <AppText variant="emphasis">−</AppText>
+              <Pressable style={[styles.stepBtn, { borderColor: c.border }]} onPress={() => setQty((q) => Math.max(1, q - 1))}>
+                <AppText style={{ fontSize: 20, color: c.text }}>−</AppText>
               </Pressable>
-              <AppText variant="emphasis" tabular style={styles.qtyValue}>
-                {qty}
-              </AppText>
-              <Pressable
-                style={[styles.stepBtn, { borderColor: theme.colors.border }]}
-                onPress={() => setQty((q) => q + 1)}
-              >
-                <AppText variant="emphasis">+</AppText>
+              <AppText variant="emphasis" tabular style={{ flex: 1, textAlign: 'center' }}>{qty}</AppText>
+              <Pressable style={[styles.stepBtn, { borderColor: c.border }]} onPress={() => setQty((q) => q + 1)}>
+                <AppText style={{ fontSize: 20, color: c.text }}>+</AppText>
               </Pressable>
             </View>
-          </View>
-          <AppText variant="caption" color="muted" style={{ textAlign: 'right' }}>
-            {qtyHelper}
-          </AppText>
+          </Row>
+          {type === 'LIMIT' ? (
+            <Row border label="Limit fiyat" hint={`Son ${money(lastPrice)}`}>
+              <View style={[styles.limitBox, { borderColor: c.border, backgroundColor: c.surface }]}>
+                <AppText style={{ fontSize: 17, color: c.muted }}>{CURRENCY}</AppText>
+                <TextInput
+                  value={limit}
+                  onChangeText={setLimit}
+                  keyboardType="decimal-pad"
+                  placeholder="0"
+                  placeholderTextColor={c.muted}
+                  style={[styles.limitInput, { color: c.text }]}
+                />
+              </View>
+            </Row>
+          ) : null}
         </View>
 
-        {type === 'LIMIT' ? (
-          <View style={styles.formRow}>
-            <AppText variant="body">Limit fiyat</AppText>
-            <Input
-              value={limitPrice}
-              onChangeText={setLimitPrice}
-              keyboardType="decimal-pad"
-              placeholder="0"
-              style={styles.control}
-            />
-          </View>
-        ) : null}
-
-        <Card style={{ gap: 8 }}>
-          <SummaryRow label="Tahmini tutar" value={formatMoney(notional, currency)} />
-          <SummaryRow label="Komisyon (%0,04)" value={formatMoney(commission, currency)} />
-          <SummaryRow
-            label={side === 'BUY' ? 'Toplam ödenecek' : 'Tahmini net gelir'}
-            value={formatMoney(total, currency)}
-            strong
-          />
-        </Card>
+        <View style={[styles.summary, { backgroundColor: c.surface }]}>
+          <SummaryRow label="Tahmini tutar" value={money(notional)} />
+          <SummaryRow label="Komisyon (%0,04)" value={money(commission)} border />
+          <SummaryRow label={side === 'BUY' ? 'Toplam ödenecek' : 'Tahmini net gelir'} value={money(total)} strong />
+        </View>
 
         <AppText variant="caption" color="muted">
           {type === 'MARKET'
@@ -226,63 +152,86 @@ export default function OrderScreen() {
               ? 'Limit emri, fiyat limitine veya altına inince gerçekleşir.'
               : 'Limit emri, fiyat limitine veya üstüne çıkınca gerçekleşir.'}
         </AppText>
-
-        <Button
-          title={side === 'BUY' ? 'Alış emrini gönder' : 'Satış emrini gönder'}
-          onPress={submit}
-          disabled={!canSubmit}
-          loading={place.isPending}
-        />
       </ScrollView>
+
+      <View style={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: insets.bottom + 16 }}>
+        <Pressable
+          style={[styles.submit, { backgroundColor: c.brand, opacity: canSubmit ? 1 : 0.4 }]}
+          disabled={!canSubmit}
+          onPress={submit}
+        >
+          <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>
+            {side === 'BUY' ? 'Alış emrini gönder' : 'Satış emrini gönder'}
+          </AppText>
+        </Pressable>
+      </View>
     </View>
   );
 }
 
-function SummaryRow({
-  label,
-  value,
-  strong,
-}: {
-  label: string;
-  value: string;
-  strong?: boolean;
-}) {
+function Row({ label, hint, border, children }: { label: string; hint?: string; border?: boolean; children: React.ReactNode }) {
+  const theme = useTheme();
   return (
-    <View style={styles.summaryRow}>
-      <AppText variant={strong ? 'emphasis' : 'body'} color="muted">
-        {label}
-      </AppText>
-      <AppText variant={strong ? 'emphasis' : 'bodyMedium'} tabular>
-        {value}
-      </AppText>
+    <View style={[styles.row, border ? { borderBottomWidth: 1, borderBottomColor: theme.colors.border } : null]}>
+      <View style={{ flex: 1, minWidth: 0, paddingRight: 16 }}>
+        <AppText variant="body">{label}</AppText>
+        {hint ? <AppText variant="caption" color="muted" tabular>{hint}</AppText> : null}
+      </View>
+      {children}
+    </View>
+  );
+}
+
+function MiniSeg({ options, value, onChange }: { options: { v: string; l: string }[]; value: string; onChange: (v: string) => void }) {
+  const theme = useTheme();
+  const c = theme.colors;
+  return (
+    <View style={[styles.miniSeg, { backgroundColor: c.surface }]}>
+      {options.map((o) => {
+        const selected = o.v === value;
+        return (
+          <Pressable
+            key={o.v}
+            onPress={() => onChange(o.v)}
+            style={[styles.miniBtn, selected ? [{ backgroundColor: c.raised }, theme.segmentShadow] : null]}
+          >
+            <AppText variant="body" style={{ fontWeight: '500', color: selected ? c.text : c.muted }}>{o.l}</AppText>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+function SummaryRow({ label, value, strong, border }: { label: string; value: string; strong?: boolean; border?: boolean }) {
+  const theme = useTheme();
+  return (
+    <View style={[styles.summaryRow, border ? { borderBottomWidth: 1, borderBottomColor: theme.colors.border } : null]}>
+      <AppText variant={strong ? 'emphasis' : 'body'} color={strong ? 'text' : 'muted'}>{label}</AppText>
+      <AppText variant={strong ? 'emphasis' : 'bodyMedium'} tabular>{value}</AppText>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 16 },
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'flex-start',
-    marginBottom: 16,
-  },
-  formRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
+    paddingLeft: 16,
+    paddingRight: 8,
   },
-  control: { width: 152 },
-  stepper: { flexDirection: 'row', alignItems: 'center', width: 152, gap: 8 },
-  stepBtn: {
-    width: 44,
-    height: 44,
-    borderWidth: 1,
-    borderRadius: 12,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  qtyValue: { flex: 1, textAlign: 'center' },
-  summaryRow: { flexDirection: 'row', justifyContent: 'space-between' },
+  close: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  sides: { flexDirection: 'row', borderRadius: 12, padding: 4, gap: 4 },
+  sideBtn: { flex: 1, height: 52, borderRadius: 8, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
+  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 10 },
+  miniSeg: { width: 152, height: 44, flexDirection: 'row', borderRadius: 12, padding: 3, gap: 2 },
+  miniBtn: { flex: 1, alignItems: 'center', justifyContent: 'center', borderRadius: 9 },
+  stepper: { flexDirection: 'row', alignItems: 'center', width: 152, gap: 4 },
+  stepBtn: { width: 44, height: 44, borderWidth: 1, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  limitBox: { flexDirection: 'row', alignItems: 'center', gap: 4, width: 152, height: 44, paddingHorizontal: 12, borderRadius: 12, borderWidth: 1 },
+  limitInput: { flex: 1, minWidth: 0, textAlign: 'right', fontSize: 17, fontWeight: '600' },
+  summary: { borderRadius: 16, paddingHorizontal: 16 },
+  summaryRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 11 },
+  submit: { width: '100%', height: 52, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
 });

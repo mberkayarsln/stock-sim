@@ -61,7 +61,7 @@ export default function SignIn() {
           Sanal parayla, gerçek piyasada.
         </AppText>
         <AppText variant="body" color="muted">
-          $100.000 sanal bakiyeyle başla, gerçek piyasa verisiyle risksiz pratik yap.
+          ₺100.000 sanal bakiyeyle başla, BIST verisiyle risksiz pratik yap.
         </AppText>
       </View>
 

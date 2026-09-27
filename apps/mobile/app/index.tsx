@@ -14,6 +14,6 @@ export default function Index() {
   }
 
   return (
-    <Redirect href={session ? '/(app)/(tabs)/watchlist' : '/(auth)/sign-in'} />
+    <Redirect href={session ? '/(app)/(tabs)/home' : '/(auth)/sign-in'} />
   );
 }

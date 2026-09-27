@@ -1,44 +1,48 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Svg, { Circle, Line, Path, Rect } from 'react-native-svg';
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from './app-text';
 
 const LABELS: Record<string, string> = {
-  watchlist: 'Takip',
-  portfolio: 'Portföy',
+  home: 'Ana sayfa',
+  discover: 'Keşfet',
   orders: 'Emirler',
   profile: 'Profil',
 };
 
 function Icon({ name, color }: { name: string; color: string }) {
-  if (name === 'watchlist') {
+  const p = { stroke: color, strokeWidth: 1.8, fill: 'none' as const };
+  if (name === 'home') {
     return (
-      <View style={{ width: 18, height: 14, justifyContent: 'space-between' }}>
-        <View style={{ height: 2, backgroundColor: color, borderRadius: 1 }} />
-        <View style={{ height: 2, backgroundColor: color, borderRadius: 1 }} />
-        <View style={{ height: 2, backgroundColor: color, borderRadius: 1 }} />
-      </View>
+      <Svg width={20} height={20} viewBox="0 0 20 20">
+        <Path d="M3 9l7-6 7 6v8H3z" {...p} strokeLinejoin="round" />
+      </Svg>
     );
   }
-  if (name === 'portfolio') {
+  if (name === 'discover') {
     return (
-      <View
-        style={{ width: 14, height: 14, borderWidth: 2, borderColor: color, borderRadius: 7 }}
-      />
+      <Svg width={20} height={20} viewBox="0 0 20 20">
+        <Circle cx={9} cy={9} r={6} {...p} />
+        <Line x1={13.5} y1={13.5} x2={17} y2={17} {...p} />
+      </Svg>
     );
   }
   if (name === 'orders') {
     return (
-      <View
-        style={{ width: 14, height: 14, borderWidth: 2, borderColor: color, borderRadius: 4 }}
-      />
+      <Svg width={20} height={20} viewBox="0 0 20 20">
+        <Rect x={4} y={3} width={12} height={14} rx={2} {...p} />
+        <Line x1={7} y1={8} x2={13} y2={8} {...p} />
+        <Line x1={7} y1={12} x2={11} y2={12} {...p} />
+      </Svg>
     );
   }
   return (
-    <View
-      style={{ width: 18, height: 18, borderRadius: 9, backgroundColor: color, opacity: 0.85 }}
-    />
+    <Svg width={20} height={20} viewBox="0 0 20 20">
+      <Circle cx={10} cy={7} r={3.5} {...p} />
+      <Path d="M3.5 17c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5" {...p} />
+    </Svg>
   );
 }
 
@@ -88,10 +92,6 @@ export function TabBar({ state, navigation }: BottomTabBarProps) {
 }
 
 const styles = StyleSheet.create({
-  bar: {
-    flexDirection: 'row',
-    borderTopWidth: 1,
-    paddingTop: 8,
-  },
-  tab: { flex: 1, alignItems: 'center', gap: 6 },
+  bar: { flexDirection: 'row', borderTopWidth: 1, paddingTop: 8 },
+  tab: { flex: 1, alignItems: 'center', gap: 4 },
 });
