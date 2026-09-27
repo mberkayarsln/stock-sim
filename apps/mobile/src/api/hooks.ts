@@ -8,7 +8,9 @@ import {
   PlaceOrderInput,
   PortfolioSummary,
   PositionView,
+  ProfileView,
   QuoteView,
+  UpdateProfileInput,
   WatchlistItemView,
 } from './types';
 import { Timeframe } from '@/format/timeframe';
@@ -114,6 +116,22 @@ export function useRemoveWatchlist() {
     mutationFn: (instrumentId: string) =>
       apiFetch<void>(`/watchlist/${instrumentId}`, { method: 'DELETE' }),
     onSuccess: () => qc.invalidateQueries({ queryKey: ['watchlist'] }),
+  });
+}
+
+export function useProfile() {
+  return useQuery({
+    queryKey: ['profile'],
+    queryFn: () => apiFetch<ProfileView>('/me'),
+  });
+}
+
+export function useUpdateProfile() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (input: UpdateProfileInput) =>
+      apiFetch<ProfileView>('/me', { method: 'PATCH', body: JSON.stringify(input) }),
+    onSuccess: (data) => qc.setQueryData(['profile'], data),
   });
 }
 

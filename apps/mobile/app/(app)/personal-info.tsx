@@ -1,23 +1,34 @@
-import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
-import { user } from '@/mock/data';
+import { useProfile, useUpdateProfile } from '@/api/hooks';
 
 export default function PersonalInfoScreen() {
   const theme = useTheme();
   const c = theme.colors;
   const insets = useSafeAreaInsets();
 
-  const [firstName, setFirstName] = useState(user.firstName);
-  const [lastName, setLastName] = useState(user.lastName);
-  const [email, setEmail] = useState(user.email);
-  const [phone, setPhone] = useState(user.phone);
-  const [birth, setBirth] = useState(user.birthDate);
+  const profile = useProfile();
+  const update = useUpdateProfile();
+
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [birth, setBirth] = useState('');
   const [dirty, setDirty] = useState(false);
   const [saved, setSaved] = useState(false);
+
+  useEffect(() => {
+    if (profile.data) {
+      setFirstName(profile.data.firstName ?? '');
+      setLastName(profile.data.lastName ?? '');
+      setPhone(profile.data.phone ?? '');
+      setBirth(profile.data.birthDate ?? '');
+    }
+  }, [profile.data]);
 
   const edit = (setter: (v: string) => void) => (v: string) => {
     setter(v);
@@ -25,7 +36,8 @@ export default function PersonalInfoScreen() {
     setSaved(false);
   };
 
-  function save() {
+  async function save() {
+    await update.mutateAsync({ firstName, lastName, phone, birthDate: birth });
     setDirty(false);
     setSaved(true);
   }
@@ -39,37 +51,37 @@ export default function PersonalInfoScreen() {
           <AppText style={{ fontSize: 28, color: c.brandText, lineHeight: 30 }}>‹</AppText>
         </Pressable>
         <AppText variant="emphasis" style={{ textAlign: 'center' }}>Kişisel bilgiler</AppText>
-        <Pressable onPress={save} disabled={!dirty} hitSlop={6} style={styles.save}>
-          <AppText variant="emphasis" style={{ color: dirty ? c.brandText : c.muted }}>Kaydet</AppText>
+        <Pressable onPress={save} disabled={!dirty || update.isPending} hitSlop={6} style={styles.save}>
+          <AppText variant="emphasis" style={{ color: dirty && !update.isPending ? c.brandText : c.muted }}>Kaydet</AppText>
         </Pressable>
       </View>
 
-      <ScrollView contentContainerStyle={{ paddingBottom: 24, flexGrow: 1 }}>
-        <View style={{ paddingHorizontal: 16, paddingTop: 20, gap: 16 }}>
-          <View style={{ flexDirection: 'row', gap: 12 }}>
-            <Field style={{ flex: 1 }} label="Ad" value={firstName} onChange={edit(setFirstName)} inputStyle={inputStyle} muted={c.muted} />
-            <Field style={{ flex: 1 }} label="Soyad" value={lastName} onChange={edit(setLastName)} inputStyle={inputStyle} muted={c.muted} />
+      {profile.isLoading ? (
+        <ActivityIndicator style={{ marginTop: 40 }} />
+      ) : (
+        <ScrollView contentContainerStyle={{ paddingBottom: 24, flexGrow: 1 }}>
+          <View style={{ paddingHorizontal: 16, paddingTop: 20, gap: 16 }}>
+            <View style={{ flexDirection: 'row', gap: 12 }}>
+              <Field style={{ flex: 1 }} label="Ad" value={firstName} onChange={edit(setFirstName)} inputStyle={inputStyle} muted={c.muted} />
+              <Field style={{ flex: 1 }} label="Soyad" value={lastName} onChange={edit(setLastName)} inputStyle={inputStyle} muted={c.muted} />
+            </View>
+            <View style={{ gap: 6 }}>
+              <AppText variant="caption" color="muted">E-posta</AppText>
+              <View style={[styles.input, styles.readonly, { borderColor: c.border, backgroundColor: c.surface }]}>
+                <AppText variant="body" color="muted" numberOfLines={1}>{profile.data?.email ?? ''}</AppText>
+              </View>
+            </View>
+            <Field label="Telefon" value={phone} onChange={edit(setPhone)} inputStyle={inputStyle} muted={c.muted} keyboardType="phone-pad" />
+            <Field label="Doğum tarihi" value={birth} onChange={edit(setBirth)} inputStyle={inputStyle} muted={c.muted} hint="YYYY-AA-GG" hintColor={c.muted} />
           </View>
-          <View style={{ gap: 6 }}>
-            <AppText variant="caption" color="muted">E-posta</AppText>
-            <TextInput value={email} onChangeText={edit(setEmail)} keyboardType="email-address" autoCapitalize="none" placeholderTextColor={c.muted} style={inputStyle} />
-            <AppText variant="caption" style={{ color: c.up }}>Doğrulandı</AppText>
-          </View>
-          <Field label="Telefon" value={phone} onChange={edit(setPhone)} inputStyle={inputStyle} muted={c.muted} keyboardType="phone-pad" />
-          <Field label="Doğum tarihi" value={birth} onChange={edit(setBirth)} inputStyle={inputStyle} muted={c.muted} hint="YYYY-AA-GG" hintColor={c.muted} />
-        </View>
 
-        {saved ? (
-          <View style={[styles.banner, { backgroundColor: c.brandSubtle }]}>
-            <AppText variant="bodyMedium" color="brandText">Bilgilerin kaydedildi</AppText>
-          </View>
-        ) : null}
-
-        <View style={{ flex: 1 }} />
-        <Pressable style={styles.delete} onPress={() => router.back()}>
-          <AppText variant="bodyMedium" color="muted">Hesabı sil</AppText>
-        </Pressable>
-      </ScrollView>
+          {saved ? (
+            <View style={[styles.banner, { backgroundColor: c.brandSubtle }]}>
+              <AppText variant="bodyMedium" color="brandText">Bilgilerin kaydedildi</AppText>
+            </View>
+          ) : null}
+        </ScrollView>
+      )}
     </View>
   );
 }
@@ -101,6 +113,6 @@ const styles = StyleSheet.create({
   back: { width: 44, height: 44, alignItems: 'flex-start', justifyContent: 'center' },
   save: { height: 44, paddingHorizontal: 8, justifyContent: 'center' },
   input: { height: 48, paddingHorizontal: 14, borderRadius: 12, borderWidth: 1, fontSize: 15 },
+  readonly: { justifyContent: 'center' },
   banner: { marginHorizontal: 16, marginTop: 8, paddingHorizontal: 16, paddingVertical: 12, borderRadius: 12 },
-  delete: { height: 44, marginHorizontal: 16, marginTop: 32, alignItems: 'center', justifyContent: 'center' },
 });
