@@ -1,44 +1,46 @@
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
-import { formatNumber } from '@/format/money';
-import { orders as mockOrders, type MockOrder } from '@/mock/data';
-
-const CURRENCY = '₺';
+import { formatNumber, currencySymbol } from '@/format/money';
+import { useCancelOrder, useOrders } from '@/api/hooks';
+import { OrderView } from '@/api/types';
 
 type Tab = 'pending' | 'history';
 
-function meta(o: MockOrder): string {
+function meta(o: OrderView): string {
+  const sym = currencySymbol(o.currency);
   const type = o.type === 'LIMIT' ? 'Limit' : 'Piyasa';
-  const price = o.type === 'LIMIT' ? ` @ ${CURRENCY}${formatNumber(o.price)}` : '';
-  return `${type} · ${o.qty} adet${price}`;
+  const price = o.type === 'LIMIT' && o.limitPrice ? ` @ ${sym}${formatNumber(o.limitPrice)}` : '';
+  return `${type} · ${formatNumber(o.quantity, 0)} adet${price}`;
 }
 
-function sideLabel(side: MockOrder['side']) {
-  return side === 'BUY' ? 'ALIŞ' : 'SATIŞ';
+function orderTime(iso: string): string {
+  const d = new Date(iso);
+  const p = (n: number) => String(n).padStart(2, '0');
+  return `${p(d.getDate())}.${p(d.getMonth() + 1)} ${p(d.getHours())}:${p(d.getMinutes())}`;
 }
+
+const STATUS_LABEL: Record<string, string> = {
+  FILLED: 'Gerçekleşti',
+  REJECTED: 'Reddedildi',
+  CANCELLED: 'İptal edildi',
+  PENDING: 'Bekliyor',
+  NEW: 'Bekliyor',
+};
 
 export default function OrdersScreen() {
   const theme = useTheme();
   const c = theme.colors;
   const insets = useSafeAreaInsets();
   const [tab, setTab] = useState<Tab>('pending');
-  const [orders, setOrders] = useState<MockOrder[]>(mockOrders);
+  const orders = useOrders();
+  const cancel = useCancelOrder();
 
-  const pending = orders.filter((o) => o.status === 'PENDING');
-  const history = orders.filter((o) => o.status !== 'PENDING');
-
-  function cancel(id: string) {
-    setOrders((prev) => prev.map((o) => (o.id === id ? { ...o, status: 'CANCELLED' } : o)));
-  }
-
-  const statusLabel: Record<string, string> = {
-    FILLED: 'Gerçekleşti',
-    REJECTED: 'Reddedildi',
-    CANCELLED: 'İptal edildi',
-  };
+  const all = orders.data ?? [];
+  const pending = all.filter((o) => o.status === 'PENDING' || o.status === 'NEW');
+  const history = all.filter((o) => o.status !== 'PENDING' && o.status !== 'NEW');
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
@@ -48,18 +50,10 @@ export default function OrdersScreen() {
           <View style={[styles.tabs, { backgroundColor: c.surface }]}>
             {(['pending', 'history'] as const).map((t) => {
               const selected = t === tab;
-              const label = t === 'pending'
-                ? `Bekleyen${pending.length ? ` · ${pending.length}` : ''}`
-                : 'Geçmiş';
+              const label = t === 'pending' ? `Bekleyen${pending.length ? ` · ${pending.length}` : ''}` : 'Geçmiş';
               return (
-                <Pressable
-                  key={t}
-                  onPress={() => setTab(t)}
-                  style={[styles.tab, selected ? [{ backgroundColor: c.raised }, theme.segmentShadow] : null]}
-                >
-                  <AppText variant="caption" tabular style={{ fontWeight: '500', color: selected ? c.text : c.muted }}>
-                    {label}
-                  </AppText>
+                <Pressable key={t} onPress={() => setTab(t)} style={[styles.tab, selected ? [{ backgroundColor: c.raised }, theme.segmentShadow] : null]}>
+                  <AppText variant="caption" tabular style={{ fontWeight: '500', color: selected ? c.text : c.muted }}>{label}</AppText>
                 </Pressable>
               );
             })}
@@ -67,8 +61,13 @@ export default function OrdersScreen() {
         </View>
       </View>
 
-      <ScrollView style={{ borderTopWidth: 1, borderTopColor: c.border }}>
-        {tab === 'pending' ? (
+      <ScrollView
+        style={{ borderTopWidth: 1, borderTopColor: c.border }}
+        refreshControl={<RefreshControl refreshing={orders.isFetching} onRefresh={() => orders.refetch()} />}
+      >
+        {orders.isLoading ? (
+          <ActivityIndicator style={{ marginTop: 40 }} />
+        ) : tab === 'pending' ? (
           pending.length === 0 ? (
             <Empty title="Bekleyen emrin yok" desc="Limit emirlerin gerçekleşene kadar burada görünür." />
           ) : (
@@ -76,21 +75,19 @@ export default function OrdersScreen() {
               <View key={o.id} style={[styles.row, { borderBottomColor: c.border }]}>
                 <View style={styles.left}>
                   <View style={styles.sideRow}>
-                    <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>{o.sym}</AppText>
+                    <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>{o.symbol}</AppText>
                     <View style={[styles.badge, { backgroundColor: c.surface }]}>
-                      <AppText variant="micro" color="muted" style={{ fontWeight: '600', letterSpacing: 0.4 }}>
-                        {sideLabel(o.side)}
-                      </AppText>
+                      <AppText variant="micro" color="muted" style={{ fontWeight: '600', letterSpacing: 0.4 }}>{o.side === 'BUY' ? 'ALIŞ' : 'SATIŞ'}</AppText>
                     </View>
                   </View>
                   <AppText variant="caption" color="muted" tabular>{meta(o)}</AppText>
-                  <AppText variant="caption" color="muted" tabular>{o.time}</AppText>
+                  <AppText variant="caption" color="muted" tabular>{orderTime(o.createdAt)}</AppText>
                 </View>
                 <View style={styles.right}>
                   <AppText variant="bodyMedium" tabular style={{ fontWeight: '500' }}>
-                    {CURRENCY}{formatNumber(o.qty * o.price)}
+                    {currencySymbol(o.currency)}{formatNumber(Number(o.limitPrice ?? o.filledPrice ?? 0) * Number(o.quantity))}
                   </AppText>
-                  <Pressable onPress={() => cancel(o.id)} style={styles.cancelBtn} hitSlop={8}>
+                  <Pressable onPress={() => cancel.mutate(o.id)} style={styles.cancelBtn} hitSlop={8}>
                     <AppText variant="bodyMedium" color="brandText">İptal et</AppText>
                   </Pressable>
                 </View>
@@ -103,34 +100,31 @@ export default function OrdersScreen() {
           history.map((o) => {
             const done = o.status === 'FILLED';
             const statusColor = done ? c.text : c.muted;
-            const amountColor = done ? c.text : c.muted;
             const hasPnl = o.realizedPnl != null;
-            const pnl = o.realizedPnl ?? 0;
+            const pnl = Number(o.realizedPnl ?? 0);
             return (
               <View key={o.id} style={[styles.row, { borderBottomColor: c.border }]}>
                 <View style={styles.left}>
                   <View style={styles.sideRow}>
-                    <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>{o.sym}</AppText>
+                    <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>{o.symbol}</AppText>
                     <View style={[styles.badge, { backgroundColor: c.surface }]}>
-                      <AppText variant="micro" color="muted" style={{ fontWeight: '600', letterSpacing: 0.4 }}>
-                        {sideLabel(o.side)}
-                      </AppText>
+                      <AppText variant="micro" color="muted" style={{ fontWeight: '600', letterSpacing: 0.4 }}>{o.side === 'BUY' ? 'ALIŞ' : 'SATIŞ'}</AppText>
                     </View>
                   </View>
                   <AppText variant="caption" color="muted" tabular>{meta(o)}</AppText>
                   <View style={styles.statusRow}>
                     <View style={[styles.dot, { backgroundColor: done ? c.brand : c.muted }]} />
-                    <AppText variant="caption" style={{ color: statusColor, fontWeight: '500' }}>{statusLabel[o.status] ?? o.status}</AppText>
-                    <AppText variant="caption" color="muted" tabular>· {o.time}</AppText>
+                    <AppText variant="caption" style={{ color: statusColor, fontWeight: '500' }}>{STATUS_LABEL[o.status] ?? o.status}</AppText>
+                    <AppText variant="caption" color="muted" tabular>· {orderTime(o.filledAt ?? o.cancelledAt ?? o.createdAt)}</AppText>
                   </View>
                 </View>
                 <View style={[styles.right, { alignItems: 'flex-end', gap: 4 }]}>
-                  <AppText variant="bodyMedium" tabular style={{ fontWeight: '500', color: amountColor }}>
-                    {CURRENCY}{formatNumber(o.qty * o.price)}
+                  <AppText variant="bodyMedium" tabular style={{ fontWeight: '500', color: done ? c.text : c.muted }}>
+                    {done && o.filledPrice ? `${currencySymbol(o.currency)}${formatNumber(Number(o.filledPrice) * Number(o.filledQuantity ?? o.quantity))}` : '—'}
                   </AppText>
                   {hasPnl ? (
                     <AppText variant="caption" tabular style={{ fontWeight: '500', color: pnl >= 0 ? c.up : c.down }}>
-                      {pnl >= 0 ? '+' : '−'}{CURRENCY}{formatNumber(Math.abs(pnl))}
+                      {pnl >= 0 ? '+' : '−'}{currencySymbol(o.currency)}{formatNumber(Math.abs(pnl))}
                     </AppText>
                   ) : null}
                 </View>
@@ -155,14 +149,7 @@ function Empty({ title, desc }: { title: string; desc: string }) {
 const styles = StyleSheet.create({
   tabs: { flexDirection: 'row', height: 40, borderRadius: 12, padding: 3, gap: 2 },
   tab: { flex: 1, alignItems: 'center', justifyContent: 'center', borderRadius: 9 },
-  row: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    gap: 12,
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    borderBottomWidth: 1,
-  },
+  row: { flexDirection: 'row', justifyContent: 'space-between', gap: 12, paddingHorizontal: 16, paddingVertical: 12, borderBottomWidth: 1 },
   left: { gap: 4, minWidth: 0, flexShrink: 1 },
   sideRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   badge: { paddingHorizontal: 6, paddingVertical: 2, borderRadius: 6 },

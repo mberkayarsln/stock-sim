@@ -5,15 +5,11 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { useToast } from '@/components/toast';
-import { formatNumber } from '@/format/money';
-import { account, positionQty, stockById } from '@/mock/data';
-
-const CURRENCY = '₺';
-const COMMISSION_RATE = 0.0004;
-
-type Side = 'BUY' | 'SELL';
-type Type = 'MARKET' | 'LIMIT';
-type Tif = 'DAY' | 'GTC';
+import { formatNumber, currencySymbol } from '@/format/money';
+import { useInstrument, usePlaceOrder, usePortfolio, usePositions, useQuote } from '@/api/hooks';
+import { COMMISSION_RATE } from '@/api/config';
+import { useLivePrice } from '@/ws/price-store';
+import { OrderSide, OrderType, TimeInForce } from '@/api/types';
 
 export default function OrderScreen() {
   const theme = useTheme();
@@ -21,12 +17,23 @@ export default function OrderScreen() {
   const insets = useSafeAreaInsets();
   const params = useLocalSearchParams<{ id: string; side?: string }>();
   const id = params.id;
-  const item = stockById(id);
   const toast = useToast();
 
-  const [side, setSide] = useState<Side>(params.side === 'SELL' ? 'SELL' : 'BUY');
-  const [type, setType] = useState<Type>('MARKET');
-  const [tif, setTif] = useState<Tif>('DAY');
+  const instrumentQ = useInstrument(id);
+  const item = instrumentQ.data;
+  const symbol = item?.symbol;
+  const currency = item?.currency ?? 'USD';
+  const sym = currencySymbol(currency);
+
+  const quote = useQuote(symbol);
+  const live = useLivePrice(symbol);
+  const portfolio = usePortfolio();
+  const positions = usePositions();
+  const place = usePlaceOrder();
+
+  const [side, setSide] = useState<OrderSide>(params.side === 'SELL' ? 'SELL' : 'BUY');
+  const [type, setType] = useState<OrderType>('MARKET');
+  const [tif, setTif] = useState<TimeInForce>('DAY');
   const [qty, setQty] = useState(1);
   const [limit, setLimit] = useState('');
 
@@ -34,42 +41,56 @@ export default function OrderScreen() {
     return <View style={{ flex: 1, backgroundColor: c.bg }} />;
   }
 
-  const lastPrice = item.price;
+  const lastPrice = Number(live?.price ?? quote.data?.price ?? 0);
   const refPrice = type === 'LIMIT' && Number(limit) > 0 ? Number(limit) : lastPrice;
-  const cash = account.cashTRY;
-  const owned = positionQty(id);
-  const maxQty = side === 'BUY'
-    ? refPrice > 0 ? Math.floor(cash / (refPrice * (1 + COMMISSION_RATE))) : 0
-    : owned;
+  const bucket = (portfolio.data?.byCurrency ?? []).find((b) => b.currency === currency);
+  const cash = Number(bucket?.cash ?? 0) - Number(bucket?.reserved ?? 0);
+  const owned = Number((positions.data ?? []).find((p) => p.instrumentId === id)?.quantity ?? '0');
+  const maxQty = side === 'BUY' ? (refPrice > 0 ? Math.floor(cash / (refPrice * (1 + COMMISSION_RATE))) : 0) : owned;
 
   const notional = refPrice * qty;
   const commission = notional * COMMISSION_RATE;
   const total = side === 'BUY' ? notional + commission : notional - commission;
 
   const limitInvalid = type === 'LIMIT' && !(Number(limit) > 0);
-  const canSubmit = qty >= 1 && !limitInvalid;
+  const canSubmit = qty >= 1 && !limitInvalid && !place.isPending;
 
-  function submit() {
-    toast.show(
-      type === 'MARKET'
-        ? 'Emir iletildi · sonraki fiyat güncellemesinde gerçekleşir'
-        : 'Limit emri iletildi',
-    );
-    router.back();
+  const money = (n: number) => `${sym}${formatNumber(n)}`;
+
+  async function submit() {
+    try {
+      const order = await place.mutateAsync({
+        instrumentId: id,
+        side,
+        type,
+        timeInForce: tif,
+        quantity: String(qty),
+        limitPrice: type === 'LIMIT' ? limit : undefined,
+      });
+      if (order.status === 'REJECTED') {
+        toast.show(`Emir reddedildi${order.rejectReason ? `: ${order.rejectReason}` : ''}`);
+        return;
+      }
+      if (order.status === 'FILLED') {
+        toast.show(`${side === 'BUY' ? 'Alış' : 'Satış'} gerçekleşti · ${qty} adet`);
+      } else {
+        toast.show('Emir iletildi · sıradaki fiyatta değerlendirilecek');
+      }
+      router.back();
+    } catch (e) {
+      toast.show(`Hata: ${String(e)}`);
+    }
   }
 
-  const money = (n: number) => `${CURRENCY}${formatNumber(n)}`;
-  const qtyHint = side === 'BUY'
-    ? `Nakit ${money(cash)} · en fazla ${maxQty} adet`
-    : `Portföyde ${owned} adet`;
+  const qtyHint = side === 'BUY' ? `Nakit ${money(cash)} · en fazla ${maxQty} adet` : `Portföyde ${formatNumber(owned, 0)} adet`;
   const tifHint = tif === 'DAY' ? 'Gün sonunda geçersiz' : 'İptal edilene dek';
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
       <View style={styles.header}>
         <View>
-          <AppText variant="section">{item.sym} emri</AppText>
-          <AppText variant="caption" color="muted" tabular>Son fiyat {money(lastPrice)}</AppText>
+          <AppText variant="section">{item.symbol} emri</AppText>
+          <AppText variant="caption" color="muted" tabular>Son fiyat {lastPrice > 0 ? money(lastPrice) : '—'}</AppText>
         </View>
         <Pressable onPress={() => router.back()} hitSlop={12} style={styles.close}>
           <AppText style={{ fontSize: 26, color: c.muted, lineHeight: 28 }}>×</AppText>
@@ -84,11 +105,7 @@ export default function OrderScreen() {
               <Pressable
                 key={s}
                 onPress={() => setSide(s)}
-                style={[
-                  styles.sideBtn,
-                  { borderColor: selected ? c.brand : 'transparent', backgroundColor: selected ? c.raised : 'transparent' },
-                  selected ? theme.segmentShadow : null,
-                ]}
+                style={[styles.sideBtn, { borderColor: selected ? c.brand : 'transparent', backgroundColor: selected ? c.raised : 'transparent' }, selected ? theme.segmentShadow : null]}
               >
                 <AppText variant="emphasis" style={{ color: selected ? c.text : c.muted }}>{s === 'BUY' ? 'Al' : 'Sat'}</AppText>
               </Pressable>
@@ -98,18 +115,10 @@ export default function OrderScreen() {
 
         <View>
           <Row border label="Emir tipi">
-            <MiniSeg
-              options={[{ v: 'MARKET', l: 'Piyasa' }, { v: 'LIMIT', l: 'Limit' }]}
-              value={type}
-              onChange={(v) => setType(v as Type)}
-            />
+            <MiniSeg options={[{ v: 'MARKET', l: 'Piyasa' }, { v: 'LIMIT', l: 'Limit' }]} value={type} onChange={(v) => setType(v as OrderType)} />
           </Row>
           <Row border label="Süre" hint={tifHint}>
-            <MiniSeg
-              options={[{ v: 'DAY', l: 'Gün' }, { v: 'GTC', l: 'GTC' }]}
-              value={tif}
-              onChange={(v) => setTif(v as Tif)}
-            />
+            <MiniSeg options={[{ v: 'DAY', l: 'Gün' }, { v: 'GTC', l: 'GTC' }]} value={tif} onChange={(v) => setTif(v as TimeInForce)} />
           </Row>
           <Row border label="Miktar" hint={qtyHint}>
             <View style={styles.stepper}>
@@ -123,17 +132,10 @@ export default function OrderScreen() {
             </View>
           </Row>
           {type === 'LIMIT' ? (
-            <Row border label="Limit fiyat" hint={`Son ${money(lastPrice)}`}>
+            <Row border label="Limit fiyat" hint={`Son ${lastPrice > 0 ? money(lastPrice) : '—'}`}>
               <View style={[styles.limitBox, { borderColor: c.border, backgroundColor: c.surface }]}>
-                <AppText style={{ fontSize: 17, color: c.muted }}>{CURRENCY}</AppText>
-                <TextInput
-                  value={limit}
-                  onChangeText={setLimit}
-                  keyboardType="decimal-pad"
-                  placeholder="0"
-                  placeholderTextColor={c.muted}
-                  style={[styles.limitInput, { color: c.text }]}
-                />
+                <AppText style={{ fontSize: 17, color: c.muted }}>{sym}</AppText>
+                <TextInput value={limit} onChangeText={setLimit} keyboardType="decimal-pad" placeholder="0" placeholderTextColor={c.muted} style={[styles.limitInput, { color: c.text }]} />
               </View>
             </Row>
           ) : null}
@@ -146,23 +148,13 @@ export default function OrderScreen() {
         </View>
 
         <AppText variant="caption" color="muted">
-          {type === 'MARKET'
-            ? 'Piyasa emri, 15 dk gecikmeli veride bir sonraki fiyat güncellemesinde gerçekleşir.'
-            : side === 'BUY'
-              ? 'Limit emri, fiyat limitine veya altına inince gerçekleşir.'
-              : 'Limit emri, fiyat limitine veya üstüne çıkınca gerçekleşir.'}
+          {type === 'MARKET' ? 'Piyasa emri, seans açıksa anlık fiyattan gerçekleşir; kapalıysa açılışta.' : side === 'BUY' ? 'Limit emri, fiyat limitine veya altına inince gerçekleşir.' : 'Limit emri, fiyat limitine veya üstüne çıkınca gerçekleşir.'}
         </AppText>
       </ScrollView>
 
       <View style={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: insets.bottom + 16 }}>
-        <Pressable
-          style={[styles.submit, { backgroundColor: c.brand, opacity: canSubmit ? 1 : 0.4 }]}
-          disabled={!canSubmit}
-          onPress={submit}
-        >
-          <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>
-            {side === 'BUY' ? 'Alış emrini gönder' : 'Satış emrini gönder'}
-          </AppText>
+        <Pressable style={[styles.submit, { backgroundColor: c.brand, opacity: canSubmit ? 1 : 0.4 }]} disabled={!canSubmit} onPress={submit}>
+          <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>{side === 'BUY' ? 'Alış emrini gönder' : 'Satış emrini gönder'}</AppText>
         </Pressable>
       </View>
     </View>
@@ -190,11 +182,7 @@ function MiniSeg({ options, value, onChange }: { options: { v: string; l: string
       {options.map((o) => {
         const selected = o.v === value;
         return (
-          <Pressable
-            key={o.v}
-            onPress={() => onChange(o.v)}
-            style={[styles.miniBtn, selected ? [{ backgroundColor: c.raised }, theme.segmentShadow] : null]}
-          >
+          <Pressable key={o.v} onPress={() => onChange(o.v)} style={[styles.miniBtn, selected ? [{ backgroundColor: c.raised }, theme.segmentShadow] : null]}>
             <AppText variant="body" style={{ fontWeight: '500', color: selected ? c.text : c.muted }}>{o.l}</AppText>
           </Pressable>
         );
@@ -214,13 +202,7 @@ function SummaryRow({ label, value, strong, border }: { label: string; value: st
 }
 
 const styles = StyleSheet.create({
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingLeft: 16,
-    paddingRight: 8,
-  },
+  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingLeft: 16, paddingRight: 8 },
   close: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   sides: { flexDirection: 'row', borderRadius: 12, padding: 4, gap: 4 },
   sideBtn: { flex: 1, height: 52, borderRadius: 8, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },

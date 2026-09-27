@@ -5,20 +5,49 @@ import Svg, { Path } from 'react-native-svg';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { formatNumber } from '@/format/money';
-import { account, currencyRows, positions, user, watchlistIds } from '@/mock/data';
+import { currencySymbol } from '@/format/money';
+import { usePortfolio, usePositions, useWatchlist } from '@/api/hooks';
+import { STARTING_CASH, currencyName } from '@/api/config';
+import { useSymbolSubscription } from '@/ws/use-symbol-subscription';
+import { usePriceStore } from '@/ws/price-store';
+import { useAuth } from '@/auth/auth-provider';
 
 export default function HomeScreen() {
   const theme = useTheme();
   const c = theme.colors;
   const insets = useSafeAreaInsets();
+  const { session } = useAuth();
 
-  const invested = positions.reduce((s, p) => s + p.qty * p.price, 0);
-  const equity = account.cashTRY + invested;
-  const pnl = equity - account.startingCash;
-  const pnlPct = (pnl / account.startingCash) * 100;
+  const portfolio = usePortfolio();
+  const positionsQ = usePositions();
+  const watchlist = useWatchlist();
+  const positions = positionsQ.data ?? [];
+
+  useSymbolSubscription(positions.map((p) => p.symbol));
+  const prices = usePriceStore((s) => s.prices);
+  const priceOf = (symbol: string, fallback: string | null) =>
+    prices[symbol.toUpperCase()]?.price ?? fallback;
+
+  const buckets = portfolio.data?.byCurrency ?? [];
+  const usd = buckets.find((b) => b.currency === 'USD');
+
+  let positionsValueUSD = 0;
+  for (const p of positions) {
+    if (p.currency !== 'USD') continue;
+    const price = priceOf(p.symbol, p.price);
+    if (price) positionsValueUSD += Number(price) * Number(p.quantity);
+  }
+  const cashUSD = Number(usd?.cash ?? 0);
+  const equity = cashUSD + positionsValueUSD;
+  const pnl = equity - STARTING_CASH;
+  const pnlPct = (pnl / STARTING_CASH) * 100;
 
   const full = formatNumber(equity);
   const [intPart, decPart] = full.split(',');
+
+  const email = session?.user.email ?? '';
+  const name = email ? email.split('@')[0] : 'Yatırımcı';
+  const initials = name.slice(0, 2).toLocaleUpperCase('tr');
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
@@ -26,11 +55,9 @@ export default function HomeScreen() {
         <View style={styles.top}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
             <View style={[styles.avatar, { backgroundColor: c.brandSubtle }]}>
-              <AppText variant="caption" color="brandText" style={{ fontWeight: '600' }}>
-                {user.initials}
-              </AppText>
+              <AppText variant="caption" color="brandText" style={{ fontWeight: '600' }}>{initials}</AppText>
             </View>
-            <AppText variant="emphasis">Merhaba, {user.name}</AppText>
+            <AppText variant="emphasis">Merhaba, {name}</AppText>
           </View>
           <Pressable style={styles.bell} onPress={() => router.push('/(app)/notifications')} hitSlop={6}>
             <Svg width={20} height={20} viewBox="0 0 20 20" fill="none" stroke={c.text} strokeWidth={1.8} strokeLinejoin="round">
@@ -44,60 +71,61 @@ export default function HomeScreen() {
         <View style={styles.equity}>
           <AppText variant="caption" color="muted">Sanal hesap değeri</AppText>
           <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
-            <AppText style={[styles.big, { color: c.text }]} tabular>{CURRENCY}{intPart}</AppText>
+            <AppText style={[styles.big, { color: c.text }]} tabular>${intPart}</AppText>
             <AppText style={[styles.big, { color: c.muted }]} tabular>,{decPart}</AppText>
           </View>
           <View style={{ flexDirection: 'row', gap: 6 }}>
             <AppText variant="caption" tabular style={{ fontWeight: '500', color: pnl >= 0 ? c.up : c.down }}>
-              {pnl >= 0 ? '+' : '−'}{CURRENCY}{formatNumber(Math.abs(pnl))} (%{formatNumber(Math.abs(pnlPct))})
+              {pnl >= 0 ? '+' : '−'}${formatNumber(Math.abs(pnl))} (%{formatNumber(Math.abs(pnlPct))})
             </AppText>
             <AppText variant="caption" color="muted">· Başlangıçtan beri</AppText>
           </View>
         </View>
 
         <View style={{ paddingHorizontal: 8, gap: 2 }}>
-          {currencyRows.map((cr) => (
-            <View key={cr.code} style={styles.ccyRow}>
+          {buckets.map((b) => (
+            <View key={b.currency} style={styles.ccyRow}>
               <View style={[styles.ccyBadge, { backgroundColor: c.surface }]}>
-                <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>{cr.sym}</AppText>
+                <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>{currencySymbol(b.currency)}</AppText>
               </View>
               <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
-                <AppText variant="bodyMedium" style={{ fontWeight: '500' }}>{cr.code}</AppText>
-                <AppText variant="caption" color="muted" tabular>{cr.sub}</AppText>
+                <AppText variant="bodyMedium" style={{ fontWeight: '500' }}>{currencyName(b.currency)}</AppText>
+                <AppText variant="caption" color="muted">Nakit</AppText>
               </View>
               <AppText variant="bodyMedium" tabular style={{ fontWeight: '500' }}>
-                {cr.sym}{formatNumber(cr.value)}
+                {currencySymbol(b.currency)}{formatNumber(b.cash)}
               </AppText>
             </View>
           ))}
         </View>
 
-        <AppText variant="emphasis" tabular style={styles.secTitle}>
-          Varlıklarım · {positions.length}
-        </AppText>
+        <AppText variant="emphasis" tabular style={styles.secTitle}>Varlıklarım · {positions.length}</AppText>
         <View style={{ borderTopWidth: 1, borderTopColor: c.border }}>
           {positions.map((p) => {
-            const value = p.qty * p.price;
-            const pPnl = (p.price - p.avgCost) * p.qty;
+            const price = priceOf(p.symbol, p.price);
+            const value = price ? Number(price) * Number(p.quantity) : null;
+            const pPnl = price ? (Number(price) - Number(p.avgCost)) * Number(p.quantity) : null;
             return (
               <Pressable
-                key={p.id}
+                key={p.instrumentId}
                 style={[styles.posRow, { borderBottomColor: c.border }]}
-                onPress={() => router.push(`/(app)/instrument/${p.id}`)}
+                onPress={() => router.push(`/(app)/instrument/${p.instrumentId}`)}
               >
                 <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
-                  <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>{p.sym}</AppText>
+                  <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>{p.symbol}</AppText>
                   <AppText variant="caption" color="muted" tabular numberOfLines={1}>
-                    {p.qty} adet · ort. {CURRENCY}{formatNumber(p.avgCost)}
+                    {formatNumber(p.quantity, 0)} adet · ort. {currencySymbol(p.currency)}{formatNumber(p.avgCost)}
                   </AppText>
                 </View>
                 <View style={{ alignItems: 'flex-end', gap: 2 }}>
                   <AppText variant="bodyMedium" tabular style={{ fontWeight: '500' }}>
-                    {CURRENCY}{formatNumber(value)}
+                    {value != null ? `${currencySymbol(p.currency)}${formatNumber(value)}` : '—'}
                   </AppText>
-                  <AppText variant="caption" tabular style={{ fontWeight: '500', color: pPnl >= 0 ? c.up : c.down }}>
-                    {pPnl >= 0 ? '+' : '−'}{CURRENCY}{formatNumber(Math.abs(pPnl))}
-                  </AppText>
+                  {pPnl != null ? (
+                    <AppText variant="caption" tabular style={{ fontWeight: '500', color: pPnl >= 0 ? c.up : c.down }}>
+                      {pPnl >= 0 ? '+' : '−'}{currencySymbol(p.currency)}{formatNumber(Math.abs(pPnl))}
+                    </AppText>
+                  ) : null}
                 </View>
               </Pressable>
             );
@@ -114,7 +142,7 @@ export default function HomeScreen() {
             </View>
             <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
               <AppText variant="bodyMedium" style={{ fontWeight: '500' }}>Takip ettiklerim</AppText>
-              <AppText variant="caption" color="muted" tabular>{watchlistIds.length} hisse</AppText>
+              <AppText variant="caption" color="muted" tabular>{(watchlist.data ?? []).length} hisse</AppText>
             </View>
             <AppText style={{ fontSize: 20, color: c.muted }}>›</AppText>
           </Pressable>
@@ -124,17 +152,8 @@ export default function HomeScreen() {
   );
 }
 
-const CURRENCY = '₺';
-
 const styles = StyleSheet.create({
-  top: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingLeft: 16,
-    paddingRight: 8,
-    paddingTop: 4,
-  },
+  top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 16, paddingRight: 8, paddingTop: 4 },
   avatar: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   bell: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   dot: { position: 'absolute', top: 11, right: 12, width: 7, height: 7, borderRadius: 4, borderWidth: 1.5 },

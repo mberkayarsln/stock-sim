@@ -1,42 +1,49 @@
-import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Line } from 'react-native-svg';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
-import { formatNumber } from '@/format/money';
-import { indices, stocks } from '@/mock/data';
+import { formatNumber, currencySymbol } from '@/format/money';
+import { useInstrumentSearch, useQuote } from '@/api/hooks';
+import { POPULAR_SYMBOLS } from '@/api/config';
+import { useSymbolSubscription } from '@/ws/use-symbol-subscription';
+import { useLivePrice } from '@/ws/price-store';
 
-const CURRENCY = '₺';
+function DiscoverRow({ symbol }: { symbol: string }) {
+  const theme = useTheme();
+  const c = theme.colors;
+  const search = useInstrumentSearch(symbol);
+  const instrument = (search.data ?? []).find((i) => i.symbol === symbol) ?? (search.data ?? [])[0];
+  const quote = useQuote(symbol);
+  const live = useLivePrice(symbol);
+  const price = live?.price ?? quote.data?.price ?? null;
 
-const TABS = [
-  { value: 'up', label: 'Yükselenler' },
-  { value: 'down', label: 'Düşenler' },
-  { value: 'vol', label: 'Hacim' },
-  { value: 'pop', label: 'Popüler' },
-] as const;
+  if (!instrument) {
+    return null;
+  }
 
-type TabValue = (typeof TABS)[number]['value'];
-
-function chgText(pct: number) {
-  const sign = pct > 0 ? '+' : pct < 0 ? '−' : '';
-  return `${sign}${formatNumber(Math.abs(pct))}%`;
+  return (
+    <Pressable
+      style={[styles.row, { borderBottomColor: c.border }]}
+      onPress={() => router.push(`/(app)/instrument/${instrument.id}`)}
+    >
+      <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
+        <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>{instrument.symbol}</AppText>
+        <AppText variant="caption" color="muted" numberOfLines={1}>{instrument.name}</AppText>
+      </View>
+      <AppText variant="bodyMedium" tabular style={{ fontWeight: '500' }}>
+        {price ? `${currencySymbol(instrument.currency)}${formatNumber(price)}` : '—'}
+      </AppText>
+    </Pressable>
+  );
 }
 
 export default function DiscoverScreen() {
   const theme = useTheme();
   const c = theme.colors;
   const insets = useSafeAreaInsets();
-  const [tab, setTab] = useState<TabValue>('up');
-
-  const chgColor = (pct: number) => (pct > 0 ? c.up : pct < 0 ? c.down : c.muted);
-
-  const rows = [...stocks].sort((a, b) => {
-    if (tab === 'up') return b.changePct - a.changePct;
-    if (tab === 'down') return a.changePct - b.changePct;
-    return 0;
-  });
+  useSymbolSubscription(POPULAR_SYMBOLS);
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
@@ -55,67 +62,10 @@ export default function DiscoverScreen() {
           </Pressable>
         </View>
 
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 16 }}
-        >
-          {indices.map((ix, i) => (
-            <View
-              key={ix.name}
-              style={[
-                styles.ixCell,
-                i < indices.length - 1 && { borderRightWidth: 1, borderRightColor: c.border },
-              ]}
-            >
-              <AppText variant="caption" color="muted" numberOfLines={1}>{ix.name}</AppText>
-              <AppText variant="bodyMedium" tabular numberOfLines={1} style={{ fontWeight: '500' }}>{ix.val}</AppText>
-              <AppText variant="caption" tabular style={{ fontWeight: '500', color: chgColor(ix.changePct) }}>
-                {chgText(ix.changePct)}
-              </AppText>
-            </View>
-          ))}
-        </ScrollView>
-
-        <View style={{ paddingHorizontal: 16, paddingTop: 28, paddingBottom: 12, gap: 12 }}>
-          <AppText variant="emphasis">Günün öne çıkanları</AppText>
-          <View style={[styles.tabs, { backgroundColor: c.surface }]}>
-            {TABS.map((t) => {
-              const selected = t.value === tab;
-              return (
-                <Pressable
-                  key={t.value}
-                  onPress={() => setTab(t.value)}
-                  style={[styles.tab, selected ? [{ backgroundColor: c.raised }, theme.segmentShadow] : null]}
-                >
-                  <AppText variant="caption" style={{ fontWeight: '500', color: selected ? c.text : c.muted }}>
-                    {t.label}
-                  </AppText>
-                </Pressable>
-              );
-            })}
-          </View>
-        </View>
-
+        <AppText variant="emphasis" style={styles.secTitle}>Popüler</AppText>
         <View style={{ borderTopWidth: 1, borderTopColor: c.border }}>
-          {rows.map((s, i) => (
-            <Pressable
-              key={s.id}
-              style={[styles.row, { borderBottomColor: c.border }]}
-              onPress={() => router.push(`/(app)/instrument/${s.id}`)}
-            >
-              <AppText variant="caption" color="muted" tabular style={styles.rank}>{i + 1}</AppText>
-              <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
-                <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>{s.sym}</AppText>
-                <AppText variant="caption" color="muted" numberOfLines={1}>{s.name}</AppText>
-              </View>
-              <View style={{ alignItems: 'flex-end', gap: 2 }}>
-                <AppText variant="bodyMedium" tabular style={{ fontWeight: '500' }}>{CURRENCY}{formatNumber(s.price)}</AppText>
-                <AppText variant="caption" tabular style={{ fontWeight: '500', color: chgColor(s.changePct) }}>
-                  {chgText(s.changePct)}
-                </AppText>
-              </View>
-            </Pressable>
+          {POPULAR_SYMBOLS.map((symbol) => (
+            <DiscoverRow key={symbol} symbol={symbol} />
           ))}
         </View>
       </ScrollView>
@@ -124,22 +74,7 @@ export default function DiscoverScreen() {
 }
 
 const styles = StyleSheet.create({
-  searchPill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    height: 44,
-    paddingHorizontal: 12,
-    borderRadius: 12,
-    borderWidth: 1,
-  },
-  ixCell: {
-    gap: 2,
-    paddingRight: 16,
-    marginRight: 16,
-  },
-  tabs: { flexDirection: 'row', height: 40, borderRadius: 12, padding: 3, gap: 2 },
-  tab: { flex: 1, alignItems: 'center', justifyContent: 'center', borderRadius: 9 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 10, borderBottomWidth: 1 },
-  rank: { width: 16 },
+  searchPill: { flexDirection: 'row', alignItems: 'center', gap: 8, height: 44, paddingHorizontal: 12, borderRadius: 12, borderWidth: 1 },
+  secTitle: { paddingHorizontal: 16, paddingTop: 28, paddingBottom: 8 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 12, borderBottomWidth: 1 },
 });
