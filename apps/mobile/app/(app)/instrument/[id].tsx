@@ -9,9 +9,10 @@ import { formatNumber, currencySymbol } from '@/format/money';
 import { PERIOD_LABEL, Timeframe, TIMEFRAMES } from '@/format/timeframe';
 import {
   useAddWatchlist,
-  useAllCandles,
+  useCandles,
   useInstrument,
   usePositions,
+  usePrefetchCandles,
   useQuote,
   useRemoveWatchlist,
   useWatchlist,
@@ -34,7 +35,8 @@ export default function InstrumentDetail() {
 
   const [timeframe, setTimeframe] = useState<Timeframe>('1G');
   const [chartType, setChartType] = useState<ChartType>('line');
-  const allCandles = useAllCandles(symbol);
+  const candlesQ = useCandles(symbol, timeframe);
+  usePrefetchCandles(symbol, candlesQ.isSuccess);
   const quote = useQuote(symbol);
   const live = useLivePrice(symbol);
   useSymbolSubscription(symbol ? [symbol] : []);
@@ -47,8 +49,8 @@ export default function InstrumentDetail() {
   const positions = usePositions();
   const positionQty = Number((positions.data ?? []).find((p) => p.instrumentId === id)?.quantity ?? '0');
 
-  const candles = allCandles.byTimeframe[timeframe];
-  const candlesLoading = allCandles.loading[timeframe];
+  const candles = candlesQ.data ?? [];
+  const candlesLoading = candlesQ.isLoading;
   const first = candles[0];
   const lastCandle = candles[candles.length - 1];
   const price = live?.price ?? quote.data?.price ?? lastCandle?.c ?? null;

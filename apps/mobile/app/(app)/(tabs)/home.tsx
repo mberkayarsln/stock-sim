@@ -70,16 +70,25 @@ export default function HomeScreen() {
 
         <View style={styles.equity}>
           <AppText variant="caption" color="muted">Sanal hesap değeri</AppText>
-          <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
-            <AppText style={[styles.big, { color: c.text }]} tabular>${intPart}</AppText>
-            <AppText style={[styles.big, { color: c.muted }]} tabular>,{decPart}</AppText>
-          </View>
-          <View style={{ flexDirection: 'row', gap: 6 }}>
-            <AppText variant="caption" tabular style={{ fontWeight: '500', color: pnl >= 0 ? c.up : c.down }}>
-              {pnl >= 0 ? '+' : '−'}${formatNumber(Math.abs(pnl))} (%{formatNumber(Math.abs(pnlPct))})
-            </AppText>
-            <AppText variant="caption" color="muted">· Başlangıçtan beri</AppText>
-          </View>
+          {portfolio.isLoading ? (
+            <>
+              <AppText style={[styles.big, { color: c.muted }]} tabular>—</AppText>
+              <View style={{ height: 18 }} />
+            </>
+          ) : (
+            <>
+              <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
+                <AppText style={[styles.big, { color: c.text }]} tabular>${intPart}</AppText>
+                <AppText style={[styles.big, { color: c.muted }]} tabular>,{decPart}</AppText>
+              </View>
+              <View style={{ flexDirection: 'row', gap: 6 }}>
+                <AppText variant="caption" tabular style={{ fontWeight: '500', color: pnl >= 0 ? c.up : c.down }}>
+                  {pnl >= 0 ? '+' : '−'}${formatNumber(Math.abs(pnl))} (%{formatNumber(Math.abs(pnlPct))})
+                </AppText>
+                <AppText variant="caption" color="muted">· Başlangıçtan beri</AppText>
+              </View>
+            </>
+          )}
         </View>
 
         <View style={{ paddingHorizontal: 8, gap: 2 }}>

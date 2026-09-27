@@ -7,6 +7,8 @@ import { ProfileView } from './profile.view';
 
 @Injectable()
 export class UserService {
+  private readonly ensured = new Map<string, string>();
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly config: AppConfig,
@@ -17,6 +19,10 @@ export class UserService {
     email: string,
     meta?: { firstName?: string; lastName?: string },
   ): Promise<{ id: string }> {
+    const cached = this.ensured.get(supabaseId);
+    if (cached) {
+      return { id: cached };
+    }
     const existing = await this.prisma.user.findUnique({ where: { supabaseId } });
     const backfill =
       existing && !existing.firstName && meta?.firstName
@@ -38,6 +44,7 @@ export class UserService {
       },
     });
 
+    this.ensured.set(supabaseId, user.id);
     return { id: user.id };
   }
 

@@ -1,4 +1,5 @@
-import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useEffect } from 'react';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiFetch } from './client';
 import {
   CandleView,
@@ -68,21 +69,19 @@ export function useCandles(symbol: string | undefined, timeframe: Timeframe) {
   });
 }
 
-export function useAllCandles(symbol: string | undefined) {
-  const results = useQueries({
-    queries: TIMEFRAMES.map((tf) => ({
-      queryKey: ['candles', symbol, tf],
-      queryFn: () => apiFetch<CandleView[]>(`/market/candles/${symbol}?timeframe=${tf}`),
-      enabled: !!symbol,
-    })),
-  });
-  const byTimeframe = {} as Record<Timeframe, CandleView[]>;
-  const loading = {} as Record<Timeframe, boolean>;
-  TIMEFRAMES.forEach((tf, i) => {
-    byTimeframe[tf] = results[i].data ?? [];
-    loading[tf] = results[i].isLoading;
-  });
-  return { byTimeframe, loading };
+export function usePrefetchCandles(symbol: string | undefined, ready: boolean) {
+  const qc = useQueryClient();
+  useEffect(() => {
+    if (!symbol || !ready) {
+      return;
+    }
+    for (const tf of TIMEFRAMES) {
+      qc.prefetchQuery({
+        queryKey: ['candles', symbol, tf],
+        queryFn: () => apiFetch<CandleView[]>(`/market/candles/${symbol}?timeframe=${tf}`),
+      });
+    }
+  }, [symbol, ready, qc]);
 }
 
 export function usePortfolio() {
