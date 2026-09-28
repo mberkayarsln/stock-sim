@@ -8,6 +8,8 @@ export interface LessonListItem {
   title: string;
   duration: number;
   completed: boolean;
+  hasTask: boolean;
+  taskCompleted: boolean;
   locked: boolean;
   current: boolean;
 }
@@ -56,6 +58,11 @@ export class EducationService {
   async getOverview(userId: string): Promise<OverviewView> {
     const done = await this.completedIds(userId);
     const streak = await this.streak(userId);
+    const taskRows = await this.prisma.lessonProgress.findMany({
+      where: { userId, taskCompletedAt: { not: null } },
+      select: { lessonId: true },
+    });
+    const tasksDone = new Set(taskRows.map((r) => r.lessonId));
 
     let previousLevelComplete = true;
     let currentAssigned = false;
@@ -70,7 +77,17 @@ export class EducationService {
         const current = !locked && !completed && !currentAssigned;
         if (current) currentAssigned = true;
         previousLessonComplete = completed;
-        return { id: lesson.id, code: lesson.code, title: lesson.title, duration: lesson.duration, completed, locked, current };
+        return {
+          id: lesson.id,
+          code: lesson.code,
+          title: lesson.title,
+          duration: lesson.duration,
+          completed,
+          hasTask: !!lesson.task,
+          taskCompleted: tasksDone.has(lesson.id),
+          locked,
+          current,
+        };
       });
       const completedCount = lessons.filter((l) => l.completed).length;
       levels.push({

@@ -125,6 +125,8 @@ export interface LessonListItem {
   title: string;
   duration: number;
   completed: boolean;
+  hasTask: boolean;
+  taskCompleted: boolean;
   locked: boolean;
   current: boolean;
 }

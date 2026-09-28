@@ -100,24 +100,32 @@ function LevelRow({ level, open, onToggle, onLesson }: { level: LevelView; open:
 
       {open && canOpen ? (
         <View style={{ paddingHorizontal: 16, paddingBottom: 8 }}>
-          {level.lessons.map((l) => (
-            <Pressable key={l.id} style={styles.lessonRow} onPress={() => onLesson(l)} disabled={l.locked}>
-              <View style={[styles.lessonDot, { borderColor: l.completed || l.current ? c.brand : c.border, backgroundColor: l.completed ? c.brand : 'transparent' }]}>
-                {l.completed ? (
-                  <Svg width={10} height={10} viewBox="0 0 20 20" fill="none" stroke="#fff" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round"><Path d="M4.5 10.5l3.5 3.5 7.5-8" /></Svg>
-                ) : l.current ? (
-                  <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: c.brand }} />
-                ) : null}
-              </View>
-              <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
-                <AppText variant="body" style={{ color: l.locked ? c.muted : c.text }}>
-                  <AppText variant="body" color="muted" tabular>{l.code}</AppText>  {l.title}
-                </AppText>
-                <AppText variant="caption" color="muted" tabular>{l.duration} dk</AppText>
-              </View>
-              {l.locked ? <LockIcon color={c.muted} /> : null}
-            </Pressable>
-          ))}
+          {level.lessons.map((l) => {
+            const taskPending = l.completed && l.hasTask && !l.taskCompleted;
+            const fullyDone = l.completed && !taskPending;
+            return (
+              <Pressable key={l.id} style={styles.lessonRow} onPress={() => onLesson(l)} disabled={l.locked}>
+                <View style={[styles.lessonDot, { borderColor: l.completed || l.current ? c.brand : c.border, backgroundColor: fullyDone ? c.brand : 'transparent' }]}>
+                  {fullyDone ? (
+                    <Svg width={10} height={10} viewBox="0 0 20 20" fill="none" stroke="#fff" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round"><Path d="M4.5 10.5l3.5 3.5 7.5-8" /></Svg>
+                  ) : taskPending ? (
+                    <Svg width={10} height={10} viewBox="0 0 20 20" fill="none" stroke={c.brand} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round"><Path d="M4.5 10.5l3.5 3.5 7.5-8" /></Svg>
+                  ) : l.current ? (
+                    <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: c.brand }} />
+                  ) : null}
+                </View>
+                <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
+                  <AppText variant="body" style={{ color: l.locked ? c.muted : c.text }}>
+                    <AppText variant="body" color="muted" tabular>{l.code}</AppText>  {l.title}
+                  </AppText>
+                  <AppText variant="caption" color="muted" tabular>
+                    {l.duration} dk{taskPending ? <AppText variant="caption" color="brandText"> · Görev bekliyor</AppText> : null}
+                  </AppText>
+                </View>
+                {l.locked ? <LockIcon color={c.muted} /> : null}
+              </Pressable>
+            );
+          })}
         </View>
       ) : null}
     </View>
