@@ -20,6 +20,7 @@ import {
 import { useSymbolSubscription } from '@/ws/use-symbol-subscription';
 import { useLivePrice } from '@/ws/price-store';
 import { Skeleton } from '@/components/skeleton';
+import { StockLogo } from '@/components/stock-logo';
 import { GuideTarget } from '@/guide/guide-target';
 import { isOrderTask, useTaskGuide } from '@/guide/task-guide';
 import { useFinishGuide } from '@/guide/use-finish-guide';
@@ -130,6 +131,7 @@ export default function InstrumentDetail() {
         <ScrollView contentContainerStyle={{ paddingBottom: 8 }}>
           <View style={{ paddingHorizontal: 16, gap: 4 }}>
             <View style={styles.symRow}>
+              <StockLogo symbol={item.symbol} size={36} />
               <AppText variant="section">{item.symbol}</AppText>
               <View style={[styles.pill, { backgroundColor: c.surface }]}>
                 <AppText variant="micro" color="muted">{item.exchange}</AppText>

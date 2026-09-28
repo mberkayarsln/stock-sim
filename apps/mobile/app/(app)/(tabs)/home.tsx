@@ -12,6 +12,7 @@ import { useSymbolSubscription } from '@/ws/use-symbol-subscription';
 import { usePriceStore } from '@/ws/price-store';
 import { useAuth } from '@/auth/auth-provider';
 import { Skeleton, ListRowSkeleton } from '@/components/skeleton';
+import { StockLogo } from '@/components/stock-logo';
 
 export default function HomeScreen() {
   const theme = useTheme();
@@ -124,6 +125,7 @@ export default function HomeScreen() {
                 style={[styles.posRow, { borderBottomColor: c.border }]}
                 onPress={() => router.push(`/(app)/instrument/${p.instrumentId}?symbol=${p.symbol}`)}
               >
+                <StockLogo symbol={p.symbol} size={36} />
                 <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
                   <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>{p.symbol}</AppText>
                   <AppText variant="caption" color="muted" tabular numberOfLines={1}>

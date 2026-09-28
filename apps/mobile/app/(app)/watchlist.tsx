@@ -12,6 +12,7 @@ import { useSymbolSubscription } from '@/ws/use-symbol-subscription';
 import { useLivePrice } from '@/ws/price-store';
 import { ListRowSkeleton } from '@/components/skeleton';
 import { GuideTarget } from '@/guide/guide-target';
+import { StockLogo } from '@/components/stock-logo';
 
 function WatchRow({ item, onRemove }: { item: InstrumentView; onRemove: (id: string) => void }) {
   const theme = useTheme();
@@ -32,9 +33,7 @@ function WatchRow({ item, onRemove }: { item: InstrumentView; onRemove: (id: str
         style={[styles.rowWrap, { backgroundColor: c.bg }]}
         onPress={() => router.push(`/(app)/instrument/${item.id}?symbol=${item.symbol}`)}
       >
-        <View style={[styles.mono, { backgroundColor: c.surface, borderColor: c.border }]}>
-          <AppText variant="micro" color="muted" style={{ fontWeight: '600' }}>{item.symbol.slice(0, 4)}</AppText>
-        </View>
+        <StockLogo symbol={item.symbol} size={40} />
         <View style={[styles.rowInner, { borderBottomColor: c.border }]}>
           <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
             <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>{item.symbol}</AppText>
@@ -101,7 +100,6 @@ const styles = StyleSheet.create({
   iconBtn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   bigTitle: { fontSize: 28, fontWeight: '600', letterSpacing: -0.28 },
   rowWrap: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 16 },
-  mono: { width: 40, height: 40, borderRadius: 20, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   rowInner: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 14, borderBottomWidth: 1 },
   delete: { width: 96, alignItems: 'center', justifyContent: 'center' },
   empty: { alignItems: 'center', gap: 8, paddingVertical: 48, paddingHorizontal: 24 },

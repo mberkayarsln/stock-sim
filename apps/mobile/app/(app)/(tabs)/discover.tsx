@@ -12,6 +12,7 @@ import { usePriceStore } from '@/ws/price-store';
 import { ListRowSkeleton } from '@/components/skeleton';
 import { GuideTarget } from '@/guide/guide-target';
 import { useTaskGuide } from '@/guide/task-guide';
+import { StockLogo } from '@/components/stock-logo';
 
 export default function DiscoverScreen() {
   const theme = useTheme();
@@ -69,6 +70,7 @@ export default function DiscoverScreen() {
                     style={[styles.row, { borderBottomColor: c.border }]}
                     onPress={() => router.push(`/(app)/instrument/${s.id}?symbol=${s.symbol}`)}
                   >
+                    <StockLogo symbol={s.symbol} size={36} />
                     <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
                       <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>{s.symbol}</AppText>
                       <AppText variant="caption" color="muted" numberOfLines={1}>{s.name}</AppText>
