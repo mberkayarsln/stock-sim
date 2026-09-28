@@ -2,5 +2,145 @@
   "level": 7,
   "title": "Risk ve strateji",
   "sub": "Risk/ödül, zarar kesme, düzenli alım",
-  "lessons": []
+  "lessons": [
+    {
+      "code": "7.1",
+      "version": 1,
+      "title": "Risk ve getiri",
+      "durationMin": 2,
+      "objective": "Yüksek getiri beklentisinin yüksek riskle birlikte geldiğini anlamak.",
+      "cards": [
+        { "title": "Risk nedir?", "body": "Sonucun beklediğinden farklı olma, özellikle de para kaybetme ihtimalidir." },
+        { "title": "Birlikte gelirler.", "body": "Genel olarak daha yüksek getiri beklentisi, daha yüksek risk almayı gerektirir. Güvenli araçlar düşük, riskli araçlar daha yüksek ama belirsiz getiri sunar." },
+        { "title": "Garanti yüksek getiri yok.", "body": "\"Riski yok, kazancı yüksek\" diye sunulan her fırsata şüpheyle yaklaş. Bu ikisi gerçek piyasada bir arada bulunmaz." },
+        { "title": "Kendi risk profilin.", "body": "Ne kadar dalgalanmaya dayanabileceğin yaşına, gelirine, hedeflerine ve karakterine bağlıdır. Doğru risk herkes için farklıdır." }
+      ],
+      "quiz": [
+        { "question": "Risk ile beklenen getiri arasındaki genel ilişki nedir?", "options": ["Birbirinden bağımsızdır", "Daha yüksek getiri beklentisi genelde daha yüksek risk gerektirir", "Risk arttıkça getiri kesin artar"], "correctIndex": 1, "explanation": "Yüksek getiri beklentisi daha fazla belirsizlikle gelir; ama yüksek risk yüksek getiriyi garanti etmez." },
+        { "question": "\"Risksiz ve yüksek getirili\" bir teklif için en doğru tutum hangisi?", "options": ["Şüpheyle yaklaşmak", "Hemen katılmak", "Tüm parayı yatırmak"], "correctIndex": 0, "explanation": "Gerçek piyasalarda risk olmadan yüksek getiri elde edilemez." }
+      ]
+    },
+    {
+      "code": "7.2",
+      "version": 1,
+      "title": "Risk/ödül oranı",
+      "durationMin": 3,
+      "objective": "Bir işleme girmeden önce olası kazanç ile olası kaybı karşılaştırmak.",
+      "cards": [
+        { "title": "Girmeden önce düşün.", "body": "Her işlemde iki soru sor: fiyat istediğim yere giderse ne kazanırım, yanılırsam en fazla ne kaybederim?" },
+        { "title": "Hesaplama.", "body": "$50'dan aldın, hedefin $60, yanılırsan $45'te çıkacaksın. Olası kazanç $10, olası kayıp $5. Risk/ödül oranı 1'e 2." },
+        { "title": "Neden önemli?", "body": "Kazancı kaybından büyük olan işlemlerde, her işlemi kazanmasan da toplamda kârlı olabilirsin." },
+        { "title": "Tek başına yetmez.", "body": "Hedefin gerçekçi olmalı. Kâğıt üstünde 1'e 5 görünen ama hedefe ulaşma ihtimali çok düşük olan bir işlem iyi bir işlem değildir." }
+      ],
+      "quiz": [
+        { "question": "$100'dan aldın, hedef $130, zarar sınırın $90. Risk/ödül oranı kaçtır?", "options": ["1'e 1", "3'e 1", "1'e 3"], "correctIndex": 2, "explanation": "Olası kayıp $10, olası kazanç $30. Her $1 risk için $3 ödül." },
+        { "question": "Risk/ödül oranı iyi görünen bir işlem neden yine de kötü olabilir?", "options": ["Hedefe ulaşma ihtimali çok düşükse", "Komisyon olduğu için", "Oran her zaman yanıltıcıdır"], "correctIndex": 0, "explanation": "Oranın yanında hedefin gerçekleşme ihtimalini de değerlendirmen gerekir." }
+      ]
+    },
+    {
+      "code": "7.3",
+      "version": 1,
+      "title": "Plan ve zarar kesme",
+      "durationMin": 3,
+      "objective": "Pozisyona girmeden önce çıkışı planlamak.",
+      "cards": [
+        { "title": "Çıkışı girmeden bil.", "body": "Almadan önce iki fiyat belirle: kâr alacağın hedef ve zararı keseceğin sınır. Karar anında duygular devreye girmeden plan hazır olur." },
+        { "title": "Zarar kesmek.", "body": "Fiyat zarar sınırına geldiğinde planına uyup satmaktır. Küçük bir zararı kabul etmek, büyük bir zarara dönüşmesini engelleyebilir." },
+        { "title": "Hedefi emre çevir.", "body": "Kâr hedefini limit satış emriyle önceden girebilirsin. Fiyat hedefe ulaşınca emir kendiliğinden işleme girer." },
+        { "title": "Stop emri.", "body": "Gerçek aracı kurumlarda fiyat belirli bir seviyenin altına inince otomatik satan \"stop\" emirleri vardır. Bu uygulamada yok; zarar sınırını kendin takip etmelisin." },
+        { "title": "Planı sık değiştirme.", "body": "Fiyat zarar sınırına yaklaşınca sınırı aşağı çekmek yaygın bir hatadır. Plan ancak yeni bir bilgi varsa değişmelidir." }
+      ],
+      "quiz": [
+        { "question": "Zarar sınırı ne zaman belirlenmelidir?", "options": ["Fiyat düşmeye başlayınca", "Pozisyona girmeden önce", "Hiç belirlenmemelidir"], "correctIndex": 1, "explanation": "Önceden belirlenen sınır, duygusal kararların önüne geçer." },
+        { "question": "Kâr hedefini bu uygulamada hangi emirle önceden girebilirsin?", "options": ["Limit satış emri", "Market alış emri", "Stop emri"], "correctIndex": 0, "explanation": "Limit satış, belirlediğin fiyatta veya üstünde işleme girer." }
+      ],
+      "task": { "type": "ORDER_PLACED", "text": "Sahip olduğun bir hisse için güncel fiyatın biraz üstüne, kâr hedefin olarak bir limit satış emri koy.", "target": "home", "params": { "side": "SELL", "orderType": "LIMIT" } }
+    },
+    {
+      "code": "7.4",
+      "version": 1,
+      "title": "Korelasyon",
+      "durationMin": 2,
+      "objective": "Birlikte hareket eden varlıkların çeşitlendirme sağlamadığını anlamak.",
+      "cards": [
+        { "title": "Korelasyon nedir?", "body": "İki varlığın fiyatlarının birlikte hareket etme eğilimidir. Biri yükselirken diğeri de yükseliyorsa korelasyonları yüksektir." },
+        { "title": "Sahte çeşitlendirme.", "body": "Hep birlikte hareket eden beş hisse almak, tek bir büyük pozisyona benzer. Adet çok görünür ama risk dağılmaz." },
+        { "title": "Gerçek çeşitlendirme.", "body": "Farklı sektörlerden ve farklı ekonomik etkenlere bağlı varlıklar seçmek, birlikte düşme ihtimalini azaltır." },
+        { "title": "Kriz anında.", "body": "Sert düşüşlerde normalde birbirinden bağımsız hareket eden varlıklar bile birlikte düşebilir. Korelasyonlar tam da en çok ihtiyaç duyulduğunda artabilir." }
+      ],
+      "quiz": [
+        { "question": "Korelasyonu yüksek iki hisse için hangisi doğrudur?", "options": ["Çoğu zaman birlikte hareket ederler", "Her zaman ters yönde hareket ederler", "Birbirlerini hiç etkilemezler"], "correctIndex": 0, "explanation": "Yüksek korelasyon, fiyatların benzer yönde hareket etme eğilimidir." },
+        { "question": "Sert piyasa düşüşlerinde korelasyonlara genellikle ne olur?", "options": ["Azalır", "Artabilir", "Sıfırlanır"], "correctIndex": 1, "explanation": "Panik anlarında yatırımcılar birçok şeyi aynı anda sattığı için varlıklar birlikte düşebilir." }
+      ]
+    },
+    {
+      "code": "7.5",
+      "version": 1,
+      "title": "Düzenli alım",
+      "durationMin": 3,
+      "objective": "Zamanlamaya çalışmadan kademeli yatırım yapmayı öğrenmek.",
+      "cards": [
+        { "title": "Yöntem.", "body": "Her ay gibi düzenli aralıklarla, fiyat ne olursa olsun aynı tutarda alım yaparsın." },
+        { "title": "Otomatik avantaj.", "body": "Sabit tutarla fiyat düşükken daha çok, yüksekken daha az adet alırsın." },
+        { "title": "Örnek.", "body": "İki ay $100'lık alım: ilk ay fiyat $10, 10 adet; ikinci ay fiyat $5, 20 adet. Toplam $200 ile 30 adet aldın; ortalama maliyetin yaklaşık $6,67." },
+        { "title": "Stresi azaltır.", "body": "\"Doğru zamanı\" bekleme baskısını ortadan kaldırır. Ama sürekli düşen bir varlıkta zararı önlemez." }
+      ],
+      "quiz": [
+        { "question": "Düzenli alımda fiyat düştüğünde ne olur?", "options": ["Aynı tutarla daha fazla adet alırsın", "Alım durur", "Daha az adet alırsın"], "correctIndex": 0, "explanation": "Sabit tutar, düşük fiyattan daha fazla hisseye denk gelir." },
+        { "question": "Düzenli alım neyi garanti eder?", "options": ["Kâr etmeyi", "En düşük fiyattan almayı", "Hiçbirini; yalnızca zamanlama riskini azaltır"], "correctIndex": 2, "explanation": "Yöntem disiplin sağlar ama varlığın değeri düşmeye devam ederse zarar yine mümkündür." }
+      ]
+    },
+    {
+      "code": "7.6",
+      "version": 1,
+      "title": "Yeniden dengeleme",
+      "durationMin": 2,
+      "objective": "Portföy dağılımını zaman içinde hedefe geri döndürmek.",
+      "cards": [
+        { "title": "Hedef dağılım.", "body": "Portföyün için bir dağılım belirlersin; örneğin nakit ve farklı sektörlerdeki hisseler arasında belirli oranlar." },
+        { "title": "Dağılım bozulur.", "body": "Fiyatlar değiştikçe yükselen varlıkların payı büyür, düşenlerinki küçülür. Zamanla portföyün hedeflediğinden daha riskli hale gelebilir." },
+        { "title": "Dengeleme.", "body": "Belirli aralıklarla payı büyüyenin bir kısmını satıp payı küçülene ekleyerek hedef dağılıma dönersin." },
+        { "title": "Maliyetini unutma.", "body": "Her işlem komisyon doğurur. Çok sık dengelemek maliyeti gereksiz yere artırır." }
+      ],
+      "quiz": [
+        { "question": "Yeniden dengelemenin amacı nedir?", "options": ["Portföyü hedef dağılımına geri döndürmek", "İşlem sayısını artırmak", "Tüm nakdi harcamak"], "correctIndex": 0, "explanation": "Fiyat hareketleriyle kayan dağılımı planladığın risk düzeyine geri getirir." },
+        { "question": "Dengeleme yapılmazsa zamanla ne olabilir?", "options": ["Portföy kendiliğinden eşitlenir", "Yükselen varlıkların payı büyür, risk planlanandan fazla olabilir", "Komisyon sıfırlanır"], "correctIndex": 1, "explanation": "Güçlü yükselen birkaç varlık portföye hâkim hale gelebilir." }
+      ]
+    },
+    {
+      "code": "7.7",
+      "version": 1,
+      "title": "Uzun vade ve al-sat",
+      "durationMin": 3,
+      "objective": "İki farklı yaklaşımın gereksinimlerini karşılaştırmak.",
+      "cards": [
+        { "title": "Uzun vadeli yatırım.", "body": "Yıllarca tutmak amacıyla alırsın. Kısa vadeli dalgalanmalara tahammül edersin ve az işlem yaparsın." },
+        { "title": "Zamanın gücü.", "body": "Uzun vadede elde edilen getiriler de getiri üretebilir. Buna bileşik büyüme denir ve zaman arttıkça etkisi büyür." },
+        { "title": "Al-sat.", "body": "Kısa sürede fiyat hareketlerinden kazanmaya çalışırsın. Sürekli takip, katı disiplin ve iyi bir risk yönetimi ister; maliyetler de daha yüksektir." },
+        { "title": "Gerçekler.", "body": "Birçok araştırma, sık işlem yapan bireysel yatırımcıların çoğunun uzun vadede piyasa endekslerinin gerisinde kaldığını gösteriyor." },
+        { "title": "Sana uyanı seç.", "body": "Zamanına, bilgine ve dalgalanmaya dayanma gücüne uygun yaklaşımı seç. İkisini karıştırmak, yani kısa vadeli girip zarar edince \"uzun vadeliyim\" demek, yaygın bir hatadır." }
+      ],
+      "quiz": [
+        { "question": "Bileşik büyüme nedir?", "options": ["Komisyonun iki kez alınması", "Elde edilen getirilerin de zamanla getiri üretmesi", "İki hissenin birleşmesi"], "correctIndex": 1, "explanation": "Getiriler yeniden kazanç sağladıkça büyüme zamanla hızlanır." },
+        { "question": "Kısa vadeli girip zarar edince \"uzun vadeliyim\" demek neden hatadır?", "options": ["Planı sonradan değiştirip zararı görmezden gelmek olduğu için", "Uzun vade her zaman kazandırdığı için", "Komisyon düştüğü için"], "correctIndex": 0, "explanation": "Yaklaşım işleme girmeden seçilmeli; zararı haklı çıkarmak için sonradan değiştirilmemelidir." }
+      ]
+    },
+    {
+      "code": "7.8",
+      "version": 1,
+      "title": "Endeksle kıyaslama",
+      "durationMin": 2,
+      "objective": "Performansını anlamlı bir ölçütle değerlendirmek.",
+      "cards": [
+        { "title": "\"Kazandım\" yetmez.", "body": "Kâr etmek iyi ama tek başına yeterli değil. Asıl soru: aynı dönemde basit bir alternatife göre nasıl yaptın?" },
+        { "title": "Kıyas ölçütü.", "body": "ABD hisseleri için genellikle geniş bir endeks, örneğin S&P 500, kıyas ölçütü olarak kullanılır." },
+        { "title": "Örnek.", "body": "Bir yılda portföyün %8 kazandırdı, endeks ise %15. Kâr ettin ama tek bir endeks fonu alsaydın daha iyi sonuç alırdın." },
+        { "title": "Riski de hesaba kat.", "body": "Endeksten biraz fazla kazanmak için çok daha fazla risk aldıysan sonuç sandığın kadar iyi değildir. Getiri ile birlikte yaşadığın dalgalanmaya da bak." }
+      ],
+      "quiz": [
+        { "question": "Portföyün %10, kıyas endeksin %18 kazandırdı. En doğru yorum hangisi?", "options": ["Endeksin gerisinde kaldın", "Endeksi geçtin", "Karşılaştırma anlamsızdır"], "correctIndex": 0, "explanation": "Kâr etsen de basit alternatifin daha fazla kazandırdı." },
+        { "question": "Performansı değerlendirirken getirinin yanında neye bakılmalı?", "options": ["Logonun rengine", "Hisse sayısına", "Alınan riske ve dalgalanmaya"], "correctIndex": 2, "explanation": "Aynı getiriyi daha az dalgalanmayla elde etmek daha iyi bir sonuçtur." }
+      ]
+    }
+  ]
 }

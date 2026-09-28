@@ -2,5 +2,145 @@
   "level": 8,
   "title": "Psikoloji ve ileri konular",
   "sub": "Duygular, açığa satış, kaldıraç, opsiyon",
-  "lessons": []
+  "lessons": [
+    {
+      "code": "8.1",
+      "version": 1,
+      "title": "FOMO",
+      "durationMin": 2,
+      "objective": "Kaçırma korkusuyla verilen kararları tanımak.",
+      "cards": [
+        { "title": "FOMO nedir?", "body": "Kaçırma korkusu. Bir hisse hızla yükselirken \"herkes kazanıyor, ben de hemen girmeliyim\" hissidir." },
+        { "title": "Neden tehlikeli?", "body": "Bu his çoğu zaman yükselişin geç bir aşamasında gelir. Plansız ve yüksek fiyattan alım yapmaya iter." },
+        { "title": "Kendine sor.", "body": "Bu hisseyi neden alıyorum? Şirket hakkında ne biliyorum? Yanılırsam nerede çıkacağım? Cevap veremiyorsan bekle." },
+        { "title": "Fırsatlar biter mi?", "body": "Piyasada her gün yeni fırsatlar çıkar. Bir fırsatı kaçırmak, plansız girip büyük zarar etmekten daha az maliyetlidir." }
+      ],
+      "quiz": [
+        { "question": "FOMO genellikle hangi davranışa yol açar?", "options": ["Planlı ve sabırlı alıma", "Yükselişin geç aşamasında plansız alıma", "Hiç işlem yapmamaya"], "correctIndex": 1, "explanation": "Kaçırma korkusu, düşünmeden ve çoğu zaman yüksek fiyattan girmeye iter." },
+        { "question": "FOMO hissettiğinde en sağlıklı ilk adım nedir?", "options": ["Durup alım nedenini ve çıkış planını sorgulamak", "Hemen tüm nakitle almak", "Kaldıraç kullanmak"], "correctIndex": 0, "explanation": "Planı olmayan bir işleme girmemek, duygusal kararların önüne geçer." }
+      ]
+    },
+    {
+      "code": "8.2",
+      "version": 1,
+      "title": "Panik satış ve kayıptan kaçınma",
+      "durationMin": 3,
+      "objective": "Kayıpların neden orantısız acıttığını ve panik satışı anlamak.",
+      "cards": [
+        { "title": "Kayıptan kaçınma.", "body": "Araştırmalar insanların bir kaybın acısını, aynı büyüklükteki bir kazancın sevincinden yaklaşık iki kat daha güçlü hissettiğini gösteriyor." },
+        { "title": "İki ters hata.", "body": "Bu duygu iki yöne iter: düşüşte korkuyla her şeyi satmak ya da zarardaki pozisyonu \"geri gelir\" diye sonsuza kadar tutmak." },
+        { "title": "Panik satış.", "body": "Sert bir düşüşte plansızca satmak zararı kesinleştirir ve ardından gelebilecek toparlanmayı kaçırmana yol açabilir." },
+        { "title": "Plan farkı.", "body": "Önceden belirlediğin zarar sınırında satmak panik değildir, disiplindir. Fark, kararın düşüşten önce mi sonra mı verildiğidir." }
+      ],
+      "quiz": [
+        { "question": "Kayıptan kaçınma ne anlatır?", "options": ["Kayıpların, aynı büyüklükteki kazançlardan daha güçlü hissedilmesini", "Hiç kayıp yaşanmamasını", "Kazançların daha çok hissedilmesini"], "correctIndex": 0, "explanation": "Kayıp acısı orantısız güçlü olduğu için kararlarımızı çarpıtabilir." },
+        { "question": "Zarar sınırında satmak ile panik satış arasındaki fark nedir?", "options": ["Hiçbir fark yoktur", "Panik satış daha kârlıdır", "Kararın önceden plana dayanıp dayanmaması"], "correctIndex": 2, "explanation": "Planlı çıkış önceden verilmiş bir karardır; panik satış anlık korkunun sonucudur." }
+      ]
+    },
+    {
+      "code": "8.3",
+      "version": 1,
+      "title": "Aşırı güven ve aşırı işlem",
+      "durationMin": 2,
+      "objective": "Şans ile beceriyi ayırmak ve gereksiz işlemden kaçınmak.",
+      "cards": [
+        { "title": "Aşırı güven.", "body": "Birkaç başarılı işlemden sonra piyasayı çözdüğünü düşünmektir. Kısa bir dönemdeki başarı şanstan da gelebilir." },
+        { "title": "Aşırı işlem.", "body": "Aşırı güven daha sık ve daha büyük işlemlere iter. Her işlem komisyon ve yeni bir hata ihtimali demektir." },
+        { "title": "Şans mı beceri mi?", "body": "Tek tek işlemlere değil, uzun dönemdeki toplam sonuca bak. Kıyas ölçütüne göre tutarlı bir başarı beceriye daha çok işaret eder." },
+        { "title": "Kendi verine bak.", "body": "Emirler > Geçmiş'te kaç işlem yaptığını ve her işlemin komisyonunu görebilirsin. Sayı arttıkça maliyet de birikir." }
+      ],
+      "quiz": [
+        { "question": "Aşırı güvenin tipik sonucu nedir?", "options": ["Daha az işlem", "Daha sık ve daha büyük riskli işlemler", "Daha fazla nakit tutmak"], "correctIndex": 1, "explanation": "Kendine fazla güvenen yatırımcı gereğinden fazla işlem yapar ve riski büyütür." },
+        { "question": "Becerinin şanstan ayırt edilmesi için neye bakılmalı?", "options": ["Tek bir büyük kazanca", "Son işlemin sonucuna", "Uzun dönemdeki tutarlı sonuçlara"], "correctIndex": 2, "explanation": "Kısa vadede şans baskındır; beceri uzun vadede kendini gösterir." }
+      ]
+    },
+    {
+      "code": "8.4",
+      "version": 1,
+      "title": "Doğrulama yanlılığı ve sürü",
+      "durationMin": 2,
+      "objective": "Görüşlerini sorgulamayı ve kalabalığı körü körüne izlememeyi öğrenmek.",
+      "cards": [
+        { "title": "Doğrulama yanlılığı.", "body": "Bir hisse hakkında fikrin oluşunca, yalnızca o fikri destekleyen haberleri görüp karşıt olanları görmezden gelme eğilimidir." },
+        { "title": "Sürü davranışı.", "body": "Herkes aynı hisseyi konuştuğunda araştırmadan kalabalığa katılmaktır. Kalabalık haklı olabilir, ama fiyat çoğu zaman bu ilgiyi çoktan yansıtmıştır." },
+        { "title": "Karşıt görüşü ara.", "body": "Almadan önce \"bu hisse neden düşebilir?\" sorusunun cevabını bilinçli olarak ara." },
+        { "title": "Kaynağını sorgula.", "body": "Sosyal medyadaki öneriler çoğu zaman eksik, yanlış ya da çıkar amaçlıdır. Kimin, neden söylediğini düşün." }
+      ],
+      "quiz": [
+        { "question": "Doğrulama yanlılığı nedir?", "options": ["Yalnızca görüşünü destekleyen bilgilere odaklanmak", "Her bilgiyi iki kez kontrol etmek", "Uzmanlara danışmak"], "correctIndex": 0, "explanation": "Bu yanlılık, riskleri görmeni engeller." },
+        { "question": "Doğrulama yanlılığıyla mücadelede ne yapabilirsin?", "options": ["Sadece aynı fikirdekileri takip etmek", "Bilinçli olarak karşıt görüşleri araştırmak", "Hiç haber okumamak"], "correctIndex": 1, "explanation": "Karşı argümanları bilmek, kararının zayıf noktalarını görmeni sağlar." }
+      ]
+    },
+    {
+      "code": "8.5",
+      "version": 1,
+      "title": "İşlem günlüğü",
+      "durationMin": 2,
+      "objective": "Kararlarını kayıt altına alıp hatalarından öğrenmek.",
+      "cards": [
+        { "title": "Neden günlük?", "body": "Hafıza seçicidir; kazançları hatırlar, hataları unutur. Yazılı kayıt ne yaptığını olduğu gibi gösterir." },
+        { "title": "Ne yazılır?", "body": "Her işlem için: neden aldın, hedefin ve zarar sınırın neydi, işlem sırasında ne hissettin ve sonuç ne oldu." },
+        { "title": "Düzenli gözden geçir.", "body": "Birkaç haftada bir kayıtlarına bak. Tekrar eden hataları ve sana gerçekten işe yarayan kalıpları görürsün." },
+        { "title": "Burada başla.", "body": "Sanal hesabında yaptığın işlemlerle günlük tutmaya başlamak, gerçek parayla yatırım öncesi iyi bir alışkanlık kazandırır." }
+      ],
+      "quiz": [
+        { "question": "İşlem günlüğünün temel faydası nedir?", "options": ["Komisyonu azaltmak", "Kararlarını ve hatalarını nesnel olarak görmek", "Vergiyi sıfırlamak"], "correctIndex": 1, "explanation": "Yazılı kayıt, hafızanın çarpıttığı gerçekleri ortaya koyar." },
+        { "question": "Günlüğe mutlaka yazılması gerekenlerden biri hangisi?", "options": ["İşleme giriş nedenin ve planın", "O günkü hava durumu", "Başkalarının ne kazandığı"], "correctIndex": 0, "explanation": "Nedeni ve planı yazmak, sonucu değerlendirebilmeni sağlar." }
+      ]
+    },
+    {
+      "code": "8.6",
+      "version": 1,
+      "title": "Açığa satış ve kaldıraç",
+      "durationMin": 3,
+      "objective": "Açığa satış ve kaldıracın nasıl çalıştığını ve neden çok riskli olduğunu anlamak.",
+      "cards": [
+        { "title": "Açığa satış.", "body": "Sahip olmadığın bir hisseyi ödünç alıp satmak, fiyat düşünce daha ucuza geri alıp iade etmektir. Düşüşten kazanmayı amaçlar." },
+        { "title": "Sınırsız kayıp riski.", "body": "Normal alımda en fazla yatırdığın parayı kaybedersin. Açığa satışta fiyat sınırsızca yükselebileceği için kayıp teorik olarak sınırsızdır." },
+        { "title": "Kaldıraç.", "body": "Aracı kurumdan borç alarak kendi paranın üzerinde pozisyon açmaktır. 2 kat kaldıraçta $1.000'la $2.000'lık pozisyon açarsın." },
+        { "title": "Kayıp da büyür.", "body": "2 kat kaldıraçta fiyat %10 düşerse kendi paranın %20'sini kaybedersin. Kayıp belirli bir seviyeyi geçerse kurum pozisyonunu zorla kapatabilir." },
+        { "title": "Bu uygulamada.", "body": "Açığa satış ve kaldıraç yoktur. Deneyimsiz yatırımcılar için en hızlı büyük kayıp yollarından biri oldukları için temellerini oturtmadan kullanılmamalıdır." }
+      ],
+      "quiz": [
+        { "question": "Açığa satışta kayıp neden teorik olarak sınırsızdır?", "options": ["Komisyon sınırsız olduğu için", "Fiyat sınırsızca yükselebileceği için", "Hisse sayısı sınırsız olduğu için"], "correctIndex": 1, "explanation": "Geri almak zorunda olduğun hissenin fiyatının bir üst sınırı yoktur." },
+        { "question": "2 kat kaldıraçla açtığın pozisyonda fiyat %10 düşerse kendi paran yaklaşık ne kadar kaybeder?", "options": ["%5", "%10", "%20"], "correctIndex": 2, "explanation": "Kaldıraç kaybı da çarpar: %10 × 2 = %20." }
+      ]
+    },
+    {
+      "code": "8.7",
+      "version": 1,
+      "title": "Opsiyonlara giriş",
+      "durationMin": 3,
+      "objective": "Opsiyonun ne olduğunu ve risklerini kavramsal olarak bilmek.",
+      "cards": [
+        { "title": "Opsiyon nedir?", "body": "Bir hisseyi belirli bir fiyattan, belirli bir tarihe kadar alma ya da satma hakkı veren sözleşmedir. Hak, yükümlülük değildir." },
+        { "title": "Alım ve satım opsiyonu.", "body": "Alım opsiyonu (call) belirli fiyattan alma hakkı, satım opsiyonu (put) belirli fiyattan satma hakkı verir. Bu belirli fiyata kullanım fiyatı denir." },
+        { "title": "Prim.", "body": "Bu hakkı satın almak için bir ücret ödersin; buna prim denir." },
+        { "title": "Değersiz kalabilir.", "body": "Vade dolduğunda fiyat beklediğin yere gitmediyse opsiyon değersiz kalır ve ödediğin primin tamamını kaybedersin." },
+        { "title": "İleri bir araç.", "body": "Opsiyonların fiyatı zaman, oynaklık ve fiyat gibi birçok etkene bağlıdır. Bu uygulamada yoktur ve yeni başlayanlar için uygun değildir." }
+      ],
+      "quiz": [
+        { "question": "Alım opsiyonu (call) neyi sağlar?", "options": ["Belirli fiyattan alma hakkını", "Belirli fiyattan alma zorunluluğunu", "Temettü garantisini"], "correctIndex": 0, "explanation": "Opsiyon sahibine bir hak verir; kullanmak zorunda değildir." },
+        { "question": "Opsiyon vade sonunda değersiz kalırsa alıcı ne kaybeder?", "options": ["Hiçbir şey", "Ödediği primin tamamını", "Yalnızca komisyonu"], "correctIndex": 1, "explanation": "Hakkı kullanmaya değmediği için opsiyonun değeri sıfırlanır ve prim geri gelmez." }
+      ]
+    },
+    {
+      "code": "8.8",
+      "version": 1,
+      "title": "Simülasyondan gerçeğe",
+      "durationMin": 3,
+      "objective": "Gerçek parayla yatırıma geçmeden önce bilinmesi gerekenleri öğrenmek.",
+      "cards": [
+        { "title": "Duygular güçlenir.", "body": "Sanal parayla kolayca verdiğin kararlar, gerçek parada çok daha zor gelir. Korku ve açgözlülük daha güçlü hissedilir." },
+        { "title": "Önce temel güvenlik.", "body": "Yatırımdan önce acil durumlar için bir birikim ayır. Yalnızca kaybetmeyi göze alabileceğin parayla başla." },
+        { "title": "Lisanslı aracı kurum.", "body": "Türkiye'de işlem yapacağın aracı kurumun SPK (Sermaye Piyasası Kurulu) lisanslı olduğundan emin ol. Lisanssız platformlara para yatırma." },
+        { "title": "Vergi ve maliyetler.", "body": "Hisse kazançları ve temettüler vergilendirilebilir; kurallar ülkeye ve araca göre değişir. Güncel kuralları bir uzmandan ya da resmi kaynaklardan öğren." },
+        { "title": "Küçük başla, planla ilerle.", "body": "Burada öğrendiğin plan, risk yönetimi ve günlük tutma alışkanlıklarıyla küçük tutarlarla başla. İçerikler yatırım tavsiyesi değildir." }
+      ],
+      "quiz": [
+        { "question": "Gerçek parayla yatırıma başlamadan önce ilk adım hangisi olmalı?", "options": ["Kaldıraçlı bir hesap açmak", "Tüm birikimi tek hisseye yatırmak", "Acil durum birikimi ayırmak ve yalnızca göze alabileceğin parayla başlamak"], "correctIndex": 2, "explanation": "Temel güvenlik sağlanmadan alınan risk, zor bir anda zorunlu satışa yol açabilir." },
+        { "question": "Türkiye'de aracı kurum seçerken neye mutlaka dikkat etmelisin?", "options": ["SPK lisanslı olmasına", "Reklamlarının çokluğuna", "En yüksek getiriyi vaat etmesine"], "correctIndex": 0, "explanation": "Lisanslı kurumlar denetlenir; getiri vaat eden lisanssız platformlar ciddi risk taşır." }
+      ]
+    }
+  ]
 }

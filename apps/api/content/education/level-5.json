@@ -2,5 +2,128 @@
   "level": 5,
   "title": "Piyasa yapısı ve araçlar",
   "sub": "Endeks, ETF, temettü, halka arz",
-  "lessons": []
+  "lessons": [
+    {
+      "code": "5.1",
+      "version": 1,
+      "title": "Endeksler",
+      "durationMin": 3,
+      "objective": "Endeksin ne olduğunu ve piyasanın genel durumunu nasıl gösterdiğini anlamak.",
+      "cards": [
+        { "title": "Endeks nedir?", "body": "Belirli bir grup hissenin toplu performansını tek bir sayıyla gösteren ölçüdür. Piyasanın ya da bir sektörün genel gidişatını anlamaya yarar." },
+        { "title": "Bilinen ABD endeksleri.", "body": "S&P 500 ABD'nin 500 büyük şirketini, Nasdaq-100 Nasdaq'ta işlem gören en büyük 100 finans dışı şirketi, Dow Jones ise 30 büyük şirketi kapsar." },
+        { "title": "Ağırlık farkı.", "body": "S&P 500'de büyük şirketlerin etkisi piyasa değerleri oranında daha fazladır. Dow Jones'ta ise hisse fiyatı yüksek olanın etkisi büyüktür." },
+        { "title": "Türkiye'de.", "body": "Borsa İstanbul'un en bilinen endeksi, en büyük 100 şirketi kapsayan BIST 100'dür." },
+        { "title": "Endeks alınamaz.", "body": "Endeks bir ölçüdür, doğrudan satın alınamaz. Endeksin performansına endeks fonları ya da ETF'ler aracılığıyla ortak olunur." }
+      ],
+      "quiz": [
+        { "question": "Endeks neyi gösterir?", "options": ["Tek bir şirketin kârını", "Bir grup hissenin toplu performansını", "Komisyon oranlarını"], "correctIndex": 1, "explanation": "Endeks, içindeki hisselerin birlikte nasıl hareket ettiğini özetler." },
+        { "question": "Bir endeksin performansına nasıl ortak olunur?", "options": ["Endeks fonu ya da ETF alarak", "Endeksi doğrudan satın alarak", "Mümkün değildir"], "correctIndex": 0, "explanation": "Endeks bir hesaplamadır; onu taklit eden fonlar üzerinden yatırım yapılır." }
+      ]
+    },
+    {
+      "code": "5.2",
+      "version": 1,
+      "title": "ETF ve fonlar",
+      "durationMin": 3,
+      "objective": "Tek alımla birçok hisseye sahip olmanın yollarını tanımak.",
+      "cards": [
+        { "title": "Fon nedir?", "body": "Birçok yatırımcının parasını bir araya getirip bir portföy uzmanı ya da kural setiyle yöneten yapıdır." },
+        { "title": "ETF.", "body": "Borsada tıpkı bir hisse gibi gün içinde alınıp satılan fondur. Tek bir ETF alarak onlarca ya da yüzlerce hisseye birden ortak olabilirsin." },
+        { "title": "Endeks ETF'leri.", "body": "Birçok ETF bir endeksi olduğu gibi taklit eder. Böylece tek alımla geniş bir çeşitlendirme sağlarsın." },
+        { "title": "Gider oranı.", "body": "Fonlar yönetim için her yıl küçük bir ücret keser. Bu oran uzun vadede getiriyi etkiler; benzer fonları karşılaştırırken bak." },
+        { "title": "Bu uygulamada.", "body": "Katalogda hisselerin yanında ETF'ler de var. Hisse detayında \"Tür\" satırında ETF yazanları görebilirsin." }
+      ],
+      "quiz": [
+        { "question": "ETF'nin temel özelliği nedir?", "options": ["Yalnızca yılda bir işlem görür", "Tek bir şirketin hissesidir", "Borsada hisse gibi işlem gören ve birçok varlık içeren fondur"], "correctIndex": 2, "explanation": "ETF gün içinde alınıp satılabilir ve içinde birçok hisse barındırır." },
+        { "question": "Gider oranı nedir?", "options": ["Fonun her yıl kestiği yönetim ücreti", "Hisse başına kâr", "Günlük fiyat değişimi"], "correctIndex": 0, "explanation": "Düşük gider oranı, aynı getiriden sana daha çok kalması demektir." }
+      ]
+    },
+    {
+      "code": "5.3",
+      "version": 1,
+      "title": "Sektörler",
+      "durationMin": 2,
+      "objective": "Sektörlerin farklı ekonomik koşullarda farklı davrandığını görmek.",
+      "cards": [
+        { "title": "Sektör nedir?", "body": "Benzer işler yapan şirketlerin grubudur: teknoloji, sağlık, finans, enerji, tüketim, sanayi, kamu hizmetleri gibi." },
+        { "title": "Döngüsel sektörler.", "body": "Ekonomi iyiyken hızla büyüyen, kötüyken zorlanan sektörlerdir. İnsanlar araba, seyahat ve lüks tüketimi ekonomi kötüleşince ilk önce kısar." },
+        { "title": "Savunmacı sektörler.", "body": "Ekonomi ne durumda olursa olsun talebin sürdüğü sektörlerdir: gıda, temel ihtiyaçlar, sağlık, elektrik ve su hizmetleri." },
+        { "title": "Neden önemli?", "body": "Portföyün tek bir sektörde yoğunlaşırsa o sektörün kötü dönemi tüm portföyünü etkiler. Sektör dağılımı çeşitlendirmenin parçasıdır." }
+      ],
+      "quiz": [
+        { "question": "Ekonomi kötüleştiğinde genelde hangi sektör daha dayanıklıdır?", "options": ["Lüks tüketim", "Temel ihtiyaçlar ve gıda", "Seyahat"], "correctIndex": 1, "explanation": "İnsanlar zor zamanlarda bile gıda ve temel ihtiyaçlara harcamaya devam eder." },
+        { "question": "Döngüsel sektör ne demektir?", "options": ["Performansı ekonominin iyi ya da kötü gitmesine sıkı bağlı sektör", "Her yıl aynı getiriyi veren sektör", "Devlete ait şirketler"], "correctIndex": 0, "explanation": "Döngüsel sektörler ekonomik büyüme dönemlerinde parlar, durgunlukta zorlanır." }
+      ]
+    },
+    {
+      "code": "5.4",
+      "version": 1,
+      "title": "Temettü",
+      "durationMin": 3,
+      "objective": "Temettünün nasıl işlediğini ve verimini hesaplamayı öğrenmek.",
+      "cards": [
+        { "title": "Temettü nedir?", "body": "Şirketin kârının bir kısmını ortaklarına nakit olarak dağıtmasıdır. Her hisse için belirli bir tutar ödenir." },
+        { "title": "Temettü verimi.", "body": "Yıllık temettünün hisse fiyatına oranıdır. Hisse başına yılda $2 temettü ödeyen, $50'dan işlem gören bir hissenin verimi %4'tür." },
+        { "title": "Hak kesim tarihi.", "body": "Temettü alabilmek için hisseyi bu tarihten önce almış olman gerekir. O gün hisse fiyatı genellikle temettü tutarı kadar düşer; yani temettü \"bedava para\" değildir." },
+        { "title": "Her şirket ödemez.", "body": "Hızlı büyüyen şirketler kârlarını dağıtmak yerine genellikle büyümeye yatırır. Temettü ödememek kötü bir şirket işareti değildir." },
+        { "title": "Bu uygulamada.", "body": "Temettü ödemeleri simüle edilmez. Kavramı gerçek yatırım yaparken karşılaşacağın için öğreniyorsun." }
+      ],
+      "quiz": [
+        { "question": "Yıllık $3 temettü ödeyen ve $60'dan işlem gören hissenin temettü verimi kaçtır?", "options": ["%3", "%20", "%5"], "correctIndex": 2, "explanation": "3 ÷ 60 = 0,05, yani %5." },
+        { "question": "Hak kesim gününde hisse fiyatına genellikle ne olur?", "options": ["Temettü tutarı kadar düşer", "Temettü tutarı kadar yükselir", "Hiç değişmez"], "correctIndex": 0, "explanation": "Dağıtılan nakit şirketten çıktığı için fiyat buna göre ayarlanır." }
+      ]
+    },
+    {
+      "code": "5.5",
+      "version": 1,
+      "title": "Halka arz",
+      "durationMin": 2,
+      "objective": "Halka arzın ne olduğunu ve neden riskli olabildiğini anlamak.",
+      "cards": [
+        { "title": "Halka arz nedir?", "body": "Bir şirketin hisselerini ilk kez borsada satışa sunmasıdır. Bundan sonra hisseleri herkes alıp satabilir." },
+        { "title": "Neden halka arz?", "body": "Şirket büyümek için sermaye toplar; mevcut ortaklar da paylarının bir kısmını satma imkânı bulur." },
+        { "title": "İlk günler oynaktır.", "body": "Yeni işlem görmeye başlayan hisselerde fiyat sert inip çıkabilir. Yoğun ilgi ilk gün fiyatı yükseltip sonra düşmesine yol açabilir." },
+        { "title": "Geçmiş az.", "body": "Halka yeni açılan şirketin borsa geçmişi ve kamuya açık bilgisi sınırlıdır. Karar vermeden önce şirketi anlamak daha zordur." }
+      ],
+      "quiz": [
+        { "question": "Halka arz nedir?", "options": ["Şirketin iflas etmesi", "Hisselerin ilk kez borsada satışa sunulması", "Temettü dağıtımı"], "correctIndex": 1, "explanation": "Halka arz, şirketin ortaklığını geniş yatırımcı kitlesine açmasıdır." },
+        { "question": "Halka arz sonrası ilk günler için hangisi doğrudur?", "options": ["Fiyat genellikle çok oynaktır", "Fiyat sabit kalır", "Kâr garantilidir"], "correctIndex": 0, "explanation": "Az geçmiş ve yoğun ilgi fiyatın sert hareket etmesine neden olabilir." }
+      ]
+    },
+    {
+      "code": "5.6",
+      "version": 1,
+      "title": "Hisse bölünmesi ve geri alım",
+      "durationMin": 2,
+      "objective": "Hisse sayısını değiştiren kurumsal işlemleri tanımak.",
+      "cards": [
+        { "title": "Bölünme.", "body": "Şirket her hisseyi birden fazla hisseye böler. İkiye bölünmede 1 hissen 2 hisse olur, fiyat ise yarıya iner." },
+        { "title": "Değer değişmez.", "body": "Bölünmeden önce $200'dan 10 hisse = $2.000. Sonra $100'dan 20 hisse = yine $2.000. Pasta aynı, dilimler küçüldü." },
+        { "title": "Neden bölünür?", "body": "Tek hissenin fiyatı çok yükselince küçük yatırımcılar için erişimi kolaylaştırmak amacıyla bölünme yapılabilir." },
+        { "title": "Geri alım.", "body": "Şirket kendi hisselerini piyasadan satın alır ve hisse sayısı azalır. Aynı kâr daha az hisseye bölündüğü için hisse başına kâr artar." }
+      ],
+      "quiz": [
+        { "question": "$300'dan 6 hissen var, hisse 3'e bölündü. Şimdi durumun ne?", "options": ["6 hisse, $100", "18 hisse, $300", "18 hisse, $100"], "correctIndex": 2, "explanation": "Hisse sayısı 3 katına çıkar, fiyat üçte bire iner. Toplam değer yine $1.800." },
+        { "question": "Hisse geri alımı hisse başına kârı nasıl etkiler?", "options": ["Artırır", "Azaltır", "Etkilemez"], "correctIndex": 0, "explanation": "Hisse sayısı azalınca aynı kâr daha az hisseye bölünür." }
+      ]
+    },
+    {
+      "code": "5.7",
+      "version": 1,
+      "title": "Likidite ve seans dışı işlem",
+      "durationMin": 3,
+      "objective": "Alıp satmanın kolaylığını ve seans dışı işlemin risklerini anlamak.",
+      "cards": [
+        { "title": "Likidite nedir?", "body": "Bir hisseyi fiyatı fazla oynatmadan hızlıca alıp satabilme kolaylığıdır. Çok işlem gören hisselerde likidite yüksektir." },
+        { "title": "Likidite ve makas.", "body": "Likit hisselerde alış ve satış teklifleri birbirine yakındır, makas dardır. Az işlem gören hisselerde makas açılır ve kayma artar." },
+        { "title": "Seans dışı işlem.", "body": "ABD'de normal seansın öncesinde ve sonrasında da işlem yapılabilir. Bu saatlerde katılım azdır; fiyatlar daha oynak, makas daha geniştir." },
+        { "title": "Bu uygulamada.", "body": "Emirler yalnızca normal seansta (New York saatiyle 09:30-16:00) işleme girer. Seans dışında verilen emirler açılışı bekler." }
+      ],
+      "quiz": [
+        { "question": "Likidite düşük bir hissede ne beklenir?", "options": ["Dar makas", "Geniş makas ve daha fazla kayma", "Sabit fiyat"], "correctIndex": 1, "explanation": "Az alıcı ve satıcı olduğunda teklifler birbirinden uzaklaşır." },
+        { "question": "Seans dışı işlemlerin temel riski nedir?", "options": ["Komisyonun sıfır olması", "İşlemlerin iptal edilmesi", "Katılımın az, fiyatların daha oynak olması"], "correctIndex": 2, "explanation": "Az katılım, fiyatın küçük emirlerle bile sert oynamasına yol açabilir." }
+      ]
+    }
+  ]
 }
