@@ -20,7 +20,8 @@ export default function LearnScreen() {
 
   function openLesson(l: LessonListItem) {
     if (l.locked) return;
-    router.push(`/(app)/lesson/${l.id}`);
+    const taskPending = l.completed && l.hasTask && !l.taskCompleted;
+    router.push(taskPending ? `/(app)/lesson/${l.id}?step=task` : `/(app)/lesson/${l.id}`);
   }
 
   return (
@@ -118,9 +119,7 @@ function LevelRow({ level, open, onToggle, onLesson }: { level: LevelView; open:
                   <AppText variant="body" style={{ color: l.locked ? c.muted : c.text }}>
                     <AppText variant="body" color="muted" tabular>{l.code}</AppText>  {l.title}
                   </AppText>
-                  <AppText variant="caption" color="muted" tabular>
-                    {l.duration} dk{taskPending ? <AppText variant="caption" color="brandText"> · Görev bekliyor</AppText> : null}
-                  </AppText>
+                  <AppText variant="caption" color="muted" tabular>{l.duration} dk</AppText>
                 </View>
                 {l.locked ? <LockIcon color={c.muted} /> : null}
               </Pressable>
