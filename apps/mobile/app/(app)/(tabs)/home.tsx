@@ -13,6 +13,7 @@ import { usePriceStore } from '@/ws/price-store';
 import { useAuth } from '@/auth/auth-provider';
 import { Skeleton, ListRowSkeleton } from '@/components/skeleton';
 import { StockLogo } from '@/components/stock-logo';
+import { CurrencyFlag } from '@/components/currency-flag';
 
 export default function HomeScreen() {
   const theme = useTheme();
@@ -96,9 +97,7 @@ export default function HomeScreen() {
         <View style={{ paddingHorizontal: 8, gap: 2 }}>
           {buckets.map((b) => (
             <View key={b.currency} style={styles.ccyRow}>
-              <View style={[styles.ccyBadge, { backgroundColor: c.surface }]}>
-                <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>{currencySymbol(b.currency)}</AppText>
-              </View>
+              <CurrencyFlag currency={b.currency} size={36} />
               <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
                 <AppText variant="bodyMedium" style={{ fontWeight: '500' }}>{currencyName(b.currency)}</AppText>
                 <AppText variant="caption" color="muted">Nakit</AppText>
@@ -176,7 +175,6 @@ const styles = StyleSheet.create({
   equity: { paddingHorizontal: 16, paddingTop: 20, paddingBottom: 16, gap: 6 },
   big: { fontSize: 40, fontWeight: '600', letterSpacing: -0.8, lineHeight: 44 },
   ccyRow: { flexDirection: 'row', alignItems: 'center', gap: 12, height: 60, paddingHorizontal: 8 },
-  ccyBadge: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
   secTitle: { paddingHorizontal: 16, paddingTop: 24, paddingBottom: 8 },
   posRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 10, borderBottomWidth: 1 },
   listRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 10 },
