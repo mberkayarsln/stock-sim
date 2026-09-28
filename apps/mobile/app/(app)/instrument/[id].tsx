@@ -232,5 +232,5 @@ const styles = StyleSheet.create({
   stats: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: 16, marginTop: 24, rowGap: 16 },
   stat: { width: '50%', gap: 2, paddingRight: 12 },
   actions: { flexDirection: 'row', gap: 8, paddingHorizontal: 16, paddingTop: 12, paddingBottom: 28, borderTopWidth: 1 },
-  actionBtn: { flex: 1, height: 52, borderRadius: 12, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  actionBtn: { height: 52, borderRadius: 12, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
 });
