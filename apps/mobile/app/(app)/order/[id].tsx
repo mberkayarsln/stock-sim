@@ -10,7 +10,7 @@ import { useInstrument, usePlaceOrder, usePortfolio, usePositions, useQuote } fr
 import { COMMISSION_RATE } from '@/api/config';
 import { useLivePrice } from '@/ws/price-store';
 import { OrderSide, OrderType, TimeInForce } from '@/api/types';
-import { GuideTarget } from '@/guide/guide-target';
+import { GuideSafe, GuideTarget } from '@/guide/guide-target';
 import { useTaskGuide } from '@/guide/task-guide';
 import { useFinishGuide } from '@/guide/use-finish-guide';
 
@@ -152,12 +152,14 @@ export default function OrderScreen() {
             </View>
           </Row>
           {type === 'LIMIT' ? (
-            <Row border label="Limit fiyat" hint={`Son ${lastPrice > 0 ? money(lastPrice) : '—'}`}>
-              <View style={[styles.limitBox, { borderColor: c.border, backgroundColor: c.surface }]}>
-                <AppText style={{ fontSize: 17, color: c.muted }}>{sym}</AppText>
-                <TextInput value={limit} onChangeText={setLimit} keyboardType="decimal-pad" placeholder="0" placeholderTextColor={c.muted} style={[styles.limitInput, { color: c.text }]} />
-              </View>
-            </Row>
+            <GuideSafe>
+              <Row border label="Limit fiyat" hint={`Son ${lastPrice > 0 ? money(lastPrice) : '—'}`}>
+                <View style={[styles.limitBox, { borderColor: c.border, backgroundColor: c.surface }]}>
+                  <AppText style={{ fontSize: 17, color: c.muted }}>{sym}</AppText>
+                  <TextInput value={limit} onChangeText={setLimit} keyboardType="decimal-pad" placeholder="0" placeholderTextColor={c.muted} style={[styles.limitInput, { color: c.text }]} />
+                </View>
+              </Row>
+            </GuideSafe>
           ) : null}
         </View>
 

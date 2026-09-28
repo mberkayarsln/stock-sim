@@ -1,8 +1,29 @@
-import { useEffect } from 'react';
-import { StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
+import { useEffect, useRef } from 'react';
+import { GestureResponderEvent, StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 import { useTheme } from '@/theme/theme-provider';
 import { GuideStepId, useTaskGuide } from './task-guide';
+import { hasZones, isInside, measureZones, registerZone, unregisterZone } from './guide-zones';
+
+function useZone(active: boolean) {
+  const ref = useRef<View>(null);
+  const idRef = useRef(`zone-${Math.random().toString(36).slice(2)}`);
+
+  useEffect(() => {
+    if (!active) return;
+    const id = idRef.current;
+    registerZone(id, (cb) => {
+      if (!ref.current) {
+        cb(null);
+        return;
+      }
+      ref.current.measureInWindow((x, y, width, height) => cb({ x, y, width, height }));
+    });
+    return () => unregisterZone(id);
+  }, [active]);
+
+  return ref;
+}
 
 interface GuideTargetProps {
   step: GuideStepId;
@@ -16,11 +37,43 @@ interface GuideTargetProps {
 export function GuideTarget({ step, when = true, radius = 12, tint = 'brand', style, children }: GuideTargetProps) {
   const activeStep = useTaskGuide((s) => s.active?.stepId);
   const on = when && activeStep === step;
+  const ref = useZone(on);
 
   return (
-    <View style={style}>
+    <View ref={ref} style={style} collapsable={false}>
       {children}
       {on ? <Pulse radius={radius} tint={tint} /> : null}
+    </View>
+  );
+}
+
+export function GuideSafe({ style, children }: { style?: StyleProp<ViewStyle>; children: React.ReactNode }) {
+  const active = useTaskGuide((s) => !!s.active);
+  const ref = useZone(active);
+  return (
+    <View ref={ref} style={style} collapsable={false}>
+      {children}
+    </View>
+  );
+}
+
+export function GuideTouchBoundary({ children }: { children: React.ReactNode }) {
+  function onCapture(e: GestureResponderEvent): boolean {
+    const guide = useTaskGuide.getState().active;
+    if (!guide || !hasZones()) return false;
+    const { pageX, pageY } = e.nativeEvent;
+    measureZones().then((rects) => {
+      if (rects.length === 0) return;
+      if (!isInside(rects, pageX, pageY) && useTaskGuide.getState().active === guide) {
+        useTaskGuide.getState().clear();
+      }
+    });
+    return false;
+  }
+
+  return (
+    <View style={{ flex: 1 }} onStartShouldSetResponderCapture={onCapture}>
+      {children}
     </View>
   );
 }
