@@ -11,7 +11,7 @@ import { useSymbolSubscription } from '@/ws/use-symbol-subscription';
 import { usePriceStore } from '@/ws/price-store';
 import { ListRowSkeleton } from '@/components/skeleton';
 import { GuideTarget } from '@/guide/guide-target';
-import { useTaskGuide } from '@/guide/task-guide';
+import { startsFromHoldings, useTaskGuide } from '@/guide/task-guide';
 import { StockLogo } from '@/components/stock-logo';
 
 export default function DiscoverScreen() {
@@ -37,7 +37,7 @@ export default function DiscoverScreen() {
   const positions = usePositions();
   const heldIds = new Set((positions.data ?? []).filter((p) => Number(p.quantity) > 0).map((p) => p.instrumentId));
   const pulseId =
-    guide?.stepId === 'pickStock' && guide.type !== 'BUY_MORE' && guide.type !== 'PARTIAL_SELL'
+    guide?.stepId === 'pickStock' && !startsFromHoldings(guide)
       ? ordered.find((s) =>
           guide.type === 'WATCH_ADD' ? !watchedIds.has(s.id) : guide.type === 'DIVERSIFY' ? !heldIds.has(s.id) : true,
         )?.id

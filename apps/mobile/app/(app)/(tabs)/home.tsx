@@ -15,7 +15,7 @@ import { Skeleton, ListRowSkeleton } from '@/components/skeleton';
 import { StockLogo } from '@/components/stock-logo';
 import { CurrencyFlag } from '@/components/currency-flag';
 import { GuideTarget } from '@/guide/guide-target';
-import { useTaskGuide } from '@/guide/task-guide';
+import { startsFromHoldings, useTaskGuide } from '@/guide/task-guide';
 
 export default function HomeScreen() {
   const theme = useTheme();
@@ -35,8 +35,8 @@ export default function HomeScreen() {
 
   const guide = useTaskGuide((s) => s.active);
   const homePulseId =
-    guide?.stepId === 'pickStock' && (guide.type === 'BUY_MORE' || guide.type === 'PARTIAL_SELL')
-      ? positions.find((p) => guide.type === 'BUY_MORE' || Number(p.quantity) >= 2)?.instrumentId
+    guide?.stepId === 'pickStock' && startsFromHoldings(guide)
+      ? positions.find((p) => guide.type !== 'PARTIAL_SELL' || Number(p.quantity) >= 2)?.instrumentId
       : undefined;
 
   const buckets = portfolio.data?.byCurrency ?? [];

@@ -12,7 +12,7 @@ import { useSymbolSubscription } from '@/ws/use-symbol-subscription';
 import { useLivePrice } from '@/ws/price-store';
 import { ListRowSkeleton } from '@/components/skeleton';
 import { GuideTarget } from '@/guide/guide-target';
-import { useTaskGuide } from '@/guide/task-guide';
+import { startsFromHoldings, useTaskGuide } from '@/guide/task-guide';
 import { StockLogo } from '@/components/stock-logo';
 
 function WatchRow({ item, onRemove }: { item: InstrumentView; onRemove: (id: string) => void }) {
@@ -59,8 +59,10 @@ export default function WatchlistScreen() {
 
   useSymbolSubscription(items.map((i) => i.symbol));
 
-  const guideType = useTaskGuide((s) => s.active?.type);
-  const watchlistGuide = guideType === 'VIEW_DETAIL' || guideType === 'ORDER_FILLED' || guideType === 'ORDER_PLACED';
+  const guide = useTaskGuide((s) => s.active);
+  const watchlistGuide =
+    !startsFromHoldings(guide) &&
+    (guide?.type === 'VIEW_DETAIL' || guide?.type === 'ORDER_FILLED' || guide?.type === 'ORDER_PLACED');
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>

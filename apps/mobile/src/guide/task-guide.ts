@@ -61,3 +61,7 @@ const ORDER_TASKS = new Set(['ORDER_FILLED', 'ORDER_PLACED', 'BUY_MORE', 'PARTIA
 export function isOrderTask(type: string | undefined): boolean {
   return !!type && ORDER_TASKS.has(type);
 }
+
+export function startsFromHoldings(guide: ActiveGuide | null | undefined): boolean {
+  return !!guide && (guide.type === 'BUY_MORE' || guide.type === 'PARTIAL_SELL' || guide.side === 'SELL');
+}

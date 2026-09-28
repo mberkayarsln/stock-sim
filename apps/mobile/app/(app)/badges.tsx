@@ -4,19 +4,27 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
-import { useEducationOverview } from '@/api/hooks';
+import { useEducationOverview, useOrders, usePositions } from '@/api/hooks';
 
 interface Badge {
   name: string;
   sub: string;
 }
 
+const LEVEL_BADGES = [
+  'Temeller',
+  'Portföy bilinci',
+  'Grafik okuru',
+  'Temel analist',
+  'Piyasa bilgisi',
+  'Makro gözlemci',
+  'Risk yöneticisi',
+  'Soğukkanlı',
+];
+
 const BADGES: Badge[] = [
-  { name: 'İlk adım', sub: 'Onboarding tamamlandı' },
-  { name: 'Temeller', sub: 'Seviye 1 tamamlandı' },
-  { name: 'Portföy bilinci', sub: 'Seviye 2 tamamlandı' },
-  { name: 'Grafik okuru', sub: 'Seviye 3 tamamlandı' },
-  { name: 'Soğukkanlı', sub: 'Seviye 4 tamamlandı' },
+  { name: 'İlk adım', sub: 'İlk ders tamamlandı' },
+  ...LEVEL_BADGES.map((name, i) => ({ name, sub: `Seviye ${i + 1} tamamlandı` })),
   { name: 'İlk emir', sub: 'İlk emir gerçekleşti' },
   { name: 'Sabırlı alıcı', sub: 'İlk limit alış gerçekleşti' },
   { name: 'Çeşitlendirici', sub: '3 farklı hissede pozisyon' },
@@ -30,6 +38,8 @@ export default function BadgesScreen() {
   const insets = useSafeAreaInsets();
   const overview = useEducationOverview();
   const data = overview.data;
+  const orders = useOrders().data ?? [];
+  const positions = usePositions().data ?? [];
 
   const levelDone = (n: number) => {
     const lv = data?.levels.find((l) => l.n === n);
@@ -37,15 +47,13 @@ export default function BadgesScreen() {
   };
   const streak = data?.streak ?? 0;
 
+  const filled = orders.filter((o) => o.status === 'FILLED');
   const earnedFlags = [
     (data?.completedCount ?? 0) > 0,
-    levelDone(1),
-    levelDone(2),
-    levelDone(3),
-    levelDone(4),
-    false,
-    false,
-    false,
+    ...LEVEL_BADGES.map((_, i) => levelDone(i + 1)),
+    filled.length > 0,
+    filled.some((o) => o.side === 'BUY' && o.type === 'LIMIT'),
+    positions.filter((p) => Number(p.quantity) > 0).length >= 3,
     streak >= 7,
     streak >= 30,
   ];
@@ -63,7 +71,7 @@ export default function BadgesScreen() {
 
       <ScrollView contentContainerStyle={{ padding: 16, gap: 20 }}>
         <AppText variant="body" color="muted" style={{ lineHeight: 22 }}>
-          <AppText variant="body" tabular style={{ fontWeight: '600' }}>{earnedCount} / 10</AppText> rozet. Rozetler öğrenmeyi ve sağlıklı davranışı ödüllendirir; kâr veya işlem sayısı için rozet yok.
+          <AppText variant="body" tabular style={{ fontWeight: '600' }}>{earnedCount} / {BADGES.length}</AppText> rozet. Rozetler öğrenmeyi ve sağlıklı davranışı ödüllendirir; kâr veya işlem sayısı için rozet yok.
         </AppText>
         <View style={styles.grid}>
           {BADGES.map((b, i) => {
