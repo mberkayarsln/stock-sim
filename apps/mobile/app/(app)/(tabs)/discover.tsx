@@ -64,7 +64,7 @@ export default function DiscoverScreen() {
             {ordered.map((s) => {
               const price = priceOf(s.symbol);
               return (
-                <GuideTarget key={s.id} step="pickStock" when={s.id === pulseId} radius={10}>
+                <GuideTarget key={s.id} step="pickStock" when={s.id === pulseId} radius={0}>
                   <Pressable
                     style={[styles.row, { borderBottomColor: c.border }]}
                     onPress={() => router.push(`/(app)/instrument/${s.id}?symbol=${s.symbol}`)}

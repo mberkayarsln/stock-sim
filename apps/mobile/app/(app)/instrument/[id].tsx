@@ -193,7 +193,7 @@ export default function InstrumentDetail() {
               <AppText variant="emphasis">Sat</AppText>
             </Pressable>
           </GuideTarget>
-          <GuideTarget step="tradeButton" when={guide?.side === 'BUY'} style={{ flex: 1 }}>
+          <GuideTarget step="tradeButton" when={guide?.side === 'BUY'} tint="light" style={{ flex: 1 }}>
             <Pressable style={[styles.actionBtn, { backgroundColor: c.brand, borderColor: c.brand }]} onPress={() => openOrder('BUY')}>
               <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>Al</AppText>
             </Pressable>

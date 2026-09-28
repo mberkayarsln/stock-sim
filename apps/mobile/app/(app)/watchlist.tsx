@@ -80,7 +80,7 @@ export default function WatchlistScreen() {
             <ListRowSkeleton count={5} />
           ) : items.length > 0 ? (
             items.map((item, index) => (
-              <GuideTarget key={item.id} step="pickStock" when={index === 0} radius={10}>
+              <GuideTarget key={item.id} step="pickStock" when={index === 0} radius={0}>
                 <WatchRow item={item} onRemove={(id) => remove.mutate(id)} />
               </GuideTarget>
             ))

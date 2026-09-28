@@ -173,7 +173,7 @@ export default function OrderScreen() {
       </ScrollView>
 
       <View style={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: insets.bottom + 16 }}>
-        <GuideTarget step="orderSubmit">
+        <GuideTarget step="orderSubmit" tint="light">
           <Pressable style={[styles.submit, { backgroundColor: c.brand, opacity: canSubmit ? 1 : 0.4 }]} disabled={!canSubmit} onPress={submit}>
             <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>{side === 'BUY' ? 'Alış emrini gönder' : 'Satış emrini gönder'}</AppText>
           </Pressable>
