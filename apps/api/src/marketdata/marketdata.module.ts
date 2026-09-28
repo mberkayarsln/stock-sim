@@ -7,10 +7,13 @@ import { AlpacaRealtimeProvider } from './provider/alpaca-realtime.provider';
 import { MARKET_DATA_PROVIDER } from './provider/market-data-provider.interface';
 import { PriceGateway } from './gateway/price.gateway';
 import { SubscriptionRegistry } from './gateway/subscription.registry';
+import { LogoService } from './logo/logo.service';
+import { LogoController } from './logo/logo.controller';
 
 @Module({
-  controllers: [MarketController],
+  controllers: [MarketController, LogoController],
   providers: [
+    LogoService,
     PriceCache,
     MarketQuoteService,
     MarketCandlesService,
