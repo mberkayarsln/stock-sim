@@ -107,6 +107,22 @@ export default function HomeScreen() {
               </AppText>
             </View>
           ))}
+          {!positionsQ.isLoading && positions.length > 0 ? (
+            <View style={styles.ccyRow}>
+              <View style={[styles.holdingsIcon, { backgroundColor: c.surface, borderColor: c.border }]}>
+                <Svg width={18} height={18} viewBox="0 0 20 20" fill="none" stroke={c.brandText} strokeWidth={1.8} strokeLinecap="round">
+                  <Path d="M4 16V11M10 16V5M16 16V8" />
+                </Svg>
+              </View>
+              <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
+                <AppText variant="bodyMedium" style={{ fontWeight: '500' }}>Hisseler</AppText>
+                <AppText variant="caption" color="muted" tabular>{positions.length} hisse</AppText>
+              </View>
+              <AppText variant="bodyMedium" tabular style={{ fontWeight: '500' }}>
+                ${formatNumber(positionsValueUSD)}
+              </AppText>
+            </View>
+          ) : null}
         </View>
 
         <AppText variant="emphasis" tabular style={styles.secTitle}>Varlıklarım{positionsQ.isLoading ? '' : ` · ${positions.length}`}</AppText>
@@ -174,6 +190,7 @@ const styles = StyleSheet.create({
   dot: { position: 'absolute', top: 11, right: 12, width: 7, height: 7, borderRadius: 4, borderWidth: 1.5 },
   equity: { paddingHorizontal: 16, paddingTop: 20, paddingBottom: 16, gap: 6 },
   big: { fontSize: 40, fontWeight: '600', letterSpacing: -0.8, lineHeight: 44 },
+  holdingsIcon: { width: 36, height: 36, borderRadius: 18, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   ccyRow: { flexDirection: 'row', alignItems: 'center', gap: 12, height: 60, paddingHorizontal: 8 },
   secTitle: { paddingHorizontal: 16, paddingTop: 24, paddingBottom: 8 },
   posRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 10, borderBottomWidth: 1 },
