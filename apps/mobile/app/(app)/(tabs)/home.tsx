@@ -14,6 +14,8 @@ import { useAuth } from '@/auth/auth-provider';
 import { Skeleton, ListRowSkeleton } from '@/components/skeleton';
 import { StockLogo } from '@/components/stock-logo';
 import { CurrencyFlag } from '@/components/currency-flag';
+import { GuideTarget } from '@/guide/guide-target';
+import { useTaskGuide } from '@/guide/task-guide';
 
 export default function HomeScreen() {
   const theme = useTheme();
@@ -30,6 +32,12 @@ export default function HomeScreen() {
   const prices = usePriceStore((s) => s.prices);
   const priceOf = (symbol: string, fallback: string | null) =>
     prices[symbol.toUpperCase()]?.price ?? fallback;
+
+  const guide = useTaskGuide((s) => s.active);
+  const homePulseId =
+    guide?.stepId === 'pickStock' && (guide.type === 'BUY_MORE' || guide.type === 'PARTIAL_SELL')
+      ? positions.find((p) => guide.type === 'BUY_MORE' || Number(p.quantity) >= 2)?.instrumentId
+      : undefined;
 
   const buckets = portfolio.data?.byCurrency ?? [];
   const usd = buckets.find((b) => b.currency === 'USD');
@@ -135,8 +143,8 @@ export default function HomeScreen() {
             const value = price ? Number(price) * Number(p.quantity) : null;
             const pPnl = price ? (Number(price) - Number(p.avgCost)) * Number(p.quantity) : null;
             return (
+              <GuideTarget key={p.instrumentId} step="pickStock" when={p.instrumentId === homePulseId} radius={0}>
               <Pressable
-                key={p.instrumentId}
                 style={[styles.posRow, { borderBottomColor: c.border }]}
                 onPress={() => router.push(`/(app)/instrument/${p.instrumentId}?symbol=${p.symbol}`)}
               >
@@ -158,6 +166,7 @@ export default function HomeScreen() {
                   ) : null}
                 </View>
               </Pressable>
+              </GuideTarget>
             );
           })}
         </View>

@@ -9,6 +9,7 @@ export interface ActiveGuide {
   description: string;
   side: 'BUY' | 'SELL';
   orderType: 'MARKET' | 'LIMIT' | null;
+  count: number | null;
   stepId: GuideStepId;
 }
 
@@ -38,6 +39,7 @@ export const useTaskGuide = create<GuideState>((set) => ({
         description: task.description,
         side: task.params?.side ?? 'BUY',
         orderType: task.params?.orderType ?? null,
+        count: task.params?.count ?? null,
         stepId: 'pickStock',
       },
     }),
@@ -47,6 +49,8 @@ export const useTaskGuide = create<GuideState>((set) => ({
   dismissCompleted: () => set({ completed: null }),
 }));
 
+const ORDER_TASKS = new Set(['ORDER_FILLED', 'ORDER_PLACED', 'BUY_MORE', 'PARTIAL_SELL', 'DIVERSIFY']);
+
 export function isOrderTask(type: string | undefined): boolean {
-  return type === 'ORDER_FILLED' || type === 'ORDER_PLACED';
+  return !!type && ORDER_TASKS.has(type);
 }

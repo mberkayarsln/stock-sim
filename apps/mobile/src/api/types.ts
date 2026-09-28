@@ -116,7 +116,7 @@ export interface LessonTask {
   type: string;
   description: string;
   target: string;
-  params?: { side?: 'BUY' | 'SELL'; orderType?: 'MARKET' | 'LIMIT' };
+  params?: { side?: 'BUY' | 'SELL'; orderType?: 'MARKET' | 'LIMIT'; count?: number };
 }
 
 export interface LessonListItem {

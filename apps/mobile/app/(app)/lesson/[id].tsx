@@ -15,6 +15,7 @@ type Step =
   | { kind: 'task'; task: LessonTask };
 
 const TARGET_ROUTE: Record<string, string> = {
+  home: '/(app)/(tabs)/home',
   discover: '/(app)/(tabs)/discover',
   watchlist: '/(app)/watchlist',
   orders: '/(app)/(tabs)/orders',

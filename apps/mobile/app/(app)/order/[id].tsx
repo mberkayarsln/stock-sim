@@ -85,9 +85,25 @@ export default function OrderScreen() {
       }
       const g = useTaskGuide.getState().active;
       if (g && g.stepId === 'orderSubmit' && g.side === side && (!g.orderType || g.orderType === type)) {
-        router.back();
-        setTimeout(finishGuide, 450);
-        return;
+        let ok = true;
+        if (g.type === 'BUY_MORE') ok = owned > 0;
+        if (g.type === 'PARTIAL_SELL') ok = qty < owned;
+        if (g.type === 'DIVERSIFY') {
+          const held = (positions.data ?? []).filter((p) => Number(p.quantity) > 0).length;
+          const after = held + (owned > 0 ? 0 : 1);
+          const need = g.count ?? 3;
+          if (after < need) {
+            useTaskGuide.getState().clear();
+            toast.show(`${after}/${need} farklı hisse · görevi bitirmek için bir tane daha al`);
+            router.back();
+            return;
+          }
+        }
+        if (ok) {
+          router.back();
+          setTimeout(finishGuide, 450);
+          return;
+        }
       }
       if (order.status === 'FILLED') {
         toast.show(`${side === 'BUY' ? 'Alış' : 'Satış'} gerçekleşti · ${qty} adet`);

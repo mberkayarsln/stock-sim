@@ -12,6 +12,7 @@ import { useSymbolSubscription } from '@/ws/use-symbol-subscription';
 import { useLivePrice } from '@/ws/price-store';
 import { ListRowSkeleton } from '@/components/skeleton';
 import { GuideTarget } from '@/guide/guide-target';
+import { useTaskGuide } from '@/guide/task-guide';
 import { StockLogo } from '@/components/stock-logo';
 
 function WatchRow({ item, onRemove }: { item: InstrumentView; onRemove: (id: string) => void }) {
@@ -58,6 +59,9 @@ export default function WatchlistScreen() {
 
   useSymbolSubscription(items.map((i) => i.symbol));
 
+  const guideType = useTaskGuide((s) => s.active?.type);
+  const watchlistGuide = guideType === 'VIEW_DETAIL' || guideType === 'ORDER_FILLED' || guideType === 'ORDER_PLACED';
+
   return (
     <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
       <View style={styles.topBar}>
@@ -79,7 +83,7 @@ export default function WatchlistScreen() {
             <ListRowSkeleton count={5} />
           ) : items.length > 0 ? (
             items.map((item, index) => (
-              <GuideTarget key={item.id} step="pickStock" when={index === 0} radius={0}>
+              <GuideTarget key={item.id} step="pickStock" when={watchlistGuide && index === 0} radius={0}>
                 <WatchRow item={item} onRemove={(id) => remove.mutate(id)} />
               </GuideTarget>
             ))

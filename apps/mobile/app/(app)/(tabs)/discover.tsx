@@ -5,7 +5,7 @@ import Svg, { Circle, Line } from 'react-native-svg';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { formatNumber, currencySymbol } from '@/format/money';
-import { useInstrumentsBySymbols, useQuotes, useWatchlist } from '@/api/hooks';
+import { useInstrumentsBySymbols, usePositions, useQuotes, useWatchlist } from '@/api/hooks';
 import { POPULAR_SYMBOLS } from '@/api/config';
 import { useSymbolSubscription } from '@/ws/use-symbol-subscription';
 import { usePriceStore } from '@/ws/price-store';
@@ -34,9 +34,13 @@ export default function DiscoverScreen() {
   const guide = useTaskGuide((s) => s.active);
   const watchlist = useWatchlist();
   const watchedIds = new Set((watchlist.data ?? []).map((i) => i.id));
+  const positions = usePositions();
+  const heldIds = new Set((positions.data ?? []).filter((p) => Number(p.quantity) > 0).map((p) => p.instrumentId));
   const pulseId =
-    guide?.stepId === 'pickStock'
-      ? ordered.find((s) => guide.type !== 'WATCH_ADD' || !watchedIds.has(s.id))?.id
+    guide?.stepId === 'pickStock' && guide.type !== 'BUY_MORE' && guide.type !== 'PARTIAL_SELL'
+      ? ordered.find((s) =>
+          guide.type === 'WATCH_ADD' ? !watchedIds.has(s.id) : guide.type === 'DIVERSIFY' ? !heldIds.has(s.id) : true,
+        )?.id
       : undefined;
 
   return (
