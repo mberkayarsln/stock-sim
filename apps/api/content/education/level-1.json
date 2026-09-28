@@ -1,0 +1,114 @@
+{
+  "level": 1,
+  "title": "Temeller",
+  "sub": "Hisse, fiyat, emir tipleri",
+  "lessons": [
+    {
+      "code": "1.1",
+      "version": 1,
+      "title": "Borsa ve hisse",
+      "durationMin": 2,
+      "objective": "Hissenin bir şirketin küçük bir parçası olduğunu ve fiyatın neden değiştiğini anlamak.",
+      "cards": [
+        { "title": "Hisse nedir?", "body": "Bir şirket kendini parçalara böler. Her parçaya hisse denir. Bir hisse aldığında o şirketin çok küçük bir ortağı olursun." },
+        { "title": "Borsa nedir?", "body": "Hisselerin alınıp satıldığı düzenli pazar. Alıcılar ve satıcılar burada buluşur, işlemler kurallara göre yapılır." },
+        { "title": "Fiyat neden değişir?", "body": "Bir hisseyi almak isteyenler satmak isteyenlerden fazlaysa fiyat yükselir, azsa düşer. Şirketin haberleri, sonuçları ve genel ekonomi bu dengeyi etkiler." },
+        { "title": "Bu uygulamada.", "body": "ABD borsalarında işlem gören gerçek hisseleri görürsün. Fiyatlar gerçek, para sanal." }
+      ],
+      "quiz": [
+        { "question": "Bir hisse aldığında neye sahip olursun?", "options": ["Şirkete verilmiş bir borca", "Şirketin küçük bir parçasına", "Şirketin ürünlerinden indirime"], "correctIndex": 1, "explanation": "Hisse ortaklık payıdır. Şirkete borç veren kişi tahvil sahibidir, ortak değildir." },
+        { "question": "Alıcılar satıcılardan çoksa fiyat genelde ne olur?", "options": ["Düşer", "Değişmez", "Yükselir"], "correctIndex": 2, "explanation": "Talep arzdan fazlaysa alıcılar daha yüksek fiyatı kabul eder, fiyat yükselir." }
+      ],
+      "task": { "type": "WATCH_ADD", "text": "Keşfet'ten ilgini çeken bir hisseyi bul ve ★ ile takip listene ekle.", "target": "discover" }
+    },
+    {
+      "code": "1.2",
+      "version": 1,
+      "title": "Fiyat nasıl oluşur",
+      "durationMin": 3,
+      "objective": "Son işlem fiyatı, alış-satış farkı ve fiyatın bir \"anlaşma\" olduğu fikri.",
+      "cards": [
+        { "title": "Fiyat bir anlaşmadır.", "body": "Ekranda gördüğün fiyat, en son gerçekleşen işlemin fiyatıdır: bir alıcı ile bir satıcı bu fiyatta anlaştı." },
+        { "title": "Alış ve satış teklifleri.", "body": "Her an birileri \"şu fiyattan alırım\", birileri \"şu fiyattan satarım\" der. En yüksek alış teklifi ile en düşük satış teklifi arasındaki farka makas (spread) denir." },
+        { "title": "Makas neden önemli?", "body": "Hemen almak istersen satıcının istediği fiyatı, hemen satmak istersen alıcının verdiği fiyatı kabul edersin. Az işlem gören hisselerde makas genişler." },
+        { "title": "Grafik bu anlaşmaların geçmişidir.", "body": "Hisse detayındaki grafik, zaman içindeki işlem fiyatlarını gösterir." }
+      ],
+      "quiz": [
+        { "question": "Ekranda gördüğün fiyat neyi gösterir?", "options": ["En son gerçekleşen işlemin fiyatını", "Şirketin gerçek değerini", "Yarınki fiyatı"], "correctIndex": 0, "explanation": "Gördüğün fiyat son işlem fiyatıdır. Şirketin \"gerçek değeri\" ayrı bir tartışmadır." },
+        { "question": "Makas (spread) nedir?", "options": ["Komisyon oranı", "Günlük fiyat değişimi", "En yüksek alış teklifi ile en düşük satış teklifi arasındaki fark"], "correctIndex": 2, "explanation": "Makas, en iyi alış ve en iyi satış teklifi arasındaki farktır. Dar makas, kolay alınıp satılan bir hisseye işaret eder." }
+      ],
+      "task": { "type": "VIEW_DETAIL", "text": "Takip listendeki bir hissenin detayını aç ve grafiğine bak.", "target": "watchlist" }
+    },
+    {
+      "code": "1.3",
+      "version": 1,
+      "title": "Sanal hesabın ve piyasa saatleri",
+      "durationMin": 2,
+      "objective": "Uygulamanın kurallarını bilmek: sanal bakiye, fiyatların kaynağı, seans saatleri.",
+      "cards": [
+        { "title": "Sanal hesabın.", "body": "Hesabın sanal bir bakiyeyle açılır. Bu parayla gerçek fiyatlardan hisse alıp satabilirsin. Kazanç da kayıp da sanal." },
+        { "title": "Fiyatlar nereden geliyor?", "body": "ABD'de birçok borsa var. Bu uygulamadaki fiyatlar bunlardan biri olan IEX'teki işlemlerden anlık gelir. Bu yüzden başka bir uygulamada gördüğün fiyattan küçük farklar olabilir." },
+        { "title": "Piyasa her zaman açık değil.", "body": "ABD borsaları hafta içi New York saatiyle 09:30-16:00 arası açıktır. Türkiye saatiyle bu yaklaşık 16:30-23:00 (Mart-Kasım), 17:30-00:00 (Kasım-Mart) eder." },
+        { "title": "Kapalıyken emir.", "body": "Piyasa kapalıyken verdiğin emir bekler ve seans açılınca işleme girer." }
+      ],
+      "quiz": [
+        { "question": "ABD piyasası Türkiye saatiyle yaz aylarında yaklaşık ne zaman açık?", "options": ["09:00-18:00", "16:30-23:00", "7/24"], "correctIndex": 1, "explanation": "New York'ta 09:30-16:00; yaz saatinde Türkiye'den bakınca yaklaşık 16:30-23:00." },
+        { "question": "Piyasa kapalıyken market emir verirsen ne olur?", "options": ["Hemen gerçekleşir", "Reddedilir", "Seans açılınca işleme girer"], "correctIndex": 2, "explanation": "Emir bekler ve seans açılınca ilk fiyattan işleme girer." }
+      ]
+    },
+    {
+      "code": "1.4",
+      "version": 1,
+      "title": "Market emir",
+      "durationMin": 3,
+      "objective": "Market emrin hızlı ama fiyat garantisiz olduğunu anlamak.",
+      "cards": [
+        { "title": "Market emir.", "body": "\"Şu an ne fiyat varsa ondan al (veya sat).\" En hızlı emir tipidir." },
+        { "title": "Fiyat garantisi yok.", "body": "Market emir gördüğün fiyattan değil, emrin işleme girdiği andaki fiyattan gerçekleşir. Aradaki farka kayma (slippage) denir." },
+        { "title": "Bu uygulamada.", "body": "Market emrin o anki son fiyattan hemen gerçekleşir. Piyasa kapalıysa seans açılınca işleme girer." },
+        { "title": "Ne zaman kullanılır?", "body": "Fiyattan çok işlemin hemen olması önemliyse. Hızlı hareket eden veya az işlem gören hisselerde kayma büyüyebilir." }
+      ],
+      "quiz": [
+        { "question": "Market emrin temel avantajı nedir?", "options": ["Fiyat garantisi", "Hızlı gerçekleşmesi", "Komisyonsuz olması"], "correctIndex": 1, "explanation": "Market emir o anki fiyattan hemen gerçekleşir. Fiyat garantisi yoktur ve komisyon her emir tipinde alınır." },
+        { "question": "Kayma (slippage) nedir?", "options": ["Gördüğün fiyat ile gerçekleşen fiyat arasındaki fark", "Komisyon", "Makas"], "correctIndex": 0, "explanation": "Kayma, beklediğin fiyat ile emrin gerçekleştiği fiyat arasındaki farktır." }
+      ],
+      "task": { "type": "ORDER_FILLED", "text": "Takip listendeki bir hisseden 1 adet market alış emri ver.", "target": "watchlist", "params": { "side": "BUY", "orderType": "MARKET" } }
+    },
+    {
+      "code": "1.5",
+      "version": 1,
+      "title": "Limit emir, Gün ve GTC",
+      "durationMin": 3,
+      "objective": "Limit emrin fiyat kontrolü sağladığını ama gerçekleşme garantisi olmadığını anlamak.",
+      "cards": [
+        { "title": "Limit emir.", "body": "\"Bu fiyattan veya daha iyisinden al (veya sat).\" Fiyatı sen belirlersin." },
+        { "title": "Alışta ve satışta.", "body": "Limit alış, belirlediğin fiyatta veya altında gerçekleşir. Limit satış, belirlediğin fiyatta veya üstünde." },
+        { "title": "Gerçekleşmeyebilir.", "body": "Fiyat limitine hiç ulaşmazsa emrin bekler. Fiyat kontrolünün bedeli budur." },
+        { "title": "Gün ve GTC.", "body": "Gün emri seans sonunda iptal olur. GTC (\"iptal edilene kadar geçerli\") sen iptal edene kadar bekler." },
+        { "title": "Bekleyen emirler.", "body": "Limit emirlerin Emirler sekmesinde \"Bekleyen\" altında görünür. Oradan iptal edebilirsin." }
+      ],
+      "quiz": [
+        { "question": "Limit alış emrin hangi fiyatlarda gerçekleşebilir?", "options": ["Sadece tam belirlediğin fiyatta", "Belirlediğin fiyatta veya üstünde", "Belirlediğin fiyatta veya altında"], "correctIndex": 2, "explanation": "Limit alış, belirlediğin fiyatta ya da daha ucuza gerçekleşir; daha pahalıya asla." },
+        { "question": "Gün emri seans sonunda gerçekleşmediyse ne olur?", "options": ["İptal olur", "Ertesi gün devam eder", "Market emre dönüşür"], "correctIndex": 0, "explanation": "Gün emri yalnızca o seans geçerlidir; seans kapanınca iptal edilir." }
+      ],
+      "task": { "type": "ORDER_PLACED", "text": "Güncel fiyatın biraz altına bir limit alış emri ver.", "target": "watchlist", "params": { "side": "BUY", "orderType": "LIMIT" } }
+    },
+    {
+      "code": "1.6",
+      "version": 1,
+      "title": "Komisyon ve işlem maliyeti",
+      "durationMin": 2,
+      "objective": "Her işlemin bir maliyeti olduğunu ve sık işlemin bu maliyeti büyüttüğünü görmek.",
+      "cards": [
+        { "title": "Komisyon.", "body": "Aracı kurumlar her işlemden bir ücret alır. Bu uygulamada komisyon işlem tutarının %0,04'ü. Gerçek kurumlarda oranlar farklıdır." },
+        { "title": "Örnek.", "body": "$1.000'lık bir alışta komisyon $0,40. Aynı hisseyi satınca bir komisyon daha ödersin." },
+        { "title": "Küçük ama birikir.", "body": "Günde onlarca al-sat yapan biri, fiyat hiç değişmese bile her işlemde komisyon öder." },
+        { "title": "Toplam maliyet.", "body": "Emir ekranındaki \"Toplam ödenecek\" alışta tutar + komisyon, \"Tahmini net gelir\" satışta tutar − komisyondur." }
+      ],
+      "quiz": [
+        { "question": "$2.000'lık alışta %0,04 komisyon ne kadar?", "options": ["$8", "$0,08", "$0,80"], "correctIndex": 2, "explanation": "2.000 × 0,0004 = 0,80. Yani $0,80." },
+        { "question": "Bir hisseyi alıp aynı fiyattan satarsan sonuç ne olur?", "options": ["Başa baş", "İki komisyon kadar zarar", "Küçük kâr"], "correctIndex": 1, "explanation": "Fiyat değişmese de alışta ve satışta birer komisyon ödersin; sonuç küçük bir zarardır." }
+      ]
+    }
+  ]
+}

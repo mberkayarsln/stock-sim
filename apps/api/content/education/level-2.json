@@ -1,0 +1,114 @@
+{
+  "level": 2,
+  "title": "Portföy",
+  "sub": "Maliyet, kâr/zarar, çeşitlendirme, risk",
+  "lessons": [
+    {
+      "code": "2.1",
+      "version": 1,
+      "title": "Ortalama maliyet",
+      "durationMin": 3,
+      "objective": "Aynı hisseden birden fazla alış yaptığında maliyetinin nasıl hesaplandığını anlamak.",
+      "cards": [
+        { "title": "Ortalama maliyet nedir?", "body": "Aynı hisseyi farklı fiyatlardan birkaç kez alırsan, elindeki hisselerin adet başına ortalama fiyatına ortalama maliyet denir." },
+        { "title": "Nasıl hesaplanır?", "body": "Ödediğin toplam tutarı toplam adede bölersin. 10 adet $100'dan, 10 adet $120'den aldın: toplam $2.200 ödedin, 20 adedin var. Ortalama maliyetin $110." },
+        { "title": "Adet ağırlığı önemli.", "body": "Ortalama, alış sayısına göre değil adede göre hesaplanır. 10 adet $100'dan ve 30 adet $120'den alırsan ortalama $110 değil, $115 olur." },
+        { "title": "Satış ortalamayı değiştirmez.", "body": "Hisselerinin bir kısmını sattığında kalanların ortalama maliyeti aynı kalır; yalnızca adet azalır." },
+        { "title": "Uygulamada.", "body": "Ana sayfadaki varlık satırında \"ort.\" yazan değer senin ortalama maliyetindir. Bu uygulamada komisyon ortalama maliyete eklenmez." }
+      ],
+      "quiz": [
+        { "question": "5 adet $40'tan, 5 adet $60'tan aldın. Ortalama maliyetin kaç?", "options": ["$45", "$55", "$50"], "correctIndex": 2, "explanation": "Toplam $500 ödedin (200 + 300), 10 adedin var. 500 ÷ 10 = $50." },
+        { "question": "Hisselerinin bir kısmını satarsan kalanların ortalama maliyeti ne olur?", "options": ["Değişmez", "Düşer", "Yükselir"], "correctIndex": 0, "explanation": "Satış yalnızca adedi azaltır. Kalan hisseleri aynı ortalama maliyetle tutmaya devam edersin." }
+      ],
+      "task": { "type": "BUY_MORE", "text": "Sahip olduğun bir hisseden tekrar al, sonra ana sayfada ortalama maliyetinin nasıl değiştiğine bak.", "target": "home", "params": { "side": "BUY" } }
+    },
+    {
+      "code": "2.2",
+      "version": 1,
+      "title": "Gerçekleşmemiş ve gerçekleşmiş K/Z",
+      "durationMin": 3,
+      "objective": "Satana kadar kâr ya da zararın kesinleşmediğini anlamak.",
+      "cards": [
+        { "title": "Kâğıt üstünde kâr/zarar.", "body": "Elinde tuttuğun hissenin şu anki fiyatı ile ortalama maliyetin arasındaki farka gerçekleşmemiş kâr/zarar (K/Z) denir. Fiyat değiştikçe o da değişir." },
+        { "title": "Satınca kesinleşir.", "body": "Hisseyi sattığında o kısım için kâr ya da zarar kesinleşir. Buna gerçekleşmiş K/Z denir." },
+        { "title": "Örnek.", "body": "Ortalama maliyetin $110. 5 adedi $130'dan satarsan gerçekleşmiş kârın (130 − 110) × 5 = $100 olur; komisyon bundan düşülür." },
+        { "title": "Zarar için de aynı.", "body": "Fiyat maliyetinin altındayken satarsan zarar kesinleşir. Satmadığın sürece zarar kâğıt üstündedir, ama bu fiyatın mutlaka geri döneceği anlamına gelmez." },
+        { "title": "Uygulamada.", "body": "Ana sayfadaki yeşil ve kırmızı rakamlar gerçekleşmemiş K/Z'dir. Emirler > Geçmiş'teki satış satırında görünen K/Z ise gerçekleşmiştir." }
+      ],
+      "quiz": [
+        { "question": "Ortalama maliyetin $50, fiyat $60, 10 adedin var. Gerçekleşmemiş kârın ne kadar?", "options": ["$600", "$100", "$10"], "correctIndex": 1, "explanation": "(60 − 50) × 10 = $100. Satmadığın için bu kâr henüz kesinleşmedi." },
+        { "question": "Gerçekleşmiş K/Z ne zaman oluşur?", "options": ["Fiyat her değiştiğinde", "Hisseyi aldığında", "Hisseyi sattığında"], "correctIndex": 2, "explanation": "Satış anında maliyet ile satış fiyatı arasındaki fark kesinleşir." }
+      ],
+      "task": { "type": "PARTIAL_SELL", "text": "En az 2 adet olan bir pozisyonundan 1 adet sat; pozisyonu tamamen kapatma.", "target": "home", "params": { "side": "SELL" } }
+    },
+    {
+      "code": "2.3",
+      "version": 1,
+      "title": "Nakit yönetimi",
+      "durationMin": 2,
+      "objective": "Tüm parayı tek seferde yatırmamanın ve nakit tutmanın önemini görmek.",
+      "cards": [
+        { "title": "Nakit de bir pozisyondur.", "body": "Yatırmadığın para boşta değildir. Hisse fiyatlarındaki düşüşlerden etkilenmez ve bir fırsat çıktığında kullanabileceğin bir seçenektir." },
+        { "title": "Hepsini bir anda yatırma.", "body": "Tüm bakiyeni tek seferde yatırırsan, hemen ardından gelen bir düşüşte ek alım yapacak payın kalmaz." },
+        { "title": "Kademeli alım.", "body": "Bir pozisyonu tek seferde değil birkaç parçada almak, yanlış anda alma riskini azaltır. Hiçbir yöntem en iyi fiyatı garanti etmez." },
+        { "title": "Emirden önce kontrol et.", "body": "Emir ekranında \"Nakit\" ve \"en fazla ... adet\" bilgisini görürsün. Bekleyen limit alış emirlerin için ayrılan tutar kullanılabilir nakitten düşülür." }
+      ],
+      "quiz": [
+        { "question": "Tüm parayı tek seferde yatırmanın temel riski nedir?", "options": ["Hemen ardından gelen bir düşüşte hareket alanı kalmaması", "Komisyonun azalması", "Hissenin bölünmesi"], "correctIndex": 0, "explanation": "Nakdin kalmazsa düşüşte ekleme yapamaz, fırsatları değerlendiremezsin." },
+        { "question": "Kademeli alım neyi garanti eder?", "options": ["En düşük fiyattan almayı", "Kâr etmeyi", "Hiçbir şeyi; yalnızca zamanlama riskini azaltır"], "correctIndex": 2, "explanation": "Kademeli alım bir risk azaltma yöntemidir, garanti değildir." }
+      ]
+    },
+    {
+      "code": "2.4",
+      "version": 1,
+      "title": "Çeşitlendirme",
+      "durationMin": 3,
+      "objective": "Tek bir hisseye bağlı riski azaltmak.",
+      "cards": [
+        { "title": "Tüm yumurtalar tek sepette.", "body": "Paranın tamamı tek bir hissedeyse, o şirkete özel kötü bir haber bütün portföyünü etkiler." },
+        { "title": "Birden fazla hisse.", "body": "Paranı farklı şirketlere bölersen, birindeki sert düşüşün toplam portföyüne etkisi küçülür." },
+        { "title": "Farklı sektörler.", "body": "Aynı sektördeki şirketler çoğu zaman birlikte hareket eder. Teknoloji, sağlık, enerji gibi farklı sektörlere yayılmak çeşitlendirmeyi güçlendirir." },
+        { "title": "Riski sıfırlamaz.", "body": "Genel piyasa düştüğünde çoğu hisse birlikte düşebilir. Çeşitlendirme riski azaltır, ortadan kaldırmaz." }
+      ],
+      "quiz": [
+        { "question": "Çeşitlendirme en çok hangi riski azaltır?", "options": ["Tüm piyasanın düşme riskini", "Tek bir şirkete bağlı riski", "Komisyon maliyetini"], "correctIndex": 1, "explanation": "Şirkete özel riskler dağılır; tüm piyasayı etkileyen düşüşler ise yine hissedilir." },
+        { "question": "Aynı sektörden 5 hisse almak neden tam çeşitlendirme sayılmaz?", "options": ["5 hisse az bir sayıdır", "Komisyon artar", "Aynı sektördeki şirketler çoğu zaman birlikte hareket eder"], "correctIndex": 2, "explanation": "Sektöre özel bir olumsuzluk hepsini aynı anda etkileyebilir." }
+      ],
+      "task": { "type": "DIVERSIFY", "text": "Aynı anda en az 3 farklı hissede pozisyonun olsun. Henüz sahip olmadığın bir hisseden al.", "target": "discover", "params": { "side": "BUY", "count": 3 } }
+    },
+    {
+      "code": "2.5",
+      "version": 1,
+      "title": "Risk ve pozisyon büyüklüğü",
+      "durationMin": 3,
+      "objective": "Bir pozisyonun portföydeki payının riski nasıl belirlediğini anlamak.",
+      "cards": [
+        { "title": "Oynaklık.", "body": "Bazı hisselerin fiyatı günde çok az, bazılarınınki çok fazla değişir. Fiyatın ne kadar sert dalgalandığına oynaklık (volatilite) denir." },
+        { "title": "Portföydeki payı düşün.", "body": "Bir hissenin riskini yalnızca kendi oynaklığı değil, portföyündeki payı da belirler. Portföyünün yarısı olan bir hisse %20 düşerse portföyün %10 düşer." },
+        { "title": "Almadan önce sor.", "body": "\"Bu hisse %30 düşerse portföyüm ne kadar etkilenir?\" Cevap seni rahatsız ediyorsa pozisyon fazla büyüktür." },
+        { "title": "Göze alabileceğin kadar.", "body": "Gerçek parayla yatırım yaparken yalnızca kaybetmeyi göze alabileceğin parayı kullan. Burada bu alışkanlığı sanal bakiyeyle kazanabilirsin." }
+      ],
+      "quiz": [
+        { "question": "Portföyünün %20'si olan bir hisse %50 düşerse portföyün yaklaşık ne kadar düşer?", "options": ["%10", "%20", "%50"], "correctIndex": 0, "explanation": "0,20 × 0,50 = 0,10. Portföyün yaklaşık %10 değer kaybeder." },
+        { "question": "Oynaklık (volatilite) neyi anlatır?", "options": ["Şirketin kârını", "Fiyatın ne kadar sert dalgalandığını", "İşlem saatlerini"], "correctIndex": 1, "explanation": "Oynaklık yüksek hisselerde fiyat kısa sürede büyük değişebilir." }
+      ]
+    },
+    {
+      "code": "2.6",
+      "version": 1,
+      "title": "Performansı okumak",
+      "durationMin": 2,
+      "objective": "Hesap değerini, başlangıçtan beri K/Z'yi ve yüzde-tutar farkını doğru okumak.",
+      "cards": [
+        { "title": "Hesap değeri.", "body": "Ana sayfadaki sanal hesap değeri, nakdin ile hisselerinin güncel değerinin toplamıdır. İkisini ayrı satırlarda görebilirsin." },
+        { "title": "Başlangıçtan beri.", "body": "Hesap değerinin başlangıç bakiyene göre farkıdır. Gerçekleşmiş ve gerçekleşmemiş K/Z'yi ve ödediğin komisyonları birlikte kapsar." },
+        { "title": "Yüzde ve tutar.", "body": "$100 kâr, $1.000'lık bir pozisyonda %10, $10.000'lık bir pozisyonda %1'dir. Pozisyonları karşılaştırırken yüzdeye bak." },
+        { "title": "Kısa vade gürültülüdür.", "body": "Günlük dalgalanmalar sık ve çoğu zaman rastgeledir. Tek bir günün sonucuna göre karar vermek yerine daha uzun bir dönemi değerlendir." }
+      ],
+      "quiz": [
+        { "question": "Sanal hesap değeri nelerden oluşur?", "options": ["Yalnızca nakitten", "Yalnızca hisselerden", "Nakit ve hisselerin güncel değerinden"], "correctIndex": 2, "explanation": "Hesap değeri = nakit + elindeki hisselerin şu anki değeri." },
+        { "question": "$5.000'lık bir pozisyonda $500 kâr yüzde kaç eder?", "options": ["%10", "%1", "%5"], "correctIndex": 0, "explanation": "500 ÷ 5.000 = 0,10, yani %10." }
+      ]
+    }
+  ]
+}
