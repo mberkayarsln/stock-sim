@@ -123,7 +123,7 @@ export default function OrderScreen() {
               <Pressable
                 key={s}
                 onPress={() => setSide(s)}
-                style={[styles.sideBtn, { borderColor: selected ? c.brand : 'transparent', backgroundColor: selected ? c.raised : 'transparent' }, selected ? theme.segmentShadow : null]}
+                style={[styles.sideBtn, { backgroundColor: selected ? c.raised : 'transparent' }, selected ? theme.segmentShadow : null]}
               >
                 <AppText variant="emphasis" style={{ color: selected ? c.text : c.muted }}>{s === 'BUY' ? 'Al' : 'Sat'}</AppText>
               </Pressable>
@@ -229,7 +229,7 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingLeft: 16, paddingRight: 8 },
   close: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   sides: { flexDirection: 'row', borderRadius: 12, padding: 4, gap: 4 },
-  sideBtn: { flex: 1, height: 52, borderRadius: 8, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
+  sideBtn: { flex: 1, height: 52, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 10 },
   miniSeg: { width: 152, height: 44, flexDirection: 'row', borderRadius: 12, padding: 3, gap: 2 },
   miniBtn: { flex: 1, alignItems: 'center', justifyContent: 'center', borderRadius: 9 },
