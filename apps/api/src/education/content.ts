@@ -20,10 +20,16 @@ export type TaskType =
   | 'PARTIAL_SELL'
   | 'DIVERSIFY';
 
+export interface TaskParams {
+  side?: 'BUY' | 'SELL';
+  orderType?: 'MARKET' | 'LIMIT';
+}
+
 export interface Task {
   type: TaskType;
   description: string;
   target: string;
+  params?: TaskParams;
 }
 
 export interface Lesson {
@@ -116,7 +122,7 @@ const LEVEL1: Lesson[] = [
       { question: 'Market emrin temel avantajı nedir?', options: ['Hızlı gerçekleşmesi', 'Fiyat garantisi', 'Komisyonsuz olması'], correct: 0, explanation: 'Market emir o anki fiyattan hemen gerçekleşir; fiyat garantisi yoktur ve komisyon her emir tipinde alınır.' },
       { question: 'Kayma (slippage) nedir?', options: ['Gördüğün fiyat ile gerçekleşen fiyat arasındaki fark', 'Komisyon', 'Makas'], correct: 0, explanation: 'Kayma, beklenen fiyat ile gerçekleşen fiyat arasındaki farktır.' },
     ],
-    task: { type: 'ORDER_FILLED', description: 'Takip listendeki bir hisseden 1 adet market alış emri ver ve gerçekleşmesini bekle.', target: 'watchlist' },
+    task: { type: 'ORDER_FILLED', description: 'Takip listendeki bir hisseden 1 adet market alış emri ver.', target: 'watchlist', params: { side: 'BUY', orderType: 'MARKET' } },
   },
   {
     id: 'l-1-5',
@@ -135,7 +141,7 @@ const LEVEL1: Lesson[] = [
       { question: 'Limit alış emrin hangi fiyatlarda gerçekleşebilir?', options: ['Belirlediğin fiyatta veya altında', 'Sadece tam belirlediğin fiyatta', 'Belirlediğin fiyatta veya üstünde'], correct: 0, explanation: 'Limit alış, belirlediğin fiyatta veya daha düşükte gerçekleşir.' },
       { question: 'Gün emri seans sonunda gerçekleşmediyse ne olur?', options: ['İptal olur', 'Ertesi gün devam eder', 'Market emre dönüşür'], correct: 0, explanation: 'Gün emri seans sonunda iptal edilir.' },
     ],
-    task: { type: 'ORDER_PLACED', description: 'Güncel fiyatın biraz altına bir limit alış emri ver.', target: 'watchlist' },
+    task: { type: 'ORDER_PLACED', description: 'Güncel fiyatın biraz altına bir limit alış emri ver.', target: 'watchlist', params: { side: 'BUY', orderType: 'LIMIT' } },
   },
   {
     id: 'l-1-6',

@@ -71,10 +71,11 @@ model User {
 }
 
 model LessonProgress {
-  id          String   @id @default(uuid())
-  userId      String
-  lessonId    String
-  completedAt DateTime @default(now())
+  id              String    @id @default(uuid())
+  userId          String
+  lessonId        String
+  completedAt     DateTime  @default(now())
+  taskCompletedAt DateTime?
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 

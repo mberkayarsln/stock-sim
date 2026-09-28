@@ -23,4 +23,9 @@ export class EducationController {
   complete(@CurrentUser() user: AuthenticatedUser, @Param('id') id: string) {
     return this.education.complete(user.id!, id);
   }
+
+  @Post('lessons/:id/task-complete')
+  completeTask(@CurrentUser() user: AuthenticatedUser, @Param('id') id: string) {
+    return this.education.completeTask(user.id!, id);
+  }
 }

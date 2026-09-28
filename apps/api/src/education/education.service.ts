@@ -108,7 +108,11 @@ export class EducationService {
     if (!this.isUnlocked(entry.lesson.id, done, entry.level.soon)) {
       throw new ForbiddenException('Lesson is locked');
     }
+    const progress = await this.prisma.lessonProgress.findUnique({
+      where: { userId_lessonId: { userId, lessonId: id } },
+    });
     return {
+      taskCompleted: !!progress?.taskCompletedAt,
       id: entry.lesson.id,
       code: entry.lesson.code,
       levelTitle: `Seviye ${entry.level.n}`,
@@ -133,6 +137,25 @@ export class EducationService {
       create: { userId, lessonId: id },
     });
     return { completed: true };
+  }
+
+  async completeTask(userId: string, id: string): Promise<{ taskCompleted: boolean }> {
+    const entry = LESSON_BY_ID.get(id);
+    if (!entry || !entry.lesson.task) {
+      throw new NotFoundException('Task not found');
+    }
+    const existing = await this.prisma.lessonProgress.findUnique({
+      where: { userId_lessonId: { userId, lessonId: id } },
+    });
+    if (existing?.taskCompletedAt) {
+      return { taskCompleted: true };
+    }
+    await this.prisma.lessonProgress.upsert({
+      where: { userId_lessonId: { userId, lessonId: id } },
+      update: { taskCompletedAt: new Date() },
+      create: { userId, lessonId: id, taskCompletedAt: new Date() },
+    });
+    return { taskCompleted: true };
   }
 
   private isUnlocked(lessonId: string, done: Set<string>, soon: boolean): boolean {
