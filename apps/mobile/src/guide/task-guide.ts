@@ -1,7 +1,14 @@
 import { create } from 'zustand';
 import { LessonTask } from '@/api/types';
 
-export type GuideStepId = 'pickStock' | 'watchStar' | 'tradeButton' | 'orderLimit' | 'orderSubmit';
+export type GuideStepId =
+  | 'pickStock'
+  | 'watchStar'
+  | 'tradeButton'
+  | 'orderLimit'
+  | 'orderSubmit'
+  | 'chartToggle'
+  | 'timeframe';
 
 export interface ActiveGuide {
   lessonId: string;

@@ -64,6 +64,10 @@ export default function InstrumentDetail() {
       finishGuide();
     } else if (guide.type === 'WATCH_ADD') {
       advanceGuide('watchStar');
+    } else if (guide.type === 'TOGGLE_CHART') {
+      advanceGuide('chartToggle');
+    } else if (guide.type === 'CHANGE_TIMEFRAME') {
+      advanceGuide('timeframe');
     } else if (isOrderTask(guide.type)) {
       advanceGuide('tradeButton');
     }
@@ -80,6 +84,18 @@ export default function InstrumentDetail() {
         if (g?.type === 'WATCH_ADD' && g.stepId === 'watchStar') finishGuide();
       },
     });
+  }
+
+  function selectTimeframe(tf: Timeframe) {
+    setTimeframe(tf);
+    const g = useTaskGuide.getState().active;
+    if (g?.type === 'CHANGE_TIMEFRAME' && g.stepId === 'timeframe' && tf === '1Y') finishGuide();
+  }
+
+  function toggleChart() {
+    setChartType((t) => (t === 'candle' ? 'line' : 'candle'));
+    const g = useTaskGuide.getState().active;
+    if (g?.type === 'TOGGLE_CHART' && g.stepId === 'chartToggle' && chartType === 'line') finishGuide();
   }
 
   function openOrder(side: 'BUY' | 'SELL') {
@@ -165,14 +181,18 @@ export default function InstrumentDetail() {
             {TIMEFRAMES.map((tf) => {
               const active = tf === timeframe;
               return (
-                <Pressable key={tf} onPress={() => setTimeframe(tf)} style={[styles.tab, active ? { backgroundColor: c.brandSubtle } : null]}>
-                  <AppText variant="caption" style={{ fontWeight: '600', color: active ? c.brandText : c.muted }}>{tf}</AppText>
-                </Pressable>
+                <GuideTarget key={tf} step="timeframe" when={tf === '1Y'} radius={8} style={{ flex: 1 }}>
+                  <Pressable onPress={() => selectTimeframe(tf)} style={[styles.tab, active ? { backgroundColor: c.brandSubtle } : null]}>
+                    <AppText variant="caption" style={{ fontWeight: '600', color: active ? c.brandText : c.muted }}>{tf}</AppText>
+                  </Pressable>
+                </GuideTarget>
               );
             })}
-            <Pressable onPress={() => setChartType((t) => (t === 'candle' ? 'line' : 'candle'))} style={[styles.typeBtn, { borderLeftColor: c.border }]}>
-              <AppText variant="caption" color="muted">{chartType === 'candle' ? '∿' : '▮'}</AppText>
-            </Pressable>
+            <GuideTarget step="chartToggle" radius={8}>
+              <Pressable onPress={toggleChart} style={[styles.typeBtn, { borderLeftColor: c.border }]}>
+                <AppText variant="caption" color="muted">{chartType === 'candle' ? '∿' : '▮'}</AppText>
+              </Pressable>
+            </GuideTarget>
           </View>
 
           <View style={styles.stats}>
@@ -229,7 +249,7 @@ const styles = StyleSheet.create({
   pill: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 8 },
   chgRow: { flexDirection: 'row', alignItems: 'center' },
   tabs: { flexDirection: 'row', alignItems: 'center', marginHorizontal: 16, marginTop: 12, borderRadius: 12, padding: 4, gap: 4 },
-  tab: { flex: 1, height: 28, alignItems: 'center', justifyContent: 'center', borderRadius: 8 },
+  tab: { height: 28, alignItems: 'center', justifyContent: 'center', borderRadius: 8 },
   typeBtn: { width: 36, height: 28, alignItems: 'center', justifyContent: 'center', borderLeftWidth: 1 },
   stats: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: 16, marginTop: 24, rowGap: 16 },
   stat: { width: '50%', gap: 2, paddingRight: 12 },
