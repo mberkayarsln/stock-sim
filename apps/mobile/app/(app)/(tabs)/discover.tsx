@@ -5,11 +5,13 @@ import Svg, { Circle, Line } from 'react-native-svg';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { formatNumber, currencySymbol } from '@/format/money';
-import { useInstrumentsBySymbols, useQuotes } from '@/api/hooks';
+import { useInstrumentsBySymbols, useQuotes, useWatchlist } from '@/api/hooks';
 import { POPULAR_SYMBOLS } from '@/api/config';
 import { useSymbolSubscription } from '@/ws/use-symbol-subscription';
 import { usePriceStore } from '@/ws/price-store';
 import { ListRowSkeleton } from '@/components/skeleton';
+import { GuideTarget } from '@/guide/guide-target';
+import { useTaskGuide } from '@/guide/task-guide';
 
 export default function DiscoverScreen() {
   const theme = useTheme();
@@ -27,6 +29,14 @@ export default function DiscoverScreen() {
     livePrices[symbol.toUpperCase()]?.price ?? quoteMap.get(symbol.toUpperCase()) ?? null;
 
   const ordered = POPULAR_SYMBOLS.map((s) => list.find((i) => i.symbol === s)).filter(Boolean) as typeof list;
+
+  const guide = useTaskGuide((s) => s.active);
+  const watchlist = useWatchlist();
+  const watchedIds = new Set((watchlist.data ?? []).map((i) => i.id));
+  const pulseId =
+    guide?.stepId === 'pickStock'
+      ? ordered.find((s) => guide.type !== 'WATCH_ADD' || !watchedIds.has(s.id))?.id
+      : undefined;
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
@@ -54,19 +64,20 @@ export default function DiscoverScreen() {
             {ordered.map((s) => {
               const price = priceOf(s.symbol);
               return (
-                <Pressable
-                  key={s.id}
-                  style={[styles.row, { borderBottomColor: c.border }]}
-                  onPress={() => router.push(`/(app)/instrument/${s.id}?symbol=${s.symbol}`)}
-                >
-                  <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
-                    <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>{s.symbol}</AppText>
-                    <AppText variant="caption" color="muted" numberOfLines={1}>{s.name}</AppText>
-                  </View>
-                  <AppText variant="bodyMedium" tabular style={{ fontWeight: '500' }}>
-                    {price ? `${currencySymbol(s.currency)}${formatNumber(price)}` : '—'}
-                  </AppText>
-                </Pressable>
+                <GuideTarget key={s.id} step="pickStock" when={s.id === pulseId} radius={10}>
+                  <Pressable
+                    style={[styles.row, { borderBottomColor: c.border }]}
+                    onPress={() => router.push(`/(app)/instrument/${s.id}?symbol=${s.symbol}`)}
+                  >
+                    <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
+                      <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>{s.symbol}</AppText>
+                      <AppText variant="caption" color="muted" numberOfLines={1}>{s.name}</AppText>
+                    </View>
+                    <AppText variant="bodyMedium" tabular style={{ fontWeight: '500' }}>
+                      {price ? `${currencySymbol(s.currency)}${formatNumber(price)}` : '—'}
+                    </AppText>
+                  </Pressable>
+                </GuideTarget>
               );
             })}
           </View>

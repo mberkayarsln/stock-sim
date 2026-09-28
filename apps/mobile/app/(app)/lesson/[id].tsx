@@ -5,8 +5,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
-import { useCompleteLesson, useLesson } from '@/api/hooks';
+import { useCompleteLesson, useLesson, useWatchlist } from '@/api/hooks';
 import { LessonCard, QuizQuestion, LessonTask } from '@/api/types';
+import { useTaskGuide } from '@/guide/task-guide';
 
 type Step =
   | { kind: 'card'; card: LessonCard }
@@ -23,9 +24,12 @@ export default function LessonScreen() {
   const theme = useTheme();
   const c = theme.colors;
   const insets = useSafeAreaInsets();
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const params = useLocalSearchParams<{ id: string; step?: string }>();
+  const id = params.id;
   const lessonQ = useLesson(id);
   const complete = useCompleteLesson();
+  const watchlist = useWatchlist();
+  const startGuide = useTaskGuide((s) => s.start);
 
   const [stepIndex, setStepIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
@@ -42,6 +46,12 @@ export default function LessonScreen() {
   }, [detail]);
 
   const review = detail?.completed ?? false;
+
+  useEffect(() => {
+    if (params.step === 'task' && steps.length > 0 && steps[steps.length - 1].kind === 'task') {
+      setStepIndex(steps.length - 1);
+    }
+  }, [params.step, steps]);
 
   useEffect(() => {
     const step = steps[stepIndex];
@@ -101,8 +111,11 @@ export default function LessonScreen() {
     setStepIndex((i) => i + 1);
   }
 
-  function goTask(target: string) {
+  function goTask(task: LessonTask) {
     complete.mutate(id);
+    startGuide(id, task);
+    const watchEmpty = (watchlist.data ?? []).length === 0;
+    const target = task.target === 'watchlist' && watchEmpty ? 'discover' : task.target;
     const route = TARGET_ROUTE[target];
     if (route) router.replace(route as never);
   }
@@ -141,14 +154,28 @@ export default function LessonScreen() {
           <>
             <AppText variant="caption" color="muted">Görev</AppText>
             <AppText style={styles.quizTitle}>{step.task.description}</AppText>
-            <View style={[styles.taskBox, { backgroundColor: c.surface }]}>
-              <View style={[styles.taskDot, { borderColor: c.muted }]} />
-              <View style={{ flex: 1, gap: 2 }}>
-                <AppText variant="bodyMedium" style={{ fontWeight: '500' }}>Bekliyor</AppText>
-                <AppText variant="caption" color="muted">Emrin gerçekleşince görev kendiliğinden tamamlanır.</AppText>
+            {detail.taskCompleted ? (
+              <View style={[styles.taskBox, { backgroundColor: c.brandSubtle }]}>
+                <View style={[styles.taskDoneDot, { backgroundColor: c.brand }]}>
+                  <Svg width={12} height={12} viewBox="0 0 20 20" fill="none" stroke="#FFFFFF" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round"><Path d="M4.5 10.5l3.5 3.5 7.5-8" /></Svg>
+                </View>
+                <View style={{ flex: 1, gap: 2 }}>
+                  <AppText variant="bodyMedium" color="brandText" style={{ fontWeight: '600' }}>Görev tamamlandı</AppText>
+                  <AppText variant="caption">Bu görevi tamamladın.</AppText>
+                </View>
               </View>
-            </View>
-            <AppText variant="body" color="muted" style={{ lineHeight: 23 }}>Görev dersi bloklamaz. Dersi şimdi bitirebilirsin; seans kapalıysa emrin seans açılınca işleme girer.</AppText>
+            ) : (
+              <>
+                <View style={[styles.taskBox, { backgroundColor: c.surface }]}>
+                  <View style={[styles.taskDot, { borderColor: c.muted }]} />
+                  <View style={{ flex: 1, gap: 2 }}>
+                    <AppText variant="bodyMedium" style={{ fontWeight: '500' }}>Bekliyor</AppText>
+                    <AppText variant="caption" color="muted">Göreve git'e bas; yapman gereken adımlar sırayla yanıp sönecek.</AppText>
+                  </View>
+                </View>
+                <AppText variant="body" color="muted" style={{ lineHeight: 23 }}>Görev dersi bloklamaz. Dersi şimdi bitirip görevi sonra da yapabilirsin.</AppText>
+              </>
+            )}
           </>
         )}
       </ScrollView>
@@ -156,14 +183,20 @@ export default function LessonScreen() {
       <View style={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 24, gap: 8 }}>
         <AppText variant="caption" color="muted" style={{ textAlign: 'center' }}>Yatırım tavsiyesi değildir.</AppText>
         {step.kind === 'task' ? (
-          <>
-            <Pressable style={[styles.primary, { backgroundColor: c.brand }]} onPress={() => goTask(step.task.target)}>
-              <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>Göreve git</AppText>
+          detail.taskCompleted ? (
+            <Pressable style={[styles.primary, { backgroundColor: c.brand }]} onPress={finish}>
+              <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>Dersi bitir</AppText>
             </Pressable>
-            <Pressable style={[styles.secondary, { borderColor: c.border }]} onPress={finish}>
-              <AppText variant="emphasis">Dersi bitir</AppText>
-            </Pressable>
-          </>
+          ) : (
+            <>
+              <Pressable style={[styles.primary, { backgroundColor: c.brand }]} onPress={() => goTask(step.task)}>
+                <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>Göreve git</AppText>
+              </Pressable>
+              <Pressable style={[styles.secondary, { borderColor: c.border }]} onPress={finish}>
+                <AppText variant="emphasis">Dersi bitir</AppText>
+              </Pressable>
+            </>
+          )
         ) : step.kind === 'quiz' ? (
           <Pressable
             style={[styles.primary, { backgroundColor: c.brand, opacity: answered && selected === step.quiz.correct ? 1 : 0.4 }]}
@@ -236,6 +269,7 @@ const styles = StyleSheet.create({
   explain: { padding: 16, borderRadius: 12, gap: 6 },
   taskBox: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderRadius: 12 },
   taskDot: { width: 24, height: 24, borderRadius: 12, borderWidth: 1.5, borderStyle: 'dashed' },
+  taskDoneDot: { width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   primary: { height: 52, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   secondary: { height: 52, borderRadius: 12, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   doneIcon: { width: 56, height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center' },

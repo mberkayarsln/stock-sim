@@ -195,6 +195,15 @@ export function useCompleteLesson() {
   });
 }
 
+export function useCompleteTask() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      apiFetch<{ taskCompleted: boolean }>(`/education/lessons/${id}/task-complete`, { method: 'POST' }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['education'] }),
+  });
+}
+
 export function useNotifications() {
   return useQuery({
     queryKey: ['notifications'],

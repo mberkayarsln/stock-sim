@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -20,6 +20,9 @@ import {
 import { useSymbolSubscription } from '@/ws/use-symbol-subscription';
 import { useLivePrice } from '@/ws/price-store';
 import { Skeleton } from '@/components/skeleton';
+import { GuideTarget } from '@/guide/guide-target';
+import { isOrderTask, useTaskGuide } from '@/guide/task-guide';
+import { useFinishGuide } from '@/guide/use-finish-guide';
 
 export default function InstrumentDetail() {
   const theme = useTheme();
@@ -50,6 +53,42 @@ export default function InstrumentDetail() {
   const positions = usePositions();
   const positionQty = Number((positions.data ?? []).find((p) => p.instrumentId === id)?.quantity ?? '0');
 
+  const guide = useTaskGuide((s) => s.active);
+  const advanceGuide = useTaskGuide((s) => s.advance);
+  const finishGuide = useFinishGuide();
+
+  useEffect(() => {
+    if (!item || !guide || guide.stepId !== 'pickStock') return;
+    if (guide.type === 'VIEW_DETAIL') {
+      finishGuide();
+    } else if (guide.type === 'WATCH_ADD') {
+      advanceGuide('watchStar');
+    } else if (isOrderTask(guide.type)) {
+      advanceGuide('tradeButton');
+    }
+  }, [item, guide, advanceGuide, finishGuide]);
+
+  function toggleWatch() {
+    if (watched) {
+      remove.mutate(id);
+      return;
+    }
+    add.mutate(id, {
+      onSuccess: () => {
+        const g = useTaskGuide.getState().active;
+        if (g?.type === 'WATCH_ADD' && g.stepId === 'watchStar') finishGuide();
+      },
+    });
+  }
+
+  function openOrder(side: 'BUY' | 'SELL') {
+    const g = useTaskGuide.getState().active;
+    if (g && g.stepId === 'tradeButton' && g.side === side) {
+      advanceGuide(g.orderType === 'LIMIT' ? 'orderLimit' : 'orderSubmit');
+    }
+    router.push(`/(app)/order/${id}?side=${side}`);
+  }
+
   const candles = candlesQ.data ?? [];
   const candlesLoading = candlesQ.isLoading;
   const first = candles[0];
@@ -72,9 +111,11 @@ export default function InstrumentDetail() {
           <AppText style={{ fontSize: 30, color: c.text, lineHeight: 32 }}>‹</AppText>
         </Pressable>
         {item ? (
-          <Pressable hitSlop={12} style={styles.iconBtn} onPress={() => (watched ? remove.mutate(id) : add.mutate(id))}>
-            <AppText style={{ fontSize: 22, color: c.brand, lineHeight: 24 }}>{watched ? '★' : '☆'}</AppText>
-          </Pressable>
+          <GuideTarget step="watchStar" radius={22}>
+            <Pressable hitSlop={12} style={styles.iconBtn} onPress={toggleWatch}>
+              <AppText style={{ fontSize: 22, color: c.brand, lineHeight: 24 }}>{watched ? '★' : '☆'}</AppText>
+            </Pressable>
+          </GuideTarget>
         ) : null}
       </View>
 
@@ -143,16 +184,20 @@ export default function InstrumentDetail() {
 
       {item ? (
         <View style={[styles.actions, { borderTopColor: c.border }]}>
-          <Pressable
-            style={[styles.actionBtn, { borderColor: c.border, opacity: positionQty <= 0 ? 0.4 : 1 }]}
-            disabled={positionQty <= 0}
-            onPress={() => router.push(`/(app)/order/${id}?side=SELL`)}
-          >
-            <AppText variant="emphasis">Sat</AppText>
-          </Pressable>
-          <Pressable style={[styles.actionBtn, { backgroundColor: c.brand, borderColor: c.brand }]} onPress={() => router.push(`/(app)/order/${id}?side=BUY`)}>
-            <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>Al</AppText>
-          </Pressable>
+          <GuideTarget step="tradeButton" when={guide?.side === 'SELL'} style={{ flex: 1 }}>
+            <Pressable
+              style={[styles.actionBtn, { borderColor: c.border, opacity: positionQty <= 0 ? 0.4 : 1 }]}
+              disabled={positionQty <= 0}
+              onPress={() => openOrder('SELL')}
+            >
+              <AppText variant="emphasis">Sat</AppText>
+            </Pressable>
+          </GuideTarget>
+          <GuideTarget step="tradeButton" when={guide?.side === 'BUY'} style={{ flex: 1 }}>
+            <Pressable style={[styles.actionBtn, { backgroundColor: c.brand, borderColor: c.brand }]} onPress={() => openOrder('BUY')}>
+              <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>Al</AppText>
+            </Pressable>
+          </GuideTarget>
         </View>
       ) : null}
     </View>

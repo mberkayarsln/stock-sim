@@ -11,6 +11,7 @@ import { InstrumentView } from '@/api/types';
 import { useSymbolSubscription } from '@/ws/use-symbol-subscription';
 import { useLivePrice } from '@/ws/price-store';
 import { ListRowSkeleton } from '@/components/skeleton';
+import { GuideTarget } from '@/guide/guide-target';
 
 function WatchRow({ item, onRemove }: { item: InstrumentView; onRemove: (id: string) => void }) {
   const theme = useTheme();
@@ -78,8 +79,10 @@ export default function WatchlistScreen() {
           {watchlist.isLoading ? (
             <ListRowSkeleton count={5} />
           ) : items.length > 0 ? (
-            items.map((item) => (
-              <WatchRow key={item.id} item={item} onRemove={(id) => remove.mutate(id)} />
+            items.map((item, index) => (
+              <GuideTarget key={item.id} step="pickStock" when={index === 0} radius={10}>
+                <WatchRow item={item} onRemove={(id) => remove.mutate(id)} />
+              </GuideTarget>
             ))
           ) : (
             <View style={styles.empty}>

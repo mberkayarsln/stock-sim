@@ -4,6 +4,7 @@ import { ActivityIndicator, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useAuth } from '@/auth/auth-provider';
 import { Onboarding } from '@/onboarding/onboarding';
+import { TaskCompleteModal } from '@/guide/task-complete-modal';
 
 const ONBOARDING_KEY = 'onboarding_done';
 
@@ -41,6 +42,8 @@ export default function AppLayout() {
   }
 
   return (
+    <>
+    <TaskCompleteModal />
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name="(tabs)" />
       <Stack.Screen name="watchlist" />
@@ -56,5 +59,6 @@ export default function AppLayout() {
       <Stack.Screen name="help" />
       <Stack.Screen name="legal" />
     </Stack>
+    </>
   );
 }

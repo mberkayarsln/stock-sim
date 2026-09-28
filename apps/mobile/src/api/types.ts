@@ -116,6 +116,7 @@ export interface LessonTask {
   type: string;
   description: string;
   target: string;
+  params?: { side?: 'BUY' | 'SELL'; orderType?: 'MARKET' | 'LIMIT' };
 }
 
 export interface LessonListItem {
@@ -167,6 +168,7 @@ export interface LessonDetail {
   quiz: QuizQuestion[];
   task: LessonTask | null;
   completed: boolean;
+  taskCompleted: boolean;
 }
 
 export type NotificationKind = 'order' | 'alert' | 'expired' | 'info';

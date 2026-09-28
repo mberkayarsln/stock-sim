@@ -10,6 +10,9 @@ import { useInstrument, usePlaceOrder, usePortfolio, usePositions, useQuote } fr
 import { COMMISSION_RATE } from '@/api/config';
 import { useLivePrice } from '@/ws/price-store';
 import { OrderSide, OrderType, TimeInForce } from '@/api/types';
+import { GuideTarget } from '@/guide/guide-target';
+import { useTaskGuide } from '@/guide/task-guide';
+import { useFinishGuide } from '@/guide/use-finish-guide';
 
 export default function OrderScreen() {
   const theme = useTheme();
@@ -30,6 +33,7 @@ export default function OrderScreen() {
   const portfolio = usePortfolio();
   const positions = usePositions();
   const place = usePlaceOrder();
+  const finishGuide = useFinishGuide();
 
   const [side, setSide] = useState<OrderSide>(params.side === 'SELL' ? 'SELL' : 'BUY');
   const [type, setType] = useState<OrderType>('MARKET');
@@ -57,6 +61,14 @@ export default function OrderScreen() {
 
   const money = (n: number) => `${sym}${formatNumber(n)}`;
 
+  function changeType(v: OrderType) {
+    setType(v);
+    const g = useTaskGuide.getState().active;
+    if (g?.stepId === 'orderLimit' && v === 'LIMIT') {
+      useTaskGuide.getState().advance('orderSubmit');
+    }
+  }
+
   async function submit() {
     try {
       const order = await place.mutateAsync({
@@ -69,6 +81,12 @@ export default function OrderScreen() {
       });
       if (order.status === 'REJECTED') {
         toast.show(`Emir reddedildi${order.rejectReason ? `: ${order.rejectReason}` : ''}`);
+        return;
+      }
+      const g = useTaskGuide.getState().active;
+      if (g && g.stepId === 'orderSubmit' && g.side === side && (!g.orderType || g.orderType === type)) {
+        router.back();
+        setTimeout(finishGuide, 450);
         return;
       }
       if (order.status === 'FILLED') {
@@ -115,7 +133,9 @@ export default function OrderScreen() {
 
         <View>
           <Row border label="Emir tipi">
-            <MiniSeg options={[{ v: 'MARKET', l: 'Piyasa' }, { v: 'LIMIT', l: 'Limit' }]} value={type} onChange={(v) => setType(v as OrderType)} />
+            <GuideTarget step="orderLimit">
+              <MiniSeg options={[{ v: 'MARKET', l: 'Piyasa' }, { v: 'LIMIT', l: 'Limit' }]} value={type} onChange={(v) => changeType(v as OrderType)} />
+            </GuideTarget>
           </Row>
           <Row border label="Süre" hint={tifHint}>
             <MiniSeg options={[{ v: 'DAY', l: 'Gün' }, { v: 'GTC', l: 'GTC' }]} value={tif} onChange={(v) => setTif(v as TimeInForce)} />
@@ -153,9 +173,11 @@ export default function OrderScreen() {
       </ScrollView>
 
       <View style={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: insets.bottom + 16 }}>
-        <Pressable style={[styles.submit, { backgroundColor: c.brand, opacity: canSubmit ? 1 : 0.4 }]} disabled={!canSubmit} onPress={submit}>
-          <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>{side === 'BUY' ? 'Alış emrini gönder' : 'Satış emrini gönder'}</AppText>
-        </Pressable>
+        <GuideTarget step="orderSubmit">
+          <Pressable style={[styles.submit, { backgroundColor: c.brand, opacity: canSubmit ? 1 : 0.4 }]} disabled={!canSubmit} onPress={submit}>
+            <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>{side === 'BUY' ? 'Alış emrini gönder' : 'Satış emrini gönder'}</AppText>
+          </Pressable>
+        </GuideTarget>
       </View>
     </View>
   );
