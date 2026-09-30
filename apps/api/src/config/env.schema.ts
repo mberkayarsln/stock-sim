@@ -21,6 +21,9 @@ export const envSchema = z.object({
 
   COMMISSION_RATE: z.coerce.number().nonnegative().default(0.0004),
   STARTING_CASH: z.coerce.number().nonnegative().default(100000),
+
+  GEMINI_API_KEY: z.string().optional(),
+  GEMINI_MODEL: z.string().min(1).default('gemini-2.5-flash'),
 });
 
 export type Env = z.infer<typeof envSchema>;

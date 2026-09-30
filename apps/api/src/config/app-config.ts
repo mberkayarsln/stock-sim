@@ -21,4 +21,7 @@ export class AppConfig implements Env {
 
   COMMISSION_RATE!: number;
   STARTING_CASH!: number;
+
+  GEMINI_API_KEY?: string;
+  GEMINI_MODEL!: string;
 }
