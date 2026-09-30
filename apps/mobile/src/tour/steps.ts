@@ -13,5 +13,3 @@ export const TOUR_STEPS: TourStep[] = [
   { target: 'tab.orders', body: 'Verdiğin emirler, bekleyenler ve geçmiş işlemlerin burada.' },
   { target: 'bell', body: 'Emrin gerçekleşince buradan haber verilir.' },
 ];
-
-export const FIRST_LESSON_ID = 'l-1-1';

@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
-import { router } from 'expo-router';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { ZoneRect } from '@/guide/guide-zones';
-import { FIRST_LESSON_ID, TOUR_STEPS } from './steps';
+import { TOUR_STEPS } from './steps';
 import { useTour } from './tour-store';
 import { measureTourTarget } from './tour-target';
 
@@ -75,11 +74,6 @@ export function TourOverlay() {
   const last = index === TOUR_STEPS.length - 1;
   const { next, stop } = useTour.getState();
 
-  function startLesson() {
-    stop();
-    router.push(`/(app)/lesson/${FIRST_LESSON_ID}`);
-  }
-
   if (!rect) {
     return <View style={[StyleSheet.absoluteFill, { backgroundColor: DIM }]} onStartShouldSetResponder={() => true} />;
   }
@@ -111,17 +105,19 @@ export function TourOverlay() {
         <View style={[styles.arrow, below ? { top: -6 } : { bottom: -6 }, { left: arrowLeft, backgroundColor: c.text }]} />
         <AppText variant="body" style={{ color: c.bg, lineHeight: 22 }}>{step.body}</AppText>
         <View style={styles.footer}>
-          <Pressable onPress={stop} hitSlop={8}>
-            <AppText variant="caption" style={{ color: c.bg, opacity: 0.75, fontWeight: '500' }}>
-              {last ? 'Tamam' : 'Atla'}
-            </AppText>
-          </Pressable>
+          {last ? (
+            <View />
+          ) : (
+            <Pressable onPress={stop} hitSlop={8}>
+              <AppText variant="caption" style={{ color: c.bg, opacity: 0.75, fontWeight: '500' }}>Atla</AppText>
+            </Pressable>
+          )}
           <View style={styles.footerRight}>
             <AppText variant="caption" tabular style={{ color: c.bg, opacity: 0.6 }}>
               {index + 1} / {TOUR_STEPS.length}
             </AppText>
-            <Pressable style={[styles.btn, { backgroundColor: c.bg }]} onPress={last ? startLesson : next}>
-              <AppText variant="bodyMedium" style={{ color: c.text }}>{last ? 'İlk derse başla' : 'İleri'}</AppText>
+            <Pressable style={[styles.btn, { backgroundColor: c.bg }]} onPress={next}>
+              <AppText variant="bodyMedium" style={{ color: c.text }}>{last ? 'Tamam' : 'İleri'}</AppText>
             </Pressable>
           </View>
         </View>
