@@ -9,6 +9,6 @@ import { AccountCashService } from './account/account-cash.service';
   imports: [MarketDataModule],
   controllers: [PortfolioController],
   providers: [PortfolioService, PositionService, AccountCashService],
-  exports: [PositionService, AccountCashService],
+  exports: [PositionService, AccountCashService, PortfolioService],
 })
 export class PortfolioModule {}

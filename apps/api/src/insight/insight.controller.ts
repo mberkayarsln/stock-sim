@@ -1,0 +1,27 @@
+import { Controller, Get, Param, Res, UseGuards } from '@nestjs/common';
+import type { Response } from 'express';
+import { SupabaseAuthGuard } from '../common/auth/supabase-auth.guard';
+import { CurrentUser } from '../common/auth/current-user.decorator';
+import { AuthenticatedUser } from '../common/auth/authenticated-user';
+import { InsightService } from './insight.service';
+import { InsightView } from './insight.types';
+
+@Controller('insight')
+@UseGuards(SupabaseAuthGuard)
+export class InsightController {
+  constructor(private readonly insights: InsightService) {}
+
+  @Get(':symbol')
+  async get(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('symbol') symbol: string,
+    @Res({ passthrough: true }) res: Response,
+  ): Promise<InsightView | undefined> {
+    const view = await this.insights.getInsight(user.id!, symbol);
+    if (!view) {
+      res.status(204);
+      return undefined;
+    }
+    return view;
+  }
+}

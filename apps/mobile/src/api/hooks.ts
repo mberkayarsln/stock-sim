@@ -4,6 +4,7 @@ import { apiFetch } from './client';
 import {
   CandleView,
   EducationOverview,
+  InsightView,
   InstrumentView,
   LessonDetail,
   NotificationView,
@@ -116,6 +117,7 @@ export function usePlaceOrder() {
       qc.invalidateQueries({ queryKey: ['orders'] });
       qc.invalidateQueries({ queryKey: ['portfolio'] });
       qc.invalidateQueries({ queryKey: ['positions'] });
+      qc.invalidateQueries({ queryKey: ['insight'] });
     },
   });
 }
@@ -225,5 +227,15 @@ export function useMarkNotificationRead() {
   return useMutation({
     mutationFn: (id: string) => apiFetch<void>(`/notifications/${id}/read`, { method: 'POST' }),
     onSuccess: () => qc.invalidateQueries({ queryKey: ['notifications'] }),
+  });
+}
+
+export function useInsight(symbol: string | undefined) {
+  return useQuery({
+    queryKey: ['insight', symbol?.toUpperCase()],
+    queryFn: async () => (await apiFetch<InsightView | undefined>(`/insight/${encodeURIComponent(symbol!)}`)) ?? null,
+    enabled: !!symbol,
+    staleTime: 5 * 60 * 1000,
+    retry: 1,
   });
 }

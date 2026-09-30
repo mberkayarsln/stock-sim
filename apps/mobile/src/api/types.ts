@@ -184,3 +184,12 @@ export interface NotificationView {
   orderId: string | null;
   createdAt: string;
 }
+
+export interface InsightView {
+  symbol: string;
+  source: 'rules' | 'ai';
+  generatedAt: string;
+  summary: string;
+  points: { label: string; text: string }[];
+  relatedLesson: { id: string; code: string; title: string } | null;
+}

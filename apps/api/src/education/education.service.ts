@@ -2,6 +2,12 @@ import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/commo
 import { PrismaService } from '../prisma/prisma.service';
 import { LEVELS, LESSON_BY_ID, Lesson } from './content';
 
+export interface LessonRef {
+  id: string;
+  code: string;
+  title: string;
+}
+
 export interface LessonListItem {
   id: string;
   code: string;
@@ -49,6 +55,11 @@ function lessonSteps(lesson: Lesson): number {
 @Injectable()
 export class EducationService {
   constructor(private readonly prisma: PrismaService) {}
+
+  lessonRef(id: string): LessonRef | null {
+    const entry = LESSON_BY_ID.get(id);
+    return entry ? { id, code: entry.lesson.code, title: entry.lesson.title } : null;
+  }
 
   private async completedIds(userId: string): Promise<Set<string>> {
     const rows = await this.prisma.lessonProgress.findMany({ where: { userId }, select: { lessonId: true } });

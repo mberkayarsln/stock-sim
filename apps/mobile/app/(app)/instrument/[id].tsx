@@ -21,6 +21,7 @@ import { useSymbolSubscription } from '@/ws/use-symbol-subscription';
 import { useLivePrice } from '@/ws/price-store';
 import { Skeleton } from '@/components/skeleton';
 import { StockLogo } from '@/components/stock-logo';
+import { InsightCard } from '@/components/insight-card';
 import { GuideTarget } from '@/guide/guide-target';
 import { isOrderTask, useTaskGuide } from '@/guide/task-guide';
 import { useFinishGuide } from '@/guide/use-finish-guide';
@@ -201,6 +202,8 @@ export default function InstrumentDetail() {
             <Stat label="Tür" value={item.type} />
             {positionQty > 0 ? <Stat label="Portföyünde" value={`${formatNumber(positionQty, 0)} adet`} /> : <View style={{ width: '50%' }} />}
           </View>
+
+          <InsightCard symbol={symbol} />
         </ScrollView>
       )}
 
