@@ -29,9 +29,6 @@ export default function LearnScreen() {
       <ScrollView contentContainerStyle={{ paddingBottom: 24 }}>
         <View style={styles.head}>
           <AppText variant="title">Öğren</AppText>
-          <Pressable onPress={() => router.push('/(app)/badges')} hitSlop={6} style={{ height: 44, justifyContent: 'center' }}>
-            <AppText variant="bodyMedium" color="brandText">Rozetler</AppText>
-          </Pressable>
         </View>
 
         {overview.isLoading ? (
@@ -141,7 +138,7 @@ function LockIcon({ color }: { color: string }) {
 }
 
 const styles = StyleSheet.create({
-  head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 16, paddingRight: 8, paddingTop: 8 },
+  head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 52, paddingLeft: 16, paddingRight: 8, paddingTop: 8 },
   streakRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingTop: 12 },
   continueCard: { marginHorizontal: 16, marginTop: 20, padding: 16, borderRadius: 16, gap: 12 },
   continueBtn: { height: 48, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
