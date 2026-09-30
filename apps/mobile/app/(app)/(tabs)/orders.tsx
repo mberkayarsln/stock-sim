@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
@@ -7,6 +7,7 @@ import { formatNumber, currencySymbol } from '@/format/money';
 import { useCancelOrder, useOrders } from '@/api/hooks';
 import { OrderView } from '@/api/types';
 import { ListRowSkeleton } from '@/components/skeleton';
+import { useToast } from '@/components/toast';
 
 type Tab = 'pending' | 'history';
 
@@ -38,7 +39,25 @@ export default function OrdersScreen() {
   const [tab, setTab] = useState<Tab>('pending');
   const orders = useOrders();
   const cancel = useCancelOrder();
+  const toast = useToast();
+  const [cancelling, setCancelling] = useState<Set<string>>(new Set());
   const [refreshing, setRefreshing] = useState(false);
+
+  function cancelOrder(o: OrderView) {
+    if (cancelling.has(o.id)) return;
+    setCancelling((prev) => new Set(prev).add(o.id));
+    cancel.mutate(o.id, {
+      onSuccess: () => toast.show(`${o.symbol} emri iptal edildi`),
+      onError: () => {
+        toast.show('Emir iptal edilemedi, tekrar dene');
+        setCancelling((prev) => {
+          const next = new Set(prev);
+          next.delete(o.id);
+          return next;
+        });
+      },
+    });
+  }
 
   async function refresh() {
     setRefreshing(true);
@@ -79,28 +98,38 @@ export default function OrdersScreen() {
           pending.length === 0 ? (
             <Empty title="Bekleyen emrin yok" desc="Limit emirlerin gerçekleşene kadar burada görünür." />
           ) : (
-            pending.map((o) => (
-              <View key={o.id} style={[styles.row, { borderBottomColor: c.border }]}>
-                <View style={styles.left}>
-                  <View style={styles.sideRow}>
-                    <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>{o.symbol}</AppText>
-                    <View style={[styles.badge, { backgroundColor: c.surface }]}>
-                      <AppText variant="micro" color="muted" style={{ fontWeight: '600', letterSpacing: 0.4 }}>{o.side === 'BUY' ? 'ALIŞ' : 'SATIŞ'}</AppText>
+            pending.map((o) => {
+              const busy = cancelling.has(o.id);
+              return (
+                <View key={o.id} style={[styles.row, { borderBottomColor: c.border }]}>
+                  <View style={[styles.left, { opacity: busy ? 0.5 : 1 }]}>
+                    <View style={styles.sideRow}>
+                      <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>{o.symbol}</AppText>
+                      <View style={[styles.badge, { backgroundColor: c.surface }]}>
+                        <AppText variant="micro" color="muted" style={{ fontWeight: '600', letterSpacing: 0.4 }}>{o.side === 'BUY' ? 'ALIŞ' : 'SATIŞ'}</AppText>
+                      </View>
                     </View>
+                    <AppText variant="caption" color="muted" tabular>{meta(o)}</AppText>
+                    <AppText variant="caption" color="muted" tabular>{orderTime(o.createdAt)}</AppText>
                   </View>
-                  <AppText variant="caption" color="muted" tabular>{meta(o)}</AppText>
-                  <AppText variant="caption" color="muted" tabular>{orderTime(o.createdAt)}</AppText>
+                  <View style={styles.right}>
+                    <AppText variant="bodyMedium" tabular style={{ fontWeight: '500', opacity: busy ? 0.5 : 1 }}>
+                      {currencySymbol(o.currency)}{formatNumber(Number(o.limitPrice ?? o.filledPrice ?? 0) * Number(o.quantity))}
+                    </AppText>
+                    {busy ? (
+                      <View style={[styles.cancelBtn, styles.cancelBusy]}>
+                        <ActivityIndicator size="small" color={c.muted} />
+                        <AppText variant="bodyMedium" color="muted">İptal ediliyor</AppText>
+                      </View>
+                    ) : (
+                      <Pressable onPress={() => cancelOrder(o)} style={styles.cancelBtn} hitSlop={8}>
+                        <AppText variant="bodyMedium" color="brandText">İptal et</AppText>
+                      </Pressable>
+                    )}
+                  </View>
                 </View>
-                <View style={styles.right}>
-                  <AppText variant="bodyMedium" tabular style={{ fontWeight: '500' }}>
-                    {currencySymbol(o.currency)}{formatNumber(Number(o.limitPrice ?? o.filledPrice ?? 0) * Number(o.quantity))}
-                  </AppText>
-                  <Pressable onPress={() => cancel.mutate(o.id)} style={styles.cancelBtn} hitSlop={8}>
-                    <AppText variant="bodyMedium" color="brandText">İptal et</AppText>
-                  </Pressable>
-                </View>
-              </View>
-            ))
+              );
+            })
           )
         ) : history.length === 0 ? (
           <Empty title="Geçmiş emrin yok" desc="Gerçekleşen, reddedilen ve iptal emirler burada görünür." />
@@ -163,6 +192,7 @@ const styles = StyleSheet.create({
   badge: { paddingHorizontal: 6, paddingVertical: 2, borderRadius: 6 },
   right: { alignItems: 'flex-end', justifyContent: 'space-between' },
   cancelBtn: { marginRight: -8, paddingHorizontal: 8, paddingVertical: 6 },
+  cancelBusy: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   statusRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   dot: { width: 6, height: 6, borderRadius: 3 },
   empty: { alignItems: 'center', gap: 8, paddingVertical: 48, paddingHorizontal: 24 },
