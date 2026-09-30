@@ -7,17 +7,20 @@ import { Onboarding } from '@/onboarding/onboarding';
 import { TaskCompleteModal } from '@/guide/task-complete-modal';
 import { GuideTouchBoundary } from '@/guide/guide-target';
 
-const ONBOARDING_KEY = 'onboarding_done';
+const onboardingKey = (userId: string) => `onboarding_done:${userId}`;
 
 export default function AppLayout() {
   const { session, loading } = useAuth();
-  const [onboarding, setOnboarding] = useState<'loading' | 'show' | 'done'>('loading');
+  const userId = session?.user.id;
+  const [checked, setChecked] = useState<{ userId: string; done: boolean } | null>(null);
+  const onboarding = !userId || checked?.userId !== userId ? 'loading' : checked.done ? 'done' : 'show';
 
   useEffect(() => {
-    AsyncStorage.getItem(ONBOARDING_KEY)
-      .then((v) => setOnboarding(v ? 'done' : 'show'))
-      .catch(() => setOnboarding('show'));
-  }, []);
+    if (!userId) return;
+    AsyncStorage.getItem(onboardingKey(userId))
+      .then((v) => setChecked({ userId, done: !!v }))
+      .catch(() => setChecked({ userId, done: false }));
+  }, [userId]);
 
   if (loading || (session && onboarding === 'loading')) {
     return (
@@ -35,8 +38,9 @@ export default function AppLayout() {
     return (
       <Onboarding
         onDone={() => {
-          AsyncStorage.setItem(ONBOARDING_KEY, '1').catch(() => undefined);
-          setOnboarding('done');
+          if (!userId) return;
+          AsyncStorage.setItem(onboardingKey(userId), '1').catch(() => undefined);
+          setChecked({ userId, done: true });
         }}
       />
     );
