@@ -1,21 +1,15 @@
-import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAuth } from '@/auth/auth-provider';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
-import { useToast } from '@/components/toast';
-import { formatNumber } from '@/format/money';
-import { STARTING_CASH } from '@/api/config';
 
 export default function ProfileScreen() {
   const theme = useTheme();
   const c = theme.colors;
   const insets = useSafeAreaInsets();
   const { session, signOut } = useAuth();
-  const toast = useToast();
-  const [resetAsk, setResetAsk] = useState(false);
 
   const email = session?.user.email ?? '';
   const name = email ? email.split('@')[0] : 'Yatırımcı';
@@ -33,30 +27,6 @@ export default function ProfileScreen() {
           <AppText variant="emphasis">{name}</AppText>
           <AppText variant="caption" color="muted" numberOfLines={1}>{email}</AppText>
         </View>
-      </View>
-
-      <View style={[styles.card, { backgroundColor: c.surface }]}>
-        <View style={{ gap: 4 }}>
-          <AppText variant="caption" color="muted">Sanal hesap</AppText>
-          <AppText variant="body" tabular>Başlangıç ${formatNumber(STARTING_CASH)}</AppText>
-        </View>
-        {!resetAsk ? (
-          <Pressable style={[styles.outlineBtn, { borderColor: c.border, backgroundColor: c.bg }]} onPress={() => setResetAsk(true)}>
-            <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>Hesabı sıfırla</AppText>
-          </Pressable>
-        ) : (
-          <View style={{ gap: 12, paddingTop: 12, borderTopWidth: 1, borderTopColor: c.border }}>
-            <AppText variant="body">Tüm pozisyon ve emirlerin silinir, bakiyen ${formatNumber(STARTING_CASH)}'e döner. Bu işlem geri alınamaz.</AppText>
-            <View style={{ flexDirection: 'row', gap: 8 }}>
-              <Pressable style={[styles.outlineBtn, { flex: 1, borderColor: c.border, backgroundColor: c.bg }]} onPress={() => setResetAsk(false)}>
-                <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>Vazgeç</AppText>
-              </Pressable>
-              <Pressable style={[styles.solidBtn, { flex: 1, backgroundColor: c.text }]} onPress={() => { setResetAsk(false); toast.show('Hesap sıfırlama — yakında'); }}>
-                <AppText variant="bodyMedium" style={{ fontWeight: '600', color: c.bg }}>Sıfırla</AppText>
-              </Pressable>
-            </View>
-          </View>
-        )}
       </View>
 
       <View style={[styles.menuGroup, { borderColor: c.border }]}>
@@ -86,10 +56,7 @@ function MenuRow({ label, border, onPress }: { label: string; border?: boolean; 
 const styles = StyleSheet.create({
   avatarRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 20 },
   avatar: { width: 56, height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center' },
-  card: { marginHorizontal: 16, borderRadius: 16, padding: 16, gap: 12 },
-  outlineBtn: { height: 44, borderRadius: 12, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-  solidBtn: { height: 44, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
-  menuGroup: { marginTop: 16, borderTopWidth: 1, borderBottomWidth: 1 },
+  menuGroup: { borderTopWidth: 1, borderBottomWidth: 1 },
   menuRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', height: 52, paddingHorizontal: 16 },
   signOut: { height: 48, marginHorizontal: 16, marginTop: 24, marginBottom: 16, borderRadius: 12, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
 });

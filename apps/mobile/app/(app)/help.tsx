@@ -13,7 +13,6 @@ const FAQ = [
   { q: 'Fiyatlar gerçek mi?', a: 'Evet. ABD borsalarından gerçek zamanlı fiyat verisi (Alpaca IEX) kullanılır. Piyasa kapalıyken son işlem fiyatı gösterilir.' },
   { q: 'Emrim neden hemen gerçekleşmedi?', a: 'Piyasa kapalıyken piyasa emri bekler ve açılıştaki ilk fiyatta gerçekleşir. Limit emirler ise belirlediğin fiyat şartı sağlanınca gerçekleşir.' },
   { q: 'Komisyon var mı?', a: 'Her işlemde %0,04 sanal komisyon uygulanır. Gerçek koşulları yansıtmak için sıfır komisyon kullanılmaz.' },
-  { q: 'Bakiyemi nasıl sıfırlarım?', a: 'Profil ekranından "Hesabı sıfırla" ile tüm pozisyon ve emirlerini silip başlangıç bakiyene dönebilirsin.' },
 ];
 
 const CONTACT = [
