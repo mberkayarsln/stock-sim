@@ -7,10 +7,11 @@ interface SkeletonProps {
   width?: DimensionValue;
   height?: number;
   radius?: number;
+  color?: string;
   style?: StyleProp<ViewStyle>;
 }
 
-export function Skeleton({ width = '100%', height = 14, radius = 8, style }: SkeletonProps) {
+export function Skeleton({ width = '100%', height = 14, radius = 8, color, style }: SkeletonProps) {
   const theme = useTheme();
   const opacity = useSharedValue(0.5);
 
@@ -22,7 +23,7 @@ export function Skeleton({ width = '100%', height = 14, radius = 8, style }: Ske
 
   return (
     <Animated.View
-      style={[{ width, height, borderRadius: radius, backgroundColor: theme.colors.surface }, animatedStyle, style]}
+      style={[{ width, height, borderRadius: radius, backgroundColor: color ?? theme.colors.surface }, animatedStyle, style]}
     />
   );
 }

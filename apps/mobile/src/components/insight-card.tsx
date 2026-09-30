@@ -26,12 +26,40 @@ export function InsightCard({ symbol }: { symbol: string | undefined }) {
   const insight = useInsight(symbol);
 
   if (insight.isLoading) {
+    const bone = c.border;
     return (
       <View style={[styles.card, { backgroundColor: c.surface }]}>
-        <Skeleton width={140} height={20} />
-        <Skeleton height={14} />
-        <Skeleton width="80%" height={14} />
-        <Skeleton width="60%" height={14} />
+        <View style={styles.header}>
+          <View style={styles.headerLeft}>
+            <Skeleton width={28} height={28} radius={8} color={bone} />
+            <Skeleton width={96} height={17} color={bone} />
+          </View>
+          <Skeleton width={72} height={13} color={bone} />
+        </View>
+
+        <View style={{ gap: 8 }}>
+          <Skeleton height={14} color={bone} />
+          <Skeleton width="70%" height={14} color={bone} />
+        </View>
+
+        <View style={{ gap: 12 }}>
+          {(['88%', '76%', '64%'] as const).map((w) => (
+            <View key={w} style={[styles.point, { alignItems: 'center' }]}>
+              <View style={[styles.bullet, { backgroundColor: bone, marginTop: 0 }]} />
+              <Skeleton width={w} height={14} color={bone} />
+            </View>
+          ))}
+        </View>
+
+        <View style={[styles.lesson, { backgroundColor: c.bg, gap: 8 }]}>
+          <Skeleton width={64} height={12} color={bone} />
+          <Skeleton width={140} height={15} color={bone} />
+        </View>
+
+        <View style={{ gap: 6 }}>
+          <Skeleton height={12} color={bone} />
+          <Skeleton width="55%" height={12} color={bone} />
+        </View>
       </View>
     );
   }
