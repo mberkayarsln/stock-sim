@@ -1,0 +1,11 @@
+import * as Haptics from 'expo-haptics';
+
+const MIN_GAP_MS = 1200;
+let last = 0;
+
+export function successHaptic(): void {
+  const now = Date.now();
+  if (now - last < MIN_GAP_MS) return;
+  last = now;
+  Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
+}
