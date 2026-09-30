@@ -191,5 +191,5 @@ export interface InsightView {
   generatedAt: string;
   summary: string;
   points: { label: string; text: string }[];
-  relatedLesson: { id: string; code: string; title: string } | null;
+  relatedLesson: { id: string; code: string; title: string; locked: boolean } | null;
 }

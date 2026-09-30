@@ -40,5 +40,5 @@ export interface InsightView {
   generatedAt: string;
   summary: string;
   points: InsightPoint[];
-  relatedLesson: LessonOption | null;
+  relatedLesson: (LessonOption & { locked: boolean }) | null;
 }

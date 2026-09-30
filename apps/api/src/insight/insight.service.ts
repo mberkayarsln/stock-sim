@@ -51,6 +51,8 @@ export class InsightService {
 
     const holding = await this.holdingPoint(userId, key);
     const lessonId = holding.concentrated ? DIVERSIFY_LESSON : market.content.relatedLessonId;
+    const lesson = lessonId ? this.education.lessonRef(lessonId) : null;
+    const locked = lesson ? !(await this.education.canOpen(userId, lesson.id)) : false;
 
     return {
       symbol: key,
@@ -62,7 +64,7 @@ export class InsightService {
         { label: 'Hacim', text: market.content.volume },
         holding.point,
       ],
-      relatedLesson: lessonId ? this.education.lessonRef(lessonId) : null,
+      relatedLesson: lesson ? { ...lesson, locked } : null,
     };
   }
 

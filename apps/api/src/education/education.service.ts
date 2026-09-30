@@ -61,6 +61,12 @@ export class EducationService {
     return entry ? { id, code: entry.lesson.code, title: entry.lesson.title } : null;
   }
 
+  async canOpen(userId: string, id: string): Promise<boolean> {
+    const entry = LESSON_BY_ID.get(id);
+    if (!entry) return false;
+    return this.isUnlocked(id, await this.completedIds(userId), entry.level.soon);
+  }
+
   private async completedIds(userId: string): Promise<Set<string>> {
     const rows = await this.prisma.lessonProgress.findMany({ where: { userId }, select: { lessonId: true } });
     return new Set(rows.map((r) => r.lessonId));
@@ -188,14 +194,15 @@ export class EducationService {
 
   private isUnlocked(lessonId: string, done: Set<string>, soon: boolean): boolean {
     if (soon) return false;
+    let previousLevelComplete = true;
     for (const level of LEVELS) {
-      if (level.soon) continue;
-      let previousComplete = true;
+      const levelLocked = level.soon || !previousLevelComplete;
+      let previousLessonComplete = true;
       for (const lesson of level.lessons) {
-        const unlocked = previousComplete;
-        if (lesson.id === lessonId) return unlocked;
-        previousComplete = done.has(lesson.id);
+        if (lesson.id === lessonId) return !levelLocked && previousLessonComplete;
+        previousLessonComplete = done.has(lesson.id);
       }
+      previousLevelComplete = level.lessons.length > 0 && level.lessons.every((l) => done.has(l.id));
     }
     return false;
   }

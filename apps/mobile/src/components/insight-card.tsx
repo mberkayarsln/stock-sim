@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
-import Svg, { Path } from 'react-native-svg';
+import Svg, { Path, Rect } from 'react-native-svg';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { Skeleton } from '@/components/skeleton';
@@ -71,14 +71,26 @@ export function InsightCard({ symbol }: { symbol: string | undefined }) {
       {data.relatedLesson ? (
         <Pressable
           style={[styles.lesson, { backgroundColor: c.bg }]}
+          disabled={data.relatedLesson.locked}
           onPress={() => router.push(`/(app)/lesson/${data.relatedLesson!.id}`)}
         >
-          <AppText variant="caption" color="muted">İlgili ders</AppText>
+          <AppText variant="caption" color="muted">
+            {data.relatedLesson.locked ? 'İlgili ders · önceki dersleri bitirince açılır' : 'İlgili ders'}
+          </AppText>
           <View style={styles.lessonRow}>
-            <AppText variant="bodyMedium">{data.relatedLesson.code} {data.relatedLesson.title}</AppText>
-            <Svg width={16} height={16} viewBox="0 0 20 20" fill="none" stroke={c.muted} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-              <Path d="M7 4l6 6-6 6" />
-            </Svg>
+            <AppText variant="bodyMedium" color={data.relatedLesson.locked ? 'muted' : 'text'}>
+              {data.relatedLesson.code} {data.relatedLesson.title}
+            </AppText>
+            {data.relatedLesson.locked ? (
+              <Svg width={16} height={16} viewBox="0 0 20 20" fill="none" stroke={c.muted} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+                <Rect x={4.5} y={9} width={11} height={8} rx={2} />
+                <Path d="M7 9V6.5a3 3 0 016 0V9" />
+              </Svg>
+            ) : (
+              <Svg width={16} height={16} viewBox="0 0 20 20" fill="none" stroke={c.muted} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                <Path d="M7 4l6 6-6 6" />
+              </Svg>
+            )}
           </View>
         </Pressable>
       ) : null}

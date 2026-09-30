@@ -65,6 +65,21 @@ export default function LessonScreen() {
     }
   }, [stepIndex, review, steps]);
 
+  if (!detail && lessonQ.isError) {
+    const locked = lessonQ.error.message.startsWith('403 ');
+    return (
+      <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 32, gap: 16 }}>
+        <AppText variant="emphasis" style={{ textAlign: 'center' }}>{locked ? 'Bu ders henüz kilitli' : 'Ders yüklenemedi'}</AppText>
+        <AppText variant="body" color="muted" style={{ textAlign: 'center' }}>
+          {locked ? 'Önceki dersleri bitirince açılır.' : 'Bağlantını kontrol edip tekrar dene.'}
+        </AppText>
+        <Pressable style={[styles.primary, { backgroundColor: c.brand, alignSelf: 'stretch' }]} onPress={() => router.back()}>
+          <AppText variant="bodyMedium" style={{ color: '#fff', fontWeight: '600' }}>Geri dön</AppText>
+        </Pressable>
+      </View>
+    );
+  }
+
   if (!detail) {
     return (
       <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top, alignItems: 'center', justifyContent: 'center' }}>

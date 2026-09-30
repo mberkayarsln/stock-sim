@@ -23,7 +23,7 @@ export const envSchema = z.object({
   STARTING_CASH: z.coerce.number().nonnegative().default(100000),
 
   GEMINI_API_KEY: z.string().optional(),
-  GEMINI_MODEL: z.string().min(1).default('gemini-2.5-flash'),
+  GEMINI_MODEL: z.string().min(1).default('gemini-3.5-flash-lite'),
 });
 
 export type Env = z.infer<typeof envSchema>;

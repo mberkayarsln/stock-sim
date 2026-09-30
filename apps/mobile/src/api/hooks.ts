@@ -186,6 +186,7 @@ export function useLesson(id: string) {
     queryKey: ['education', 'lesson', id],
     queryFn: () => apiFetch<LessonDetail>(`/education/lessons/${id}`),
     enabled: !!id,
+    retry: (count, error) => !/^40[34] /.test(error.message) && count < 2,
   });
 }
 
