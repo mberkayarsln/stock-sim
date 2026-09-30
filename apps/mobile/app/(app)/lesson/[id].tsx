@@ -260,7 +260,7 @@ function QuizStep({ step, selected, answered, onSelect }: { step: { quiz: QuizQu
           const isSel = selected === i;
           const isCorrect = correct && isSel;
           const isWrong = wrong && isSel;
-          const border = isCorrect ? c.brand : isWrong ? c.text : c.border;
+          const border = isCorrect ? c.brand : isWrong ? c.down : c.border;
           return (
             <Pressable
               key={i}
@@ -269,7 +269,7 @@ function QuizStep({ step, selected, answered, onSelect }: { step: { quiz: QuizQu
               style={[styles.option, { borderColor: border, backgroundColor: isCorrect ? c.brandSubtle : 'transparent' }]}
             >
               <AppText variant="emphasis" style={{ flex: 1, fontWeight: '400' }}>{opt}</AppText>
-              {isCorrect ? <AppText variant="bodyMedium" color="brandText" style={{ fontWeight: '700' }}>✓</AppText> : isWrong ? <AppText variant="bodyMedium" style={{ fontWeight: '700' }}>×</AppText> : null}
+              {isCorrect ? <AppText variant="bodyMedium" color="brandText" style={{ fontWeight: '700' }}>✓</AppText> : isWrong ? <AppText variant="bodyMedium" style={{ color: c.down, fontWeight: '700' }}>×</AppText> : null}
             </Pressable>
           );
         })}
