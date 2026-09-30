@@ -6,6 +6,7 @@ import Svg, { Path } from 'react-native-svg';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { useCompleteLesson, useLesson, useWatchlist } from '@/api/hooks';
+import { errorHaptic } from '@/haptics';
 import { LessonCard, QuizQuestion, LessonTask } from '@/api/types';
 import { useTaskGuide } from '@/guide/task-guide';
 
@@ -164,7 +165,11 @@ export default function LessonScreen() {
             step={step}
             selected={selected}
             answered={answered}
-            onSelect={(i) => { setSelected(i); setAnswered(true); }}
+            onSelect={(i) => {
+              if (i !== step.quiz.correct) errorHaptic();
+              setSelected(i);
+              setAnswered(true);
+            }}
           />
         ) : (
           <>

@@ -9,3 +9,7 @@ export function successHaptic(): void {
   last = now;
   Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
 }
+
+export function errorHaptic(): void {
+  Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(() => undefined);
+}
