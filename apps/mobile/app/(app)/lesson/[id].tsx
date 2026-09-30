@@ -103,7 +103,7 @@ export default function LessonScreen() {
           </View>
         </View>
         <View style={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 28 }}>
-          <Pressable style={[styles.primary, { backgroundColor: c.brand }]} onPress={() => router.back()}>
+          <Pressable style={[styles.primary, { backgroundColor: c.brand }]} onPress={() => router.navigate('/(app)/(tabs)/learn')}>
             <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>Öğren'e dön</AppText>
           </Pressable>
         </View>
