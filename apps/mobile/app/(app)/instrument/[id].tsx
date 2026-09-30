@@ -20,6 +20,7 @@ import {
 import { useSymbolSubscription } from '@/ws/use-symbol-subscription';
 import { useLivePrice } from '@/ws/price-store';
 import { Skeleton } from '@/components/skeleton';
+import { ChartSkeleton } from '@/components/chart-skeleton';
 import { StockLogo } from '@/components/stock-logo';
 import { InsightCard } from '@/components/insight-card';
 import { GuideTarget } from '@/guide/guide-target';
@@ -142,7 +143,9 @@ export default function InstrumentDetail() {
           <Skeleton width={110} height={22} />
           <Skeleton width={170} height={13} />
           <Skeleton width={150} height={34} radius={10} style={{ marginTop: 8 }} />
-          <Skeleton height={220} radius={12} style={{ marginTop: 16 }} />
+          <View style={{ marginTop: 16 }}>
+            <ChartSkeleton />
+          </View>
         </View>
       ) : (
         <ScrollView contentContainerStyle={{ paddingBottom: 8 }}>
@@ -170,9 +173,7 @@ export default function InstrumentDetail() {
 
           <View style={{ marginHorizontal: 16, marginTop: 12, borderBottomWidth: 1, borderBottomColor: c.border }}>
             {candlesLoading ? (
-              <View style={{ height: 220, justifyContent: 'center' }}>
-                <Skeleton height={200} radius={12} />
-              </View>
+              <ChartSkeleton />
             ) : (
               <PriceChart candles={candles} type={chartType} />
             )}
