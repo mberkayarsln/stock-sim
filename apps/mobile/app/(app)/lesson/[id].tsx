@@ -34,8 +34,7 @@ export default function LessonScreen() {
   const startGuide = useTaskGuide((s) => s.start);
 
   const [stepIndex, setStepIndex] = useState(0);
-  const [selected, setSelected] = useState<number | null>(null);
-  const [answered, setAnswered] = useState(false);
+  const [pick, setPick] = useState<{ step: number; option: number } | null>(null);
   const [done, setDone] = useState(false);
 
   const detail = lessonQ.data;
@@ -55,16 +54,10 @@ export default function LessonScreen() {
     }
   }, [params.step, steps]);
 
-  useEffect(() => {
-    const step = steps[stepIndex];
-    if (review && step?.kind === 'quiz') {
-      setSelected(step.quiz.correct);
-      setAnswered(true);
-    } else {
-      setSelected(null);
-      setAnswered(false);
-    }
-  }, [stepIndex, review, steps]);
+  const current = steps[stepIndex];
+  const selected =
+    review && current?.kind === 'quiz' ? current.quiz.correct : pick?.step === stepIndex ? pick.option : null;
+  const answered = selected !== null;
 
   if (!detail && lessonQ.isError) {
     const locked = lessonQ.error.message.startsWith('403 ');
@@ -171,8 +164,7 @@ export default function LessonScreen() {
             answered={answered}
             onSelect={(i) => {
               if (i !== step.quiz.correct) errorHaptic();
-              setSelected(i);
-              setAnswered(true);
+              setPick({ step: stepIndex, option: i });
             }}
           />
         ) : (
