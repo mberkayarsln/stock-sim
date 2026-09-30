@@ -258,12 +258,18 @@ function QuizStep({ step, selected, answered, onSelect }: { step: { quiz: QuizQu
       <View style={{ gap: 8 }}>
         {step.quiz.options.map((opt, i) => {
           const isSel = selected === i;
-          const isCorrect = answered && i === step.quiz.correct;
-          const border = isCorrect ? c.brand : isSel && wrong ? c.down : c.border;
+          const isCorrect = correct && isSel;
+          const isWrong = wrong && isSel;
+          const border = isCorrect ? c.brand : isWrong ? c.text : c.border;
           return (
-            <Pressable key={i} onPress={() => onSelect(i)} disabled={correct} style={[styles.option, { borderColor: border }]}>
+            <Pressable
+              key={i}
+              onPress={() => onSelect(i)}
+              disabled={correct}
+              style={[styles.option, { borderColor: border, backgroundColor: isCorrect ? c.brandSubtle : 'transparent' }]}
+            >
               <AppText variant="emphasis" style={{ flex: 1, fontWeight: '400' }}>{opt}</AppText>
-              {isCorrect ? <AppText variant="bodyMedium" color="brandText" style={{ fontWeight: '700' }}>✓</AppText> : isSel && wrong ? <AppText variant="bodyMedium" style={{ color: c.down, fontWeight: '700' }}>×</AppText> : null}
+              {isCorrect ? <AppText variant="bodyMedium" color="brandText" style={{ fontWeight: '700' }}>✓</AppText> : isWrong ? <AppText variant="bodyMedium" style={{ fontWeight: '700' }}>×</AppText> : null}
             </Pressable>
           );
         })}
@@ -271,7 +277,7 @@ function QuizStep({ step, selected, answered, onSelect }: { step: { quiz: QuizQu
       {wrong ? (
         <View style={[styles.explain, { backgroundColor: c.surface }]}>
           <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>Tam değil, bir daha dene</AppText>
-          <AppText variant="body" color="muted" style={{ lineHeight: 22 }}>{step.quiz.explanation}</AppText>
+          <AppText variant="body" color="muted" style={{ lineHeight: 22 }}>Başka bir seçeneği işaretle.</AppText>
         </View>
       ) : correct ? (
         <View style={[styles.explain, { backgroundColor: c.brandSubtle }]}>
