@@ -266,7 +266,10 @@ function QuizStep({ step, selected, answered, onSelect }: { step: { quiz: QuizQu
               key={i}
               onPress={() => onSelect(i)}
               disabled={correct}
-              style={[styles.option, { borderColor: border, backgroundColor: isCorrect ? c.brandSubtle : 'transparent' }]}
+              style={[
+                styles.option,
+                { borderColor: border, backgroundColor: isCorrect ? c.brandSubtle : 'transparent', opacity: correct && !isSel ? 0.4 : 1 },
+              ]}
             >
               <AppText variant="emphasis" style={{ flex: 1, fontWeight: '400' }}>{opt}</AppText>
               {isCorrect ? <AppText variant="bodyMedium" color="brandText" style={{ fontWeight: '700' }}>✓</AppText> : isWrong ? <AppText variant="bodyMedium" style={{ color: c.down, fontWeight: '700' }}>×</AppText> : null}
