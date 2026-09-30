@@ -4,6 +4,14 @@ import Svg, { Circle, Line, Path, Rect } from 'react-native-svg';
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from './app-text';
+import { TourTarget } from '@/tour/tour-target';
+import { TourTargetId } from '@/tour/steps';
+
+const TOUR_TABS: Record<string, TourTargetId> = {
+  discover: 'tab.discover',
+  learn: 'tab.learn',
+  orders: 'tab.orders',
+};
 
 const LABELS: Record<string, string> = {
   home: 'Ana sayfa',
@@ -75,9 +83,9 @@ export function TabBar({ state, navigation }: BottomTabBarProps) {
         const focused = state.index === index;
         const color = focused ? theme.colors.brand : theme.colors.muted;
         return (
+          <TourTarget key={route.key} id={TOUR_TABS[route.name]} style={styles.tab}>
           <Pressable
-            key={route.key}
-            style={styles.tab}
+            style={styles.tabButton}
             onPress={() => {
               const event = navigation.emit({
                 type: 'tabPress',
@@ -94,6 +102,7 @@ export function TabBar({ state, navigation }: BottomTabBarProps) {
               {LABELS[route.name] ?? route.name}
             </AppText>
           </Pressable>
+          </TourTarget>
         );
       })}
     </View>
@@ -102,5 +111,6 @@ export function TabBar({ state, navigation }: BottomTabBarProps) {
 
 const styles = StyleSheet.create({
   bar: { flexDirection: 'row', borderTopWidth: 1, paddingTop: 8 },
-  tab: { flex: 1, alignItems: 'center', gap: 4 },
+  tab: { flex: 1 },
+  tabButton: { flex: 1, alignItems: 'center', gap: 4 },
 });

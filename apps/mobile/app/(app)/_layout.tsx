@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Redirect, Stack } from 'expo-router';
 import { ActivityIndicator, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -6,6 +6,9 @@ import { useAuth } from '@/auth/auth-provider';
 import { Onboarding } from '@/onboarding/onboarding';
 import { TaskCompleteModal } from '@/guide/task-complete-modal';
 import { GuideTouchBoundary } from '@/guide/guide-target';
+import { useTaskGuide } from '@/guide/task-guide';
+import { TourOverlay } from '@/tour/tour-overlay';
+import { isTourDone, useTour } from '@/tour/tour-store';
 
 const onboardingKey = (userId: string) => `onboarding_done:${userId}`;
 
@@ -21,6 +24,20 @@ export default function AppLayout() {
       .then((v) => setChecked({ userId, done: !!v }))
       .catch(() => setChecked({ userId, done: false }));
   }, [userId]);
+
+  const tourChecked = useRef<string | null>(null);
+  useEffect(() => {
+    if (onboarding !== 'done' || !userId || tourChecked.current === userId) return;
+    tourChecked.current = userId;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    isTourDone(userId).then((done) => {
+      if (done || useTaskGuide.getState().active) return;
+      timer = setTimeout(() => useTour.getState().start(userId), 700);
+    });
+    return () => {
+      if (timer) clearTimeout(timer);
+    };
+  }, [onboarding, userId]);
 
   if (loading || (session && onboarding === 'loading')) {
     return (
@@ -63,6 +80,7 @@ export default function AppLayout() {
       <Stack.Screen name="help" />
       <Stack.Screen name="legal" />
     </Stack>
+    <TourOverlay />
     </GuideTouchBoundary>
   );
 }

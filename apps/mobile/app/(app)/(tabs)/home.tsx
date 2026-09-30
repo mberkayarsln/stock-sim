@@ -16,6 +16,7 @@ import { StockLogo } from '@/components/stock-logo';
 import { CurrencyFlag } from '@/components/currency-flag';
 import { GuideTarget } from '@/guide/guide-target';
 import { startsFromHoldings, useTaskGuide } from '@/guide/task-guide';
+import { TourTarget } from '@/tour/tour-target';
 
 export default function HomeScreen() {
   const theme = useTheme();
@@ -70,16 +71,18 @@ export default function HomeScreen() {
             </View>
             <AppText variant="emphasis">Merhaba, {name}</AppText>
           </View>
-          <Pressable style={styles.bell} onPress={() => router.push('/(app)/notifications')} hitSlop={6}>
-            <Svg width={20} height={20} viewBox="0 0 20 20" fill="none" stroke={c.text} strokeWidth={1.8} strokeLinejoin="round">
-              <Path d="M5 8a5 5 0 0110 0v4l1.5 2.5h-13L5 12z" />
-              <Path d="M8 17h4" />
-            </Svg>
-            <View style={[styles.dot, { backgroundColor: c.brand, borderColor: c.bg }]} />
-          </Pressable>
+          <TourTarget id="bell">
+            <Pressable style={styles.bell} onPress={() => router.push('/(app)/notifications')} hitSlop={6}>
+              <Svg width={20} height={20} viewBox="0 0 20 20" fill="none" stroke={c.text} strokeWidth={1.8} strokeLinejoin="round">
+                <Path d="M5 8a5 5 0 0110 0v4l1.5 2.5h-13L5 12z" />
+                <Path d="M8 17h4" />
+              </Svg>
+              <View style={[styles.dot, { backgroundColor: c.brand, borderColor: c.bg }]} />
+            </Pressable>
+          </TourTarget>
         </View>
 
-        <View style={styles.equity}>
+        <TourTarget id="equity" style={styles.equity}>
           <AppText variant="caption" color="muted">Sanal hesap değeri</AppText>
           {portfolio.isLoading ? (
             <View style={{ gap: 10, paddingVertical: 4 }}>
@@ -100,11 +103,11 @@ export default function HomeScreen() {
               </View>
             </>
           )}
-        </View>
+        </TourTarget>
 
         <View style={{ paddingHorizontal: 8, gap: 2 }}>
-          {buckets.map((b) => (
-            <View key={b.currency} style={styles.ccyRow}>
+          {buckets.map((b, i) => (
+            <TourTarget key={b.currency} id={i === 0 ? 'cash' : undefined} style={styles.ccyRow}>
               <CurrencyFlag currency={b.currency} size={36} />
               <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
                 <AppText variant="bodyMedium" style={{ fontWeight: '500' }}>{currencyName(b.currency)}</AppText>
@@ -113,7 +116,7 @@ export default function HomeScreen() {
               <AppText variant="bodyMedium" tabular style={{ fontWeight: '500' }}>
                 {currencySymbol(b.currency)}{formatNumber(b.cash)}
               </AppText>
-            </View>
+            </TourTarget>
           ))}
           {!positionsQ.isLoading && positions.length > 0 ? (
             <View style={styles.ccyRow}>

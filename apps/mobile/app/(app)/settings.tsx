@@ -6,6 +6,8 @@ import { useTheme, useThemeControl } from '@/theme/theme-provider';
 import { useSettings } from '@/store/settings';
 import { AppText } from '@/components/app-text';
 import { useToast } from '@/components/toast';
+import { useAuth } from '@/auth/auth-provider';
+import { useTour } from '@/tour/tour-store';
 
 function Toggle({ on, onToggle }: { on: boolean; onToggle: () => void }) {
   const theme = useTheme();
@@ -57,6 +59,15 @@ export default function SettingsScreen() {
   const { override, setOverride } = useThemeControl();
   const changeDisplay = useSettings((s) => s.changeDisplay);
   const setChangeDisplay = useSettings((s) => s.setChangeDisplay);
+
+  const { session } = useAuth();
+
+  function replayTour() {
+    const userId = session?.user.id;
+    if (!userId) return;
+    router.navigate('/(app)/(tabs)/home');
+    setTimeout(() => useTour.getState().start(userId), 500);
+  }
 
   const [notifFill, setNotifFill] = useState(true);
   const [notifPrice, setNotifPrice] = useState(false);
@@ -127,6 +138,10 @@ export default function SettingsScreen() {
 
         <View>
           <AppText variant="caption" color="muted" style={styles.secLabel}>Diğer</AppText>
+          <Pressable style={[styles.link, { borderBottomWidth: 1, borderBottomColor: c.border }]} onPress={replayTour}>
+            <AppText variant="body">Uygulama tanıtımını göster</AppText>
+            <AppText style={{ fontSize: 20, color: c.muted }}>›</AppText>
+          </Pressable>
           <Pressable style={[styles.link, { borderBottomWidth: 1, borderBottomColor: c.border }]} onPress={() => router.push('/(app)/help')}>
             <AppText variant="body">Yardım ve destek</AppText>
             <AppText style={{ fontSize: 20, color: c.muted }}>›</AppText>
