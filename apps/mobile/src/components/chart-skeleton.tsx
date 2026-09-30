@@ -41,8 +41,7 @@ export function ChartSkeleton({ height = 220 }: { height?: number }) {
 
   return (
     <View style={{ height }} onLayout={onLayout}>
-      <View style={[styles.grid, { top: height / 3, borderColor: c.border }]} />
-      <View style={[styles.grid, { top: (height * 2) / 3, borderColor: c.border }]} />
+      <View style={[styles.grid, { top: height / 2, borderColor: c.border }]} />
 
       {path ? (
         <Animated.View style={[StyleSheet.absoluteFill, pulse]} pointerEvents="none">

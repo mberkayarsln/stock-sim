@@ -8,6 +8,8 @@ import { formatNumber } from '@/format/money';
 
 export type ChartType = 'candle' | 'line';
 
+const AXIS_GUTTER = 56;
+
 interface PriceChartProps {
   candles: CandleView[];
   type: ChartType;
@@ -36,6 +38,7 @@ export function PriceChart({ candles, type, height = 220 }: PriceChartProps) {
   const max = Math.max(...highs);
   const min = Math.min(...lows);
   const mid = (max + min) / 2;
+  const plotWidth = Math.max(width - AXIS_GUTTER, 0);
 
   const firstClose = Number(candles[0].c);
   const lastClose = Number(candles[candles.length - 1].c);
@@ -61,8 +64,7 @@ export function PriceChart({ candles, type, height = 220 }: PriceChartProps) {
   return (
     <View style={{ height }} onLayout={onLayout}>
       <View style={StyleSheet.absoluteFill} pointerEvents="none">
-        <View style={[styles.grid, { top: height / 3, borderColor: theme.colors.border }]} />
-        <View style={[styles.grid, { top: (height * 2) / 3, borderColor: theme.colors.border }]} />
+        <View style={[styles.grid, { top: height / 2, borderColor: theme.colors.border }]} />
         <View style={styles.axis}>
           <AppText variant="micro" color="muted" tabular>
             {formatNumber(max)}
@@ -76,10 +78,10 @@ export function PriceChart({ candles, type, height = 220 }: PriceChartProps) {
         </View>
       </View>
 
-      {width > 0 ? (
+      {plotWidth > 0 ? (
         type === 'candle' ? (
           <CandlestickChart.Provider data={candleData}>
-            <CandlestickChart height={height} width={width}>
+            <CandlestickChart height={height} width={plotWidth}>
               <CandlestickChart.Candles
                 positiveColor={theme.colors.up}
                 negativeColor={theme.colors.down}
@@ -90,8 +92,8 @@ export function PriceChart({ candles, type, height = 220 }: PriceChartProps) {
             </CandlestickChart>
           </CandlestickChart.Provider>
         ) : (
-          <LineChart.Provider data={lineData}>
-            <LineChart height={height} width={width}>
+          <LineChart.Provider data={lineData} yRange={{ min, max }}>
+            <LineChart height={height} width={plotWidth}>
               <LineChart.Path color={lineColor} width={2} />
               <LineChart.CursorCrosshair color={theme.colors.muted}>
                 <LineChart.Tooltip textStyle={{ color: theme.colors.text }} />
