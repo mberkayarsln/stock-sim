@@ -38,6 +38,13 @@ export default function OrdersScreen() {
   const [tab, setTab] = useState<Tab>('pending');
   const orders = useOrders();
   const cancel = useCancelOrder();
+  const [refreshing, setRefreshing] = useState(false);
+
+  async function refresh() {
+    setRefreshing(true);
+    await orders.refetch();
+    setRefreshing(false);
+  }
 
   const all = orders.data ?? [];
   const pending = all.filter((o) => o.status === 'PENDING' || o.status === 'NEW');
@@ -64,7 +71,7 @@ export default function OrdersScreen() {
 
       <ScrollView
         style={{ borderTopWidth: 1, borderTopColor: c.border }}
-        refreshControl={<RefreshControl refreshing={orders.isFetching} onRefresh={() => orders.refetch()} />}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} />}
       >
         {orders.isLoading ? (
           <ListRowSkeleton count={5} />
