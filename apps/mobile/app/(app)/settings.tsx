@@ -8,6 +8,7 @@ import { AppText } from '@/components/app-text';
 import { useToast } from '@/components/toast';
 import { useAuth } from '@/auth/auth-provider';
 import { useTour } from '@/tour/tour-store';
+import { resetTo } from '@/navigation';
 
 function Toggle({ on, onToggle }: { on: boolean; onToggle: () => void }) {
   const theme = useTheme();
@@ -65,7 +66,7 @@ export default function SettingsScreen() {
   function replayTour() {
     const userId = session?.user.id;
     if (!userId) return;
-    router.navigate('/(app)/(tabs)/home');
+    resetTo('/(app)/(tabs)/home');
     setTimeout(() => useTour.getState().start(userId), 500);
   }
 

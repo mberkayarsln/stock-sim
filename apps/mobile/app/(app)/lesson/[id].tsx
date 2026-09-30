@@ -7,6 +7,7 @@ import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { useCompleteLesson, useLesson, useWatchlist } from '@/api/hooks';
 import { errorHaptic } from '@/haptics';
+import { resetAndPush, resetTo } from '@/navigation';
 import { LessonCard, QuizQuestion, LessonTask } from '@/api/types';
 import { useTaskGuide } from '@/guide/task-guide';
 
@@ -15,12 +16,11 @@ type Step =
   | { kind: 'quiz'; quiz: QuizQuestion; index: number; total: number }
   | { kind: 'task'; task: LessonTask };
 
-const TARGET_ROUTE: Record<string, string> = {
+const TAB_ROUTE = {
   home: '/(app)/(tabs)/home',
   discover: '/(app)/(tabs)/discover',
-  watchlist: '/(app)/watchlist',
   orders: '/(app)/(tabs)/orders',
-};
+} as const;
 
 export default function LessonScreen() {
   const theme = useTheme();
@@ -104,7 +104,7 @@ export default function LessonScreen() {
           </View>
         </View>
         <View style={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 28 }}>
-          <Pressable style={[styles.primary, { backgroundColor: c.brand }]} onPress={() => router.navigate('/(app)/(tabs)/learn')}>
+          <Pressable style={[styles.primary, { backgroundColor: c.brand }]} onPress={() => resetTo('/(app)/(tabs)/learn')}>
             <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>Öğren'e dön</AppText>
           </Pressable>
         </View>
@@ -133,8 +133,12 @@ export default function LessonScreen() {
     startGuide(id, task);
     const watchEmpty = (watchlist.data ?? []).length === 0;
     const target = task.target === 'watchlist' && watchEmpty ? 'discover' : task.target;
-    const route = TARGET_ROUTE[target];
-    if (route) router.replace(route as never);
+    if (target === 'watchlist') {
+      resetAndPush('/(app)/(tabs)/home', '/(app)/watchlist');
+      return;
+    }
+    const route = TAB_ROUTE[target as keyof typeof TAB_ROUTE];
+    if (route) resetTo(route);
   }
 
   return (

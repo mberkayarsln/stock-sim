@@ -1,5 +1,5 @@
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
-import { router } from 'expo-router';
+import { pushOnTabs } from '@/navigation';
 import Svg, { Path } from 'react-native-svg';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
@@ -15,7 +15,7 @@ export function TaskCompleteModal() {
     if (!completed) return;
     const lessonId = completed.lessonId;
     dismiss();
-    router.push(`/(app)/lesson/${lessonId}?step=task`);
+    pushOnTabs(`/(app)/lesson/${lessonId}?step=task`);
   }
 
   return (
