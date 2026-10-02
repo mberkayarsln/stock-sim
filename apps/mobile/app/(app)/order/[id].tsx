@@ -5,7 +5,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { useToast } from '@/components/toast';
-import { formatNumber, currencySymbol } from '@/format/money';
+import { formatNumber, currencySymbol, pct } from '@/format/money';
+import { useTranslation } from 'react-i18next';
 import { useInstrument, usePlaceOrder, usePortfolio, usePositions, useQuote } from '@/api/hooks';
 import { COMMISSION_RATE } from '@/api/config';
 import { useLivePrice } from '@/ws/price-store';
@@ -21,6 +22,7 @@ export default function OrderScreen() {
   const params = useLocalSearchParams<{ id: string; side?: string }>();
   const id = params.id;
   const toast = useToast();
+  const { t } = useTranslation();
 
   const instrumentQ = useInstrument(id);
   const item = instrumentQ.data;
@@ -80,7 +82,7 @@ export default function OrderScreen() {
         limitPrice: type === 'LIMIT' ? limit : undefined,
       });
       if (order.status === 'REJECTED') {
-        toast.show(`Emir reddedildi${order.rejectReason ? `: ${order.rejectReason}` : ''}`);
+        toast.show(order.rejectReason ? t('order.rejectedReason', { reason: order.rejectReason }) : t('order.rejected'));
         return;
       }
       const g = useTaskGuide.getState().active;
@@ -94,7 +96,7 @@ export default function OrderScreen() {
           const need = g.count ?? 3;
           if (after < need) {
             useTaskGuide.getState().clear();
-            toast.show(`${after}/${need} farklı hisse · görevi tamamlamak için bir hisse daha alın`);
+            toast.show(t('order.diversifyProgress', { after, need }));
             router.back();
             return;
           }
@@ -106,25 +108,25 @@ export default function OrderScreen() {
         }
       }
       if (order.status === 'FILLED') {
-        toast.show(`${side === 'BUY' ? 'Alış' : 'Satış'} gerçekleşti · ${qty} adet`);
+        toast.show(t(side === 'BUY' ? 'order.buyFilled' : 'order.sellFilled', { qty }));
       } else {
-        toast.show('Emir iletildi · sıradaki fiyatta değerlendirilecek');
+        toast.show(t('order.submitted'));
       }
       router.back();
     } catch (e) {
-      toast.show(`Hata: ${String(e)}`);
+      toast.show(t('order.error', { message: String(e) }));
     }
   }
 
-  const qtyHint = side === 'BUY' ? `Nakit ${money(cash)} · en fazla ${maxQty} adet` : `Portföyde ${formatNumber(owned, 0)} adet`;
-  const tifHint = tif === 'DAY' ? 'Gün sonunda geçersiz' : 'İptal edilene dek';
+  const qtyHint = side === 'BUY' ? t('order.cashHint', { cash: money(cash), max: maxQty }) : t('order.ownedHint', { qty: formatNumber(owned, 0) });
+  const tifHint = tif === 'DAY' ? t('order.dayHint') : t('order.gtcHint');
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
       <View style={styles.header}>
         <View>
-          <AppText variant="section">{item.symbol} emri</AppText>
-          <AppText variant="caption" color="muted" tabular>Son fiyat {lastPrice > 0 ? money(lastPrice) : '—'}</AppText>
+          <AppText variant="section">{t('order.title', { symbol: item.symbol })}</AppText>
+          <AppText variant="caption" color="muted" tabular>{t('order.lastPrice', { price: lastPrice > 0 ? money(lastPrice) : '—' })}</AppText>
         </View>
         <Pressable onPress={() => router.back()} hitSlop={12} style={styles.close}>
           <AppText style={{ fontSize: 26, color: c.muted, lineHeight: 28 }}>×</AppText>
@@ -141,22 +143,22 @@ export default function OrderScreen() {
                 onPress={() => setSide(s)}
                 style={[styles.sideBtn, { backgroundColor: selected ? c.raised : 'transparent' }, selected ? theme.segmentShadow : null]}
               >
-                <AppText variant="emphasis" style={{ color: selected ? c.text : c.muted }}>{s === 'BUY' ? 'Al' : 'Sat'}</AppText>
+                <AppText variant="emphasis" style={{ color: selected ? c.text : c.muted }}>{t(s === 'BUY' ? 'common.buy' : 'common.sell')}</AppText>
               </Pressable>
             );
           })}
         </View>
 
         <View>
-          <Row border label="Emir tipi">
+          <Row border label={t('order.orderType')}>
             <GuideTarget step="orderLimit">
-              <MiniSeg options={[{ v: 'MARKET', l: 'Piyasa' }, { v: 'LIMIT', l: 'Limit' }]} value={type} onChange={(v) => changeType(v as OrderType)} />
+              <MiniSeg options={[{ v: 'MARKET', l: t('order.market') }, { v: 'LIMIT', l: t('order.limit') }]} value={type} onChange={(v) => changeType(v as OrderType)} />
             </GuideTarget>
           </Row>
-          <Row border label="Süre" hint={tifHint}>
-            <MiniSeg options={[{ v: 'DAY', l: 'Gün' }, { v: 'GTC', l: 'GTC' }]} value={tif} onChange={(v) => setTif(v as TimeInForce)} />
+          <Row border label={t('order.duration')} hint={tifHint}>
+            <MiniSeg options={[{ v: 'DAY', l: t('order.day') }, { v: 'GTC', l: 'GTC' }]} value={tif} onChange={(v) => setTif(v as TimeInForce)} />
           </Row>
-          <Row border label="Miktar" hint={qtyHint}>
+          <Row border label={t('order.quantity')} hint={qtyHint}>
             <View style={styles.stepper}>
               <Pressable style={[styles.stepBtn, { borderColor: c.border }]} onPress={() => setQty((q) => Math.max(1, q - 1))}>
                 <AppText style={{ fontSize: 20, color: c.text }}>−</AppText>
@@ -169,7 +171,7 @@ export default function OrderScreen() {
           </Row>
           {type === 'LIMIT' ? (
             <GuideSafe>
-              <Row border label="Limit fiyat" hint={`Son ${lastPrice > 0 ? money(lastPrice) : '—'}`}>
+              <Row border label={t('order.limitPrice')} hint={t('order.last', { price: lastPrice > 0 ? money(lastPrice) : '—' })}>
                 <View style={[styles.limitBox, { borderColor: c.border, backgroundColor: c.surface }]}>
                   <AppText style={{ fontSize: 17, color: c.muted }}>{sym}</AppText>
                   <TextInput value={limit} onChangeText={setLimit} keyboardType="decimal-pad" placeholder="0" placeholderTextColor={c.muted} style={[styles.limitInput, { color: c.text }]} />
@@ -180,20 +182,20 @@ export default function OrderScreen() {
         </View>
 
         <View style={[styles.summary, { backgroundColor: c.surface }]}>
-          <SummaryRow label="Tahmini tutar" value={money(notional)} />
-          <SummaryRow label="Komisyon (%0,04)" value={money(commission)} border />
-          <SummaryRow label={side === 'BUY' ? 'Toplam ödenecek' : 'Tahmini net gelir'} value={money(total)} strong />
+          <SummaryRow label={t('order.estimated')} value={money(notional)} />
+          <SummaryRow label={t('order.commission', { rate: pct(formatNumber(COMMISSION_RATE * 100)) })} value={money(commission)} border />
+          <SummaryRow label={side === 'BUY' ? t('order.totalPay') : t('order.netProceeds')} value={money(total)} strong />
         </View>
 
         <AppText variant="caption" color="muted">
-          {type === 'MARKET' ? 'Piyasa emri, seans açıksa anlık fiyattan gerçekleşir; kapalıysa açılışta.' : side === 'BUY' ? 'Limit emri, fiyat limitine veya altına inince gerçekleşir.' : 'Limit emri, fiyat limitine veya üstüne çıkınca gerçekleşir.'}
+          {type === 'MARKET' ? t('order.marketNote') : side === 'BUY' ? t('order.limitBuyNote') : t('order.limitSellNote')}
         </AppText>
       </ScrollView>
 
       <View style={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: insets.bottom + 16 }}>
         <GuideTarget step="orderSubmit" tint="light">
           <Pressable style={[styles.submit, { backgroundColor: c.brand, opacity: canSubmit ? 1 : 0.4 }]} disabled={!canSubmit} onPress={submit}>
-            <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>{side === 'BUY' ? 'Alış emrini gönder' : 'Satış emrini gönder'}</AppText>
+            <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>{side === 'BUY' ? t('order.submitBuy') : t('order.submitSell')}</AppText>
           </Pressable>
         </GuideTarget>
       </View>

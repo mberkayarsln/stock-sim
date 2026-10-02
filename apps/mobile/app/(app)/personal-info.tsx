@@ -6,11 +6,13 @@ import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { useProfile, useUpdateProfile } from '@/api/hooks';
 import { Skeleton } from '@/components/skeleton';
+import { useTranslation } from 'react-i18next';
 
 export default function PersonalInfoScreen() {
   const theme = useTheme();
   const c = theme.colors;
   const insets = useSafeAreaInsets();
+  const { t } = useTranslation();
 
   const profile = useProfile();
   const update = useUpdateProfile();
@@ -47,9 +49,9 @@ export default function PersonalInfoScreen() {
         <Pressable onPress={() => router.back()} hitSlop={6} style={styles.back}>
           <AppText style={{ fontSize: 28, color: c.brandText, lineHeight: 30 }}>‹</AppText>
         </Pressable>
-        <AppText variant="emphasis" style={{ textAlign: 'center' }}>Kişisel bilgiler</AppText>
+        <AppText variant="emphasis" style={{ textAlign: 'center' }}>{t('personal.title')}</AppText>
         <Pressable onPress={save} disabled={!dirty || update.isPending} hitSlop={6} style={styles.save}>
-          <AppText variant="emphasis" style={{ color: dirty && !update.isPending ? c.brandText : c.muted }}>Kaydet</AppText>
+          <AppText variant="emphasis" style={{ color: dirty && !update.isPending ? c.brandText : c.muted }}>{t('personal.save')}</AppText>
         </Pressable>
       </View>
 
@@ -65,11 +67,11 @@ export default function PersonalInfoScreen() {
         <ScrollView contentContainerStyle={{ paddingBottom: 24, flexGrow: 1 }}>
           <View style={{ paddingHorizontal: 16, paddingTop: 20, gap: 16 }}>
             <View style={{ flexDirection: 'row', gap: 12 }}>
-              <Field style={{ flex: 1 }} label="Ad" value={firstName} onChange={edit(setFirstName)} inputStyle={inputStyle} muted={c.muted} />
-              <Field style={{ flex: 1 }} label="Soyad" value={lastName} onChange={edit(setLastName)} inputStyle={inputStyle} muted={c.muted} />
+              <Field style={{ flex: 1 }} label={t('personal.firstName')} value={firstName} onChange={edit(setFirstName)} inputStyle={inputStyle} muted={c.muted} />
+              <Field style={{ flex: 1 }} label={t('personal.lastName')} value={lastName} onChange={edit(setLastName)} inputStyle={inputStyle} muted={c.muted} />
             </View>
             <View style={{ gap: 6 }}>
-              <AppText variant="caption" color="muted">E-posta</AppText>
+              <AppText variant="caption" color="muted">{t('personal.email')}</AppText>
               <View style={[styles.input, styles.readonly, { borderColor: c.border, backgroundColor: c.surface }]}>
                 <AppText variant="body" color="muted" numberOfLines={1}>{profile.data?.email ?? ''}</AppText>
               </View>
@@ -78,7 +80,7 @@ export default function PersonalInfoScreen() {
 
           {saved ? (
             <View style={[styles.banner, { backgroundColor: c.brandSubtle }]}>
-              <AppText variant="bodyMedium" color="brandText">Bilgilerin kaydedildi</AppText>
+              <AppText variant="bodyMedium" color="brandText">{t('personal.saved')}</AppText>
             </View>
           ) : null}
         </ScrollView>

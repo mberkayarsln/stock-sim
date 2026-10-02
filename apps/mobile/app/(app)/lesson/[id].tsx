@@ -12,6 +12,7 @@ import { LessonCard, QuizQuestion, LessonTask } from '@/api/types';
 import { useTaskGuide } from '@/guide/task-guide';
 import { LessonVisual } from '@/lesson-visuals/lesson-visual';
 import { Illustration } from '@/illustrations/themed-svg';
+import { useTranslation } from 'react-i18next';
 
 type Step =
   | { kind: 'card'; card: LessonCard }
@@ -27,6 +28,7 @@ const TAB_ROUTE = {
 export default function LessonScreen() {
   const theme = useTheme();
   const c = theme.colors;
+  const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const params = useLocalSearchParams<{ id: string; step?: string }>();
   const id = params.id;
@@ -65,12 +67,12 @@ export default function LessonScreen() {
     const locked = lessonQ.error.message.startsWith('403 ');
     return (
       <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 32, gap: 16 }}>
-        <AppText variant="emphasis" style={{ textAlign: 'center' }}>{locked ? 'Bu ders henüz kilitli' : 'Ders yüklenemedi'}</AppText>
+        <AppText variant="emphasis" style={{ textAlign: 'center' }}>{locked ? t('lesson.locked') : t('lesson.loadFailed')}</AppText>
         <AppText variant="body" color="muted" style={{ textAlign: 'center' }}>
-          {locked ? 'Önceki dersler tamamlandığında açılır.' : 'Bağlantınızı kontrol ederek tekrar deneyin.'}
+          {locked ? t('lesson.lockedDesc') : t('lesson.loadFailedDesc')}
         </AppText>
         <Pressable style={[styles.primary, { backgroundColor: c.brand, alignSelf: 'stretch' }]} onPress={() => router.back()}>
-          <AppText variant="bodyMedium" style={{ color: '#fff', fontWeight: '600' }}>Geri dön</AppText>
+          <AppText variant="bodyMedium" style={{ color: '#fff', fontWeight: '600' }}>{t('lesson.goBack')}</AppText>
         </Pressable>
       </View>
     );
@@ -90,13 +92,13 @@ export default function LessonScreen() {
         <View style={{ flex: 1, paddingHorizontal: 24, justifyContent: 'center', gap: 24 }}>
           <Illustration name="lesson-complete" style={styles.doneArt} />
           <View style={{ gap: 6, alignItems: 'center' }}>
-            <AppText style={styles.doneTitle}>Ders tamamlandı</AppText>
+            <AppText style={styles.doneTitle}>{t('lesson.done')}</AppText>
             <AppText variant="emphasis" color="muted" style={{ fontWeight: '400', textAlign: 'center' }}>{detail.code} {detail.title}</AppText>
           </View>
         </View>
         <View style={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 28 }}>
           <Pressable style={[styles.primary, { backgroundColor: c.brand }]} onPress={() => resetTo('/(app)/(tabs)/learn')}>
-            <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>Öğren'e dön</AppText>
+            <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>{t('lesson.backToLearn')}</AppText>
           </Pressable>
         </View>
       </View>
@@ -149,7 +151,7 @@ export default function LessonScreen() {
       <ScrollView contentContainerStyle={{ padding: 24, gap: 20, flexGrow: 1 }}>
         {step.kind === 'card' ? (
           <>
-            <AppText variant="caption" color="muted">{detail.code} {detail.title} · {detail.duration} dk</AppText>
+            <AppText variant="caption" color="muted">{t('lesson.meta', { code: detail.code, title: detail.title, minutes: t('common.minutes', { n: detail.duration }) })}</AppText>
             <View style={{ gap: 12 }}>
               <AppText style={styles.bigTitle}>{step.card.title}</AppText>
               <AppText variant="emphasis" style={{ fontWeight: '400', lineHeight: 25 }}>{step.card.body}</AppText>
@@ -168,7 +170,7 @@ export default function LessonScreen() {
           />
         ) : (
           <>
-            <AppText variant="caption" color="muted">Görev</AppText>
+            <AppText variant="caption" color="muted">{t('lesson.task')}</AppText>
             <AppText style={styles.quizTitle}>{step.task.description}</AppText>
             {detail.taskCompleted ? (
               <View style={[styles.taskBox, { backgroundColor: c.brandSubtle }]}>
@@ -176,8 +178,8 @@ export default function LessonScreen() {
                   <Svg width={12} height={12} viewBox="0 0 20 20" fill="none" stroke="#FFFFFF" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round"><Path d="M4.5 10.5l3.5 3.5 7.5-8" /></Svg>
                 </View>
                 <View style={{ flex: 1, gap: 2 }}>
-                  <AppText variant="bodyMedium" color="brandText" style={{ fontWeight: '600' }}>Görev tamamlandı</AppText>
-                  <AppText variant="caption">Bu görev tamamlandı.</AppText>
+                  <AppText variant="bodyMedium" color="brandText" style={{ fontWeight: '600' }}>{t('lesson.taskDone')}</AppText>
+                  <AppText variant="caption">{t('lesson.taskDoneDesc')}</AppText>
                 </View>
               </View>
             ) : (
@@ -185,11 +187,11 @@ export default function LessonScreen() {
                 <View style={[styles.taskBox, { backgroundColor: c.surface }]}>
                   <View style={[styles.taskDot, { borderColor: c.muted }]} />
                   <View style={{ flex: 1, gap: 2 }}>
-                    <AppText variant="bodyMedium" style={{ fontWeight: '500' }}>Bekliyor</AppText>
-                    <AppText variant="caption" color="muted">"Göreve git" düğmesine bastığınızda yapılacak adımlar sırayla vurgulanacaktır.</AppText>
+                    <AppText variant="bodyMedium" style={{ fontWeight: '500' }}>{t('lesson.waiting')}</AppText>
+                    <AppText variant="caption" color="muted">{t('lesson.taskHint')}</AppText>
                   </View>
                 </View>
-                <AppText variant="body" color="muted" style={{ lineHeight: 23 }}>Görev, dersin tamamlanmasına engel değildir. Dersi şimdi tamamlayıp görevi daha sonra yapabilirsiniz.</AppText>
+                <AppText variant="body" color="muted" style={{ lineHeight: 23 }}>{t('lesson.taskOptional')}</AppText>
               </>
             )}
           </>
@@ -197,19 +199,19 @@ export default function LessonScreen() {
       </ScrollView>
 
       <View style={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 24, gap: 8 }}>
-        <AppText variant="caption" color="muted" style={{ textAlign: 'center' }}>Yatırım tavsiyesi değildir.</AppText>
+        <AppText variant="caption" color="muted" style={{ textAlign: 'center' }}>{t('common.notAdvice')}</AppText>
         {step.kind === 'task' ? (
           detail.taskCompleted ? (
             <Pressable style={[styles.primary, { backgroundColor: c.brand }]} onPress={finish}>
-              <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>Dersi bitir</AppText>
+              <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>{t('lesson.finish')}</AppText>
             </Pressable>
           ) : (
             <>
               <Pressable style={[styles.primary, { backgroundColor: c.brand }]} onPress={() => goTask(step.task)}>
-                <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>Göreve git</AppText>
+                <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>{t('lesson.goToTask')}</AppText>
               </Pressable>
               <Pressable style={[styles.secondary, { borderColor: c.border }]} onPress={finish}>
-                <AppText variant="emphasis">Dersi bitir</AppText>
+                <AppText variant="emphasis">{t('lesson.finish')}</AppText>
               </Pressable>
             </>
           )
@@ -219,15 +221,15 @@ export default function LessonScreen() {
             disabled={!(answered && selected === step.quiz.correct)}
             onPress={goNext}
           >
-            <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>{isLast ? 'Dersi bitir' : 'Devam'}</AppText>
+            <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>{isLast ? t('lesson.finish') : t('lesson.continue')}</AppText>
           </Pressable>
         ) : (
           <View style={{ flexDirection: 'row', gap: 8 }}>
             <Pressable style={[styles.secondary, { flex: 1, borderColor: c.border, opacity: stepIndex === 0 ? 0.4 : 1 }]} disabled={stepIndex === 0} onPress={() => setStepIndex((i) => Math.max(0, i - 1))}>
-              <AppText variant="emphasis">Geri</AppText>
+              <AppText variant="emphasis">{t('common.back')}</AppText>
             </Pressable>
             <Pressable style={[styles.primary, { flex: 2, backgroundColor: c.brand }]} onPress={goNext}>
-              <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>{isLast ? 'Dersi bitir' : 'İleri'}</AppText>
+              <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>{isLast ? t('lesson.finish') : t('common.next')}</AppText>
             </Pressable>
           </View>
         )}
@@ -239,12 +241,13 @@ export default function LessonScreen() {
 function QuizStep({ step, selected, answered, onSelect }: { step: { quiz: QuizQuestion; index: number; total: number }; selected: number | null; answered: boolean; onSelect: (i: number) => void }) {
   const theme = useTheme();
   const c = theme.colors;
+  const { t } = useTranslation();
   const correct = answered && selected === step.quiz.correct;
   const wrong = answered && selected !== step.quiz.correct;
 
   return (
     <>
-      <AppText variant="caption" color="muted">Soru {step.index + 1} / {step.total}</AppText>
+      <AppText variant="caption" color="muted">{t('lesson.question', { n: step.index + 1, total: step.total })}</AppText>
       <AppText style={styles.quizTitle}>{step.quiz.question}</AppText>
       <View style={{ gap: 8 }}>
         {step.quiz.options.map((opt, i) => {
@@ -270,12 +273,12 @@ function QuizStep({ step, selected, answered, onSelect }: { step: { quiz: QuizQu
       </View>
       {wrong ? (
         <View style={[styles.explain, { backgroundColor: c.surface }]}>
-          <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>Tam değil, tekrar deneyin</AppText>
-          <AppText variant="body" color="muted" style={{ lineHeight: 22 }}>Başka bir seçeneği işaretleyin.</AppText>
+          <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>{t('lesson.wrong')}</AppText>
+          <AppText variant="body" color="muted" style={{ lineHeight: 22 }}>{t('lesson.wrongDesc')}</AppText>
         </View>
       ) : correct ? (
         <View style={[styles.explain, { backgroundColor: c.brandSubtle }]}>
-          <AppText variant="bodyMedium" color="brandText" style={{ fontWeight: '600' }}>Doğru</AppText>
+          <AppText variant="bodyMedium" color="brandText" style={{ fontWeight: '600' }}>{t('lesson.correct')}</AppText>
           <AppText variant="body" style={{ lineHeight: 22 }}>{step.quiz.explanation}</AppText>
         </View>
       ) : null}

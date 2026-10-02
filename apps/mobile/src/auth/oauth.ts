@@ -3,6 +3,7 @@ import * as AppleAuthentication from 'expo-apple-authentication';
 import * as Crypto from 'expo-crypto';
 import { makeRedirectUri } from 'expo-auth-session';
 import { supabase } from './supabase';
+import { i18n } from '@/i18n';
 
 WebBrowser.maybeCompleteAuthSession();
 
@@ -21,7 +22,7 @@ export async function signInWithApple(): Promise<boolean> {
   });
 
   if (!credential.identityToken) {
-    throw new Error('Apple kimlik doğrulaması başarısız');
+    throw new Error(i18n.t('auth.appleFailed'));
   }
 
   const { error } = await supabase.auth.signInWithIdToken({
@@ -48,7 +49,7 @@ export async function signInWithProvider(provider: OAuthProvider): Promise<boole
     options: { redirectTo, skipBrowserRedirect: true },
   });
   if (error) throw error;
-  if (!data?.url) throw new Error('OAuth adresi alınamadı');
+  if (!data?.url) throw new Error(i18n.t('auth.oauthUrlFailed'));
 
   const result = await WebBrowser.openAuthSessionAsync(data.url, redirectTo);
   if (result.type !== 'success') {
@@ -76,5 +77,5 @@ export async function signInWithProvider(provider: OAuthProvider): Promise<boole
     return true;
   }
 
-  throw new Error('Oturum bilgisi alınamadı');
+  throw new Error(i18n.t('auth.sessionFailed'));
 }

@@ -9,6 +9,9 @@ import { ToastProvider } from '@/components/toast';
 import { AuthProvider } from '@/auth/auth-provider';
 import { SocketProvider } from '@/ws/socket';
 import { queryClient } from '@/api/query-client';
+import { restoreLanguage } from '@/i18n';
+
+restoreLanguage();
 
 export default function RootLayout() {
   return (

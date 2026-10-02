@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
-import { formatNumber } from '@/format/money';
+import { formatNumber, pct, separators, splitDecimal } from '@/format/money';
 import { currencySymbol } from '@/format/money';
 import { usePortfolio, usePositions, useWatchlist } from '@/api/hooks';
 import { STARTING_CASH, currencyName } from '@/api/config';
@@ -17,12 +17,15 @@ import { CurrencyFlag } from '@/components/currency-flag';
 import { GuideTarget } from '@/guide/guide-target';
 import { startsFromHoldings, useTaskGuide } from '@/guide/task-guide';
 import { TourTarget } from '@/tour/tour-target';
+import { currentLanguage } from '@/i18n';
+import { useTranslation } from 'react-i18next';
 
 export default function HomeScreen() {
   const theme = useTheme();
   const c = theme.colors;
   const insets = useSafeAreaInsets();
   const { session } = useAuth();
+  const { t } = useTranslation();
 
   const portfolio = usePortfolio();
   const positionsQ = usePositions();
@@ -55,11 +58,11 @@ export default function HomeScreen() {
   const pnlPct = (pnl / STARTING_CASH) * 100;
 
   const full = formatNumber(equity);
-  const [intPart, decPart] = full.split(',');
+  const [intPart, decPart] = splitDecimal(full);
 
   const email = session?.user.email ?? '';
-  const name = email ? email.split('@')[0] : 'Yatırımcı';
-  const initials = name.slice(0, 2).toLocaleUpperCase('tr');
+  const name = email ? email.split('@')[0] : t('common.investor');
+  const initials = name.slice(0, 2).toLocaleUpperCase(currentLanguage());
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
@@ -69,7 +72,7 @@ export default function HomeScreen() {
             <View style={[styles.avatar, { backgroundColor: c.brandSubtle }]}>
               <AppText variant="caption" color="brandText" style={{ fontWeight: '600' }}>{initials}</AppText>
             </View>
-            <AppText variant="emphasis">Merhaba, {name}</AppText>
+            <AppText variant="emphasis">{t('home.hello', { name })}</AppText>
           </View>
           <TourTarget id="bell">
             <Pressable style={styles.bell} onPress={() => router.push('/(app)/notifications')} hitSlop={6}>
@@ -83,7 +86,7 @@ export default function HomeScreen() {
         </View>
 
         <TourTarget id="equity" style={styles.equity}>
-          <AppText variant="caption" color="muted">Sanal hesap değeri</AppText>
+          <AppText variant="caption" color="muted">{t('home.accountValue')}</AppText>
           {portfolio.isLoading ? (
             <View style={{ gap: 10, paddingVertical: 4 }}>
               <Skeleton width={200} height={38} radius={10} />
@@ -93,13 +96,13 @@ export default function HomeScreen() {
             <>
               <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
                 <AppText style={[styles.big, { color: c.text }]} tabular>${intPart}</AppText>
-                <AppText style={[styles.big, { color: c.muted }]} tabular>,{decPart}</AppText>
+                <AppText style={[styles.big, { color: c.muted }]} tabular>{separators().decimal}{decPart}</AppText>
               </View>
               <View style={{ flexDirection: 'row', gap: 6 }}>
                 <AppText variant="caption" tabular style={{ fontWeight: '500', color: pnl >= 0 ? c.up : c.down }}>
-                  {pnl >= 0 ? '+' : '−'}${formatNumber(Math.abs(pnl))} (%{formatNumber(Math.abs(pnlPct))})
+                  {pnl >= 0 ? '+' : '−'}${formatNumber(Math.abs(pnl))} ({pct(formatNumber(Math.abs(pnlPct)))})
                 </AppText>
-                <AppText variant="caption" color="muted">· Başlangıçtan beri</AppText>
+                <AppText variant="caption" color="muted">{t('home.sinceStart')}</AppText>
               </View>
             </>
           )}
@@ -111,7 +114,7 @@ export default function HomeScreen() {
               <CurrencyFlag currency={b.currency} size={36} />
               <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
                 <AppText variant="bodyMedium" style={{ fontWeight: '500' }}>{currencyName(b.currency)}</AppText>
-                <AppText variant="caption" color="muted">Nakit</AppText>
+                <AppText variant="caption" color="muted">{t('home.cash')}</AppText>
               </View>
               <AppText variant="bodyMedium" tabular style={{ fontWeight: '500' }}>
                 {currencySymbol(b.currency)}{formatNumber(b.cash)}
@@ -126,8 +129,8 @@ export default function HomeScreen() {
                 </Svg>
               </View>
               <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
-                <AppText variant="bodyMedium" style={{ fontWeight: '500' }}>Hisseler</AppText>
-                <AppText variant="caption" color="muted" tabular>{positions.length} hisse</AppText>
+                <AppText variant="bodyMedium" style={{ fontWeight: '500' }}>{t('home.holdings')}</AppText>
+                <AppText variant="caption" color="muted" tabular>{t('common.shares', { n: positions.length })}</AppText>
               </View>
               <AppText variant="bodyMedium" tabular style={{ fontWeight: '500' }}>
                 ${formatNumber(positionsValueUSD)}
@@ -136,7 +139,7 @@ export default function HomeScreen() {
           ) : null}
         </View>
 
-        <AppText variant="emphasis" tabular style={styles.secTitle}>Varlıklarım{positionsQ.isLoading ? '' : ` · ${positions.length}`}</AppText>
+        <AppText variant="emphasis" tabular style={styles.secTitle}>{t('home.myAssets')}{positionsQ.isLoading ? '' : ` · ${positions.length}`}</AppText>
         {positionsQ.isLoading ? (
           <ListRowSkeleton count={3} />
         ) : (
@@ -155,7 +158,7 @@ export default function HomeScreen() {
                 <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
                   <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>{p.symbol}</AppText>
                   <AppText variant="caption" color="muted" tabular numberOfLines={1}>
-                    {formatNumber(p.quantity, 0)} adet · ort. {currencySymbol(p.currency)}{formatNumber(p.avgCost)}
+                    {t('home.positionMeta', { qty: formatNumber(p.quantity, 0), avg: `${currencySymbol(p.currency)}${formatNumber(p.avgCost)}` })}
                   </AppText>
                 </View>
                 <View style={{ alignItems: 'flex-end', gap: 2 }}>
@@ -175,7 +178,7 @@ export default function HomeScreen() {
         </View>
         )}
 
-        <AppText variant="emphasis" style={[styles.secTitle, { paddingTop: 28 }]}>Listeler</AppText>
+        <AppText variant="emphasis" style={[styles.secTitle, { paddingTop: 28 }]}>{t('home.lists')}</AppText>
         <View style={{ borderTopWidth: 1, borderBottomWidth: 1, borderColor: c.border }}>
           <Pressable style={styles.listRow} onPress={() => router.push('/(app)/watchlist')}>
             <View style={[styles.listIcon, { backgroundColor: c.surface }]}>
@@ -184,8 +187,8 @@ export default function HomeScreen() {
               </Svg>
             </View>
             <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
-              <AppText variant="bodyMedium" style={{ fontWeight: '500' }}>Takip ettiklerim</AppText>
-              <AppText variant="caption" color="muted" tabular>{(watchlist.data ?? []).length} hisse</AppText>
+              <AppText variant="bodyMedium" style={{ fontWeight: '500' }}>{t('home.watchlist')}</AppText>
+              <AppText variant="caption" color="muted" tabular>{t('common.shares', { n: (watchlist.data ?? []).length })}</AppText>
             </View>
             <AppText style={{ fontSize: 20, color: c.muted }}>›</AppText>
           </Pressable>

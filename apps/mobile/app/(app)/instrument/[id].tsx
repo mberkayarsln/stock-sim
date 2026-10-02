@@ -5,8 +5,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { PriceChart, ChartType } from '@/components/price-chart';
-import { formatNumber, currencySymbol } from '@/format/money';
-import { PERIOD_LABEL, Timeframe, TIMEFRAMES } from '@/format/timeframe';
+import { formatNumber, currencySymbol, pct } from '@/format/money';
+import { i18n } from '@/i18n';
+import { useTranslation } from 'react-i18next';
+import { periodLabel, Timeframe, TIMEFRAMES, timeframeLabel } from '@/format/timeframe';
 import {
   useAddWatchlist,
   useCandles,
@@ -53,6 +55,7 @@ export default function InstrumentDetail() {
   const add = useAddWatchlist();
   const remove = useRemoveWatchlist();
   const toast = useToast();
+  const { t } = useTranslation();
   const watched = (watchlist.data ?? []).some((i) => i.id === id);
 
   const positions = usePositions();
@@ -80,11 +83,11 @@ export default function InstrumentDetail() {
   function toggleWatch() {
     if (!item) return;
     if (watched) {
-      remove.mutate(id, { onError: () => toast.show('Takip listesinden çıkarılamadı') });
+      remove.mutate(id, { onError: () => toast.show(t('watchlist.removeFailed')) });
       return;
     }
     add.mutate(item, {
-      onError: () => toast.show('Takip listesine eklenemedi'),
+      onError: () => toast.show(t('watchlist.addFailed')),
       onSuccess: () => {
         const g = useTaskGuide.getState().active;
         if (g?.type === 'WATCH_ADD' && g.stepId === 'watchStar') finishGuide();
@@ -166,12 +169,12 @@ export default function InstrumentDetail() {
             <View style={styles.chgRow}>
               {periodChange != null ? (
                 <AppText variant="body" tabular style={{ fontWeight: '500', color: chgColor }}>
-                  {sign}{sym}{formatNumber(Math.abs(periodChange))} (%{formatNumber(Math.abs(periodPct ?? 0))})
+                  {sign}{sym}{formatNumber(Math.abs(periodChange))} ({pct(formatNumber(Math.abs(periodPct ?? 0)))})
                 </AppText>
               ) : (
                 <AppText variant="body" color="muted">—</AppText>
               )}
-              <AppText variant="caption" color="muted"> {PERIOD_LABEL[timeframe]}</AppText>
+              <AppText variant="caption" color="muted"> {periodLabel(timeframe)}</AppText>
             </View>
           </View>
 
@@ -189,7 +192,7 @@ export default function InstrumentDetail() {
               return (
                 <GuideTarget key={tf} step="timeframe" when={tf === '1Y'} radius={8} style={{ flex: 1 }}>
                   <Pressable onPress={() => selectTimeframe(tf)} style={[styles.tab, active ? { backgroundColor: c.brandSubtle } : null]}>
-                    <AppText variant="caption" style={{ fontWeight: '600', color: active ? c.brandText : c.muted }}>{tf}</AppText>
+                    <AppText variant="caption" style={{ fontWeight: '600', color: active ? c.brandText : c.muted }}>{timeframeLabel(tf)}</AppText>
                   </Pressable>
                 </GuideTarget>
               );
@@ -202,10 +205,10 @@ export default function InstrumentDetail() {
           </View>
 
           <View style={styles.stats}>
-            <Stat label="Günlük aralık" value={dayLow != null ? `${sym}${formatNumber(dayLow)} – ${sym}${formatNumber(dayHigh!)}` : '—'} />
-            <Stat label="Hacim" value={volume > 0 ? formatVolume(volume, sym) : '—'} />
-            <Stat label="Tür" value={item.type} />
-            {positionQty > 0 ? <Stat label="Portföyünde" value={`${formatNumber(positionQty, 0)} adet`} /> : <View style={{ width: '50%' }} />}
+            <Stat label={t('instrument.dayRange')} value={dayLow != null ? `${sym}${formatNumber(dayLow)} – ${sym}${formatNumber(dayHigh!)}` : '—'} />
+            <Stat label={t('instrument.volume')} value={volume > 0 ? formatVolume(volume, sym) : '—'} />
+            <Stat label={t('instrument.type')} value={item.type} />
+            {positionQty > 0 ? <Stat label={t('instrument.inPortfolio')} value={t('common.units', { n: formatNumber(positionQty, 0) })} /> : <View style={{ width: '50%' }} />}
           </View>
 
           <InsightCard symbol={symbol} />
@@ -220,12 +223,12 @@ export default function InstrumentDetail() {
               disabled={positionQty <= 0}
               onPress={() => openOrder('SELL')}
             >
-              <AppText variant="emphasis">Sat</AppText>
+              <AppText variant="emphasis">{t('common.sell')}</AppText>
             </Pressable>
           </GuideTarget>
           <GuideTarget step="tradeButton" when={guide?.side === 'BUY'} tint="light" style={{ flex: 1 }}>
             <Pressable style={[styles.actionBtn, { backgroundColor: c.brand, borderColor: c.brand }]} onPress={() => openOrder('BUY')}>
-              <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>Al</AppText>
+              <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>{t('common.buy')}</AppText>
             </Pressable>
           </GuideTarget>
         </View>
@@ -244,9 +247,9 @@ function Stat({ label, value }: { label: string; value: string }) {
 }
 
 function formatVolume(v: number, sym: string): string {
-  if (v >= 1e9) return `${sym}${formatNumber(v / 1e9)} Mr`;
-  if (v >= 1e6) return `${sym}${formatNumber(v / 1e6)} M`;
-  if (v >= 1e3) return `${sym}${formatNumber(v / 1e3)} B`;
+  if (v >= 1e9) return `${sym}${i18n.t('instrument.billion', { v: formatNumber(v / 1e9) })}`;
+  if (v >= 1e6) return `${sym}${i18n.t('instrument.million', { v: formatNumber(v / 1e6) })}`;
+  if (v >= 1e3) return `${sym}${i18n.t('instrument.thousand', { v: formatNumber(v / 1e3) })}`;
   return `${sym}${formatNumber(v, 0)}`;
 }
 

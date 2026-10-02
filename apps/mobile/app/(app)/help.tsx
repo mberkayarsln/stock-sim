@@ -5,21 +5,14 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Line, Path } from 'react-native-svg';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
+import { COMMISSION_RATE } from '@/api/config';
+import { formatNumber, pct } from '@/format/money';
+import { currentLanguage } from '@/i18n';
+import { useTranslation } from 'react-i18next';
 
 const SUPPORT_EMAIL = 'destek@borsasim.app';
 
-const FAQ = [
-  { q: 'Bu gerçek para mı?', a: 'Hayır. Borsa Sim tamamen bir simülasyondur; gerçek para veya gerçek hisse işlemi yoktur. Bakiyeniz sanaldır.' },
-  { q: 'Fiyatlar gerçek mi?', a: 'Evet. ABD borsalarından gerçek zamanlı fiyat verisi (Alpaca IEX) kullanılır. Piyasa kapalıyken son işlem fiyatı gösterilir.' },
-  { q: 'Emrim neden hemen gerçekleşmedi?', a: 'Piyasa kapalıyken piyasa emri bekler ve açılıştaki ilk fiyatta gerçekleşir. Limit emirler ise belirlediğiniz fiyat koşulu sağlanınca gerçekleşir.' },
-  { q: 'Komisyon var mı?', a: 'Her işlemde %0,04 sanal komisyon uygulanır. Gerçek koşulları yansıtmak için sıfır komisyon kullanılmaz.' },
-];
-
-const CONTACT = [
-  { title: 'E-posta gönder', sub: `${SUPPORT_EMAIL} · 1 iş günü içinde yanıt`, url: `mailto:${SUPPORT_EMAIL}` },
-  { title: 'Hata bildir', sub: 'Ekran görüntüsü ve cihaz bilgisiyle', url: `mailto:${SUPPORT_EMAIL}?subject=Hata%20bildirimi` },
-  { title: 'Öneride bulun', sub: 'Uygulamayı birlikte geliştirelim', url: `mailto:${SUPPORT_EMAIL}?subject=Öneri` },
-];
+const FAQ_COUNT = 4;
 
 export default function HelpScreen() {
   const theme = useTheme();
@@ -27,9 +20,22 @@ export default function HelpScreen() {
   const insets = useSafeAreaInsets();
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState<number | null>(null);
+  const { t } = useTranslation();
 
-  const q = query.trim().toLocaleLowerCase('tr');
-  const faq = q ? FAQ.filter((f) => f.q.toLocaleLowerCase('tr').includes(q) || f.a.toLocaleLowerCase('tr').includes(q)) : FAQ;
+  const rate = pct(formatNumber(COMMISSION_RATE * 100));
+  const all = Array.from({ length: FAQ_COUNT }, (_, i) => ({
+    q: t(`help.q${i + 1}` as never),
+    a: t(`help.a${i + 1}` as never, { rate }),
+  }));
+  const contact = [
+    { title: t('help.emailTitle'), sub: t('help.emailSub', { email: SUPPORT_EMAIL }), url: `mailto:${SUPPORT_EMAIL}` },
+    { title: t('help.bugTitle'), sub: t('help.bugSub'), url: `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(t('help.bugSubject'))}` },
+    { title: t('help.ideaTitle'), sub: t('help.ideaSub'), url: `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(t('help.ideaSubject'))}` },
+  ];
+
+  const lang = currentLanguage();
+  const q = query.trim().toLocaleLowerCase(lang);
+  const faq = q ? all.filter((f) => f.q.toLocaleLowerCase(lang).includes(q) || f.a.toLocaleLowerCase(lang).includes(q)) : all;
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
@@ -37,7 +43,7 @@ export default function HelpScreen() {
         <Pressable onPress={() => router.back()} hitSlop={6} style={styles.back}>
           <AppText style={{ fontSize: 28, color: c.brandText, lineHeight: 30 }}>‹</AppText>
         </Pressable>
-        <AppText variant="emphasis" style={{ textAlign: 'center' }}>Yardım ve destek</AppText>
+        <AppText variant="emphasis" style={{ textAlign: 'center' }}>{t('help.title')}</AppText>
         <View style={{ width: 44 }} />
       </View>
 
@@ -48,12 +54,12 @@ export default function HelpScreen() {
               <Circle cx={9} cy={9} r={6} />
               <Line x1={13.5} y1={13.5} x2={17} y2={17} />
             </Svg>
-            <TextInput value={query} onChangeText={setQuery} placeholder="Soru ara" placeholderTextColor={c.muted}
+            <TextInput value={query} onChangeText={setQuery} placeholder={t('help.search')} placeholderTextColor={c.muted}
               style={[styles.input, { color: c.text }]} />
           </View>
         </View>
 
-        <AppText variant="caption" color="muted" style={styles.groupHead}>Sık sorulan sorular</AppText>
+        <AppText variant="caption" color="muted" style={styles.groupHead}>{t('help.faq')}</AppText>
         <View style={{ borderTopWidth: 1, borderTopColor: c.border }}>
           {faq.length > 0 ? faq.map((f, i) => {
             const isOpen = open === i;
@@ -68,14 +74,14 @@ export default function HelpScreen() {
             );
           }) : (
             <AppText variant="body" color="muted" style={{ padding: 16, borderBottomWidth: 1, borderBottomColor: c.border }}>
-              Sonuç bulunamadı. Aşağıdan bize yazabilirsin.
+              {t('help.noResults')}
             </AppText>
           )}
         </View>
 
-        <AppText variant="caption" color="muted" style={styles.groupHead}>Bize ulaş</AppText>
+        <AppText variant="caption" color="muted" style={styles.groupHead}>{t('help.contact')}</AppText>
         <View style={{ borderTopWidth: 1, borderTopColor: c.border }}>
-          {CONTACT.map((item) => (
+          {contact.map((item) => (
             <Pressable key={item.title} style={[styles.contactRow, { borderBottomColor: c.border }]} onPress={() => Linking.openURL(item.url)}>
               <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
                 <AppText variant="body">{item.title}</AppText>

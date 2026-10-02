@@ -5,25 +5,26 @@ import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { Skeleton } from '@/components/skeleton';
 import { useInsight } from '@/api/hooks';
+import { i18n, localeTag } from '@/i18n';
+import { shortTime } from '@/format/date';
+import { useTranslation } from 'react-i18next';
 
-const DISCLAIMER = {
-  ai: 'Yapay zekâ tarafından üretildi, hata içerebilir. Yatırım tavsiyesi değildir; al veya sat önerisi vermez.',
-  rules: 'Piyasa verisinden otomatik üretildi. Yatırım tavsiyesi değildir; al veya sat önerisi vermez.',
-};
+const DISCLAIMER = { ai: 'insight.disclaimerAi', rules: 'insight.disclaimerRules' } as const;
 
-const TITLE = { ai: 'AI analizi', rules: 'Piyasa özeti' };
+const TITLE = { ai: 'insight.titleAi', rules: 'insight.titleRules' } as const;
 
 function formatGeneratedAt(iso: string): string {
   const date = new Date(iso);
-  const time = date.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+  const time = shortTime(date);
   const today = new Date().toDateString() === date.toDateString();
-  return today ? `Bugün ${time}` : `${date.toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' })} ${time}`;
+  return today ? i18n.t('insight.today', { time }) : `${date.toLocaleDateString(localeTag(), { day: 'numeric', month: 'short' })} ${time}`;
 }
 
 export function InsightCard({ symbol }: { symbol: string | undefined }) {
   const theme = useTheme();
   const c = theme.colors;
   const insight = useInsight(symbol);
+  const { t } = useTranslation();
 
   if (insight.isLoading) {
     const bone = c.border;
@@ -78,7 +79,7 @@ export function InsightCard({ symbol }: { symbol: string | undefined }) {
               <Path d="M10 2.5l1.8 4.7 4.7 1.8-4.7 1.8L10 15.5l-1.8-4.7L3.5 9l4.7-1.8z" />
             </Svg>
           </View>
-          <AppText variant="emphasis">{TITLE[data.source]}</AppText>
+          <AppText variant="emphasis">{t(TITLE[data.source])}</AppText>
         </View>
         <AppText variant="caption" color="muted" tabular>{formatGeneratedAt(data.generatedAt)}</AppText>
       </View>
@@ -103,7 +104,7 @@ export function InsightCard({ symbol }: { symbol: string | undefined }) {
           onPress={() => router.push(`/(app)/lesson/${data.relatedLesson!.id}`)}
         >
           <AppText variant="caption" color="muted">
-            {data.relatedLesson.locked ? 'İlgili ders · önceki dersler tamamlandığında açılır' : 'İlgili ders'}
+            {data.relatedLesson.locked ? t('insight.relatedLocked') : t('insight.related')}
           </AppText>
           <View style={styles.lessonRow}>
             <AppText variant="bodyMedium" color={data.relatedLesson.locked ? 'muted' : 'text'}>
@@ -123,7 +124,7 @@ export function InsightCard({ symbol }: { symbol: string | undefined }) {
         </Pressable>
       ) : null}
 
-      <AppText variant="caption" color="muted" style={{ lineHeight: 19 }}>{DISCLAIMER[data.source]}</AppText>
+      <AppText variant="caption" color="muted" style={{ lineHeight: 19 }}>{t(DISCLAIMER[data.source])}</AppText>
     </View>
   );
 }

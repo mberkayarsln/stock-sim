@@ -4,6 +4,7 @@ import Svg, { Circle, Line, Path, Rect } from 'react-native-svg';
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from './app-text';
+import { useTranslation } from 'react-i18next';
 import { TourTarget } from '@/tour/tour-target';
 import { TourTargetId } from '@/tour/steps';
 
@@ -11,14 +12,6 @@ const TOUR_TABS: Record<string, TourTargetId> = {
   discover: 'tab.discover',
   learn: 'tab.learn',
   orders: 'tab.orders',
-};
-
-const LABELS: Record<string, string> = {
-  home: 'Ana sayfa',
-  discover: 'Keşfet',
-  learn: 'Öğren',
-  orders: 'Emirler',
-  profile: 'Profil',
 };
 
 function Icon({ name, color }: { name: string; color: string }) {
@@ -66,6 +59,7 @@ function Icon({ name, color }: { name: string; color: string }) {
 export function TabBar({ state, navigation }: BottomTabBarProps) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
+  const { t } = useTranslation();
 
   return (
     <View
@@ -99,7 +93,7 @@ export function TabBar({ state, navigation }: BottomTabBarProps) {
           >
             <Icon name={route.name} color={color} />
             <AppText variant="micro" style={{ color }}>
-              {LABELS[route.name] ?? route.name}
+              {t(`tabs.${route.name}` as never, { defaultValue: route.name })}
             </AppText>
           </Pressable>
           </TourTarget>

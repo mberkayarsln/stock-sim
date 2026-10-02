@@ -1,3 +1,5 @@
+import { currentLanguage } from '@/i18n';
+
 const MINUS = '−';
 
 const SYMBOLS: Record<string, string> = {
@@ -15,10 +17,25 @@ export function formatNumber(value: string | number, decimals = 2): string {
   if (!Number.isFinite(n)) {
     return '—';
   }
+  const { group, decimal } = separators();
   const fixed = Math.abs(n).toFixed(decimals);
   const [int, dec] = fixed.split('.');
-  const grouped = int.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-  return dec ? `${grouped},${dec}` : grouped;
+  const grouped = int.replace(/\B(?=(\d{3})+(?!\d))/g, group);
+  return dec ? `${grouped}${decimal}${dec}` : grouped;
+}
+
+export function separators(): { group: string; decimal: string } {
+  return currentLanguage() === 'tr' ? { group: '.', decimal: ',' } : { group: ',', decimal: '.' };
+}
+
+export function splitDecimal(formatted: string): [string, string] {
+  const { decimal } = separators();
+  const i = formatted.lastIndexOf(decimal);
+  return i < 0 ? [formatted, ''] : [formatted.slice(0, i), formatted.slice(i + 1)];
+}
+
+export function pct(formatted: string): string {
+  return currentLanguage() === 'tr' ? `%${formatted}` : `${formatted}%`;
 }
 
 export function formatMoney(
@@ -44,7 +61,7 @@ export function formatPercent(
     return '—';
   }
   const sign = signPrefix(n, opts.signed);
-  return `${sign}%${formatNumber(n)}`;
+  return `${sign}${pct(formatNumber(n))}`;
 }
 
 export type Direction = 'up' | 'down' | 'flat';

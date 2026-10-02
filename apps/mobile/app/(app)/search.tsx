@@ -10,6 +10,7 @@ import { InstrumentView } from '@/api/types';
 import { ListRowSkeleton } from '@/components/skeleton';
 import { StockLogo } from '@/components/stock-logo';
 import { Illustration } from '@/illustrations/themed-svg';
+import { useTranslation } from 'react-i18next';
 
 export default function SearchScreen() {
   const theme = useTheme();
@@ -17,6 +18,7 @@ export default function SearchScreen() {
   const insets = useSafeAreaInsets();
   const [query, setQuery] = useState('');
   const [recent, setRecent] = useState<InstrumentView[]>([]);
+  const { t } = useTranslation();
 
   const q = query.trim();
   const hasQuery = q.length > 0;
@@ -41,7 +43,7 @@ export default function SearchScreen() {
           <TextInput
             value={query}
             onChangeText={setQuery}
-            placeholder="Hisse veya şirket ara"
+            placeholder={t('search.placeholder')}
             placeholderTextColor={c.muted}
             autoCapitalize="characters"
             autoFocus
@@ -54,16 +56,16 @@ export default function SearchScreen() {
           ) : null}
         </View>
         <Pressable onPress={() => router.back()} style={styles.cancel}>
-          <AppText variant="bodyMedium" color="brandText">Vazgeç</AppText>
+          <AppText variant="bodyMedium" color="brandText">{t('common.cancel')}</AppText>
         </Pressable>
       </View>
 
       <ScrollView keyboardShouldPersistTaps="handled">
         {!hasQuery && recent.length > 0 ? (
           <View style={styles.recentHead}>
-            <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>Son görüntülenenler</AppText>
+            <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>{t('search.recent')}</AppText>
             <Pressable onPress={() => setRecent([])} style={styles.headBtn}>
-              <AppText variant="bodyMedium" color="brandText">Temizle</AppText>
+              <AppText variant="bodyMedium" color="brandText">{t('search.clear')}</AppText>
             </Pressable>
           </View>
         ) : null}
@@ -88,15 +90,15 @@ export default function SearchScreen() {
         {!hasQuery && recent.length === 0 ? (
           <View style={styles.empty}>
             <Illustration name="empty-search" style={styles.emptyArt} />
-            <AppText variant="emphasis">Henüz bir şey aramadın</AppText>
-            <AppText variant="body" color="muted" style={{ textAlign: 'center' }}>Baktığın hisseler burada listelenir.</AppText>
+            <AppText variant="emphasis">{t('search.emptyTitle')}</AppText>
+            <AppText variant="body" color="muted" style={{ textAlign: 'center' }}>{t('search.emptyDesc')}</AppText>
           </View>
         ) : null}
 
         {hasQuery && !search.isLoading && results.length === 0 ? (
           <View style={styles.empty}>
-            <AppText variant="emphasis">“{q}” için sonuç yok</AppText>
-            <AppText variant="body" color="muted" style={{ textAlign: 'center' }}>Sembolü (ör. AAPL) veya şirket adını kontrol et.</AppText>
+            <AppText variant="emphasis">{t('search.noResults', { q })}</AppText>
+            <AppText variant="body" color="muted" style={{ textAlign: 'center' }}>{t('search.noResultsDesc')}</AppText>
           </View>
         ) : null}
       </ScrollView>

@@ -7,12 +7,14 @@ import { signInWithApple, signInWithProvider } from '@/auth/oauth';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { useToast } from '@/components/toast';
+import { useTranslation } from 'react-i18next';
 
 export default function SignUp() {
   const theme = useTheme();
   const c = theme.colors;
   const insets = useSafeAreaInsets();
   const toast = useToast();
+  const { t } = useTranslation();
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -22,9 +24,9 @@ export default function SignUp() {
   const [loading, setLoading] = useState(false);
 
   const rules = [
-    { label: 'En az 8 karakter', ok: password.length >= 8 },
-    { label: 'Bir rakam', ok: /\d/.test(password) },
-    { label: 'Bir büyük harf', ok: /[A-ZÇĞİÖŞÜ]/.test(password) },
+    { label: t('auth.ruleLength'), ok: password.length >= 8 },
+    { label: t('auth.ruleDigit'), ok: /\d/.test(password) },
+    { label: t('auth.ruleUpper'), ok: /[A-ZÇĞİÖŞÜ]/.test(password) },
   ];
   const valid = name.trim().length > 0 && /\S+@\S+\.\S+/.test(email) && rules.every((r) => r.ok) && agree && !loading;
 
@@ -41,40 +43,40 @@ export default function SignUp() {
       return;
     }
     if (!data.session) {
-      toast.show('Kayıt oldu — e-posta doğrulaması gerekebilir.');
+      toast.show(t('auth.signedUpVerify'));
       router.back();
     }
   }
 
   async function apple() {
     if (Platform.OS !== 'ios') {
-      try { await signInWithProvider('apple'); } catch (e) { toast.show(`Apple hata: ${String(e)}`); }
+      try { await signInWithProvider('apple'); } catch (e) { toast.show(t('auth.appleError', { message: String(e) })); }
       return;
     }
     try {
       await signInWithApple();
     } catch (e) {
       if ((e as { code?: string }).code === 'ERR_REQUEST_CANCELED') return;
-      toast.show(`Apple hata: ${String(e)}`);
+      toast.show(t('auth.appleError', { message: String(e) }));
     }
   }
 
   async function google() {
-    try { await signInWithProvider('google'); } catch (e) { toast.show(`Google hata: ${String(e)}`); }
+    try { await signInWithProvider('google'); } catch (e) { toast.show(t('auth.googleError', { message: String(e) })); }
   }
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
       <View style={styles.nav}>
         <Pressable onPress={() => router.back()} hitSlop={6} style={styles.back}>
-          <AppText variant="emphasis" color="brandText">‹ Geri</AppText>
+          <AppText variant="emphasis" color="brandText">{t('auth.backLink')}</AppText>
         </Pressable>
       </View>
 
       <ScrollView contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: insets.bottom + 32, gap: 20, flexGrow: 1 }}>
         <View style={{ gap: 8 }}>
-          <AppText style={styles.title}>Hesap oluştur</AppText>
-          <AppText variant="body" color="muted">$100.000 sanal bakiyen hesabını açınca hazır.</AppText>
+          <AppText style={styles.title}>{t('auth.createAccount')}</AppText>
+          <AppText variant="body" color="muted">{t('auth.createSubtitle')}</AppText>
         </View>
 
         <View style={{ flexDirection: 'row', gap: 8 }}>
@@ -89,26 +91,26 @@ export default function SignUp() {
 
         <View style={styles.divider}>
           <View style={[styles.line, { backgroundColor: c.border }]} />
-          <AppText variant="caption" color="muted">veya e-posta ile</AppText>
+          <AppText variant="caption" color="muted">{t('auth.orEmail')}</AppText>
           <View style={[styles.line, { backgroundColor: c.border }]} />
         </View>
 
         <View style={{ gap: 12 }}>
-          <Labeled label="Ad soyad">
-            <TextInput value={name} onChangeText={setName} placeholder="Adın ve soyadın" placeholderTextColor={c.muted}
+          <Labeled label={t('auth.fullName')}>
+            <TextInput value={name} onChangeText={setName} placeholder={t('auth.fullNamePlaceholder')} placeholderTextColor={c.muted}
               style={[styles.input, { borderColor: c.border, backgroundColor: c.surface, color: c.text }]} />
           </Labeled>
-          <Labeled label="E-posta">
-            <TextInput value={email} onChangeText={setEmail} placeholder="ad@ornek.com" placeholderTextColor={c.muted}
+          <Labeled label={t('auth.email')}>
+            <TextInput value={email} onChangeText={setEmail} placeholder={t('auth.emailPlaceholder')} placeholderTextColor={c.muted}
               keyboardType="email-address" autoCapitalize="none"
               style={[styles.input, { borderColor: c.border, backgroundColor: c.surface, color: c.text }]} />
           </Labeled>
-          <Labeled label="Şifre">
+          <Labeled label={t('auth.password')}>
             <View style={[styles.pwWrap, { borderColor: c.border, backgroundColor: c.surface }]}>
-              <TextInput value={password} onChangeText={setPassword} placeholder="Şifre oluştur" placeholderTextColor={c.muted}
+              <TextInput value={password} onChangeText={setPassword} placeholder={t('auth.passwordCreate')} placeholderTextColor={c.muted}
                 secureTextEntry={!showPw} autoCapitalize="none" style={[styles.pwInput, { color: c.text }]} />
               <Pressable onPress={() => setShowPw((s) => !s)} style={styles.pwToggle} hitSlop={6}>
-                <AppText variant="bodyMedium" color="brandText">{showPw ? 'Gizle' : 'Göster'}</AppText>
+                <AppText variant="bodyMedium" color="brandText">{showPw ? t('common.hide') : t('common.show')}</AppText>
               </Pressable>
             </View>
             <View style={styles.rules}>
@@ -131,19 +133,22 @@ export default function SignUp() {
             {agree ? <AppText variant="caption" color="brandText" style={{ fontWeight: '700' }}>✓</AppText> : null}
           </View>
           <AppText variant="caption" color="muted" style={{ flex: 1, lineHeight: 19 }}>
-            <AppText variant="caption" color="brandText" style={{ fontWeight: '500' }}>Kullanım koşullarını</AppText> ve{' '}
-            <AppText variant="caption" color="brandText" style={{ fontWeight: '500' }}>KVKK aydınlatma metnini</AppText> okudum, kabul ediyorum.
+            {t('auth.agreePrefix')}
+            <AppText variant="caption" color="brandText" style={{ fontWeight: '500' }}>{t('auth.agreeTerms')}</AppText>
+            {t('auth.agreeAnd')}
+            <AppText variant="caption" color="brandText" style={{ fontWeight: '500' }}>{t('auth.agreePrivacy')}</AppText>
+            {t('auth.agreeSuffix')}
           </AppText>
         </Pressable>
 
         <Pressable style={[styles.submit, { backgroundColor: c.brand, opacity: valid ? 1 : 0.4 }]} disabled={!valid} onPress={signUp}>
-          {loading ? <ActivityIndicator color="#FFFFFF" /> : <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>Hesap oluştur</AppText>}
+          {loading ? <ActivityIndicator color="#FFFFFF" /> : <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>{t('auth.createAccount')}</AppText>}
         </Pressable>
 
         <View style={{ flex: 1 }} />
         <Pressable onPress={() => router.back()} style={{ alignItems: 'center' }}>
           <AppText variant="body" color="muted">
-            Zaten hesabın var mı? <AppText color="brandText" style={{ fontWeight: '500' }}>Giriş yap</AppText>
+            {t('auth.haveAccount')}<AppText color="brandText" style={{ fontWeight: '500' }}>{t('auth.signIn')}</AppText>
           </AppText>
         </Pressable>
       </ScrollView>

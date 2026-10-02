@@ -13,11 +13,13 @@ import { ListRowSkeleton } from '@/components/skeleton';
 import { GuideTarget } from '@/guide/guide-target';
 import { startsFromHoldings, useTaskGuide } from '@/guide/task-guide';
 import { StockLogo } from '@/components/stock-logo';
+import { useTranslation } from 'react-i18next';
 
 export default function DiscoverScreen() {
   const theme = useTheme();
   const c = theme.colors;
   const insets = useSafeAreaInsets();
+  const { t } = useTranslation();
 
   const instruments = useInstrumentsBySymbols(POPULAR_SYMBOLS);
   const list = instruments.data ?? [];
@@ -47,7 +49,7 @@ export default function DiscoverScreen() {
     <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
       <ScrollView contentContainerStyle={{ paddingBottom: 24 }}>
         <View style={{ paddingHorizontal: 16, paddingTop: 8, gap: 16 }}>
-          <AppText variant="title">Keşfet</AppText>
+          <AppText variant="title">{t('discover.title')}</AppText>
           <Pressable
             style={[styles.searchPill, { backgroundColor: c.surface, borderColor: c.border }]}
             onPress={() => router.push('/(app)/search')}
@@ -56,11 +58,11 @@ export default function DiscoverScreen() {
               <Circle cx={9} cy={9} r={6} />
               <Line x1={13.5} y1={13.5} x2={17} y2={17} />
             </Svg>
-            <AppText variant="body" color="muted">Hisse veya şirket ara</AppText>
+            <AppText variant="body" color="muted">{t('discover.search')}</AppText>
           </Pressable>
         </View>
 
-        <AppText variant="emphasis" style={styles.secTitle}>Popüler</AppText>
+        <AppText variant="emphasis" style={styles.secTitle}>{t('discover.popular')}</AppText>
 
         {instruments.isLoading ? (
           <ListRowSkeleton count={8} />

@@ -4,23 +4,13 @@ import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
+import { localeTag } from '@/i18n';
+import { useTranslation } from 'react-i18next';
 
-const UPDATED = 'Eylül 2026';
+const UPDATED = new Date(2026, 8, 1);
 const LEGAL_EMAIL = 'hukuk@borsasim.app';
 
-const TERMS = [
-  { title: 'Simülasyon', body: 'Borsa Sim bir eğitim ve simülasyon aracıdır. Gerçek para, gerçek hisse alım-satımı veya yatırım hizmeti sunmaz.' },
-  { title: 'Hesap', body: 'Hesabındaki bakiye ve pozisyonlar sanaldır; gerçek bir değeri yoktur ve nakde çevrilemez.' },
-  { title: 'Sorumluluk', body: 'Uygulamadaki veriler bilgilendirme amaçlıdır, yatırım tavsiyesi değildir. Gerçek yatırım kararlarından kullanıcı sorumludur.' },
-  { title: 'Kullanım', body: 'Hesabı kötüye kullanmak, otomatik erişim sağlamak veya sistemi manipüle etmek yasaktır.' },
-];
-
-const PRIVACY = [
-  { title: 'Toplanan veriler', body: 'E-posta adresin ve giriş bilgilerin, kimlik doğrulaması için güvenli şekilde (Supabase) saklanır.' },
-  { title: 'Kullanım', body: 'Verilerin yalnızca hesabını yönetmek ve uygulamayı sunmak için işlenir; üçüncü taraflara satılmaz.' },
-  { title: 'Piyasa verisi', body: 'Fiyat verisi Alpaca üzerinden alınır. Kişisel verin bu sağlayıcıyla paylaşılmaz.' },
-  { title: 'Haklarım', body: `Verilerinin silinmesini veya düzeltilmesini talep edebilirsin: ${LEGAL_EMAIL}` },
-];
+const SECTION_COUNT = 4;
 
 type Tab = 'terms' | 'privacy';
 
@@ -29,7 +19,13 @@ export default function LegalScreen() {
   const c = theme.colors;
   const insets = useSafeAreaInsets();
   const [tab, setTab] = useState<Tab>('terms');
-  const sections = tab === 'terms' ? TERMS : PRIVACY;
+  const { t } = useTranslation();
+  const prefix = tab === 'terms' ? 'terms' : 'privacy';
+  const sections = Array.from({ length: SECTION_COUNT }, (_, i) => ({
+    title: t(`legal.${prefix}Title${i + 1}` as never),
+    body: t(`legal.${prefix}Body${i + 1}` as never, { email: LEGAL_EMAIL }),
+  }));
+  const updated = UPDATED.toLocaleDateString(localeTag(), { month: 'long', year: 'numeric' });
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
@@ -37,13 +33,13 @@ export default function LegalScreen() {
         <Pressable onPress={() => router.back()} hitSlop={6} style={styles.back}>
           <AppText style={{ fontSize: 28, color: c.brandText, lineHeight: 30 }}>‹</AppText>
         </Pressable>
-        <AppText variant="emphasis" style={{ textAlign: 'center' }}>Yasal</AppText>
+        <AppText variant="emphasis" style={{ textAlign: 'center' }}>{t('legal.title')}</AppText>
         <View style={{ width: 44 }} />
       </View>
 
       <View style={{ paddingHorizontal: 16, paddingTop: 8 }}>
         <View style={[styles.tabs, { backgroundColor: c.surface }]}>
-          {([['terms', 'Kullanım koşulları'], ['privacy', 'Gizlilik & KVKK']] as const).map(([value, label]) => {
+          {([['terms', t('legal.terms')], ['privacy', t('legal.privacy')]] as const).map(([value, label]) => {
             const selected = value === tab;
             return (
               <Pressable key={value} onPress={() => setTab(value)} style={[styles.tab, selected ? [{ backgroundColor: c.raised }, theme.segmentShadow] : null]}>
@@ -56,9 +52,9 @@ export default function LegalScreen() {
 
       <ScrollView contentContainerStyle={{ padding: 16, paddingTop: 20, gap: 24 }}>
         <View style={{ gap: 12 }}>
-          <AppText variant="caption" color="muted">Son güncelleme: {UPDATED}</AppText>
+          <AppText variant="caption" color="muted">{t('legal.updated', { date: updated })}</AppText>
           <View style={[styles.notice, { backgroundColor: c.brandSubtle }]}>
-            <AppText variant="body" style={{ lineHeight: 21 }}>Borsa Sim bir simülasyondur. Gerçek para veya gerçek hisse işlemi yoktur.</AppText>
+            <AppText variant="body" style={{ lineHeight: 21 }}>{t('legal.notice')}</AppText>
           </View>
         </View>
 
@@ -71,7 +67,7 @@ export default function LegalScreen() {
 
         <Pressable onPress={() => Linking.openURL(`mailto:${LEGAL_EMAIL}`)}>
           <AppText variant="body" color="muted">
-            Soruların için <AppText color="brandText" style={{ fontWeight: '500' }}>{LEGAL_EMAIL}</AppText>
+            {t('legal.questions')}<AppText color="brandText" style={{ fontWeight: '500' }}>{LEGAL_EMAIL}</AppText>
           </AppText>
         </Pressable>
       </ScrollView>

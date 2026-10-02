@@ -4,18 +4,18 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { Illustration } from '@/illustrations/themed-svg';
+import { useTranslation } from 'react-i18next';
 
 interface Slide {
   art: string;
-  title: string;
-  body: string;
+  n: 1 | 2 | 3 | 4;
 }
 
 const SLIDES: Slide[] = [
-  { art: 'onboarding-1', title: 'Sanal bakiye, gerçek piyasa', body: 'Gerçek hisse fiyatlarıyla işlem yaparsınız; kullanılan para ise sanaldır. Piyasayı kayıp riski olmadan öğrenebilirsiniz.' },
-  { art: 'onboarding-2', title: 'Anlık fiyatlar', body: "Fiyatlar ABD'deki IEX borsasında gerçekleşen işlemlerden anlık olarak alınır. Başka kaynaklardaki fiyatlarla küçük farklar görülebilir." },
-  { art: 'onboarding-3', title: 'Uygulamalı eğitim', body: 'Öğren sekmesindeki kısa dersler sizi adım adım yönlendirir; her derste uygulama içinde yapılacak küçük bir görev bulunur.' },
-  { art: 'onboarding-4', title: 'Simülasyon ortamı', body: 'Uygulamada gerçek para veya gerçek hisse işlemi yoktur. İçerikler yatırım tavsiyesi değildir.' },
+  { art: 'onboarding-1', n: 1 },
+  { art: 'onboarding-2', n: 2 },
+  { art: 'onboarding-3', n: 3 },
+  { art: 'onboarding-4', n: 4 },
 ];
 
 export function Onboarding({ onDone }: { onDone: () => void }) {
@@ -23,6 +23,7 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
   const c = theme.colors;
   const insets = useSafeAreaInsets();
   const [index, setIndex] = useState(0);
+  const { t } = useTranslation();
 
   const slide = SLIDES[index];
   const last = index === SLIDES.length - 1;
@@ -33,15 +34,15 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
     <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
       <View style={styles.top}>
         <Pressable onPress={onDone} hitSlop={8} style={styles.skip}>
-          <AppText variant="bodyMedium" color="muted">Atla</AppText>
+          <AppText variant="bodyMedium" color="muted">{t('common.skip')}</AppText>
         </Pressable>
       </View>
 
       <View style={{ flex: 1, paddingHorizontal: 24, paddingTop: 8, gap: 32 }}>
         <Illustration name={slide.art} fill />
         <View style={{ gap: 12, minHeight: 170 }}>
-          <AppText style={styles.title}>{slide.title}</AppText>
-          <AppText variant="emphasis" color="muted" style={{ fontWeight: '400', lineHeight: 25 }}>{slide.body}</AppText>
+          <AppText style={styles.title}>{t(`onboarding.title${slide.n}`)}</AppText>
+          <AppText variant="emphasis" color="muted" style={{ fontWeight: '400', lineHeight: 25 }}>{t(`onboarding.body${slide.n}`)}</AppText>
         </View>
       </View>
 
@@ -52,7 +53,7 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
           ))}
         </View>
         <Pressable style={[styles.button, { backgroundColor: c.brand }]} onPress={next}>
-          <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>{last ? 'Başla' : 'İleri'}</AppText>
+          <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>{last ? t('onboarding.start') : t('common.next')}</AppText>
         </Pressable>
       </View>
     </View>

@@ -9,29 +9,22 @@ import { OrderView } from '@/api/types';
 import { ListRowSkeleton } from '@/components/skeleton';
 import { useToast } from '@/components/toast';
 import { Illustration } from '@/illustrations/themed-svg';
+import { i18n } from '@/i18n';
+import { shortDateTime } from '@/format/date';
+import { useTranslation } from 'react-i18next';
 
 type Tab = 'pending' | 'history';
 
 function meta(o: OrderView): string {
   const sym = currencySymbol(o.currency);
-  const type = o.type === 'LIMIT' ? 'Limit' : 'Piyasa';
+  const type = i18n.t(o.type === 'LIMIT' ? 'orders.typeLimit' : 'orders.typeMarket');
   const price = o.type === 'LIMIT' && o.limitPrice ? ` @ ${sym}${formatNumber(o.limitPrice)}` : '';
-  return `${type} · ${formatNumber(o.quantity, 0)} adet${price}`;
+  return i18n.t('orders.meta', { type, qty: formatNumber(o.quantity, 0), price });
 }
 
 function orderTime(iso: string): string {
-  const d = new Date(iso);
-  const p = (n: number) => String(n).padStart(2, '0');
-  return `${p(d.getDate())}.${p(d.getMonth() + 1)} ${p(d.getHours())}:${p(d.getMinutes())}`;
+  return shortDateTime(new Date(iso));
 }
-
-const STATUS_LABEL: Record<string, string> = {
-  FILLED: 'Gerçekleşti',
-  REJECTED: 'Reddedildi',
-  CANCELLED: 'İptal edildi',
-  PENDING: 'Bekliyor',
-  NEW: 'Bekliyor',
-};
 
 export default function OrdersScreen() {
   const theme = useTheme();
@@ -41,6 +34,7 @@ export default function OrdersScreen() {
   const orders = useOrders();
   const cancel = useCancelOrder();
   const toast = useToast();
+  const { t } = useTranslation();
   const [cancelling, setCancelling] = useState<Set<string>>(new Set());
   const [refreshing, setRefreshing] = useState(false);
 
@@ -48,9 +42,9 @@ export default function OrdersScreen() {
     if (cancelling.has(o.id)) return;
     setCancelling((prev) => new Set(prev).add(o.id));
     cancel.mutate(o.id, {
-      onSuccess: () => toast.show(`${o.symbol} emri iptal edildi`),
+      onSuccess: () => toast.show(t('orders.cancelled', { symbol: o.symbol })),
       onError: () => {
-        toast.show('Emir iptal edilemedi, lütfen tekrar deneyin');
+        toast.show(t('orders.cancelFailed'));
         setCancelling((prev) => {
           const next = new Set(prev);
           next.delete(o.id);
@@ -78,21 +72,21 @@ export default function OrdersScreen() {
       return `${sym}${formatNumber(Number(o.limitPrice) * Number(o.quantity))}`;
     }
     const price = lastPrice.get(o.symbol.toUpperCase());
-    return price ? `≈ ${sym}${formatNumber(Number(price) * Number(o.quantity))}` : 'Piyasa fiyatı';
+    return price ? `≈ ${sym}${formatNumber(Number(price) * Number(o.quantity))}` : t('orders.marketPrice');
   }
   const history = all.filter((o) => o.status !== 'PENDING' && o.status !== 'NEW');
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
       <View style={{ paddingTop: 8, paddingBottom: 12, gap: 16 }}>
-        <AppText variant="title" style={{ paddingHorizontal: 16 }}>Emirler</AppText>
+        <AppText variant="title" style={{ paddingHorizontal: 16 }}>{t('orders.title')}</AppText>
         <View style={{ paddingHorizontal: 16 }}>
           <View style={[styles.tabs, { backgroundColor: c.surface }]}>
-            {(['pending', 'history'] as const).map((t) => {
-              const selected = t === tab;
-              const label = t === 'pending' ? `Bekleyen${pending.length ? ` · ${pending.length}` : ''}` : 'Geçmiş';
+            {(['pending', 'history'] as const).map((key) => {
+              const selected = key === tab;
+              const label = key === 'pending' ? `${t('orders.pending')}${pending.length ? ` · ${pending.length}` : ''}` : t('orders.history');
               return (
-                <Pressable key={t} onPress={() => setTab(t)} style={[styles.tab, selected ? [{ backgroundColor: c.raised }, theme.segmentShadow] : null]}>
+                <Pressable key={key} onPress={() => setTab(key)} style={[styles.tab, selected ? [{ backgroundColor: c.raised }, theme.segmentShadow] : null]}>
                   <AppText variant="caption" tabular style={{ fontWeight: '500', color: selected ? c.text : c.muted }}>{label}</AppText>
                 </Pressable>
               );
@@ -109,7 +103,7 @@ export default function OrdersScreen() {
           <ListRowSkeleton count={5} />
         ) : tab === 'pending' ? (
           pending.length === 0 ? (
-            <Empty art="empty-orders" title="Bekleyen emrin yok" desc="Limit emirlerin gerçekleşene kadar burada görünür." />
+            <Empty art="empty-orders" title={t('orders.emptyPending')} desc={t('orders.emptyPendingDesc')} />
           ) : (
             pending.map((o) => {
               const busy = cancelling.has(o.id);
@@ -119,7 +113,7 @@ export default function OrdersScreen() {
                     <View style={styles.sideRow}>
                       <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>{o.symbol}</AppText>
                       <View style={[styles.badge, { backgroundColor: c.surface }]}>
-                        <AppText variant="micro" color="muted" style={{ fontWeight: '600', letterSpacing: 0.4 }}>{o.side === 'BUY' ? 'ALIŞ' : 'SATIŞ'}</AppText>
+                        <AppText variant="micro" color="muted" style={{ fontWeight: '600', letterSpacing: 0.4 }}>{t(o.side === 'BUY' ? 'orders.sideBUY' : 'orders.sideSELL')}</AppText>
                       </View>
                     </View>
                     <AppText variant="caption" color="muted" tabular>{meta(o)}</AppText>
@@ -132,11 +126,11 @@ export default function OrdersScreen() {
                     {busy ? (
                       <View style={[styles.cancelBtn, styles.cancelBusy]}>
                         <ActivityIndicator size="small" color={c.muted} />
-                        <AppText variant="bodyMedium" color="muted">İptal ediliyor</AppText>
+                        <AppText variant="bodyMedium" color="muted">{t('orders.cancelling')}</AppText>
                       </View>
                     ) : (
                       <Pressable onPress={() => cancelOrder(o)} style={styles.cancelBtn} hitSlop={8}>
-                        <AppText variant="bodyMedium" color="brandText">İptal et</AppText>
+                        <AppText variant="bodyMedium" color="brandText">{t('orders.cancel')}</AppText>
                       </Pressable>
                     )}
                   </View>
@@ -145,7 +139,7 @@ export default function OrdersScreen() {
             })
           )
         ) : history.length === 0 ? (
-          <Empty art="empty-history" title="Geçmiş emrin yok" desc="Gerçekleşen, reddedilen ve iptal emirler burada görünür." />
+          <Empty art="empty-history" title={t('orders.emptyHistory')} desc={t('orders.emptyHistoryDesc')} />
         ) : (
           history.map((o) => {
             const done = o.status === 'FILLED';
@@ -158,13 +152,13 @@ export default function OrdersScreen() {
                   <View style={styles.sideRow}>
                     <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>{o.symbol}</AppText>
                     <View style={[styles.badge, { backgroundColor: c.surface }]}>
-                      <AppText variant="micro" color="muted" style={{ fontWeight: '600', letterSpacing: 0.4 }}>{o.side === 'BUY' ? 'ALIŞ' : 'SATIŞ'}</AppText>
+                      <AppText variant="micro" color="muted" style={{ fontWeight: '600', letterSpacing: 0.4 }}>{t(o.side === 'BUY' ? 'orders.sideBUY' : 'orders.sideSELL')}</AppText>
                     </View>
                   </View>
                   <AppText variant="caption" color="muted" tabular>{meta(o)}</AppText>
                   <View style={styles.statusRow}>
                     <View style={[styles.dot, { backgroundColor: done ? c.brand : c.muted }]} />
-                    <AppText variant="caption" style={{ color: statusColor, fontWeight: '500' }}>{STATUS_LABEL[o.status] ?? o.status}</AppText>
+                    <AppText variant="caption" style={{ color: statusColor, fontWeight: '500' }}>{t(`orders.status${o.status}` as never, { defaultValue: o.status })}</AppText>
                     <AppText variant="caption" color="muted" tabular>· {orderTime(o.filledAt ?? o.cancelledAt ?? o.createdAt)}</AppText>
                   </View>
                 </View>

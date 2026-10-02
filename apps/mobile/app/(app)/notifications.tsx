@@ -8,11 +8,13 @@ import { AppText } from '@/components/app-text';
 import { useMarkAllNotificationsRead, useMarkNotificationRead, useNotifications } from '@/api/hooks';
 import { NotificationKind, NotificationView } from '@/api/types';
 import { ListRowSkeleton } from '@/components/skeleton';
+import { shortDate, shortTime } from '@/format/date';
+import { useTranslation } from 'react-i18next';
 
 const FILTERS = [
-  { value: 'all', label: 'Tümü' },
-  { value: 'orders', label: 'Emirler' },
-  { value: 'alerts', label: 'Uyarılar' },
+  { value: 'all', label: 'notifications.filterAll' },
+  { value: 'orders', label: 'notifications.filterOrders' },
+  { value: 'alerts', label: 'notifications.filterAlerts' },
 ] as const;
 
 type Filter = (typeof FILTERS)[number]['value'];
@@ -27,16 +29,14 @@ const DAY = 24 * 60 * 60 * 1000;
 
 function groupFor(iso: string): string {
   const age = Date.now() - new Date(iso).getTime();
-  if (age < DAY) return 'Bugün';
-  if (age < 7 * DAY) return 'Bu hafta';
-  return 'Daha önce';
+  if (age < DAY) return 'notifications.groupToday';
+  if (age < 7 * DAY) return 'notifications.groupWeek';
+  return 'notifications.groupEarlier';
 }
 
 function timeFor(iso: string): string {
   const d = new Date(iso);
-  const p = (n: number) => String(n).padStart(2, '0');
-  if (Date.now() - d.getTime() < DAY) return `${p(d.getHours())}:${p(d.getMinutes())}`;
-  return `${p(d.getDate())}.${p(d.getMonth() + 1)}`;
+  return Date.now() - d.getTime() < DAY ? shortTime(d) : shortDate(d);
 }
 
 function Icon({ kind, color }: { kind: NotificationKind; color: string }) {
@@ -55,6 +55,7 @@ export default function NotificationsScreen() {
   const markAll = useMarkAllNotificationsRead();
   const markOne = useMarkNotificationRead();
   const [filter, setFilter] = useState<Filter>('all');
+  const { t } = useTranslation();
 
   const items = notificationsQ.data ?? [];
   const unread = items.filter((n) => !n.read).length;
@@ -84,15 +85,15 @@ export default function NotificationsScreen() {
         </Pressable>
         {unread > 0 ? (
           <Pressable onPress={() => markAll.mutate()} style={styles.readAll} hitSlop={6}>
-            <AppText variant="bodyMedium" color="brandText">Tümünü okundu say</AppText>
+            <AppText variant="bodyMedium" color="brandText">{t('notifications.markAll')}</AppText>
           </Pressable>
         ) : null}
       </View>
 
       <ScrollView contentContainerStyle={{ paddingBottom: 24 }}>
         <View style={{ paddingHorizontal: 16, paddingTop: 8, gap: 4 }}>
-          <AppText style={styles.bigTitle}>Bildirimler</AppText>
-          <AppText variant="body" color="muted" tabular>{unread > 0 ? `${unread} okunmamış` : 'Hepsi okundu'}</AppText>
+          <AppText style={styles.bigTitle}>{t('notifications.title')}</AppText>
+          <AppText variant="body" color="muted" tabular>{unread > 0 ? t('notifications.unread', { n: unread }) : t('notifications.allRead')}</AppText>
         </View>
 
         <View style={{ paddingHorizontal: 16, paddingTop: 20, paddingBottom: 4 }}>
@@ -101,7 +102,7 @@ export default function NotificationsScreen() {
               const selected = f.value === filter;
               return (
                 <Pressable key={f.value} onPress={() => setFilter(f.value)} style={[styles.segBtn, selected ? [{ backgroundColor: c.raised }, theme.segmentShadow] : null]}>
-                  <AppText variant="caption" style={{ fontWeight: '500', color: selected ? c.text : c.muted }}>{f.label}</AppText>
+                  <AppText variant="caption" style={{ fontWeight: '500', color: selected ? c.text : c.muted }}>{t(f.label)}</AppText>
                 </Pressable>
               );
             })}
@@ -113,7 +114,7 @@ export default function NotificationsScreen() {
         ) : groups.length > 0 ? (
           groups.map((g) => (
             <View key={g.title}>
-              <AppText variant="caption" color="muted" style={styles.groupTitle}>{g.title}</AppText>
+              <AppText variant="caption" color="muted" style={styles.groupTitle}>{t(g.title as never)}</AppText>
               {g.items.map((n) => {
                 const ic = iconStyle(n.kind);
                 return (
@@ -138,8 +139,8 @@ export default function NotificationsScreen() {
           ))
         ) : (
           <View style={styles.empty}>
-            <AppText variant="emphasis">Bildirim yok</AppText>
-            <AppText variant="body" color="muted" style={{ textAlign: 'center' }}>Emir hareketlerin burada görünür.</AppText>
+            <AppText variant="emphasis">{t('notifications.empty')}</AppText>
+            <AppText variant="body" color="muted" style={{ textAlign: 'center' }}>{t('notifications.emptyDesc')}</AppText>
           </View>
         )}
       </ScrollView>

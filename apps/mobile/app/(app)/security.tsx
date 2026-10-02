@@ -8,6 +8,7 @@ import { useAuth } from '@/auth/auth-provider';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { useToast } from '@/components/toast';
+import { useTranslation } from 'react-i18next';
 
 function Toggle({ on, onToggle }: { on: boolean; onToggle: () => void }) {
   const theme = useTheme();
@@ -24,6 +25,7 @@ export default function SecurityScreen() {
   const insets = useSafeAreaInsets();
   const toast = useToast();
   const { session } = useAuth();
+  const { t } = useTranslation();
 
   const provider = (session?.user.app_metadata?.provider as string | undefined) ?? 'email';
   const isEmailUser = provider === 'email';
@@ -37,9 +39,9 @@ export default function SecurityScreen() {
   const [twoFa, setTwoFa] = useState(false);
 
   const rules = [
-    { label: 'En az 8 karakter', ok: next.length >= 8 },
-    { label: 'Bir rakam', ok: /\d/.test(next) },
-    { label: 'Bir büyük harf', ok: /[A-ZÇĞİÖŞÜ]/.test(next) },
+    { label: t('security.ruleLength'), ok: next.length >= 8 },
+    { label: t('security.ruleDigit'), ok: /\d/.test(next) },
+    { label: t('security.ruleUpper'), ok: /[A-ZÇĞİÖŞÜ]/.test(next) },
   ];
   const valid = rules.every((r) => r.ok) && next === confirm && !pending;
 
@@ -48,12 +50,12 @@ export default function SecurityScreen() {
     const { error } = await supabase.auth.updateUser({ password: next });
     setPending(false);
     if (error) {
-      toast.show(`Hata: ${error.message}`);
+      toast.show(t('security.error', { message: error.message }));
       return;
     }
     setNext('');
     setConfirm('');
-    toast.show('Şifren güncellendi');
+    toast.show(t('security.updated'));
   }
 
   const pwInputStyle = [styles.pwInput, { color: c.text }];
@@ -64,29 +66,29 @@ export default function SecurityScreen() {
         <Pressable onPress={() => router.back()} hitSlop={6} style={styles.back}>
           <AppText style={{ fontSize: 28, color: c.brandText, lineHeight: 30 }}>‹</AppText>
         </Pressable>
-        <AppText variant="emphasis" style={{ textAlign: 'center' }}>Şifre ve güvenlik</AppText>
+        <AppText variant="emphasis" style={{ textAlign: 'center' }}>{t('security.title')}</AppText>
         <View style={{ width: 44 }} />
       </View>
 
       <ScrollView contentContainerStyle={{ paddingBottom: 24 }}>
         {!isEmailUser ? (
           <>
-            <AppText variant="caption" color="muted" style={styles.groupHead}>Giriş yöntemi</AppText>
+            <AppText variant="caption" color="muted" style={styles.groupHead}>{t('security.signInMethod')}</AppText>
             <View style={[styles.infoCard, { backgroundColor: c.surface }]}>
-              <AppText variant="bodyMedium" style={{ fontWeight: '500' }}>{providerLabel} ile giriş yapıyorsun</AppText>
-              <AppText variant="caption" color="muted">Şifre gerekmez — hesabın {providerLabel} tarafından doğrulanır.</AppText>
+              <AppText variant="bodyMedium" style={{ fontWeight: '500' }}>{t('security.signedInWith', { provider: providerLabel })}</AppText>
+              <AppText variant="caption" color="muted">{t('security.noPassword', { provider: providerLabel })}</AppText>
             </View>
           </>
         ) : (
           <>
         <View style={styles.sectionHead}>
-          <AppText variant="caption" color="muted" style={{ fontWeight: '500' }}>Şifreyi değiştir</AppText>
+          <AppText variant="caption" color="muted" style={{ fontWeight: '500' }}>{t('security.change')}</AppText>
         </View>
 
         <View style={{ paddingHorizontal: 16, gap: 12 }}>
           {[
-            { label: 'Yeni şifre', value: next, set: setNext },
-            { label: 'Yeni şifre tekrar', value: confirm, set: setConfirm },
+            { label: t('security.newPassword'), value: next, set: setNext },
+            { label: t('security.confirmPassword'), value: confirm, set: setConfirm },
           ].map((f) => (
             <View key={f.label} style={[styles.pwWrap, { borderColor: c.border, backgroundColor: c.surface }]}>
               <TextInput
@@ -117,21 +119,21 @@ export default function SecurityScreen() {
               ))}
             </View>
             <Pressable onPress={() => setShow((s) => !s)} hitSlop={6} style={{ height: 32, justifyContent: 'center', paddingHorizontal: 4 }}>
-              <AppText variant="bodyMedium" color="brandText">{show ? 'Gizle' : 'Göster'}</AppText>
+              <AppText variant="bodyMedium" color="brandText">{show ? t('security.hide') : t('security.show')}</AppText>
             </Pressable>
           </View>
 
           <Pressable onPress={submit} disabled={!valid} style={[styles.submit, { backgroundColor: valid ? c.brand : c.surface }]}>
-            <AppText variant="bodyMedium" style={{ fontWeight: '600', color: valid ? '#FFFFFF' : c.muted }}>Şifreyi güncelle</AppText>
+            <AppText variant="bodyMedium" style={{ fontWeight: '600', color: valid ? '#FFFFFF' : c.muted }}>{t('security.submit')}</AppText>
           </Pressable>
         </View>
           </>
         )}
 
-        <AppText variant="caption" color="muted" style={styles.groupHead}>Giriş güvenliği</AppText>
+        <AppText variant="caption" color="muted" style={styles.groupHead}>{t('security.signInSecurity')}</AppText>
         <View style={{ borderTopWidth: 1, borderTopColor: c.border }}>
-          <ToggleRow label="Yüz ile giriş" hint="Face ID ile hızlı giriş" on={face} onToggle={() => setFace((v) => !v)} border />
-          <ToggleRow label="İki adımlı doğrulama" hint="Girişte SMS kodu iste" on={twoFa} onToggle={() => setTwoFa((v) => !v)} border />
+          <ToggleRow label={t('security.faceId')} hint={t('security.faceIdHint')} on={face} onToggle={() => setFace((v) => !v)} border />
+          <ToggleRow label={t('security.twoFactor')} hint={t('security.twoFactorHint')} on={twoFa} onToggle={() => setTwoFa((v) => !v)} border />
         </View>
       </ScrollView>
     </View>

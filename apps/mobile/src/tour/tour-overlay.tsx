@@ -6,6 +6,7 @@ import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { ZoneRect } from '@/guide/guide-zones';
 import { TOUR_STEPS } from './steps';
+import { useTranslation } from 'react-i18next';
 import { useTour } from './tour-store';
 import { measureTourTarget } from './tour-target';
 
@@ -34,6 +35,7 @@ const clamp = (v: number, min: number, max: number) => Math.min(Math.max(v, min)
 
 export function TourOverlay() {
   const theme = useTheme();
+  const { t } = useTranslation();
   const c = theme.colors;
   const { width: W, height: H } = useWindowDimensions();
   const active = useTour((s) => s.active);
@@ -103,13 +105,13 @@ export function TourOverlay() {
         style={[styles.bubble, vertical, { left, width: bubbleWidth, backgroundColor: c.text }]}
       >
         <View style={[styles.arrow, below ? { top: -6 } : { bottom: -6 }, { left: arrowLeft, backgroundColor: c.text }]} />
-        <AppText variant="body" style={{ color: c.bg, lineHeight: 22 }}>{step.body}</AppText>
+        <AppText variant="body" style={{ color: c.bg, lineHeight: 22 }}>{t(`tour.${step.body}`)}</AppText>
         <View style={styles.footer}>
           {last ? (
             <View />
           ) : (
             <Pressable onPress={stop} hitSlop={8}>
-              <AppText variant="caption" style={{ color: c.bg, opacity: 0.75, fontWeight: '500' }}>Atla</AppText>
+              <AppText variant="caption" style={{ color: c.bg, opacity: 0.75, fontWeight: '500' }}>{t('common.skip')}</AppText>
             </Pressable>
           )}
           <View style={styles.footerRight}>
@@ -117,7 +119,7 @@ export function TourOverlay() {
               {index + 1} / {TOUR_STEPS.length}
             </AppText>
             <Pressable style={[styles.btn, { backgroundColor: c.bg }]} onPress={next}>
-              <AppText variant="bodyMedium" style={{ color: c.text }}>{last ? 'Tamam' : 'İleri'}</AppText>
+              <AppText variant="bodyMedium" style={{ color: c.text }}>{last ? t('common.ok') : t('common.next')}</AppText>
             </Pressable>
           </View>
         </View>

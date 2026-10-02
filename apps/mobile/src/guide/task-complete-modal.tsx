@@ -4,12 +4,14 @@ import Svg, { Path } from 'react-native-svg';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { useTaskGuide } from './task-guide';
+import { useTranslation } from 'react-i18next';
 
 export function TaskCompleteModal() {
   const theme = useTheme();
   const c = theme.colors;
   const completed = useTaskGuide((s) => s.completed);
   const dismiss = useTaskGuide((s) => s.dismissCompleted);
+  const { t } = useTranslation();
 
   function backToLesson() {
     if (!completed) return;
@@ -28,17 +30,17 @@ export function TaskCompleteModal() {
             </Svg>
           </View>
           <View style={{ gap: 6, alignItems: 'center' }}>
-            <AppText variant="section" style={{ textAlign: 'center' }}>Görev tamamlandı</AppText>
+            <AppText variant="section" style={{ textAlign: 'center' }}>{t('guide.taskDone')}</AppText>
             {completed ? (
               <AppText variant="body" color="muted" style={{ textAlign: 'center', lineHeight: 22 }}>{completed.description}</AppText>
             ) : null}
           </View>
           <View style={{ gap: 8, alignSelf: 'stretch' }}>
             <Pressable style={[styles.primary, { backgroundColor: c.brand }]} onPress={backToLesson}>
-              <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>Derse dön</AppText>
+              <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>{t('guide.backToLesson')}</AppText>
             </Pressable>
             <Pressable style={styles.secondary} onPress={dismiss}>
-              <AppText variant="emphasis" color="brandText">Kapat</AppText>
+              <AppText variant="emphasis" color="brandText">{t('common.close')}</AppText>
             </Pressable>
           </View>
         </View>

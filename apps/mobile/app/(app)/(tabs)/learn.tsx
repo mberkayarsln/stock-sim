@@ -8,6 +8,7 @@ import { AppText } from '@/components/app-text';
 import { ListRowSkeleton } from '@/components/skeleton';
 import { useEducationOverview } from '@/api/hooks';
 import { LessonListItem, LevelView } from '@/api/types';
+import { useTranslation } from 'react-i18next';
 
 export default function LearnScreen() {
   const theme = useTheme();
@@ -15,6 +16,7 @@ export default function LearnScreen() {
   const insets = useSafeAreaInsets();
   const overview = useEducationOverview();
   const [expanded, setExpanded] = useState<number | null>(1);
+  const { t } = useTranslation();
 
   const data = overview.data;
 
@@ -28,7 +30,7 @@ export default function LearnScreen() {
     <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
       <ScrollView contentContainerStyle={{ paddingBottom: 24 }}>
         <View style={styles.head}>
-          <AppText variant="title">Öğren</AppText>
+          <AppText variant="title">{t('learn.title')}</AppText>
         </View>
 
         {overview.isLoading ? (
@@ -37,32 +39,32 @@ export default function LearnScreen() {
           <>
             <View style={styles.streakRow}>
               <View style={{ gap: 2 }}>
-                <AppText variant="emphasis" tabular>{data.streak} günlük seri</AppText>
-                <AppText variant="caption" color="muted">{data.completedCount}/{data.totalCount} ders tamamlandı</AppText>
+                <AppText variant="emphasis" tabular>{t('learn.streak', { n: data.streak })}</AppText>
+                <AppText variant="caption" color="muted">{t('learn.completed', { done: data.completedCount, total: data.totalCount })}</AppText>
               </View>
             </View>
 
             {data.continue ? (
               <View style={[styles.continueCard, { backgroundColor: c.surface }]}>
                 <View style={{ gap: 4 }}>
-                  <AppText variant="caption" color="muted">{data.continue.levelTitle} · Ders {data.continue.code}</AppText>
+                  <AppText variant="caption" color="muted">{t('learn.continueMeta', { level: data.continue.levelTitle, code: data.continue.code })}</AppText>
                   <AppText variant="section">{data.continue.title}</AppText>
                   <AppText variant="body" color="muted">{data.continue.goal}</AppText>
                 </View>
                 <Pressable style={[styles.continueBtn, { backgroundColor: c.brand }]} onPress={() => router.push(`/(app)/lesson/${data.continue!.lessonId}`)}>
-                  <AppText variant="bodyMedium" style={{ fontWeight: '600', color: '#FFFFFF' }}>Devam et</AppText>
+                  <AppText variant="bodyMedium" style={{ fontWeight: '600', color: '#FFFFFF' }}>{t('learn.continue')}</AppText>
                 </Pressable>
               </View>
             ) : null}
 
-            <AppText variant="emphasis" style={styles.secTitle}>Seviyeler</AppText>
+            <AppText variant="emphasis" style={styles.secTitle}>{t('learn.levels')}</AppText>
             <View style={{ borderTopWidth: 1, borderTopColor: c.border }}>
               {data.levels.map((lv) => (
                 <LevelRow key={lv.n} level={lv} open={expanded === lv.n} onToggle={() => setExpanded(expanded === lv.n ? null : lv.n)} onLesson={openLesson} />
               ))}
             </View>
 
-            <AppText variant="caption" color="muted" style={{ paddingHorizontal: 16, paddingTop: 20 }}>Yatırım tavsiyesi değildir.</AppText>
+            <AppText variant="caption" color="muted" style={{ paddingHorizontal: 16, paddingTop: 20 }}>{t('common.notAdvice')}</AppText>
           </>
         ) : null}
       </ScrollView>
@@ -74,6 +76,7 @@ function LevelRow({ level, open, onToggle, onLesson }: { level: LevelView; open:
   const theme = useTheme();
   const c = theme.colors;
   const canOpen = !level.locked && !level.soon;
+  const { t } = useTranslation();
 
   return (
     <View style={{ borderBottomWidth: 1, borderBottomColor: c.border }}>
@@ -83,11 +86,11 @@ function LevelRow({ level, open, onToggle, onLesson }: { level: LevelView; open:
         </View>
         <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
           <AppText variant="bodyMedium" style={{ fontWeight: '500' }}>{level.title}</AppText>
-          <AppText variant="caption" color="muted">{level.soon ? level.sub : `${level.completedCount}/${level.lessonCount} ders · ${level.sub}`}</AppText>
+          <AppText variant="caption" color="muted">{level.soon ? level.sub : t('learn.levelProgress', { done: level.completedCount, total: level.lessonCount, sub: level.sub })}</AppText>
         </View>
         {level.soon ? (
           <View style={[styles.soon, { backgroundColor: c.surface }]}>
-            <AppText variant="micro" color="muted">Yakında</AppText>
+            <AppText variant="micro" color="muted">{t('learn.soon')}</AppText>
           </View>
         ) : level.locked ? (
           <LockIcon color={c.muted} />
@@ -116,7 +119,7 @@ function LevelRow({ level, open, onToggle, onLesson }: { level: LevelView; open:
                   <AppText variant="body" style={{ color: l.locked ? c.muted : c.text }}>
                     <AppText variant="body" color="muted" tabular>{l.code}</AppText>  {l.title}
                   </AppText>
-                  <AppText variant="caption" color="muted" tabular>{l.duration} dk</AppText>
+                  <AppText variant="caption" color="muted" tabular>{t('common.minutes', { n: l.duration })}</AppText>
                 </View>
                 {l.locked ? <LockIcon color={c.muted} /> : null}
               </Pressable>

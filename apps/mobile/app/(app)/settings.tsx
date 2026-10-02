@@ -9,6 +9,8 @@ import { useToast } from '@/components/toast';
 import { useAuth } from '@/auth/auth-provider';
 import { useTour } from '@/tour/tour-store';
 import { resetTo } from '@/navigation';
+import { useLanguage, type LanguagePref } from '@/i18n';
+import { useTranslation } from 'react-i18next';
 
 function Toggle({ on, onToggle }: { on: boolean; onToggle: () => void }) {
   const theme = useTheme();
@@ -60,6 +62,9 @@ export default function SettingsScreen() {
   const { override, setOverride } = useThemeControl();
   const changeDisplay = useSettings((s) => s.changeDisplay);
   const setChangeDisplay = useSettings((s) => s.setChangeDisplay);
+  const languagePref = useLanguage((s) => s.pref);
+  const setLanguagePref = useLanguage((s) => s.setPref);
+  const { t } = useTranslation();
 
   const { session } = useAuth();
 
@@ -80,39 +85,53 @@ export default function SettingsScreen() {
         <Pressable onPress={() => router.back()} hitSlop={8} style={styles.back}>
           <AppText style={{ fontSize: 28, color: c.brandText, lineHeight: 30 }}>‹</AppText>
         </Pressable>
-        <AppText variant="emphasis" style={{ textAlign: 'center' }}>Ayarlar</AppText>
+        <AppText variant="emphasis" style={{ textAlign: 'center' }}>{t('settings.title')}</AppText>
         <View style={{ width: 44 }} />
       </View>
 
       <ScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: 24, gap: 24 }}>
         <View>
-          <AppText variant="caption" color="muted" style={styles.secLabel}>Görünüm</AppText>
+          <AppText variant="caption" color="muted" style={styles.secLabel}>{t('settings.appearance')}</AppText>
           <View style={[styles.row, { borderBottomWidth: 1, borderBottomColor: c.border }]}>
-            <AppText variant="body">Tema</AppText>
+            <AppText variant="body">{t('settings.theme')}</AppText>
             <View style={{ width: 200 }}>
               <Segment
                 value={themeValue}
                 onChange={(v) => setOverride(v === 'system' ? null : v)}
                 options={[
-                  { label: 'Açık', value: 'light' },
-                  { label: 'Koyu', value: 'dark' },
-                  { label: 'Sistem', value: 'system' },
+                  { label: t('settings.light'), value: 'light' },
+                  { label: t('settings.dark'), value: 'dark' },
+                  { label: t('settings.system'), value: 'system' },
+                ]}
+              />
+            </View>
+          </View>
+          <View style={[styles.row, { borderBottomWidth: 1, borderBottomColor: c.border }]}>
+            <AppText variant="body">{t('settings.language')}</AppText>
+            <View style={{ width: 200 }}>
+              <Segment<LanguagePref>
+                value={languagePref}
+                onChange={setLanguagePref}
+                options={[
+                  { label: 'Türkçe', value: 'tr' },
+                  { label: 'English', value: 'en' },
+                  { label: t('settings.system'), value: 'system' },
                 ]}
               />
             </View>
           </View>
           <View style={styles.row}>
             <View>
-              <AppText variant="body">Değişim gösterimi</AppText>
-              <AppText variant="caption" color="muted">Listelerde</AppText>
+              <AppText variant="body">{t('settings.changeDisplay')}</AppText>
+              <AppText variant="caption" color="muted">{t('settings.inLists')}</AppText>
             </View>
             <View style={{ width: 200 }}>
               <Segment
                 value={changeDisplay}
                 onChange={setChangeDisplay}
                 options={[
-                  { label: 'Yüzde', value: 'percent' },
-                  { label: 'Tutar', value: 'amount' },
+                  { label: t('settings.percent'), value: 'percent' },
+                  { label: t('settings.amount'), value: 'amount' },
                 ]}
               />
             </View>
@@ -120,39 +139,39 @@ export default function SettingsScreen() {
         </View>
 
         <View>
-          <AppText variant="caption" color="muted" style={styles.secLabel}>Bildirimler</AppText>
+          <AppText variant="caption" color="muted" style={styles.secLabel}>{t('settings.notifications')}</AppText>
           <View style={[styles.row, { borderBottomWidth: 1, borderBottomColor: c.border }]}>
             <View>
-              <AppText variant="body">Emir gerçekleşti</AppText>
-              <AppText variant="caption" color="muted">Fill olunca bildir</AppText>
+              <AppText variant="body">{t('settings.orderFilled')}</AppText>
+              <AppText variant="caption" color="muted">{t('settings.orderFilledHint')}</AppText>
             </View>
             <Toggle on={notifFill} onToggle={() => setNotifFill((v) => !v)} />
           </View>
           <View style={[styles.row, { borderBottomWidth: 1, borderBottomColor: c.border }]}>
             <View>
-              <AppText variant="body">Fiyat uyarısı</AppText>
-              <AppText variant="caption" color="muted">Takiptekiler için</AppText>
+              <AppText variant="body">{t('settings.priceAlert')}</AppText>
+              <AppText variant="caption" color="muted">{t('settings.priceAlertHint')}</AppText>
             </View>
             <Toggle on={notifPrice} onToggle={() => setNotifPrice((v) => !v)} />
           </View>
         </View>
 
         <View>
-          <AppText variant="caption" color="muted" style={styles.secLabel}>Diğer</AppText>
+          <AppText variant="caption" color="muted" style={styles.secLabel}>{t('settings.other')}</AppText>
           <Pressable style={[styles.link, { borderBottomWidth: 1, borderBottomColor: c.border }]} onPress={replayTour}>
-            <AppText variant="body">Uygulama tanıtımını göster</AppText>
+            <AppText variant="body">{t('settings.replayTour')}</AppText>
             <AppText style={{ fontSize: 20, color: c.muted }}>›</AppText>
           </Pressable>
           <Pressable style={[styles.link, { borderBottomWidth: 1, borderBottomColor: c.border }]} onPress={() => router.push('/(app)/help')}>
-            <AppText variant="body">Yardım ve destek</AppText>
+            <AppText variant="body">{t('settings.help')}</AppText>
             <AppText style={{ fontSize: 20, color: c.muted }}>›</AppText>
           </Pressable>
           <Pressable style={[styles.link, { borderBottomWidth: 1, borderBottomColor: c.border }]} onPress={() => router.push('/(app)/legal')}>
-            <AppText variant="body">Gizlilik ve kullanım koşulları</AppText>
+            <AppText variant="body">{t('settings.legal')}</AppText>
             <AppText style={{ fontSize: 20, color: c.muted }}>›</AppText>
           </Pressable>
           <View style={styles.link}>
-            <AppText variant="body">Sürüm</AppText>
+            <AppText variant="body">{t('settings.version')}</AppText>
             <AppText variant="body" color="muted" tabular>1.0.0</AppText>
           </View>
         </View>

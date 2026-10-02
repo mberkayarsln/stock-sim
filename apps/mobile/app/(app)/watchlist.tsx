@@ -16,11 +16,13 @@ import { startsFromHoldings, useTaskGuide } from '@/guide/task-guide';
 import { StockLogo } from '@/components/stock-logo';
 import { useToast } from '@/components/toast';
 import { Illustration } from '@/illustrations/themed-svg';
+import { useTranslation } from 'react-i18next';
 
 function WatchRow({ item, onRemove }: { item: InstrumentView; onRemove: (id: string) => void }) {
   const theme = useTheme();
   const c = theme.colors;
   const quote = useQuote(item.symbol);
+  const { t } = useTranslation();
   const live = useLivePrice(item.symbol);
   const price = live?.price ?? quote.data?.price ?? null;
 
@@ -28,7 +30,7 @@ function WatchRow({ item, onRemove }: { item: InstrumentView; onRemove: (id: str
     <Swipeable
       renderRightActions={() => (
         <Pressable onPress={() => onRemove(item.id)} style={[styles.delete, { backgroundColor: c.down }]}>
-          <AppText variant="bodyMedium" style={{ color: '#fff', fontWeight: '600' }}>Kaldır</AppText>
+          <AppText variant="bodyMedium" style={{ color: '#fff', fontWeight: '600' }}>{t('watchlist.remove')}</AppText>
         </Pressable>
       )}
     >
@@ -58,6 +60,7 @@ export default function WatchlistScreen() {
   const watchlist = useWatchlist();
   const remove = useRemoveWatchlist();
   const toast = useToast();
+  const { t } = useTranslation();
   const items = watchlist.data ?? [];
 
   useSymbolSubscription(items.map((i) => i.symbol));
@@ -79,8 +82,8 @@ export default function WatchlistScreen() {
 
       <ScrollView contentContainerStyle={{ paddingBottom: 24 }}>
         <View style={{ paddingHorizontal: 16, paddingTop: 8, gap: 4 }}>
-          <AppText style={styles.bigTitle}>Takip Ettiklerim</AppText>
-          <AppText variant="body" color="muted" tabular>{items.length} hisse</AppText>
+          <AppText style={styles.bigTitle}>{t('watchlist.title')}</AppText>
+          <AppText variant="body" color="muted" tabular>{t('common.shares', { n: items.length })}</AppText>
         </View>
 
         <View style={{ marginTop: 20 }}>
@@ -89,14 +92,14 @@ export default function WatchlistScreen() {
           ) : items.length > 0 ? (
             items.map((item, index) => (
               <GuideTarget key={item.id} step="pickStock" when={watchlistGuide && index === 0} radius={0}>
-                <WatchRow item={item} onRemove={(id) => remove.mutate(id, { onError: () => toast.show('Takip listesinden çıkarılamadı') })} />
+                <WatchRow item={item} onRemove={(id) => remove.mutate(id, { onError: () => toast.show(t('watchlist.removeFailed')) })} />
               </GuideTarget>
             ))
           ) : (
             <View style={styles.empty}>
               <Illustration name="empty-watchlist" style={styles.emptyArt} />
-              <AppText variant="emphasis">Listen boş</AppText>
-              <AppText variant="body" color="muted" style={{ textAlign: 'center' }}>Keşfet'ten hisse bulup takip etmeye başla.</AppText>
+              <AppText variant="emphasis">{t('watchlist.empty')}</AppText>
+              <AppText variant="body" color="muted" style={{ textAlign: 'center' }}>{t('watchlist.emptyDesc')}</AppText>
             </View>
           )}
         </View>

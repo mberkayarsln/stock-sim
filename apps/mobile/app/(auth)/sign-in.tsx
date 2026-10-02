@@ -14,11 +14,13 @@ import { signInWithApple, signInWithProvider, OAuthProvider } from '@/auth/oauth
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { useToast } from '@/components/toast';
+import { useTranslation } from 'react-i18next';
 
 export default function SignIn() {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const toast = useToast();
+  const { t } = useTranslation();
   const c = theme.colors;
 
   const [email, setEmail] = useState('');
@@ -40,7 +42,7 @@ export default function SignIn() {
     try {
       await signInWithProvider(provider);
     } catch (e) {
-      toast.show(`Giriş hatası: ${String(e)}`);
+      toast.show(t('auth.signInError', { message: String(e) }));
     }
   }
 
@@ -55,7 +57,7 @@ export default function SignIn() {
       if (code === 'ERR_REQUEST_CANCELED') {
         return;
       }
-      toast.show(`Apple giriş hatası: ${String(e)}`);
+      toast.show(t('auth.appleError', { message: String(e) }));
     }
   }
 
@@ -74,10 +76,10 @@ export default function SignIn() {
 
       <View style={{ gap: 8, marginTop: 16 }}>
         <AppText variant="display" style={{ lineHeight: 37 }}>
-          Sanal parayla, gerçek piyasada.
+          {t('auth.headline')}
         </AppText>
         <AppText variant="body" color="muted">
-          ₺100.000 sanal bakiyeyle başla, BIST verisiyle risksiz pratik yap.
+          {t('auth.subtitle')}
         </AppText>
       </View>
 
@@ -86,30 +88,30 @@ export default function SignIn() {
           style={[styles.btn, { backgroundColor: c.text }]}
           onPress={apple}
         >
-          <AppText variant="emphasis" style={{ color: c.bg }}> Apple ile devam et</AppText>
+          <AppText variant="emphasis" style={{ color: c.bg }}>{t('auth.continueApple')}</AppText>
         </Pressable>
         <Pressable
           style={[styles.btn, styles.outline, { borderColor: c.border }]}
           onPress={() => oauth('google')}
         >
           <AppText variant="emphasis" style={{ fontWeight: '700' }}>G</AppText>
-          <AppText variant="emphasis">  Google ile devam et</AppText>
+          <AppText variant="emphasis">{t('auth.continueGoogle')}</AppText>
         </Pressable>
       </View>
 
       <View style={styles.divider}>
         <View style={[styles.line, { backgroundColor: c.border }]} />
-        <AppText variant="caption" color="muted">veya e-posta ile</AppText>
+        <AppText variant="caption" color="muted">{t('auth.orEmail')}</AppText>
         <View style={[styles.line, { backgroundColor: c.border }]} />
       </View>
 
       <View style={{ gap: 12 }}>
         <View style={{ gap: 6 }}>
-          <AppText variant="caption" color="muted">E-posta</AppText>
+          <AppText variant="caption" color="muted">{t('auth.email')}</AppText>
           <TextInput
             value={email}
             onChangeText={setEmail}
-            placeholder="ad@ornek.com"
+            placeholder={t('auth.emailPlaceholder')}
             placeholderTextColor={c.muted}
             keyboardType="email-address"
             autoCapitalize="none"
@@ -117,25 +119,25 @@ export default function SignIn() {
           />
         </View>
         <View style={{ gap: 6 }}>
-          <AppText variant="caption" color="muted">Şifre</AppText>
+          <AppText variant="caption" color="muted">{t('auth.password')}</AppText>
           <View style={[styles.pwWrap, { borderColor: c.border, backgroundColor: c.surface }]}>
             <TextInput
               value={password}
               onChangeText={setPassword}
-              placeholder="En az 8 karakter"
+              placeholder={t('auth.passwordPlaceholder')}
               placeholderTextColor={c.muted}
               secureTextEntry={!showPw}
               style={[styles.pwInput, { color: c.text }]}
             />
             <Pressable onPress={() => setShowPw((s) => !s)} style={styles.pwToggle}>
               <AppText variant="bodyMedium" color="brandText">
-                {showPw ? 'Gizle' : 'Göster'}
+                {showPw ? t('common.hide') : t('common.show')}
               </AppText>
             </Pressable>
           </View>
         </View>
-        <Pressable style={{ alignSelf: 'flex-end' }} onPress={() => toast.show('Şifre sıfırlama — yakında')}>
-          <AppText variant="bodyMedium" color="brandText">Şifremi unuttum</AppText>
+        <Pressable style={{ alignSelf: 'flex-end' }} onPress={() => toast.show(t('auth.resetSoon'))}>
+          <AppText variant="bodyMedium" color="brandText">{t('auth.forgot')}</AppText>
         </Pressable>
       </View>
 
@@ -147,14 +149,14 @@ export default function SignIn() {
         {loading ? (
           <ActivityIndicator color="#FFFFFF" />
         ) : (
-          <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>Giriş yap</AppText>
+          <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>{t('auth.signIn')}</AppText>
         )}
       </Pressable>
 
       <View style={{ flex: 1 }} />
       <Pressable onPress={() => router.push('/(auth)/sign-up')} style={{ alignItems: 'center' }}>
         <AppText variant="body" color="muted">
-          Hesabın yok mu? <AppText color="brandText" style={{ fontWeight: '500' }}>Kayıt ol</AppText>
+          {t('auth.noAccount')}<AppText color="brandText" style={{ fontWeight: '500' }}>{t('auth.signUp')}</AppText>
         </AppText>
       </Pressable>
     </View>

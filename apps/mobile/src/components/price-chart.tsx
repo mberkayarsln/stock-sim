@@ -5,6 +5,7 @@ import { useTheme } from '@/theme/theme-provider';
 import { AppText } from './app-text';
 import { CandleView } from '@/api/types';
 import { formatNumber } from '@/format/money';
+import { useTranslation } from 'react-i18next';
 
 export type ChartType = 'candle' | 'line';
 
@@ -18,6 +19,7 @@ interface PriceChartProps {
 
 export function PriceChart({ candles, type, height = 220 }: PriceChartProps) {
   const theme = useTheme();
+  const { t } = useTranslation();
   const [width, setWidth] = useState(0);
 
   const onLayout = (e: LayoutChangeEvent) =>
@@ -27,7 +29,7 @@ export function PriceChart({ candles, type, height = 220 }: PriceChartProps) {
     return (
       <View style={[styles.empty, { height }]}>
         <AppText variant="caption" color="muted">
-          Veri yok
+          {t('chart.noData')}
         </AppText>
       </View>
     );

@@ -4,20 +4,23 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAuth } from '@/auth/auth-provider';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
+import { currentLanguage } from '@/i18n';
+import { useTranslation } from 'react-i18next';
 
 export default function ProfileScreen() {
   const theme = useTheme();
   const c = theme.colors;
   const insets = useSafeAreaInsets();
   const { session, signOut } = useAuth();
+  const { t } = useTranslation();
 
   const email = session?.user.email ?? '';
-  const name = email ? email.split('@')[0] : 'Yatırımcı';
-  const initials = name.slice(0, 2).toLocaleUpperCase('tr');
+  const name = email ? email.split('@')[0] : t('common.investor');
+  const initials = name.slice(0, 2).toLocaleUpperCase(currentLanguage());
 
   return (
     <ScrollView style={{ backgroundColor: c.bg }} contentContainerStyle={{ paddingTop: insets.top + 8, paddingBottom: 24, flexGrow: 1 }}>
-      <AppText variant="title" style={{ paddingHorizontal: 16 }}>Profil</AppText>
+      <AppText variant="title" style={{ paddingHorizontal: 16 }}>{t('profile.title')}</AppText>
 
       <View style={styles.avatarRow}>
         <View style={[styles.avatar, { backgroundColor: c.brandSubtle }]}>
@@ -30,14 +33,14 @@ export default function ProfileScreen() {
       </View>
 
       <View style={[styles.menuGroup, { borderColor: c.border }]}>
-        <MenuRow label="Kişisel bilgiler" border onPress={() => router.push('/(app)/personal-info')} />
-        <MenuRow label="Şifre ve güvenlik" border onPress={() => router.push('/(app)/security')} />
-        <MenuRow label="Ayarlar" onPress={() => router.push('/(app)/settings')} />
+        <MenuRow label={t('profile.personal')} border onPress={() => router.push('/(app)/personal-info')} />
+        <MenuRow label={t('profile.security')} border onPress={() => router.push('/(app)/security')} />
+        <MenuRow label={t('profile.settings')} onPress={() => router.push('/(app)/settings')} />
       </View>
 
       <View style={{ flex: 1 }} />
       <Pressable style={[styles.signOut, { borderColor: c.border }]} onPress={signOut}>
-        <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>Çıkış yap</AppText>
+        <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>{t('profile.signOut')}</AppText>
       </Pressable>
     </ScrollView>
   );
