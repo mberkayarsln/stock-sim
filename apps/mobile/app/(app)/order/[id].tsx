@@ -7,6 +7,7 @@ import { AppText } from '@/components/app-text';
 import { useToast } from '@/components/toast';
 import { formatNumber, currencySymbol, pct } from '@/format/money';
 import { useTranslation } from 'react-i18next';
+import { i18n } from '@/i18n';
 import { useInstrument, usePlaceOrder, usePortfolio, usePositions, useQuote } from '@/api/hooks';
 import { COMMISSION_RATE } from '@/api/config';
 import { useLivePrice } from '@/ws/price-store';
@@ -14,6 +15,17 @@ import { OrderSide, OrderType, TimeInForce } from '@/api/types';
 import { GuideSafe, GuideTarget } from '@/guide/guide-target';
 import { useTaskGuide } from '@/guide/task-guide';
 import { useFinishGuide } from '@/guide/use-finish-guide';
+
+const REJECT_REASON_KEYS = {
+  'Insufficient funds': 'order.reasonFunds',
+  'Insufficient position': 'order.reasonPosition',
+  'No market price available': 'order.reasonNoPrice',
+} as const;
+
+function rejectReasonText(reason: string): string {
+  const key = REJECT_REASON_KEYS[reason as keyof typeof REJECT_REASON_KEYS];
+  return key ? i18n.t(key) : reason;
+}
 
 export default function OrderScreen() {
   const theme = useTheme();
@@ -82,7 +94,7 @@ export default function OrderScreen() {
         limitPrice: type === 'LIMIT' ? limit : undefined,
       });
       if (order.status === 'REJECTED') {
-        toast.show(order.rejectReason ? t('order.rejectedReason', { reason: order.rejectReason }) : t('order.rejected'));
+        toast.show(order.rejectReason ? t('order.rejectedReason', { reason: rejectReasonText(order.rejectReason) }) : t('order.rejected'));
         return;
       }
       const g = useTaskGuide.getState().active;

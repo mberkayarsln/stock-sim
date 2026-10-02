@@ -49,17 +49,32 @@ describe('RuleBasedInsightGenerator', () => {
     candles[candles.length - 1].v = D(2000);
     const facts = computeMarketFacts('abc', D(100), candles, now)!;
     const lessons = [{ id: 'l-3-5', code: '3.5', title: 'Hacim' }];
-    const insight = await new RuleBasedInsightGenerator().generate(facts, lessons);
-    expect(isSafeInsight(insight)).toBe(true);
+    const insight = await new RuleBasedInsightGenerator().generate(facts, lessons, 'tr');
+    expect(isSafeInsight(insight, 'tr')).toBe(true);
     expect(insight.volume).toContain('belirgin şekilde üzerindeydi');
     expect(insight.relatedLessonId).toBe('l-3-5');
+  });
+
+  it('produces English text', async () => {
+    const now = new Date('2026-09-30T18:00:00Z');
+    const candles = series(30, now);
+    candles[candles.length - 1].v = D(2000);
+    const facts = computeMarketFacts('abc', D(100), candles, now)!;
+    const insight = await new RuleBasedInsightGenerator().generate(facts, [], 'en');
+    expect(isSafeInsight(insight, 'en')).toBe(true);
+    expect(insight.volume).toBe('On the last full trading day, IEX volume was well above its 20-day average.');
+    expect(insight.summary).toMatch(/^ABC is trading /);
   });
 });
 
 describe('isSafeInsight', () => {
   it('rejects advice words', () => {
-    expect(isSafeInsight({ summary: 'Şimdi almalısın.', price: '', volume: '', relatedLessonId: null })).toBe(false);
-    expect(isSafeInsight({ summary: 'Fiyat hedefi 200.', price: '', volume: '', relatedLessonId: null })).toBe(false);
-    expect(isSafeInsight({ summary: 'Fiyat ortalamaya yakın.', price: '', volume: '', relatedLessonId: null })).toBe(true);
+    const of = (summary: string) => ({ summary, price: '', volume: '', relatedLessonId: null });
+    expect(isSafeInsight(of('Şimdi almalısın.'), 'tr')).toBe(false);
+    expect(isSafeInsight(of('Fiyat hedefi 200.'), 'tr')).toBe(false);
+    expect(isSafeInsight(of('Fiyat ortalamaya yakın.'), 'tr')).toBe(true);
+    expect(isSafeInsight(of('Investors should buy now.'), 'en')).toBe(false);
+    expect(isSafeInsight(of('The price target is 200.'), 'en')).toBe(false);
+    expect(isSafeInsight(of('The price is close to its average.'), 'en')).toBe(true);
   });
 });

@@ -4,6 +4,7 @@ import { CurrentUser } from '../common/auth/current-user.decorator';
 import { AuthenticatedUser } from '../common/auth/authenticated-user';
 import { NotificationsService } from './notifications.service';
 import { NotificationView } from './notification.view';
+import { Lang, Language } from '../common/i18n/language';
 
 @Controller('notifications')
 @UseGuards(SupabaseAuthGuard)
@@ -11,8 +12,8 @@ export class NotificationsController {
   constructor(private readonly notifications: NotificationsService) {}
 
   @Get()
-  list(@CurrentUser() user: AuthenticatedUser): Promise<NotificationView[]> {
-    return this.notifications.list(user.id!);
+  list(@CurrentUser() user: AuthenticatedUser, @Lang() lang: Language): Promise<NotificationView[]> {
+    return this.notifications.list(user.id!, lang);
   }
 
   @Post('read-all')

@@ -1,4 +1,5 @@
 import { QueryClient } from '@tanstack/react-query';
+import { i18n } from '@/i18n';
 
 export const queryClient = new QueryClient({
   defaultOptions: {
@@ -8,4 +9,8 @@ export const queryClient = new QueryClient({
       refetchOnWindowFocus: false,
     },
   },
+});
+
+i18n.on('languageChanged', () => {
+  queryClient.invalidateQueries();
 });

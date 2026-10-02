@@ -1,5 +1,6 @@
 import { supabase } from '@/auth/supabase';
 import { env } from '@/config/env';
+import { currentLanguage } from '@/i18n';
 
 export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
   const { data } = await supabase.auth.getSession();
@@ -9,6 +10,7 @@ export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> 
     ...init,
     headers: {
       'Content-Type': 'application/json',
+      'Accept-Language': currentLanguage(),
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...init?.headers,
     },

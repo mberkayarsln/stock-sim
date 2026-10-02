@@ -39,7 +39,7 @@ describe('GeminiInsightGenerator', () => {
 
   it('parses structured output and sends the key as a header', async () => {
     const fetchMock = mockFetch(200, reply({ summary: 'Özet.', price: 'Fiyat.', volume: 'Hacim.', relatedLessonId: 'l-3-5' }));
-    const insight = await generator.generate(facts, lessons);
+    const insight = await generator.generate(facts, lessons, 'tr');
     expect(insight).toEqual({ summary: 'Özet.', price: 'Fiyat.', volume: 'Hacim.', relatedLessonId: 'l-3-5' });
     const [url, init] = fetchMock.mock.calls[0];
     expect(url).toContain('gemini-test:generateContent');
@@ -47,18 +47,27 @@ describe('GeminiInsightGenerator', () => {
     expect(url).not.toContain('key=');
   });
 
+  it('asks for English output with English number formats', async () => {
+    const fetchMock = mockFetch(200, reply({ summary: 'Summary.', price: 'Price.', volume: 'Volume.', relatedLessonId: 'l-3-5' }));
+    await generator.generate(facts, lessons, 'en');
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body);
+    expect(body.systemInstruction.parts[0].text).toContain('plain English');
+    expect(body.contents[0].parts[0].text).toContain('Distance from high: 25%');
+    expect(body.contents[0].parts[0].text).toContain('$150.00');
+  });
+
   it('drops lesson ids outside the whitelist', async () => {
     mockFetch(200, reply({ summary: 'Özet.', price: 'Fiyat.', volume: 'Hacim.', relatedLessonId: 'l-9-9' }));
-    expect((await generator.generate(facts, lessons)).relatedLessonId).toBeNull();
+    expect((await generator.generate(facts, lessons, 'tr')).relatedLessonId).toBeNull();
   });
 
   it('throws on quota errors so the service can fall back', async () => {
     mockFetch(429, { error: 'quota' });
-    await expect(generator.generate(facts, lessons)).rejects.toThrow('Gemini 429');
+    await expect(generator.generate(facts, lessons, 'tr')).rejects.toThrow('Gemini 429');
   });
 
   it('throws on empty fields', async () => {
     mockFetch(200, reply({ summary: '', price: 'Fiyat.', volume: 'Hacim.', relatedLessonId: 'l-3-5' }));
-    await expect(generator.generate(facts, lessons)).rejects.toThrow('summary');
+    await expect(generator.generate(facts, lessons, 'tr')).rejects.toThrow('summary');
   });
 });

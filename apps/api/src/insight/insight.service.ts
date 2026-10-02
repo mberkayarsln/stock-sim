@@ -4,6 +4,7 @@ import { MarketCandlesService } from '../marketdata/market-candles.service';
 import { PortfolioService } from '../portfolio/portfolio.service';
 import { EducationService } from '../education/education.service';
 import { D } from '../common/prisma/decimal';
+import { Language } from '../common/i18n/language';
 import { computeMarketFacts } from './market-facts';
 import { formatPct } from './format';
 import { isSafeInsight } from './insight-guard';
@@ -15,6 +16,25 @@ const TTL_MS = 60 * 60 * 1000;
 const CONCENTRATION_PCT = 25;
 const LESSON_IDS = ['l-2-4', 'l-2-5', 'l-3-3', 'l-3-4', 'l-3-5', 'l-3-6', 'l-3-8'];
 const DIVERSIFY_LESSON = 'l-2-4';
+
+const TEXT = {
+  tr: {
+    price: 'Fiyat',
+    volume: 'Hacim',
+    portfolio: 'Portföyünüz',
+    notHeld: 'Bu hisse portföyünüzde bulunmuyor.',
+    weight: (pct: string) => `Portföydeki payı ${pct}.`,
+    concentrated: (pct: string) => `Portföydeki payı ${pct}; tek hissede yoğunlaşma riski var.`,
+  },
+  en: {
+    price: 'Price',
+    volume: 'Volume',
+    portfolio: 'Your portfolio',
+    notHeld: 'This stock is not in your portfolio.',
+    weight: (pct: string) => `It makes up ${pct} of the portfolio.`,
+    concentrated: (pct: string) => `It makes up ${pct} of the portfolio; there is a concentration risk in a single stock.`,
+  },
+};
 
 interface MarketInsight {
   source: InsightSource;
@@ -42,14 +62,14 @@ export class InsightService {
     private readonly education: EducationService,
   ) {}
 
-  async getInsight(userId: string, symbol: string): Promise<InsightView | null> {
+  async getInsight(userId: string, symbol: string, lang: Language): Promise<InsightView | null> {
     const key = symbol.toUpperCase();
-    const market = await this.marketInsight(key);
+    const market = await this.marketInsight(key, lang);
     if (!market) {
       return null;
     }
 
-    const holding = await this.holdingPoint(userId, key);
+    const holding = await this.holdingPoint(userId, key, lang);
     const lessonId = holding.concentrated ? DIVERSIFY_LESSON : market.content.relatedLessonId;
     const lesson = lessonId ? this.education.lessonRef(lessonId) : null;
     const locked = lesson ? !(await this.education.canOpen(userId, lesson.id)) : false;
@@ -60,8 +80,8 @@ export class InsightService {
       generatedAt: market.generatedAt.toISOString(),
       summary: market.content.summary,
       points: [
-        { label: 'Fiyat', text: market.content.price },
-        { label: 'Hacim', text: market.content.volume },
+        { label: TEXT[lang].price, text: market.content.price },
+        { label: TEXT[lang].volume, text: market.content.volume },
         holding.point,
       ],
       relatedLesson: lesson ? { ...lesson, locked } : null,
@@ -72,21 +92,22 @@ export class InsightService {
     return LESSON_IDS.map((id) => this.education.lessonRef(id)).filter((l): l is LessonOption => l !== null);
   }
 
-  private marketInsight(symbol: string): Promise<MarketInsight | null> {
-    const hit = this.cache.get(symbol);
+  private marketInsight(symbol: string, lang: Language): Promise<MarketInsight | null> {
+    const key = `${symbol}:${lang}`;
+    const hit = this.cache.get(key);
     if (hit && hit.expires > Date.now()) {
       return Promise.resolve(hit.value);
     }
-    const pending = this.inflight.get(symbol);
+    const pending = this.inflight.get(key);
     if (pending) {
       return pending;
     }
-    const promise = this.buildMarketInsight(symbol).finally(() => this.inflight.delete(symbol));
-    this.inflight.set(symbol, promise);
+    const promise = this.buildMarketInsight(symbol, lang).finally(() => this.inflight.delete(key));
+    this.inflight.set(key, promise);
     return promise;
   }
 
-  private async buildMarketInsight(symbol: string): Promise<MarketInsight | null> {
+  private async buildMarketInsight(symbol: string, lang: Language): Promise<MarketInsight | null> {
     const [quote, daily] = await Promise.all([this.quotes.getQuote(symbol), this.candles.getCandles(symbol, '1Y')]);
     if (!quote) {
       return null;
@@ -98,10 +119,10 @@ export class InsightService {
 
     const lessons = this.lessonOptions();
     let source: InsightSource = this.generator.source;
-    let content = await this.tryGenerate(this.generator, facts, lessons);
+    let content = await this.tryGenerate(this.generator, facts, lessons, lang);
     if (!content && this.generator !== this.fallback) {
       source = this.fallback.source;
-      content = await this.tryGenerate(this.fallback, facts, lessons);
+      content = await this.tryGenerate(this.fallback, facts, lessons, lang);
     }
     if (!content) {
       return null;
@@ -113,7 +134,7 @@ export class InsightService {
     }
 
     const value: MarketInsight = { source, generatedAt: new Date(), content };
-    this.cache.set(symbol, { value, expires: Date.now() + TTL_MS });
+    this.cache.set(`${symbol}:${lang}`, { value, expires: Date.now() + TTL_MS });
     return value;
   }
 
@@ -121,10 +142,11 @@ export class InsightService {
     generator: InsightGenerator,
     facts: MarketFacts,
     lessons: LessonOption[],
+    lang: Language,
   ): Promise<GeneratedInsight | null> {
     try {
-      const content = await generator.generate(facts, lessons);
-      if (isSafeInsight(content)) {
+      const content = await generator.generate(facts, lessons, lang);
+      if (isSafeInsight(content, lang)) {
         return content;
       }
       this.logger.warn(`Insight for ${facts.symbol} rejected by guard (${generator.source})`);
@@ -134,7 +156,7 @@ export class InsightService {
     return null;
   }
 
-  private async holdingPoint(userId: string, symbol: string): Promise<{ point: InsightPoint; concentrated: boolean }> {
+  private async holdingPoint(userId: string, symbol: string, lang: Language): Promise<{ point: InsightPoint; concentrated: boolean }> {
     const [positions, summary] = await Promise.all([
       this.portfolio.listPositionViews(userId),
       this.portfolio.getSummary(userId),
@@ -142,14 +164,13 @@ export class InsightService {
     const position = positions.find((p) => p.symbol.toUpperCase() === symbol);
     const bucket = position ? summary.byCurrency.find((b) => b.currency === position.currency) : undefined;
     if (!position || !position.marketValue || !bucket || D(bucket.equity).isZero()) {
-      return { point: { label: 'Portföyün', text: 'Bu hisse portföyünüzde bulunmuyor.' }, concentrated: false };
+      return { point: { label: TEXT[lang].portfolio, text: TEXT[lang].notHeld }, concentrated: false };
     }
 
     const weight = D(position.marketValue).dividedBy(bucket.equity).times(100);
     const concentrated = weight.greaterThanOrEqualTo(CONCENTRATION_PCT);
-    const text = concentrated
-      ? `Portföydeki payı %${formatPct(weight)}; tek hissede yoğunlaşma riski var.`
-      : `Portföydeki payı %${formatPct(weight)}.`;
-    return { point: { label: 'Portföyün', text }, concentrated };
+    const pct = formatPct(weight, lang);
+    const text = concentrated ? TEXT[lang].concentrated(pct) : TEXT[lang].weight(pct);
+    return { point: { label: TEXT[lang].portfolio, text }, concentrated };
   }
 }

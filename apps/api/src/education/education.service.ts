@@ -1,6 +1,7 @@
 import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { LEVELS, LESSON_BY_ID, Lesson } from './content';
+import { Language } from '../common/i18n/language';
 
 export interface LessonRef {
   id: string;
@@ -48,6 +49,10 @@ export interface OverviewView {
   levels: LevelView[];
 }
 
+function levelTitle(n: number, lang: Language): string {
+  return lang === 'tr' ? `Seviye ${n}` : `Level ${n}`;
+}
+
 function lessonSteps(lesson: Lesson): number {
   return lesson.cards.length + lesson.quiz.length + (lesson.task ? 1 : 0);
 }
@@ -72,7 +77,7 @@ export class EducationService {
     return new Set(rows.map((r) => r.lessonId));
   }
 
-  async getOverview(userId: string): Promise<OverviewView> {
+  async getOverview(userId: string, lang: Language): Promise<OverviewView> {
     const done = await this.completedIds(userId);
     const streak = await this.streak(userId);
     const taskRows = await this.prisma.lessonProgress.findMany({
@@ -124,7 +129,7 @@ export class EducationService {
     for (const level of LEVELS) {
       const target = level.lessons.find((l) => !done.has(l.id));
       if (target && !level.soon) {
-        cont = { lessonId: target.id, levelTitle: `Seviye ${level.n}`, code: target.code, title: target.title, goal: target.goal, steps: lessonSteps(target) };
+        cont = { lessonId: target.id, levelTitle: levelTitle(level.n, lang), code: target.code, title: target.title, goal: target.goal, steps: lessonSteps(target) };
         break;
       }
     }
@@ -133,7 +138,7 @@ export class EducationService {
     return { streak, completedCount: done.size, totalCount, continue: cont, levels };
   }
 
-  async getLesson(userId: string, id: string) {
+  async getLesson(userId: string, id: string, lang: Language) {
     const entry = LESSON_BY_ID.get(id);
     if (!entry) {
       throw new NotFoundException('Lesson not found');
@@ -149,7 +154,7 @@ export class EducationService {
       taskCompleted: !!progress?.taskCompletedAt,
       id: entry.lesson.id,
       code: entry.lesson.code,
-      levelTitle: `Seviye ${entry.level.n}`,
+      levelTitle: levelTitle(entry.level.n, lang),
       title: entry.lesson.title,
       goal: entry.lesson.goal,
       duration: entry.lesson.duration,
