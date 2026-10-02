@@ -1,0 +1,114 @@
+{
+  "level": 1,
+  "title": "Basics",
+  "sub": "Stocks, prices, order types",
+  "lessons": [
+    {
+      "code": "1.1",
+      "version": 1,
+      "title": "Stock market and shares",
+      "durationMin": 2,
+      "objective": "Understand that a share is an ownership stake in a company and why its price changes.",
+      "cards": [
+        { "title": "What is a share?", "body": "A share is one of the equal units that make up a company's capital. When you buy a share, you become a part-owner of that company in a small proportion.", "visual": {"type": "illustration", "params": {"name": "lesson-1-1-company"}} },
+        { "title": "What is a stock exchange?", "body": "A stock exchange is a regulated market where shares are bought and sold under set rules. Buyers and sellers meet there.", "visual": {"type": "illustration", "params": {"name": "lesson-1-1-exchange"}} },
+        { "title": "Why does the price change?", "body": "When there are more people who want to buy a stock than to sell it, the price rises; when there are fewer, it falls. Company news, financial results and general economic conditions affect this balance." },
+        { "title": "In this app", "body": "In the app, you see real shares traded on US exchanges. The prices are real; the money used in trades is virtual." }
+      ],
+      "quiz": [
+        { "question": "What do you own when you buy a share?", "options": ["A loan made to the company", "A small part of the company", "A right to discounts on the company's products"], "correctIndex": 1, "explanation": "A share is an ownership stake. A person who lends money to a company holds a bond and is not considered an owner." },
+        { "question": "How does the price usually move when there are more buyers than sellers?", "options": ["It falls", "It does not change", "It rises"], "correctIndex": 2, "explanation": "When demand exceeds supply, buyers accept higher prices and the price rises." }
+      ],
+      "task": { "type": "WATCH_ADD", "text": "Choose a stock in the Discover tab and add it to your watchlist with the ★ icon.", "target": "discover" }
+    },
+    {
+      "code": "1.2",
+      "version": 1,
+      "title": "How a price is formed",
+      "durationMin": 3,
+      "objective": "Learn the concepts of the last trade price, bid and ask offers, and the spread.",
+      "cards": [
+        { "title": "A price is an agreement", "body": "The price you see on the screen is the price of the most recent trade. A buyer and a seller agreed on that price." },
+        { "title": "Bids and asks", "body": "At any moment in the market, buyers place bids and sellers place asks. The difference between the highest bid and the lowest ask is called the spread.", "visual": {"type": "bidAsk"} },
+        { "title": "Why the spread matters", "body": "When you want to buy immediately, you accept the price the seller asks; when you want to sell immediately, you accept the price the buyer bids. The spread widens in thinly traded stocks." },
+        { "title": "A chart is a history of trades", "body": "The chart on the stock detail screen shows the prices of trades over time.", "visual": {"type": "trend"} }
+      ],
+      "quiz": [
+        { "question": "What does the price on the screen show?", "options": ["The price of the most recent trade", "The true value of the company", "The next day's price"], "correctIndex": 0, "explanation": "The price on the screen is the last trade price. The true value of a company is a separate matter of assessment." },
+        { "question": "What is the spread?", "options": ["The commission rate", "The daily price change", "The difference between the highest bid and the lowest ask"], "correctIndex": 2, "explanation": "The spread is the difference between the best bid and the best ask. A narrow spread indicates a stock that can be bought and sold easily." }
+      ],
+      "task": { "type": "VIEW_DETAIL", "text": "Open the detail screen of a stock in your watchlist and review its chart.", "target": "watchlist" }
+    },
+    {
+      "code": "1.3",
+      "version": 1,
+      "title": "Virtual account and market hours",
+      "durationMin": 2,
+      "objective": "Learn the basic rules of the app: the virtual balance, the source of prices and trading hours.",
+      "cards": [
+        { "title": "Your virtual account", "body": "Your account opens with a virtual balance. With this balance, you can buy and sell stocks at real prices. Any profit or loss is also virtual." },
+        { "title": "Source of prices", "body": "There are several exchanges in the US. The prices in the app are taken in real time from trades on one of them, IEX. For this reason, small differences from prices in other sources may be seen." },
+        { "title": "Market hours", "body": "US exchanges are open on weekdays from 09:30 to 16:00 New York time. This corresponds to approximately 13:30-20:00 UTC (March-November) and 14:30-21:00 UTC (November-March).", "visual": {"type": "marketHours"} },
+        { "title": "Orders placed while the market is closed", "body": "An order placed while the market is closed is held and processed when the session opens." }
+      ],
+      "quiz": [
+        { "question": "Approximately what hours (UTC) is the US market open during the summer period?", "options": ["09:00-18:00", "13:30-20:00", "Around the clock"], "correctIndex": 1, "explanation": "The session, 09:30-16:00 New York time, corresponds to approximately 13:30-20:00 UTC during the summer period." },
+        { "question": "What happens to a market order placed while the market is closed?", "options": ["It is filled immediately", "It is rejected", "It is processed when the session opens"], "correctIndex": 2, "explanation": "The order is held and processed at the prevailing price when the session opens." }
+      ]
+    },
+    {
+      "code": "1.4",
+      "version": 1,
+      "title": "Market order",
+      "durationMin": 3,
+      "objective": "Understand that a market order fills quickly but offers no price guarantee.",
+      "cards": [
+        { "title": "What is a market order?", "body": "A market order is an instruction to buy or sell a stock at the current market price. It is the fastest order type to fill.", "visual": {"type": "marketSpeed"} },
+        { "title": "Price guarantee", "body": "A market order fills not at the price you see on the screen but at the price at the moment the order is processed. The difference is called slippage.", "visual": {"type": "compare"} },
+        { "title": "In this app", "body": "Your market order fills immediately at the current last price. If the market is closed, the order is processed when the session opens." },
+        { "title": "When to use it", "body": "A market order is preferred when an immediate fill matters more than the price. Slippage can grow in fast-moving or thinly traded stocks." }
+      ],
+      "quiz": [
+        { "question": "What is the main advantage of a market order?", "options": ["It offers a price guarantee", "It fills quickly", "It is commission-free"], "correctIndex": 1, "explanation": "A market order fills immediately at the current price. It offers no price guarantee and, like other order types, is subject to commission." },
+        { "question": "What is slippage?", "options": ["The difference between the expected price and the fill price", "Commission", "The spread"], "correctIndex": 0, "explanation": "Slippage is the difference between the price you expected when placing the order and the price at which the order filled." }
+      ],
+      "task": { "type": "ORDER_FILLED", "text": "Place a market buy order for 1 share of a stock in your watchlist.", "target": "watchlist", "params": {"side": "BUY", "orderType": "MARKET"} }
+    },
+    {
+      "code": "1.5",
+      "version": 1,
+      "title": "Limit order, Day and GTC",
+      "durationMin": 3,
+      "objective": "Understand that a limit order provides price control but offers no fill guarantee.",
+      "cards": [
+        { "title": "What is a limit order?", "body": "A limit order is an instruction to buy or sell at the price you set or better. You determine the trade price." },
+        { "title": "Limits when buying and selling", "body": "A limit buy order fills at or below the price you set. A limit sell order fills at or above the price you set.", "visual": {"type": "limitZone"} },
+        { "title": "Fill guarantee", "body": "If the price does not reach the level you set, the order does not fill and remains pending. This is the risk taken in exchange for price control." },
+        { "title": "Day and GTC orders", "body": "A day order is cancelled at the end of the session if it has not filled. A GTC (good 'til cancelled) order remains valid until you cancel it.", "visual": {"type": "validity"} },
+        { "title": "Pending orders", "body": "Your limit orders are listed under \"Pending\" in the Orders tab. You can cancel your orders from this screen." }
+      ],
+      "quiz": [
+        { "question": "At what prices can a limit buy order fill?", "options": ["Only at the set price", "At or above the set price", "At or below the set price"], "correctIndex": 2, "explanation": "A limit buy order fills at the price you set or lower; it does not fill at a higher price." },
+        { "question": "What happens to a day order that has not filled by the end of the session?", "options": ["It is cancelled", "It remains valid the next day", "It becomes a market order"], "correctIndex": 0, "explanation": "A day order is valid only for the session in which it was placed; it is cancelled when the session closes." }
+      ],
+      "task": { "type": "ORDER_PLACED", "text": "Place a limit buy order at a price slightly below the current price.", "target": "watchlist", "params": {"side": "BUY", "orderType": "LIMIT"} }
+    },
+    {
+      "code": "1.6",
+      "version": 1,
+      "title": "Commission and trading costs",
+      "durationMin": 2,
+      "objective": "See that every trade has a cost and that this cost grows as trading frequency increases.",
+      "cards": [
+        { "title": "What is commission?", "body": "Brokers charge a fee for each trade; this is called commission. In this app, the commission is 0.04% of the trade amount. Rates vary among real brokers." },
+        { "title": "Example calculation", "body": "On a $1,000 purchase, the commission is $0.40. When you sell the same stock, another commission is paid.", "visual": {"type": "calc"} },
+        { "title": "Costs add up", "body": "An investor who trades frequently pays commission on every trade, even if prices do not change at all. Over time, these small amounts can become a significant cost.", "visual": {"type": "bars"} },
+        { "title": "Total cost", "body": "The \"Total to pay\" amount on the order screen is the sum of the trade amount and the commission when buying. The \"Estimated net proceeds\" when selling is the trade amount minus the commission." }
+      ],
+      "quiz": [
+        { "question": "What is a 0.04% commission on a $2,000 purchase?", "options": ["$8", "$0.08", "$0.80"], "correctIndex": 2, "explanation": "2,000 × 0.0004 = 0.80. The commission is $0.80." },
+        { "question": "What is the result when a stock is bought and sold at the same price?", "options": ["Break-even", "A loss equal to two commissions", "A small profit"], "correctIndex": 1, "explanation": "Even if the price does not change, a commission is paid on both the buy and the sell; the result is a small loss." }
+      ]
+    }
+  ]
+}

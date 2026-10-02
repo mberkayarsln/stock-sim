@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'fs';
 import { join, resolve } from 'path';
+import { Language } from '../common/i18n/language';
 
 export const VISUAL_TYPES = [
   'bidAsk',
@@ -168,8 +169,9 @@ function toLesson(level: number, raw: RawLesson, file: string): Lesson {
   };
 }
 
-function loadLevels(): Level[] {
-  const files = readdirSync(CONTENT_DIR).filter((f) => /^level-\d+\.json$/.test(f));
+function loadLevels(lang: Language): Level[] {
+  const pattern = lang === 'tr' ? /^level-\d+\.json$/ : new RegExp(`^level-\\d+\\.${lang}\\.json$`);
+  const files = readdirSync(CONTENT_DIR).filter((f) => pattern.test(f));
   return files
     .map((file) => {
       const raw = JSON.parse(readFileSync(join(CONTENT_DIR, file), 'utf8')) as RawLevel;
@@ -179,13 +181,52 @@ function loadLevels(): Level[] {
     .sort((a, b) => a.n - b.n);
 }
 
-export const LEVELS: Level[] = loadLevels();
+function shape(levels: Level[]): unknown {
+  return levels.map((level) => ({
+    n: level.n,
+    lessons: level.lessons.map((l) => ({
+      id: l.id,
+      version: l.version,
+      duration: l.duration,
+      visuals: l.cards.map((c) => c.visual ?? null),
+      quiz: l.quiz.map((q) => [q.options.length, q.correct]),
+      task: l.task ? { type: l.task.type, target: l.task.target, params: l.task.params ?? null } : null,
+    })),
+  }));
+}
 
-export const LESSON_BY_ID = new Map<string, { level: Level; lesson: Lesson }>();
-for (const level of LEVELS) {
-  for (const lesson of level.lessons) {
-    LESSON_BY_ID.set(lesson.id, { level, lesson });
+export function assertSameShape(base: Level[], other: Level[], lang: Language): void {
+  const a = JSON.stringify(shape(base));
+  const b = JSON.stringify(shape(other));
+  if (a !== b) {
+    throw new Error(`Education content for "${lang}" does not match the structure of the Turkish content`);
   }
+}
+
+const TR_LEVELS = loadLevels('tr');
+const EN_LEVELS = loadLevels('en');
+assertSameShape(TR_LEVELS, EN_LEVELS, 'en');
+
+export const CONTENT: Record<Language, Level[]> = { tr: TR_LEVELS, en: EN_LEVELS };
+
+export const LEVELS: Level[] = TR_LEVELS;
+
+function index(levels: Level[]): Map<string, { level: Level; lesson: Lesson }> {
+  const map = new Map<string, { level: Level; lesson: Lesson }>();
+  for (const level of levels) {
+    for (const lesson of level.lessons) {
+      map.set(lesson.id, { level, lesson });
+    }
+  }
+  return map;
+}
+
+const BY_ID: Record<Language, Map<string, { level: Level; lesson: Lesson }>> = { tr: index(TR_LEVELS), en: index(EN_LEVELS) };
+
+export const LESSON_BY_ID = BY_ID.tr;
+
+export function lessonEntry(id: string, lang: Language): { level: Level; lesson: Lesson } | undefined {
+  return BY_ID[lang].get(id);
 }
 
 export const LESSON_ORDER: string[] = LEVELS.flatMap((l) => l.lessons.map((x) => x.id));

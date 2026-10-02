@@ -1,0 +1,129 @@
+{
+  "level": 5,
+  "title": "Market structure and instruments",
+  "sub": "Indexes, ETFs, dividends, IPOs",
+  "lessons": [
+    {
+      "code": "5.1",
+      "version": 1,
+      "title": "Indexes",
+      "durationMin": 3,
+      "objective": "Understand what an index is and how it reflects the overall state of the market.",
+      "cards": [
+        { "title": "What is an index?", "body": "An index is an indicator that shows the combined performance of a specific group of stocks as a single value. It is used to follow the general course of the market or a sector.", "visual": {"type": "illustration", "params": {"name": "lesson-5-1-index"}} },
+        { "title": "Major US indexes", "body": "The S&P 500 covers 500 large US companies. The Nasdaq-100 includes the 100 largest non-financial companies traded on Nasdaq, and the Dow Jones includes 30 large companies." },
+        { "title": "Weighting method", "body": "In the S&P 500, a company's effect on the index is proportional to its market capitalization. In the Dow Jones, companies with higher share prices have a greater effect." },
+        { "title": "Examples from other markets", "body": "Other exchanges have their own benchmark indexes, such as the FTSE 100 in London, the DAX in Frankfurt and the BIST 100 in Istanbul, which covers the 100 largest companies on Borsa Istanbul." },
+        { "title": "Investing in an index", "body": "An index is an indicator and cannot be bought directly. Index performance can be invested in through index funds or ETFs." }
+      ],
+      "quiz": [
+        { "question": "What does an index show?", "options": ["The profit of a single company", "The combined performance of a group of stocks", "Commission rates"], "correctIndex": 1, "explanation": "An index summarizes how the stocks it covers move together." },
+        { "question": "How can one invest in the performance of an index?", "options": ["Through an index fund or ETF", "By buying the index directly", "It is not possible"], "correctIndex": 0, "explanation": "An index is a calculation; investment is made through funds that track the index." }
+      ]
+    },
+    {
+      "code": "5.2",
+      "version": 1,
+      "title": "ETFs and mutual funds",
+      "durationMin": 3,
+      "objective": "Recognize ways of investing in several stocks with a single purchase.",
+      "cards": [
+        { "title": "What is a mutual fund?", "body": "A mutual fund is a structure in which savings pooled from many investors are managed by a portfolio manager or under set rules." },
+        { "title": "ETF", "body": "An ETF (exchange-traded fund) is a fund that can be bought and sold on the exchange during the day like a stock. With a single ETF purchase, one can invest in many stocks at once.", "visual": {"type": "illustration", "params": {"name": "lesson-5-2-etf"}} },
+        { "title": "Index ETFs", "body": "Many ETFs are designed to track an index exactly. This provides broad diversification with a single purchase." },
+        { "title": "Expense ratio", "body": "Funds deduct a small fee each year in return for management. Because this rate affects returns over the long term, it should be taken into account when comparing similar funds." },
+        { "title": "In this app", "body": "The catalog in the app includes ETFs as well as stocks. They can be identified by ETF in the \"Type\" row on the stock detail screen." }
+      ],
+      "quiz": [
+        { "question": "What is the key feature of an ETF?", "options": ["It trades only once a year", "It is the share of a single company", "It is a fund that trades like a stock on the exchange and holds many assets"], "correctIndex": 2, "explanation": "An ETF can be bought and sold during the day and holds many stocks." },
+        { "question": "What is the expense ratio?", "options": ["The management fee the fund deducts each year", "Earnings per share", "The daily price change"], "correctIndex": 0, "explanation": "A low expense ratio means a larger share of the same return remains with the investor." }
+      ]
+    },
+    {
+      "code": "5.3",
+      "version": 1,
+      "title": "Sectors",
+      "durationMin": 2,
+      "objective": "See that sectors perform differently under different economic conditions.",
+      "cards": [
+        { "title": "What is a sector?", "body": "A sector is a group of companies operating in a similar field of activity, such as technology, healthcare, finance, energy, consumer goods, industrials and utilities." },
+        { "title": "Cyclical sectors", "body": "Cyclical sectors grow rapidly when the economy is strong and struggle when it is weak. Spending on cars, travel and luxury goods is among the first to decline in economic contractions.", "visual": {"type": "sectorCycle"} },
+        { "title": "Defensive sectors", "body": "Defensive sectors are those in which demand continues regardless of economic conditions, such as food, basic necessities, healthcare, electricity and water services." },
+        { "title": "Why sector allocation matters", "body": "Concentrating the portfolio in a single sector means that a difficult period for that sector affects the entire portfolio. Sector allocation is part of diversification." }
+      ],
+      "quiz": [
+        { "question": "Which sector is generally more resilient when economic conditions worsen?", "options": ["Luxury goods", "Basic necessities and food", "Travel"], "correctIndex": 1, "explanation": "Consumers continue to spend on food and basic necessities even in difficult times." },
+        { "question": "What does cyclical sector mean?", "options": ["A sector whose performance is closely tied to the economic cycle", "A sector that delivers the same return every year", "A sector made up of state-owned companies"], "correctIndex": 0, "explanation": "Cyclical sectors perform strongly in periods of economic growth and struggle in periods of recession." }
+      ]
+    },
+    {
+      "code": "5.4",
+      "version": 1,
+      "title": "Dividends",
+      "durationMin": 3,
+      "objective": "Learn how dividends work and how dividend yield is calculated.",
+      "cards": [
+        { "title": "What is a dividend?", "body": "A dividend is the distribution of part of a company's profit to its shareholders in cash. A set amount is paid for each share." },
+        { "title": "Dividend yield", "body": "Dividend yield is the ratio of the annual dividend to the share price. A stock that pays a $2 dividend per share per year and is priced at $50 has a dividend yield of 4%." },
+        { "title": "Ex-dividend date", "body": "To receive the dividend, the stock must have been bought before this date. On this date, the share price generally falls by the amount of the dividend; therefore, the dividend does not represent an additional gain.", "visual": {"type": "dividend"} },
+        { "title": "Dividend policy", "body": "Fast-growing companies generally reinvest their profits in growth rather than distributing them. Not paying a dividend is not a negative sign on its own." },
+        { "title": "In this app", "body": "Dividend payments are not simulated in the app. The concept is explained because it is frequently encountered in real investing." }
+      ],
+      "quiz": [
+        { "question": "What is the dividend yield of a stock that pays an annual dividend of $3 and is priced at $60?", "options": ["3%", "20%", "5%"], "correctIndex": 2, "explanation": "3 ÷ 60 = 0.05, that is, 5%." },
+        { "question": "How does the share price generally move on the ex-dividend date?", "options": ["It falls by the dividend amount", "It rises by the dividend amount", "It does not change"], "correctIndex": 0, "explanation": "Because the distributed cash leaves the company, the price is adjusted accordingly." }
+      ]
+    },
+    {
+      "code": "5.5",
+      "version": 1,
+      "title": "Initial public offering",
+      "durationMin": 2,
+      "objective": "Understand what an IPO is and what risks it carries.",
+      "cards": [
+        { "title": "What is an IPO?", "body": "An initial public offering (IPO) is when a company offers its shares to investors on the exchange for the first time. After this process, the company's shares can be bought and sold on the exchange.", "visual": {"type": "illustration", "params": {"name": "lesson-5-5-ipo"}} },
+        { "title": "The purpose of an IPO", "body": "Through an IPO, the company raises capital for its growth. Existing shareholders also gain the opportunity to sell part of their stakes." },
+        { "title": "First trading days", "body": "Newly listed shares can show sharp price swings. Intense interest can cause the price to rise on the first day and then fall." },
+        { "title": "Limited information", "body": "Newly listed companies have a limited trading history and limited public information. This makes it difficult to assess the company accurately." }
+      ],
+      "quiz": [
+        { "question": "What is an IPO?", "options": ["The company going bankrupt", "Offering shares to investors on the exchange for the first time", "Paying a dividend"], "correctIndex": 1, "explanation": "An IPO opens the company's ownership to a broad base of investors." },
+        { "question": "Which is true of the first trading days after an IPO?", "options": ["The price is generally quite volatile", "The price stays fixed", "Profit is guaranteed"], "correctIndex": 0, "explanation": "Limited historical data and intense interest can cause the price to move sharply." }
+      ]
+    },
+    {
+      "code": "5.6",
+      "version": 1,
+      "title": "Stock splits and buybacks",
+      "durationMin": 2,
+      "objective": "Recognize corporate actions that change the number of shares.",
+      "cards": [
+        { "title": "Stock split", "body": "In a stock split, the company divides each share into more than one share. In a two-for-one split, 1 share becomes 2 shares and the share price is halved." },
+        { "title": "Total value", "body": "Before the split, 10 shares priced at $200 are worth $2,000. After the split, 20 shares priced at $100 are still worth $2,000. The total value does not change; only the number of shares and the price change.", "visual": {"type": "stockSplit"} },
+        { "title": "The purpose of a split", "body": "When the share price has risen very high, a split may be carried out to make the stock more accessible to small investors." },
+        { "title": "Buyback", "body": "In a buyback, the company purchases its own shares from the market and the number of shares outstanding decreases. Because the same profit is divided among fewer shares, earnings per share increase." }
+      ],
+      "quiz": [
+        { "question": "What happens when 6 shares priced at $300 undergo a three-for-one split?", "options": ["6 shares, $100", "18 shares, $300", "18 shares, $100"], "correctIndex": 2, "explanation": "The number of shares triples and the price falls to one third. The total value is still $1,800." },
+        { "question": "How does a share buyback affect earnings per share?", "options": ["It increases them", "It decreases them", "It has no effect"], "correctIndex": 0, "explanation": "When the number of shares decreases, the same profit is divided among fewer shares." }
+      ]
+    },
+    {
+      "code": "5.7",
+      "version": 1,
+      "title": "Liquidity and extended-hours trading",
+      "durationMin": 3,
+      "objective": "Understand the concept of liquidity and the risks of extended-hours trading.",
+      "cards": [
+        { "title": "What is liquidity?", "body": "Liquidity is the ability to buy and sell a stock quickly without noticeably affecting its price. Heavily traded stocks have high liquidity." },
+        { "title": "Liquidity and the spread", "body": "In highly liquid stocks, bids and asks are close to each other and the spread is narrow. In thinly traded stocks, the spread widens and slippage increases.", "visual": {"type": "liquidity"} },
+        { "title": "Extended-hours trading", "body": "In the US, trading is also possible before and after the regular session. Because participation is low during these hours, prices are more volatile and spreads are wider." },
+        { "title": "In this app", "body": "Orders are processed only during regular session hours (09:30-16:00 New York time). Orders placed outside the session wait for the open." }
+      ],
+      "quiz": [
+        { "question": "What should be expected in a stock with low liquidity?", "options": ["A narrow spread", "A wide spread and more slippage", "A fixed price"], "correctIndex": 1, "explanation": "When there are few buyers and sellers, bids and asks move further apart." },
+        { "question": "What is the main risk of extended-hours trading?", "options": ["Commission being zero", "Trades being cancelled", "Low participation and more volatile prices"], "correctIndex": 2, "explanation": "Low participation can cause even small orders to affect the price sharply." }
+      ]
+    }
+  ]
+}

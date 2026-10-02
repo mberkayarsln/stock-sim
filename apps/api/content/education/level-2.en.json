@@ -1,0 +1,114 @@
+{
+  "level": 2,
+  "title": "Portfolio",
+  "sub": "Cost, profit/loss, diversification, risk",
+  "lessons": [
+    {
+      "code": "2.1",
+      "version": 1,
+      "title": "Average cost",
+      "durationMin": 3,
+      "objective": "Understand how cost is calculated when the same stock is bought more than once.",
+      "cards": [
+        { "title": "What is average cost?", "body": "When you buy the same stock several times at different prices, the average price per share of your holding is called the average cost." },
+        { "title": "How it is calculated", "body": "The total amount paid is divided by the total number of shares. For example, buying 10 shares at $100 and 10 shares at $120 means $2,200 was paid in total. For 20 shares, the average cost is $110.", "visual": {"type": "avgCost"} },
+        { "title": "Weighting by quantity", "body": "The average is calculated by number of shares, not by number of purchases. When 10 shares are bought at $100 and 30 shares at $120, the average cost is $115, not $110." },
+        { "title": "Effect of selling", "body": "When you sell part of your shares, the average cost of the remaining shares does not change; only the quantity decreases." },
+        { "title": "In this app", "body": "The value shown as \"avg.\" in the holding row on the home screen is your average cost. In this app, commission is not included in the average cost." }
+      ],
+      "quiz": [
+        { "question": "What is the average cost when 5 shares are bought at $40 and 5 shares at $60?", "options": ["$45", "$55", "$50"], "correctIndex": 2, "explanation": "A total of $500 was paid (200 + 300) for 10 shares. 500 ÷ 10 = $50." },
+        { "question": "How does the average cost of the remaining shares change when part of a holding is sold?", "options": ["It does not change", "It falls", "It rises"], "correctIndex": 0, "explanation": "Selling only reduces the quantity. The remaining shares continue to be held at the same average cost." }
+      ],
+      "task": { "type": "BUY_MORE", "text": "Buy more of a stock you already own and review the change in your average cost on the home screen.", "target": "home", "params": {"side": "BUY"} }
+    },
+    {
+      "code": "2.2",
+      "version": 1,
+      "title": "Unrealized and realized P/L",
+      "durationMin": 3,
+      "objective": "Understand that a profit or loss is not final until a sale is made.",
+      "cards": [
+        { "title": "Unrealized profit/loss", "body": "The difference between the current price of a stock you hold and your average cost is called unrealized profit/loss (P/L). This amount changes as the price changes." },
+        { "title": "Realized profit/loss", "body": "When you sell the stock, the profit or loss on the part sold becomes final. This is called realized P/L." },
+        { "title": "Example calculation", "body": "If your average cost is $110 and you sell 5 shares at $130, your realized profit is (130 − 110) × 5 = $100. Commission is deducted from this amount.", "visual": {"type": "realizedPnl"} },
+        { "title": "In case of a loss", "body": "If you sell while the price is below your cost, the loss becomes final. As long as no sale is made, the loss is on paper; however, this does not mean the price will necessarily recover." },
+        { "title": "In this app", "body": "The green and red amounts on the home screen show unrealized P/L. The P/L shown on a sell row under Orders > History is realized." }
+      ],
+      "quiz": [
+        { "question": "If the average cost is $50, the current price is $60 and the quantity is 10, what is the unrealized profit?", "options": ["$600", "$100", "$10"], "correctIndex": 1, "explanation": "(60 − 50) × 10 = $100. Since no sale has been made, this profit is not yet final." },
+        { "question": "When does realized P/L occur?", "options": ["Every time the price changes", "When the stock is bought", "When the stock is sold"], "correctIndex": 2, "explanation": "At the moment of sale, the difference between the cost and the sale price becomes final." }
+      ],
+      "task": { "type": "PARTIAL_SELL", "text": "Sell 1 share from a position of at least 2 shares; do not close the position entirely.", "target": "home", "params": {"side": "SELL"} }
+    },
+    {
+      "code": "2.3",
+      "version": 1,
+      "title": "Cash management",
+      "durationMin": 2,
+      "objective": "See the importance of not investing the entire balance at once and of holding cash.",
+      "cards": [
+        { "title": "Cash is also a position", "body": "Money that is not invested is not idle. It is not affected by falling stock prices and can be used when a suitable opportunity arises." },
+        { "title": "Investing all at once", "body": "When the entire balance is invested at once, there is no room for additional purchases if a decline follows immediately." },
+        { "title": "Staged buying", "body": "Building a position in several parts rather than all at once reduces the risk of buying at an unfavorable moment. No method guarantees the best price.", "visual": {"type": "stagedBuy"} },
+        { "title": "Check before ordering", "body": "On the order screen, you can see your available cash and the maximum number of shares you can buy. The amount reserved for pending limit buy orders is deducted from available cash." }
+      ],
+      "quiz": [
+        { "question": "What is the main risk of investing the entire balance at once?", "options": ["Having no room to act if a decline follows", "Lower commission", "The stock being split"], "correctIndex": 0, "explanation": "When no cash remains, additional purchases cannot be made during declines and opportunities cannot be used." },
+        { "question": "What does staged buying guarantee?", "options": ["Buying at the lowest price", "Making a profit", "Nothing; it only reduces timing risk"], "correctIndex": 2, "explanation": "Staged buying is a risk reduction method; it does not guarantee any outcome." }
+      ]
+    },
+    {
+      "code": "2.4",
+      "version": 1,
+      "title": "Diversification",
+      "durationMin": 3,
+      "objective": "Learn ways to reduce the risk tied to a single stock.",
+      "cards": [
+        { "title": "Concentration risk", "body": "When all the money is invested in a single stock, a negative development specific to that company affects the entire portfolio." },
+        { "title": "More than one stock", "body": "Spreading the investment across different companies reduces the impact on the portfolio of a sharp decline in any one of them.", "visual": {"type": "illustration", "params": {"name": "lesson-2-4-baskets"}} },
+        { "title": "Different sectors", "body": "Companies in the same sector often move in a similar direction. Spreading across different sectors such as technology, healthcare and energy strengthens diversification." },
+        { "title": "The limit of diversification", "body": "When the overall market falls, most stocks can lose value together. Diversification reduces risk but does not eliminate it." }
+      ],
+      "quiz": [
+        { "question": "Which risk does diversification reduce the most?", "options": ["The risk of the whole market falling", "The risk tied to a single company", "The cost of commission"], "correctIndex": 1, "explanation": "Company-specific risks are spread out; declines that affect the whole market are still felt." },
+        { "question": "Why does buying 5 stocks from the same sector not count as full diversification?", "options": ["5 stocks is too few", "Commission increases", "Companies in the same sector often move together"], "correctIndex": 2, "explanation": "A negative development specific to the sector can affect all of these companies at the same time." }
+      ],
+      "task": { "type": "DIVERSIFY", "text": "Buy a stock you do not yet own to hold positions in at least 3 different stocks.", "target": "discover", "params": {"side": "BUY", "count": 3} }
+    },
+    {
+      "code": "2.5",
+      "version": 1,
+      "title": "Risk and position size",
+      "durationMin": 3,
+      "objective": "Understand how the weight of a position in the portfolio determines the total risk.",
+      "cards": [
+        { "title": "Volatility", "body": "The price of some stocks changes very little during the day, while that of others changes a great deal. The degree to which a price fluctuates is called volatility." },
+        { "title": "Weight in the portfolio", "body": "The risk of a stock is determined not only by its volatility but also by its weight in the portfolio. If a stock that makes up half the portfolio falls 20%, the portfolio loses 10% of its value.", "visual": {"type": "positionImpact"} },
+        { "title": "Assessment before buying", "body": "Before buying, it is useful to consider the question \"How much would my portfolio be affected if this stock fell 30%?\" If the result is not acceptable, the position is larger than it should be." },
+        { "title": "Loss tolerance", "body": "When investing with real money, only amounts that one can afford to lose should be used. You can build this habit with the virtual balance." }
+      ],
+      "quiz": [
+        { "question": "If a stock that makes up 20% of the portfolio falls 50%, approximately how much value does the portfolio lose?", "options": ["10%", "20%", "50%"], "correctIndex": 0, "explanation": "0.20 × 0.50 = 0.10. The portfolio loses approximately 10% of its value." },
+        { "question": "What does volatility refer to?", "options": ["The company's profit", "The degree to which the price fluctuates", "Trading hours"], "correctIndex": 1, "explanation": "In highly volatile stocks, the price can change substantially in a short time." }
+      ]
+    },
+    {
+      "code": "2.6",
+      "version": 1,
+      "title": "Evaluating performance",
+      "durationMin": 2,
+      "objective": "Correctly interpret account value, P/L since start and the difference between percentage and amount.",
+      "cards": [
+        { "title": "Account value", "body": "The virtual account value on the home screen is the sum of your cash and the current value of your stocks. You can see these two items on separate rows.", "visual": {"type": "accountValue"} },
+        { "title": "Since start", "body": "This value shows the difference between the account value and the starting balance. It covers realized and unrealized P/L together with commissions paid." },
+        { "title": "Percentage and amount", "body": "A $100 profit corresponds to 10% on a $1,000 position and 1% on a $10,000 position. When comparing positions, it is more accurate to rely on percentages." },
+        { "title": "Short-term fluctuations", "body": "Daily price movements are frequent and often random. Decisions should be based not on the result of a single day but on an assessment of a longer period." }
+      ],
+      "quiz": [
+        { "question": "What does the virtual account value consist of?", "options": ["Cash only", "Stocks only", "Cash and the current value of stocks"], "correctIndex": 2, "explanation": "The account value is the sum of cash and the current value of the stocks held." },
+        { "question": "What percentage does a $500 profit on a $5,000 position correspond to?", "options": ["10%", "1%", "5%"], "correctIndex": 0, "explanation": "500 ÷ 5,000 = 0.10, that is, 10%." }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
-import { LEVELS, LESSON_BY_ID, Lesson } from './content';
+import { CONTENT, LEVELS, LESSON_BY_ID, Lesson, lessonEntry } from './content';
 import { Language } from '../common/i18n/language';
 
 export interface LessonRef {
@@ -61,8 +61,8 @@ function lessonSteps(lesson: Lesson): number {
 export class EducationService {
   constructor(private readonly prisma: PrismaService) {}
 
-  lessonRef(id: string): LessonRef | null {
-    const entry = LESSON_BY_ID.get(id);
+  lessonRef(id: string, lang: Language): LessonRef | null {
+    const entry = lessonEntry(id, lang);
     return entry ? { id, code: entry.lesson.code, title: entry.lesson.title } : null;
   }
 
@@ -90,7 +90,7 @@ export class EducationService {
     let currentAssigned = false;
     const levels: LevelView[] = [];
 
-    for (const level of LEVELS) {
+    for (const level of CONTENT[lang]) {
       const levelLocked = level.soon || !previousLevelComplete;
       let previousLessonComplete = true;
       const lessons: LessonListItem[] = level.lessons.map((lesson) => {
@@ -126,7 +126,7 @@ export class EducationService {
     }
 
     let cont: ContinueView | null = null;
-    for (const level of LEVELS) {
+    for (const level of CONTENT[lang]) {
       const target = level.lessons.find((l) => !done.has(l.id));
       if (target && !level.soon) {
         cont = { lessonId: target.id, levelTitle: levelTitle(level.n, lang), code: target.code, title: target.title, goal: target.goal, steps: lessonSteps(target) };
@@ -139,7 +139,7 @@ export class EducationService {
   }
 
   async getLesson(userId: string, id: string, lang: Language) {
-    const entry = LESSON_BY_ID.get(id);
+    const entry = lessonEntry(id, lang);
     if (!entry) {
       throw new NotFoundException('Lesson not found');
     }

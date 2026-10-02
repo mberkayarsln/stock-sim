@@ -1,0 +1,146 @@
+{
+  "level": 7,
+  "title": "Risk and strategy",
+  "sub": "Risk/return, stop-loss, regular investing",
+  "lessons": [
+    {
+      "code": "7.1",
+      "version": 1,
+      "title": "Risk and return",
+      "durationMin": 2,
+      "objective": "Understand that the expectation of a high return comes with high risk.",
+      "cards": [
+        { "title": "What is risk?", "body": "Risk is the probability that the outcome of an investment differs from what was expected, and in particular that it results in a loss." },
+        { "title": "The risk-return relationship", "body": "In general, a higher expected return requires taking on higher risk. Low-risk instruments offer limited returns, while high-risk instruments offer higher but uncertain returns.", "visual": {"type": "riskReturn"} },
+        { "title": "Guaranteed high returns", "body": "Offers presented as both risk-free and high-return should be approached with caution. In real markets, these two features do not exist together." },
+        { "title": "Risk profile", "body": "The level of fluctuation an investor can tolerate depends on their age, income, goals and personal characteristics. The appropriate level of risk differs for each investor." }
+      ],
+      "quiz": [
+        { "question": "What is the general relationship between risk and expected return?", "options": ["They are independent of each other", "A higher expected return generally requires higher risk", "As risk increases, return definitely increases"], "correctIndex": 1, "explanation": "A higher expected return involves more uncertainty; however, high risk does not guarantee a high return." },
+        { "question": "What is the most appropriate attitude toward an offer presented as risk-free and high-return?", "options": ["Approach it with caution", "Join immediately", "Invest all savings"], "correctIndex": 0, "explanation": "In real markets, a high return cannot be obtained without taking on risk." }
+      ]
+    },
+    {
+      "code": "7.2",
+      "version": 1,
+      "title": "Risk/reward ratio",
+      "durationMin": 3,
+      "objective": "Be able to compare the possible gain with the possible loss before a trade.",
+      "cards": [
+        { "title": "Assessment before a trade", "body": "Two questions should be considered before every trade: How much is gained if the price reaches the expected level? What is the most that can be lost if the expectation is not met?" },
+        { "title": "Example calculation", "body": "For a stock bought at $50 with a target of $60 and a loss limit of $45, the possible gain is $10 and the possible loss is $5. In this case, the risk/reward ratio is 1:2.", "visual": {"type": "riskReward"} },
+        { "title": "Why the ratio matters", "body": "In trades where the possible gain is larger than the possible loss, a positive overall result can be achieved even if not every trade is profitable." },
+        { "title": "The limit of the ratio", "body": "The target must be realistic. A trade that looks like 1:5 on paper but has a very low probability of reaching its target is not a good trade." }
+      ],
+      "quiz": [
+        { "question": "For a stock bought at $100 with a target of $130 and a loss limit of $90, what is the risk/reward ratio?", "options": ["1:1", "3:1", "1:3"], "correctIndex": 2, "explanation": "The possible loss is $10 and the possible gain is $30. A return of $3 is targeted for every $1 of risk taken." },
+        { "question": "Why might a trade with a favorable risk/reward ratio still not be appropriate?", "options": ["If the probability of reaching the target is very low", "Because there is a commission", "Because the ratio is always misleading"], "correctIndex": 0, "explanation": "In addition to the ratio, the probability of the target being reached should also be assessed." }
+      ]
+    },
+    {
+      "code": "7.3",
+      "version": 1,
+      "title": "Trade plan and stop-loss",
+      "durationMin": 3,
+      "objective": "Plan the exit strategy before opening a position.",
+      "cards": [
+        { "title": "Exit plan", "body": "Two prices should be set before buying: the target price at which profit will be taken and the limit at which the loss will be cut. This way, the plan is ready before emotions come into play at the moment of decision." },
+        { "title": "Cutting losses", "body": "Cutting losses means selling in accordance with the plan when the price reaches the set limit. Accepting a small loss can prevent it from turning into a larger one." },
+        { "title": "Turning the target into an order", "body": "The profit target can be entered in advance with a limit sell order. When the price reaches the target, the order is processed automatically.", "visual": {"type": "tradePlan"} },
+        { "title": "Stop order", "body": "Real brokers offer stop orders that sell automatically when the price falls below a certain level. Because this order type is not available in the app, the loss limit must be monitored by the user." },
+        { "title": "Sticking to the plan", "body": "Moving the limit lower as the price approaches it is a common mistake. The plan should be changed only when new and significant information emerges." }
+      ],
+      "quiz": [
+        { "question": "When should the loss limit be set?", "options": ["When the price starts to fall", "Before the position is opened", "It should never be set"], "correctIndex": 1, "explanation": "A limit set in advance prevents emotional decisions." },
+        { "question": "In this app, which order type can be used to enter a profit target in advance?", "options": ["Limit sell order", "Market buy order", "Stop order"], "correctIndex": 0, "explanation": "A limit sell order fills at the set price or higher." }
+      ],
+      "task": { "type": "ORDER_PLACED", "text": "For a stock you own, place a limit sell order with a profit target slightly above the current price.", "target": "home", "params": {"side": "SELL", "orderType": "LIMIT"} }
+    },
+    {
+      "code": "7.4",
+      "version": 1,
+      "title": "Correlation",
+      "durationMin": 2,
+      "objective": "Understand that assets that move together do not provide sufficient diversification.",
+      "cards": [
+        { "title": "What is correlation?", "body": "Correlation is the tendency of the prices of two assets to move together. If one rises while the other also rises, the correlation between them is high.", "visual": {"type": "correlation"} },
+        { "title": "Apparent diversification", "body": "Investing in five stocks that move together is similar to holding a single large position. Although the number of stocks appears large, the risk is not spread." },
+        { "title": "Effective diversification", "body": "Choosing assets from different sectors and tied to different economic factors reduces the probability that the assets lose value together." },
+        { "title": "Periods of crisis", "body": "In sharp declines, even assets that move independently under normal conditions can lose value together. Correlation can increase in the periods when diversification is needed most." }
+      ],
+      "quiz": [
+        { "question": "Which is true of two stocks with a high correlation?", "options": ["They often move together", "They always move in opposite directions", "They do not affect each other at all"], "correctIndex": 0, "explanation": "High correlation refers to the tendency of prices to move in a similar direction." },
+        { "question": "How do correlations generally change in sharp market declines?", "options": ["They decrease", "They can increase", "They drop to zero"], "correctIndex": 1, "explanation": "Because investors sell many assets at the same time during periods of panic, assets can lose value together." }
+      ]
+    },
+    {
+      "code": "7.5",
+      "version": 1,
+      "title": "Regular investing",
+      "durationMin": 3,
+      "objective": "Learn to invest gradually without trying to time the market.",
+      "cards": [
+        { "title": "The method", "body": "In regular investing (dollar-cost averaging), the same amount is invested at set intervals, for example every month, regardless of the price." },
+        { "title": "The advantage of the method", "body": "When buying with a fixed amount, more shares are bought when the price is low and fewer when it is high." },
+        { "title": "Example calculation", "body": "Assume $100 is invested over two months: in the first month, 10 shares are bought at $10; in the second month, 20 shares are bought at $5. In total, 30 shares are bought for $200; the average cost is approximately $6.67.", "visual": {"type": "dca"} },
+        { "title": "The limit of the method", "body": "Regular investing reduces the pressure to wait for the right moment. However, it does not prevent losses in an asset that keeps losing value." }
+      ],
+      "quiz": [
+        { "question": "What happens in regular investing when the price falls?", "options": ["More shares are bought with the same amount", "Buying is stopped", "Fewer shares are bought"], "correctIndex": 0, "explanation": "A fixed amount corresponds to more shares at a lower price." },
+        { "question": "What does regular investing guarantee?", "options": ["Making a profit", "Buying at the lowest price", "Neither; it only reduces timing risk"], "correctIndex": 2, "explanation": "The method provides discipline; however, losses can occur if the asset's value keeps falling." }
+      ]
+    },
+    {
+      "code": "7.6",
+      "version": 1,
+      "title": "Rebalancing",
+      "durationMin": 2,
+      "objective": "Return the portfolio allocation to the target proportions at set intervals.",
+      "cards": [
+        { "title": "Target allocation", "body": "A target allocation is set for the portfolio, for example specific proportions between cash and stocks in different sectors." },
+        { "title": "The allocation drifts", "body": "As prices change, the share of assets that gain value increases and the share of those that lose value decreases. Over time, the portfolio can become riskier than intended." },
+        { "title": "Rebalancing", "body": "At set intervals, part of the assets whose share has grown is sold and added to the assets whose share has shrunk, returning the portfolio to its target allocation.", "visual": {"type": "rebalance"} },
+        { "title": "Trading costs", "body": "Every trade incurs a commission. Rebalancing too frequently increases costs unnecessarily." }
+      ],
+      "quiz": [
+        { "question": "What is the purpose of rebalancing?", "options": ["To return the portfolio to its target allocation", "To increase the number of trades", "To use all the cash"], "correctIndex": 0, "explanation": "Rebalancing brings an allocation that has shifted with price movements back to the planned level of risk." },
+        { "question": "What can happen over time if no rebalancing is done?", "options": ["The portfolio rebalances itself", "The share of assets that gain value increases and the risk may be higher than planned", "Commission drops to zero"], "correctIndex": 1, "explanation": "A few assets that rise strongly can come to dominate the portfolio." }
+      ]
+    },
+    {
+      "code": "7.7",
+      "version": 1,
+      "title": "Long-term investing and short-term trading",
+      "durationMin": 3,
+      "objective": "Compare the requirements of two different investment approaches.",
+      "cards": [
+        { "title": "Long-term investing", "body": "In long-term investing, stocks are bought with the aim of holding them for years. Short-term fluctuations are tolerated and few trades are made." },
+        { "title": "The effect of time", "body": "Over the long term, the returns earned can themselves generate new returns. This is called compound growth, and its effect increases as time passes.", "visual": {"type": "compounding"} },
+        { "title": "Short-term trading", "body": "Short-term trading aims to profit from price movements within a short time. This approach requires constant monitoring, strict discipline and effective risk management; trading costs are also higher." },
+        { "title": "Research findings", "body": "Many studies show that a significant proportion of individual investors who trade frequently lag behind market indexes over the long term." },
+        { "title": "Choosing an approach", "body": "The approach should be chosen according to the time that can be devoted, the level of knowledge and the capacity to tolerate fluctuations. Redefining a position opened for the short term as long-term after it has made a loss is a common mistake." }
+      ],
+      "quiz": [
+        { "question": "What is compound growth?", "options": ["Commission being charged twice", "Earned returns themselves generating returns over time", "Two stocks merging"], "correctIndex": 1, "explanation": "As returns generate further gains, growth accelerates over time." },
+        { "question": "Why is it a mistake to redefine a short-term position as long-term after a loss?", "options": ["Because it means changing the plan afterwards to ignore the loss", "Because the long term always pays off", "Because commission falls"], "correctIndex": 0, "explanation": "The approach should be set before the trade; it should not be changed afterwards to justify a loss." }
+      ]
+    },
+    {
+      "code": "7.8",
+      "version": 1,
+      "title": "Comparing with an index",
+      "durationMin": 2,
+      "objective": "Be able to evaluate portfolio performance against a meaningful benchmark.",
+      "cards": [
+        { "title": "Is a profit enough?", "body": "Making a profit is a positive result, but on its own it is not a sufficient measure. What should really be assessed is the result compared with a simple alternative over the same period." },
+        { "title": "The benchmark", "body": "For US stocks, a broad index such as the S&P 500 is generally used as a benchmark." },
+        { "title": "Example assessment", "body": "If the portfolio returned 8% in a year while the index returned 15%, the portfolio made a profit, but an investment in a single index fund would have produced a better result.", "visual": {"type": "benchmark"} },
+        { "title": "Taking risk into account", "body": "If much higher risk was taken to earn a return slightly above the index, the result is not as successful as it appears. The fluctuation experienced along with the return should also be assessed." }
+      ],
+      "quiz": [
+        { "question": "If the portfolio returned 10% and the benchmark index returned 18%, which interpretation is most accurate?", "options": ["The portfolio lagged behind the index", "The portfolio beat the index", "The comparison is meaningless"], "correctIndex": 0, "explanation": "Although the portfolio made a profit, a simple alternative delivered a higher return." },
+        { "question": "Besides the return, what should be considered when evaluating performance?", "options": ["The color of company logos", "The number of shares", "The risk taken and the fluctuation"], "correctIndex": 2, "explanation": "Achieving the same return with lower fluctuation is a more successful result." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "level": 8,
+  "title": "Psychology and advanced topics",
+  "sub": "Behavior, short selling, leverage, options",
+  "lessons": [
+    {
+      "code": "8.1",
+      "version": 1,
+      "title": "Fear of missing out (FOMO)",
+      "durationMin": 2,
+      "objective": "Be able to recognize decisions made out of fear of missing out.",
+      "cards": [
+        { "title": "What is FOMO?", "body": "FOMO (fear of missing out) appears as the urge to enter a trade immediately while a stock is rising quickly, on the assumption that other investors are making money.", "visual": {"type": "illustration", "params": {"name": "lesson-8-1-fomo"}} },
+        { "title": "Its risks", "body": "This urge often arises at a late stage of a rise and leads to unplanned buying at a high price." },
+        { "title": "Questions before a trade", "body": "Before entering a trade, the following questions should be considered: Why is this stock being bought? What information is known about the company? At what level will the position be exited if the expectation is not met? If these questions cannot be answered, it is sounder to wait." },
+        { "title": "Opportunities keep coming", "body": "New opportunities continually arise in the market. Missing one opportunity costs less than suffering a large loss on an unplanned trade." }
+      ],
+      "quiz": [
+        { "question": "What behavior does FOMO usually lead to?", "options": ["Planned and patient buying", "Unplanned buying at a late stage of a rise", "Not trading at all"], "correctIndex": 1, "explanation": "Fear of missing out leads to entering trades without adequate assessment and often at a high price." },
+        { "question": "What is the soundest first step when experiencing FOMO?", "options": ["Assess the reason for buying and the exit plan", "Buy immediately with all available cash", "Use leverage"], "correctIndex": 0, "explanation": "Not entering a trade without a plan prevents emotional decisions." }
+      ]
+    },
+    {
+      "code": "8.2",
+      "version": 1,
+      "title": "Panic selling and loss aversion",
+      "durationMin": 3,
+      "objective": "Understand why losses are perceived disproportionately and the effects of panic selling.",
+      "cards": [
+        { "title": "Loss aversion", "body": "Research shows that individuals perceive a loss approximately twice as strongly as a gain of the same size." },
+        { "title": "Two opposite mistakes", "body": "This tendency can lead to two different mistakes: selling all positions out of anxiety during a decline, or holding a losing position indefinitely in the hope of a recovery." },
+        { "title": "Panic selling", "body": "Selling without a plan during a sharp decline makes the loss final and can lead to missing a subsequent recovery.", "visual": {"type": "illustration", "params": {"name": "lesson-8-2-panic"}} },
+        { "title": "Planned selling versus panic selling", "body": "Selling at a predetermined loss limit is not panic but discipline. The difference is whether the decision was made before the decline or during it." }
+      ],
+      "quiz": [
+        { "question": "What does loss aversion refer to?", "options": ["Perceiving losses more strongly than gains of the same size", "Never experiencing a loss", "Perceiving gains more strongly"], "correctIndex": 0, "explanation": "Perceiving losses disproportionately can negatively affect investment decisions." },
+        { "question": "What is the difference between selling at a loss limit and panic selling?", "options": ["There is no difference", "Panic selling is more profitable", "Whether the decision is based on a plan made in advance"], "correctIndex": 2, "explanation": "A planned exit is a decision made in advance; panic selling is the result of momentary anxiety." }
+      ]
+    },
+    {
+      "code": "8.3",
+      "version": 1,
+      "title": "Overconfidence and overtrading",
+      "durationMin": 2,
+      "objective": "Be able to distinguish luck from skill and avoid unnecessary trades.",
+      "cards": [
+        { "title": "Overconfidence", "body": "Overconfidence is the tendency to think the market has been figured out after a few successful trades. Success over a short period may also be due to luck." },
+        { "title": "Overtrading", "body": "Overconfidence leads to more frequent and larger trades. Every trade means a commission cost and a new chance of making a mistake.", "visual": {"type": "overtrading"} },
+        { "title": "Luck and skill", "body": "The overall result over a long period should be assessed rather than individual trades. Consistent success relative to a benchmark is a stronger indication of skill." },
+        { "title": "Reviewing your own data", "body": "Under Orders > History, you can see the number of trades made and the commission on each trade. As the number of trades increases, costs accumulate." }
+      ],
+      "quiz": [
+        { "question": "What is a typical result of overconfidence?", "options": ["Making fewer trades", "Making more frequent and higher-risk trades", "Holding more cash"], "correctIndex": 1, "explanation": "An overconfident investor trades more than necessary and increases the risk taken." },
+        { "question": "What should be looked at to distinguish skill from luck?", "options": ["A single large gain", "The result of the last trade", "Consistent results over a long period"], "correctIndex": 2, "explanation": "In the short term, the effect of luck is large; skill becomes evident over the long term." }
+      ]
+    },
+    {
+      "code": "8.4",
+      "version": 1,
+      "title": "Confirmation bias and herding",
+      "durationMin": 2,
+      "objective": "Grasp the importance of questioning existing views and not following the crowd unconditionally.",
+      "cards": [
+        { "title": "Confirmation bias", "body": "Confirmation bias is the tendency, once a view about a stock has formed, to focus only on information that supports that view and to ignore contrary information." },
+        { "title": "Herd behavior", "body": "Herd behavior is turning to a stock that many investors are interested in without doing research. The crowd may be right; however, the price has often already reflected this interest.", "visual": {"type": "illustration", "params": {"name": "lesson-8-4-herd"}} },
+        { "title": "Seeking out opposing views", "body": "Before buying, the answer to the question \"Why could this stock lose value?\" should be deliberately researched." },
+        { "title": "Assessing sources of information", "body": "Investment recommendations on social media are often incomplete, incorrect or self-interested. Who the information comes from and for what purpose should be assessed." }
+      ],
+      "quiz": [
+        { "question": "What is confirmation bias?", "options": ["Focusing only on information that supports an existing view", "Checking every piece of information twice", "Consulting experts"], "correctIndex": 0, "explanation": "This bias prevents risks from being seen accurately." },
+        { "question": "What can be done to reduce the effect of confirmation bias?", "options": ["Follow only sources with the same view", "Deliberately research opposing views", "Not follow any news"], "correctIndex": 1, "explanation": "Knowing the opposing arguments makes it possible to see the weak points of a decision." }
+      ]
+    },
+    {
+      "code": "8.5",
+      "version": 1,
+      "title": "Trading journal",
+      "durationMin": 2,
+      "objective": "Learn to draw lessons from mistakes by recording investment decisions.",
+      "cards": [
+        { "title": "The purpose of a trading journal", "body": "Memory is selective; it remembers gains more easily and tends to forget mistakes. Written records show the trades made exactly as they were." },
+        { "title": "What the journal contains", "body": "The following should be recorded for each trade: the reason for buying, the target price and loss limit, the emotional state during the trade and the outcome of the trade.", "visual": {"type": "journalEntry"} },
+        { "title": "Regular review", "body": "Reviewing the records every few weeks makes it possible to identify repeated mistakes and approaches that work." },
+        { "title": "Starting in the app", "body": "Starting a journal for trades in the virtual account builds a useful habit before investing with real money." }
+      ],
+      "quiz": [
+        { "question": "What is the main benefit of a trading journal?", "options": ["Reducing commission", "Seeing decisions and mistakes objectively", "Eliminating tax"], "correctIndex": 1, "explanation": "Written records reveal the facts that memory alters." },
+        { "question": "Which of the following must be recorded in the journal?", "options": ["The reason for entering the trade and the plan", "That day's weather", "Other investors' gains"], "correctIndex": 0, "explanation": "Recording the reason and the plan makes it possible to assess the outcome accurately." }
+      ]
+    },
+    {
+      "code": "8.6",
+      "version": 1,
+      "title": "Short selling and leverage",
+      "durationMin": 3,
+      "objective": "Understand how short selling and leverage work and their high risks.",
+      "cards": [
+        { "title": "Short selling", "body": "Short selling is borrowing and selling a stock one does not own, then buying it back at a lower price and returning it when the price falls. The aim is to profit from a fall in price." },
+        { "title": "Unlimited loss risk", "body": "In a normal purchase, the loss is at most the amount invested. In short selling, because the price can rise without limit, the loss is theoretically unlimited." },
+        { "title": "Leverage", "body": "Leverage is opening a position larger than one's own capital by borrowing from the broker. With 2x leverage, a $2,000 position can be opened with $1,000 of own capital." },
+        { "title": "The effect of leverage on losses", "body": "In a 2x leveraged position, if the price falls 10%, 20% of the own capital is lost. When the loss exceeds a certain level, the broker can forcibly close the position.", "visual": {"type": "leverage"} },
+        { "title": "In this app", "body": "Short selling and leverage are not available in the app. Because these instruments can lead to rapid and large losses for inexperienced investors, they should not be used without basic knowledge." }
+      ],
+      "quiz": [
+        { "question": "Why is the loss in short selling theoretically unlimited?", "options": ["Because commission is unlimited", "Because the price can rise without limit", "Because the number of shares is unlimited"], "correctIndex": 1, "explanation": "There is no upper limit to the price of the stock that must be bought back." },
+        { "question": "In a position opened with 2x leverage, if the price falls 10%, approximately how much does own capital decrease?", "options": ["5%", "10%", "20%"], "correctIndex": 2, "explanation": "Leverage magnifies losses by the same factor: 10% × 2 = 20%." }
+      ]
+    },
+    {
+      "code": "8.7",
+      "version": 1,
+      "title": "Introduction to options",
+      "durationMin": 3,
+      "objective": "Learn at a conceptual level what an option is and the risks it carries.",
+      "cards": [
+        { "title": "What is an option?", "body": "An option is a contract that gives the right to buy or sell a stock at a specific price until a specific date. It grants the holder a right; it does not impose an obligation." },
+        { "title": "Call and put options", "body": "A call option gives the right to buy at a specific price, and a put option gives the right to sell at a specific price. This price is called the strike price." },
+        { "title": "Premium", "body": "The amount paid to buy the option right is called the premium." },
+        { "title": "Risk of expiring worthless", "body": "If the price has not reached the expected level at expiry, the option expires worthless and the entire premium paid is lost.", "visual": {"type": "callOption"} },
+        { "title": "An advanced instrument", "body": "Option prices depend on many factors, such as time, volatility and the price of the underlying asset. Options are not available in the app and are not suitable for beginner investors." }
+      ],
+      "quiz": [
+        { "question": "What does a call option provide?", "options": ["The right to buy at a specific price", "The obligation to buy at a specific price", "A dividend guarantee"], "correctIndex": 0, "explanation": "An option grants the holder a right; exercising that right is not mandatory." },
+        { "question": "If an option expires worthless, what does the buyer lose?", "options": ["Nothing", "The entire premium paid", "Only the commission"], "correctIndex": 1, "explanation": "Because exercising the right makes no sense, the option's value drops to zero and the premium paid cannot be recovered." }
+      ]
+    },
+    {
+      "code": "8.8",
+      "version": 1,
+      "title": "From simulation to real investing",
+      "durationMin": 3,
+      "objective": "Learn what should be known before starting to invest with real money.",
+      "cards": [
+        { "title": "Emotional effects", "body": "Decisions made easily with virtual money become much harder with real money. In real investing, fear and greed are felt much more strongly.", "visual": {"type": "illustration", "params": {"name": "lesson-8-8-real"}} },
+        { "title": "Financial security", "body": "Before starting to invest, savings should be set aside for emergencies. Only amounts that one can afford to lose should be used for investing." },
+        { "title": "Licensed broker", "body": "Make sure that the broker you will trade with is licensed by the securities regulator in your country, such as the SEC and FINRA in the US, the FCA in the UK or the CMB (SPK) in Türkiye. Money should not be deposited with unlicensed platforms." },
+        { "title": "Taxes and costs", "body": "Gains on shares and dividends may be subject to tax; the rules vary by country and investment instrument. For current regulations, an expert or official sources should be consulted." },
+        { "title": "A planned start", "body": "It is recommended to start with small amounts, using the habits of planning, risk management and record keeping acquired in this course. This content is not investment advice." }
+      ],
+      "quiz": [
+        { "question": "What is the first step to take before starting to invest with real money?", "options": ["Open a leveraged account", "Invest all savings in a single stock", "Set aside emergency savings and start only with an amount one can afford to lose"], "correctIndex": 2, "explanation": "Risk taken without financial security can lead to forced selling in a difficult period." },
+        { "question": "What must be checked when choosing a broker?", "options": ["That it is licensed by the relevant securities regulator", "How often it advertises", "That it promises the highest returns"], "correctIndex": 0, "explanation": "Licensed firms are regularly supervised; unlicensed platforms that promise returns carry serious risk." }
+      ]
+    }
+  ]
+}

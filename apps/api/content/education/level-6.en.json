@@ -1,0 +1,111 @@
+{
+  "level": 6,
+  "title": "Macroeconomics",
+  "sub": "Interest rates, inflation, currency, cycles",
+  "lessons": [
+    {
+      "code": "6.1",
+      "version": 1,
+      "title": "Interest rates and stocks",
+      "durationMin": 3,
+      "objective": "Understand how changes in interest rates can affect stock prices.",
+      "cards": [
+        { "title": "Interest is the price of money", "body": "Interest is the cost of borrowing and the return on holding money in safe instruments. It affects every area of the economy.", "visual": {"type": "illustration", "params": {"name": "lesson-6-1-interest"}} },
+        { "title": "Cost of borrowing", "body": "When interest rates rise, companies' borrowing costs increase. This can put pressure on profits and slow growth investments." },
+        { "title": "Alternative investments", "body": "When the return on lower-risk instruments such as deposits and bonds increases, some investors move from stocks to these instruments." },
+        { "title": "Present value of future profits", "body": "High interest rates reduce the present value of profits expected in the future. Growth companies, which are expected to earn most of their profits in the future, are more sensitive to interest rates." },
+        { "title": "General tendency", "body": "Interest rate cuts generally support stocks, while rate increases put pressure on them. However, the market is influenced by many different factors at the same time." }
+      ],
+      "quiz": [
+        { "question": "How do rising interest rates generally affect companies?", "options": ["They increase the cost of borrowing", "They eliminate debt entirely", "They have no effect"], "correctIndex": 0, "explanation": "Higher interest rates mean that indebted companies pay more interest." },
+        { "question": "Which companies are generally more sensitive to interest rate increases?", "options": ["Mature companies that distribute their profit today", "Growth companies expected to earn most of their profit in the future", "None"], "correctIndex": 1, "explanation": "The present value of profits in the distant future decreases more when interest rates rise." }
+      ]
+    },
+    {
+      "code": "6.2",
+      "version": 1,
+      "title": "Inflation",
+      "durationMin": 2,
+      "objective": "Understand the effect of inflation on the value of money and of companies.",
+      "cards": [
+        { "title": "What is inflation?", "body": "Inflation is an increase in the general level of prices of goods and services. During inflation, the same amount of money buys fewer goods and services over time." },
+        { "title": "Cash loses value", "body": "With annual inflation of 5%, the purchasing power of cash that earns no return decreases by approximately 5% each year.", "visual": {"type": "illustration", "params": {"name": "lesson-6-2-inflation"}} },
+        { "title": "Relation to interest rates", "body": "High inflation leads central banks to raise interest rates. As discussed in the previous lesson, this can affect stocks." },
+        { "title": "Pricing power", "body": "Companies that can raise their selling prices when their costs increase are more resilient to inflation. This characteristic is called pricing power." }
+      ],
+      "quiz": [
+        { "question": "What does inflation reduce?", "options": ["The purchasing power of money", "The number of companies", "Trading hours"], "correctIndex": 0, "explanation": "When the general level of prices rises, the same amount buys fewer goods and services." },
+        { "question": "What can a company with pricing power do?", "options": ["Become exempt from taxes", "Raise its selling prices when costs increase", "Keep its number of shares fixed"], "correctIndex": 1, "explanation": "Being able to raise prices without losing customers helps preserve profitability in inflationary periods." }
+      ]
+    },
+    {
+      "code": "6.3",
+      "version": 1,
+      "title": "Central banks",
+      "durationMin": 2,
+      "objective": "Understand why central bank decisions affect markets.",
+      "cards": [
+        { "title": "Mandate and tools", "body": "The main task of central banks is to ensure price stability; their most important tool is the policy rate. The central bank of the US is the Fed (Federal Reserve).", "visual": {"type": "illustration", "params": {"name": "lesson-6-3-central-bank"}} },
+        { "title": "Interest rate decisions", "body": "When inflation is high, central banks aim to slow the economy by raising interest rates; in periods of recession, they aim to stimulate it by cutting rates." },
+        { "title": "Meetings and statements", "body": "Sharp market moves can be seen on the days interest rate decisions are announced and during officials' speeches. In addition to the decision, signals about the coming period also matter." },
+        { "title": "The role of expectations", "body": "The market prices in the expected decision in advance. Decisions that differ from expectations lead to larger price moves." }
+      ],
+      "quiz": [
+        { "question": "What is a central bank's most important tool?", "options": ["Stock splits", "Dividends", "The policy rate"], "correctIndex": 2, "explanation": "Through its interest rate decisions, the central bank affects money and credit conditions in the economy." },
+        { "question": "Why does the market sometimes not react when an expected interest rate decision is announced?", "options": ["Because the decision was priced in beforehand", "Because the exchange is closed that day", "Because interest rates do not affect stocks"], "correctIndex": 0, "explanation": "An expected development is reflected in the price in advance; noticeable reactions generally come with surprise decisions." }
+      ]
+    },
+    {
+      "code": "6.4",
+      "version": 1,
+      "title": "Currency risk",
+      "durationMin": 3,
+      "objective": "See that the exchange rate is a separate source of risk in investments in US stocks.",
+      "cards": [
+        { "title": "Two separate factors", "body": "For an investor whose home currency is not the dollar, the return on a US stock depends on two factors: the change in the stock's price in dollars and the change in the dollar's value against the home currency." },
+        { "title": "Positive effect of the exchange rate", "body": "Even if the stock's price in dollars does not change, the investment makes a profit in the home currency if the dollar strengthens against that currency." },
+        { "title": "Negative effect of the exchange rate", "body": "If the stock rises 10% in dollars while the dollar loses 10% against the home currency, the investment is approximately break-even, or even at a slight loss, in the home currency.", "visual": {"type": "fxEffect"} },
+        { "title": "In this app", "body": "In the app, your account and all results are in dollars. When investing with real money, currency risk should be assessed separately." }
+      ],
+      "quiz": [
+        { "question": "If a stock rises 20% in dollars and the exchange rate against the home currency does not change, what is the approximate return in the home currency?", "options": ["0%", "40%", "20%"], "correctIndex": 2, "explanation": "When the exchange rate stays constant, the return in the home currency is the same as the return in dollars." },
+        { "question": "If a stock stays flat in dollars and the dollar strengthens 15% against the home currency, what is the result in the home currency?", "options": ["Approximately 15% profit", "15% loss", "No change"], "correctIndex": 0, "explanation": "The home-currency value of the dollar-denominated asset has increased by 15%." }
+      ]
+    },
+    {
+      "code": "6.5",
+      "version": 1,
+      "title": "Economic indicators",
+      "durationMin": 2,
+      "objective": "Recognize the main economic data that affect markets.",
+      "cards": [
+        { "title": "Economic calendar", "body": "Data such as inflation, employment, growth and interest rate decisions are released on predetermined dates. The list showing these dates is called the economic calendar." },
+        { "title": "Key data", "body": "Consumer prices (inflation), employment and unemployment, economic growth and central bank decisions are among the data that affect markets the most." },
+        { "title": "Expectation and outcome", "body": "For each data release, there is an expectation in the market. The market mainly reacts to how far the released figure deviates from the expectation.", "visual": {"type": "econCalendar"} },
+        { "title": "The moment of release", "body": "In the minutes when important data is released, prices can move sharply and quickly. Slippage on market orders placed during this time can increase." }
+      ],
+      "quiz": [
+        { "question": "What does the market mainly react to in an economic data release?", "options": ["The time of the release", "How far the figure deviates from the expectation", "The length of the release"], "correctIndex": 1, "explanation": "The expectation is reflected in the price in advance; what moves the price is the part of the data that deviates from the expectation." },
+        { "question": "What is the risk of placing a market order while important data is being released?", "options": ["Slippage can increase", "The order is cancelled", "Commission doubles"], "correctIndex": 0, "explanation": "Because the price can move sharply within seconds, the order may fill at a price different from what was expected." }
+      ]
+    },
+    {
+      "code": "6.6",
+      "version": 1,
+      "title": "Bull, bear and market cycles",
+      "durationMin": 3,
+      "objective": "Understand that markets go through long periods of rising and falling prices.",
+      "cards": [
+        { "title": "Bull market", "body": "A bull market is a period in which prices generally rise for a long time and optimism prevails." },
+        { "title": "Bear market", "body": "By the common definition, a bear market is a period in which an index falls 20% or more from its peak. Pessimism prevails during these periods." },
+        { "title": "Correction", "body": "Declines of between 10% and 20% from the peak are called corrections. Corrections are also common in rising markets." },
+        { "title": "Economic cycles", "body": "The economy goes through periods of expansion and contraction, and markets follow these cycles. When cycles will begin and end cannot be known with certainty in advance.", "visual": {"type": "illustration", "params": {"name": "lesson-6-6-cycles"}} },
+        { "title": "Past and future", "body": "Historically, the US market has recovered over the long term after major declines. However, recovery periods have varied, and there is no guarantee that this will happen in the same way in the future." }
+      ],
+      "quiz": [
+        { "question": "By the common definition, what is a bear market?", "options": ["A 5% decline", "A decline of 20% or more from the peak", "Any day that closes lower"], "correctIndex": 1, "explanation": "The 20% threshold is a widely used definition; declines of between 10% and 20% are called corrections." },
+        { "question": "Which is true about the timing of market cycles?", "options": ["It is known in advance from the calendar", "They repeat every 4 years", "It cannot be known with certainty in advance"], "correctIndex": 2, "explanation": "Cycles exist; however, their start and end times cannot be predicted." }
+      ]
+    }
+  ]
+}

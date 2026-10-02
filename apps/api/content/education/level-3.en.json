@@ -1,0 +1,150 @@
+{
+  "level": 3,
+  "title": "Charts and technical analysis",
+  "sub": "Candles, trends, support-resistance, indicators",
+  "lessons": [
+    {
+      "code": "3.1",
+      "version": 1,
+      "title": "Candlestick chart",
+      "durationMin": 3,
+      "objective": "Be able to read the four price values shown by a candle.",
+      "cards": [
+        { "title": "Candle and period", "body": "In a candlestick chart, each candle represents a specific time interval. In this app, each candle represents 5 minutes in the 1D view and one day in the 1M view." },
+        { "title": "Four key values", "body": "Each candle shows the open, close, high and low prices of the period." },
+        { "title": "Body and wick", "body": "The thick part of the candle (the body) spans from the open to the close. The thin lines above and below (the wicks) show the highest and lowest prices seen during the period.", "visual": {"type": "candleAnatomy"} },
+        { "title": "Candle color", "body": "If the close is above the open, the candle is a rising candle and is shown in green. If the close is below the open, the candle is a falling candle and is shown in red." },
+        { "title": "What the wicks mean", "body": "A long upper wick shows that the price rose but was pushed back by selling pressure. A single candle does not predict the next move; it only summarizes the period concerned." }
+      ],
+      "quiz": [
+        { "question": "Where is the close in a rising (green) candle?", "options": ["Below the open", "Above the open", "At the same level as the open"], "correctIndex": 1, "explanation": "In a rising candle, the period closed at a higher price than it started." },
+        { "question": "What does a long upper wick show?", "options": ["That the price rose but pulled back", "That the price did not change at all", "That volume was very low"], "correctIndex": 0, "explanation": "The upper wick shows the highest price of the period; if it is well above the body, the price could not hold at that level." }
+      ],
+      "task": { "type": "TOGGLE_CHART", "text": "Open the detail screen of a stock and switch the chart to the candle view.", "target": "discover" }
+    },
+    {
+      "code": "3.2",
+      "version": 1,
+      "title": "Timeframes",
+      "durationMin": 2,
+      "objective": "Understand that the same stock can look different in different timeframes.",
+      "cards": [
+        { "title": "Different periods, different views", "body": "A stock can be falling during the day and rising over the past year. The chart presents a different picture depending on the selected period.", "visual": {"type": "timeframes"} },
+        { "title": "Short timeframes", "body": "Intraday charts contain small and often random fluctuations. Most of these moves are not decisive in the long term." },
+        { "title": "Long timeframes", "body": "Long timeframes such as 1Y and 5Y show the general direction more clearly; the effect of individual days diminishes." },
+        { "title": "A view that fits the investment horizon", "body": "For a stock planned to be held for several years, making decisions based on intraday fluctuations can be misleading." }
+      ],
+      "quiz": [
+        { "question": "Can a stock appear to be falling on the 1D chart and rising on the 5Y chart?", "options": ["No, charts always show the same direction", "Only on weekends", "Yes, they show different periods"], "correctIndex": 2, "explanation": "A decline in the short term can be a small fluctuation within a long-term rise." },
+        { "question": "Which view is more meaningful for a long-term investor?", "options": ["1Y or 5Y", "Only 1D", "The last 5 minutes"], "correctIndex": 0, "explanation": "Long-term decisions are made with the long-term direction in mind." }
+      ],
+      "task": { "type": "CHANGE_TIMEFRAME", "text": "On a stock's detail screen, change the timeframe to 1Y and compare it with the 1D view.", "target": "discover" }
+    },
+    {
+      "code": "3.3",
+      "version": 1,
+      "title": "Trend",
+      "durationMin": 3,
+      "objective": "Be able to distinguish between rising, falling and sideways movement.",
+      "cards": [
+        { "title": "What is a trend?", "body": "A trend is the general direction the price follows over a certain period. The price movement is assessed as a whole rather than by daily ups and downs.", "visual": {"type": "trendTypes"} },
+        { "title": "Uptrend", "body": "In an uptrend, each peak and each trough is higher than the previous one. Although the price fluctuates, it rises gradually." },
+        { "title": "Downtrend", "body": "In a downtrend, peaks and troughs become progressively lower. Each recovery ends at a lower level than the previous one." },
+        { "title": "Sideways movement", "body": "In sideways movement, the price moves within a certain range and shows no clear direction." },
+        { "title": "The limit of a trend", "body": "A trend summarizes past price movement. A news item, an unexpected result or a change in the overall market can suddenly reverse a trend." }
+      ],
+      "quiz": [
+        { "question": "What is the key feature of an uptrend?", "options": ["The price never falls", "Progressively higher peaks and troughs", "Volume is zero"], "correctIndex": 1, "explanation": "Declines also occur in an uptrend; however, each trough remains above the previous one." },
+        { "question": "Is a trend guaranteed to continue?", "options": ["Yes, trends always continue", "Yes, it lasts at least a month", "No, it can reverse at any moment"], "correctIndex": 2, "explanation": "A trend is a tendency; it is not a fixed rule." }
+      ]
+    },
+    {
+      "code": "3.4",
+      "version": 1,
+      "title": "Support and resistance",
+      "durationMin": 3,
+      "objective": "Recognize the levels at which the price frequently changes direction.",
+      "cards": [
+        { "title": "Support", "body": "Support is the level at which the price repeatedly stops falling and begins to rise. Buyers are considered to step in at this level." },
+        { "title": "Resistance", "body": "Resistance is the level at which the price repeatedly stops rising and pulls back. Selling pressure is considered to increase at this level." },
+        { "title": "A zone, not a level", "body": "Support and resistance are not exact prices but approximate ranges. The price can briefly move past this zone and then return.", "visual": {"type": "supportResistance"} },
+        { "title": "Breakout", "body": "When the price moves strongly above a resistance level, that level sometimes becomes a new support. Likewise, a broken support can become resistance." },
+        { "title": "Relation to limit orders", "body": "Many investors place limit buy orders near support levels and limit sell orders near resistance levels. For this reason, these levels are often effective, but not always." }
+      ],
+      "quiz": [
+        { "question": "What is resistance?", "options": ["The level at which the price repeatedly stops while rising", "The day the price is lowest", "The commission rate"], "correctIndex": 0, "explanation": "Resistance is the price zone where a rise frequently stops." },
+        { "question": "What can happen to a resistance level that is strongly broken?", "options": ["It disappears permanently", "It can act as a new support level", "The stock is suspended from trading"], "correctIndex": 1, "explanation": "This is called a role reversal; former resistance can become new support. However, this is not guaranteed either." }
+      ]
+    },
+    {
+      "code": "3.5",
+      "version": 1,
+      "title": "Volume",
+      "durationMin": 2,
+      "objective": "Be able to interpret the trading activity behind a price move.",
+      "cards": [
+        { "title": "What is volume?", "body": "Volume is the number of shares that change hands over a given period and shows the intensity of trading in the market." },
+        { "title": "An indicator of participation", "body": "A price move on high volume shows that many buyers and sellers took part in that move.", "visual": {"type": "volume"} },
+        { "title": "Low volume", "body": "A sharp move on few trades can be more fragile. In this case, even a small order can noticeably affect the price." },
+        { "title": "In this app", "body": "The volume on the stock detail screen is calculated only from trades on IEX and represents a small part of total US trading volume. This value should be used for comparison, not as an absolute figure." }
+      ],
+      "quiz": [
+        { "question": "What does volume measure?", "options": ["The company's profit", "The stock's price", "The quantity traded over a given period"], "correctIndex": 2, "explanation": "Volume shows the quantity bought and sold during the period concerned." },
+        { "question": "Why is the volume in the app lower than total market volume?", "options": ["Because it covers only IEX trades", "Because weekends are not counted", "Because commission is deducted"], "correctIndex": 0, "explanation": "Price and volume data are taken from a single exchange (IEX); trades on other exchanges are not included." }
+      ]
+    },
+    {
+      "code": "3.6",
+      "version": 1,
+      "title": "Moving average",
+      "durationMin": 3,
+      "objective": "Understand what a moving average is and why it is a lagging indicator.",
+      "cards": [
+        { "title": "Definition", "body": "A moving average is the average of the most recent closing prices over a set number of periods. Because the oldest value is dropped and the newest added each day, the average is updated continuously." },
+        { "title": "Example calculation", "body": "If the closing prices of the last 5 days are $10, $12, $11, $13 and $14, the 5-day moving average is $12." },
+        { "title": "Smoothing fluctuations", "body": "A moving average evens out daily ups and downs and makes the general direction easier to see. The 50-day and 200-day averages are widely used.", "visual": {"type": "movingAverage"} },
+        { "title": "Interpretation", "body": "A price staying above the average is generally interpreted as a rising tendency, and a price staying below it as a falling tendency." },
+        { "title": "Lag effect", "body": "Because the average is calculated from past prices, it reflects changes in direction late. This indicator does not appear on the app's chart; however, it is a concept frequently encountered on other platforms." }
+      ],
+      "quiz": [
+        { "question": "If the last 5 closes are $20, $22, $21, $23 and $24, what is the 5-day moving average?", "options": ["$21", "$22", "$23"], "correctIndex": 1, "explanation": "20 + 22 + 21 + 23 + 24 = 110. 110 ÷ 5 = $22." },
+        { "question": "Why is a moving average a lagging indicator?", "options": ["Because it is calculated from past prices", "Because it is updated only on weekends", "Because it makes forecasts"], "correctIndex": 0, "explanation": "A new price move is reflected in the average only over several days." }
+      ]
+    },
+    {
+      "code": "3.7",
+      "version": 1,
+      "title": "Momentum and RSI",
+      "durationMin": 3,
+      "objective": "Correctly interpret the concept of momentum and the RSI indicator.",
+      "cards": [
+        { "title": "Momentum", "body": "Momentum describes how fast and how strongly the price is moving. A sharp and uninterrupted rise indicates strong momentum." },
+        { "title": "What is RSI?", "body": "RSI (relative strength index) shows the strength of recent gains relative to losses as a value between 0 and 100. The calculation usually uses the last 14 periods." },
+        { "title": "Common interpretation", "body": "An RSI above 70 is interpreted as \"overbought\" and an RSI below 30 as \"oversold\".", "visual": {"type": "rsi"} },
+        { "title": "Misleading situations", "body": "Overbought does not mean the price will fall immediately. In strong trends, RSI can remain above 70 for a long time." },
+        { "title": "Not sufficient on its own", "body": "RSI is one data point that contributes to an assessment. It should be considered together with the trend, volume and the condition of the company." }
+      ],
+      "quiz": [
+        { "question": "In what range does RSI take values?", "options": ["−100 to 100", "0 to 1,000", "0 to 100"], "correctIndex": 2, "explanation": "RSI always takes a value between 0 and 100." },
+        { "question": "How is an RSI value of 75 most accurately interpreted?", "options": ["The stock will definitely fall the next day", "There has been a strong recent rise; it is interpreted as overbought, but a decline is not guaranteed", "The stock is not trading"], "correctIndex": 1, "explanation": "A high RSI shows that the rise is strong; it does not guarantee that the direction will change." }
+      ]
+    },
+    {
+      "code": "3.8",
+      "version": 1,
+      "title": "Limits of technical analysis",
+      "durationMin": 2,
+      "objective": "Know what information can and cannot be drawn from charts.",
+      "cards": [
+        { "title": "Past and future", "body": "Charts show price movements that have already occurred. Even if a similar pattern led in a certain direction in the past, it is not guaranteed to repeat." },
+        { "title": "Probability, not certainty", "body": "Technical analysis gives an idea of the probability of a move occurring. A setup that looks favorable can also end in a loss." },
+        { "title": "The effect of news", "body": "An unexpected company announcement or economic data release can quickly invalidate all the levels on a chart.", "visual": {"type": "illustration", "params": {"name": "lesson-3-8-news"}} },
+        { "title": "A holistic assessment", "body": "Rather than a single indicator, several indicators, the fundamental condition of the company and a personal risk plan should be assessed together. The next level covers the fundamental analysis of companies." }
+      ],
+      "quiz": [
+        { "question": "What does technical analysis provide?", "options": ["An idea of probabilities", "An exact price forecast", "A guarantee against losses"], "correctIndex": 0, "explanation": "Technical analysis helps to assess probabilities; it does not predict the future with certainty." },
+        { "question": "How can an unexpected company announcement affect chart patterns?", "options": ["It has no effect", "It can quickly invalidate patterns", "It makes patterns more reliable"], "correctIndex": 1, "explanation": "News can quickly move the price to a different level; previous levels can lose their meaning." }
+      ]
+    }
+  ]
+}

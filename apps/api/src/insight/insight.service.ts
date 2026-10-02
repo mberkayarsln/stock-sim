@@ -71,7 +71,7 @@ export class InsightService {
 
     const holding = await this.holdingPoint(userId, key, lang);
     const lessonId = holding.concentrated ? DIVERSIFY_LESSON : market.content.relatedLessonId;
-    const lesson = lessonId ? this.education.lessonRef(lessonId) : null;
+    const lesson = lessonId ? this.education.lessonRef(lessonId, lang) : null;
     const locked = lesson ? !(await this.education.canOpen(userId, lesson.id)) : false;
 
     return {
@@ -88,8 +88,8 @@ export class InsightService {
     };
   }
 
-  private lessonOptions(): LessonOption[] {
-    return LESSON_IDS.map((id) => this.education.lessonRef(id)).filter((l): l is LessonOption => l !== null);
+  private lessonOptions(lang: Language): LessonOption[] {
+    return LESSON_IDS.map((id) => this.education.lessonRef(id, lang)).filter((l): l is LessonOption => l !== null);
   }
 
   private marketInsight(symbol: string, lang: Language): Promise<MarketInsight | null> {
@@ -117,7 +117,7 @@ export class InsightService {
       return null;
     }
 
-    const lessons = this.lessonOptions();
+    const lessons = this.lessonOptions(lang);
     let source: InsightSource = this.generator.source;
     let content = await this.tryGenerate(this.generator, facts, lessons, lang);
     if (!content && this.generator !== this.fallback) {

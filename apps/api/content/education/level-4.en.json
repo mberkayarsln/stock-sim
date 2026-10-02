@@ -1,0 +1,146 @@
+{
+  "level": 4,
+  "title": "Fundamental analysis",
+  "sub": "Revenue, profit, P/E, balance sheet",
+  "lessons": [
+    {
+      "code": "4.1",
+      "version": 1,
+      "title": "How companies make money",
+      "durationMin": 2,
+      "objective": "See that a stock's price is related to the company's earnings over the long term.",
+      "cards": [
+        { "title": "The company behind the stock", "body": "Charts show only the price. Fundamental analysis examines the company behind the price: what it sells, how much it earns and how much debt it has." },
+        { "title": "Business model", "body": "Every company has a way of generating revenue, such as product sales, subscriptions, advertising or service fees. Analysis should begin with understanding where the company's revenue comes from.", "visual": {"type": "illustration", "params": {"name": "lesson-4-1-business"}} },
+        { "title": "Earnings are decisive", "body": "In the short term, news and market sentiment affect the price. In the long term, however, a stock's price is largely related to the company's current and expected profit." },
+        { "title": "Understanding the business model", "body": "It is difficult to correctly interpret the news and financial results of a company whose revenue model is not understood." }
+      ],
+      "quiz": [
+        { "question": "What does fundamental analysis focus on?", "options": ["Only chart lines", "The condition of the company behind the price", "Only trading hours"], "correctIndex": 1, "explanation": "Fundamental analysis examines the company's revenue, profit, debt and business model." },
+        { "question": "Which factor is most closely related to a stock's price over the long term?", "options": ["The company's earnings", "The company's logo", "The number of daily news items"], "correctIndex": 0, "explanation": "Apart from short-term fluctuations, profit and profit expectations are decisive over the long term." }
+      ]
+    },
+    {
+      "code": "4.2",
+      "version": 1,
+      "title": "Income statement",
+      "durationMin": 3,
+      "objective": "Be able to read the relationship between revenue, expenses and net income.",
+      "cards": [
+        { "title": "What is an income statement?", "body": "An income statement is a financial statement that shows a company's sales, expenses and the profit it earned at the end of a given period." },
+        { "title": "Revenue", "body": "Revenue is the total income a company earns from its sales. Because it appears on the first line of the statement, it is also called the \"top line\"." },
+        { "title": "Expenses and operating income", "body": "When operating expenses such as product costs, personnel costs and rent are deducted from revenue, operating income is obtained." },
+        { "title": "Net income", "body": "When interest and tax expenses are also deducted from operating income, net income is obtained. Shown on the last line of the statement, net income represents the actual earnings attributable to shareholders.", "visual": {"type": "incomeStatement"} },
+        { "title": "Profit margin", "body": "Net profit margin is the ratio of net income to revenue. If $100,000 of net income is earned from $1,000,000 of revenue, the net profit margin is 10%. A high margin shows that a larger part of sales turns into profit." }
+      ],
+      "quiz": [
+        { "question": "What is revenue?", "options": ["The profit remaining after tax", "The company's total debt", "The total income earned from sales"], "correctIndex": 2, "explanation": "Revenue refers to total sales income before any expenses are deducted." },
+        { "question": "What is the net profit margin of a company with $500,000 of revenue and $50,000 of net income?", "options": ["5%", "10%", "50%"], "correctIndex": 1, "explanation": "50,000 ÷ 500,000 = 0.10, that is, 10%." }
+      ]
+    },
+    {
+      "code": "4.3",
+      "version": 1,
+      "title": "Earnings per share",
+      "durationMin": 2,
+      "objective": "Be able to calculate the portion of net income attributable to one share.",
+      "cards": [
+        { "title": "Definition", "body": "Earnings per share is found by dividing net income by the total number of shares. It is commonly abbreviated as EPS in financial sources." },
+        { "title": "Example calculation", "body": "A company with net income of $10 million and 5 million shares in total has earnings per share of $2.", "visual": {"type": "eps"} },
+        { "title": "The importance of growth", "body": "Earnings per share that increase year after year show that the earnings attributable to shareholders are growing." },
+        { "title": "Dilution", "body": "When a company issues new shares, the same profit is divided among more shares and earnings per share fall. This is called dilution." }
+      ],
+      "quiz": [
+        { "question": "What are the earnings per share of a company with net income of $6 million and 3 million shares?", "options": ["$2", "$3", "$18"], "correctIndex": 0, "explanation": "6,000,000 ÷ 3,000,000 = $2." },
+        { "question": "If profit stays the same and the company issues new shares, how do earnings per share change?", "options": ["They increase", "They do not change", "They fall"], "correctIndex": 2, "explanation": "Because the same profit is divided among more shares, the portion attributable to each share decreases." }
+      ]
+    },
+    {
+      "code": "4.4",
+      "version": 1,
+      "title": "P/E ratio",
+      "durationMin": 3,
+      "objective": "Be able to calculate and correctly interpret the price-to-earnings ratio.",
+      "cards": [
+        { "title": "Definition", "body": "The P/E ratio is found by dividing the share price by earnings per share. It shows how much investors pay for $1 of the company's annual profit." },
+        { "title": "Example calculation", "body": "If the share price is $40 and earnings per share are $2, the P/E ratio is 20. This means investors pay $20 for $1 of profit.", "visual": {"type": "peRatio"} },
+        { "title": "High P/E", "body": "A high P/E can indicate that investors expect strong growth or that the stock is expensively priced. If expectations are not met, the price may fall sharply." },
+        { "title": "Low P/E", "body": "A low P/E can indicate that the stock is relatively cheap or that the market sees a risk in the company. On its own, it should not be regarded as a buying opportunity." },
+        { "title": "Comparative use", "body": "The P/E ratio should be interpreted by comparing it with companies in the same sector and with the company's own past values. For loss-making companies, the P/E ratio is not meaningful." }
+      ],
+      "quiz": [
+        { "question": "If the share price is $60 and earnings per share are $3, what is the P/E ratio?", "options": ["20", "3", "180"], "correctIndex": 0, "explanation": "60 ÷ 3 = 20." },
+        { "question": "What does a low P/E ratio show with certainty?", "options": ["That the stock is definitely cheap", "On its own, it does not show a definite conclusion", "That the company will go bankrupt"], "correctIndex": 1, "explanation": "A low P/E can reflect relative cheapness as well as a risk seen by the market. It should be interpreted together with other data." }
+      ]
+    },
+    {
+      "code": "4.5",
+      "version": 1,
+      "title": "Market capitalization",
+      "durationMin": 2,
+      "objective": "Learn that a company's size is understood from its market capitalization, not its share price.",
+      "cards": [
+        { "title": "Definition", "body": "Market capitalization is the share price multiplied by the total number of shares and represents the total value the market assigns to the company." },
+        { "title": "Example calculation", "body": "A company with 1 million shares and a share price of $50 has a market capitalization of $50 million." },
+        { "title": "Share price can mislead", "body": "A $10 stock does not necessarily belong to a cheaper company than a $500 stock. When the numbers of shares differ, the company behind the $10 stock may be more valuable.", "visual": {"type": "marketCap"} },
+        { "title": "Company size", "body": "Companies are classified as large-cap, mid-cap and small-cap according to their market capitalization. Shares of small-cap companies are generally more volatile." }
+      ],
+      "quiz": [
+        { "question": "How is market capitalization calculated?", "options": ["Net income × number of shares", "Revenue − expenses", "Share price × total number of shares"], "correctIndex": 2, "explanation": "The share price multiplied by the number of shares gives the company's total value on the exchange." },
+        { "question": "Is a company with a $10 share price always smaller than a company with a $500 share price?", "options": ["No, it depends on the number of shares", "Yes, always", "Yes, price shows size"], "correctIndex": 0, "explanation": "Company size is assessed by market capitalization; share price alone gives no information on this." }
+      ]
+    },
+    {
+      "code": "4.6",
+      "version": 1,
+      "title": "Balance sheet",
+      "durationMin": 3,
+      "objective": "Understand the relationship between assets, liabilities and equity.",
+      "cards": [
+        { "title": "The position at a point in time", "body": "While the income statement summarizes a period, the balance sheet shows the financial position at a specific date: what the company owns and what it owes." },
+        { "title": "The basic equation", "body": "Assets = liabilities + equity. All the assets a company owns are financed either by debt or by the shareholders' capital.", "visual": {"type": "balanceSheet"} },
+        { "title": "Assets", "body": "Assets are the economic resources a company owns, such as cash, receivables, inventory, buildings and machinery." },
+        { "title": "Liabilities and equity", "body": "Liabilities are the amounts the company is obliged to pay. Equity is the portion that remains for shareholders after liabilities are deducted." },
+        { "title": "Level of indebtedness", "body": "A company with high debt relative to its equity may struggle in periods when sales fall or interest rates rise." }
+      ],
+      "quiz": [
+        { "question": "What is the basic equation of the balance sheet?", "options": ["Revenue = expenses + profit", "Assets = liabilities + equity", "Price = profit × number of shares"], "correctIndex": 1, "explanation": "All of a company's assets equal the sum of its liabilities and the shareholders' portion." },
+        { "question": "What is equity?", "options": ["The portion remaining for shareholders after liabilities are deducted", "The company's total sales", "Debt owed to banks"], "correctIndex": 0, "explanation": "Equity is found by deducting liabilities from assets." }
+      ]
+    },
+    {
+      "code": "4.7",
+      "version": 1,
+      "title": "Cash flow",
+      "durationMin": 2,
+      "objective": "Understand that profit and cash are not the same concept.",
+      "cards": [
+        { "title": "Profit versus cash", "body": "A sale can be recorded as profit the moment it occurs, but the payment may be collected later. For this reason, a profitable company can experience a cash shortage.", "visual": {"type": "cashVsProfit"} },
+        { "title": "Operating cash flow", "body": "Operating cash flow shows the cash a company actually generates from its core operations. In healthy companies, this value is regularly positive." },
+        { "title": "Free cash flow", "body": "When capital expenditures such as machinery and buildings are deducted from operating cash flow, free cash flow is obtained. This amount can be used for debt repayment, dividends or growth." },
+        { "title": "A situation to watch", "body": "The financial condition of companies that report profits for a long time but have persistently negative cash flow should be examined carefully." }
+      ],
+      "quiz": [
+        { "question": "Can a profitable company's cash be decreasing?", "options": ["No, profit is always cash", "Only when it makes a loss", "Yes, profit and cash are not the same concept"], "correctIndex": 2, "explanation": "Even if a sale is recorded as profit, collection can be delayed and capital expenditures can reduce cash." },
+        { "question": "How is free cash flow calculated?", "options": ["Operating cash flow − capital expenditures", "Revenue − tax", "Net income × P/E"], "correctIndex": 0, "explanation": "When capital expenditures are deducted from the cash generated by core operations, the amount the company can use freely is obtained." }
+      ]
+    },
+    {
+      "code": "4.8",
+      "version": 1,
+      "title": "Earnings results and expectations",
+      "durationMin": 3,
+      "objective": "Understand why companies' financial results can affect the price sharply.",
+      "cards": [
+        { "title": "Quarterly results", "body": "Companies in the US report their financial results every three months. During these periods, share prices are generally more volatile." },
+        { "title": "Expectations are priced in", "body": "Analysts make estimates about financial results, and these expectations are reflected in the price in advance. What matters is how the result compares with expectations." },
+        { "title": "Expectations and price reaction", "body": "Even if profit increases, the price may fall if the result falls short of expectations. Conversely, a weak but better-than-expected result can lift the price." },
+        { "title": "Announcements outside the session", "body": "Results are mostly announced before the market opens or after it closes. In this case, the next open can occur at a price noticeably different from the previous close; this is called a gap.", "visual": {"type": "earningsGap"} }
+      ],
+      "quiz": [
+        { "question": "Why can the share price of a company with rising profit fall?", "options": ["A rise in profit always leads to a decline", "Because the result fell short of expectations", "Because commission increased"], "correctIndex": 1, "explanation": "The price reflects expectations in advance; if the result does not meet expectations, the price may fall." },
+        { "question": "How often do companies in the US report their financial results?", "options": ["Every day", "Once every ten years", "Every three months"], "correctIndex": 2, "explanation": "Quarterly reports are published every three months, and the annual report once a year." }
+      ]
+    }
+  ]
+}
