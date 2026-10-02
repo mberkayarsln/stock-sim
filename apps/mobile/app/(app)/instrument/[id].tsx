@@ -26,6 +26,7 @@ import { InsightCard } from '@/components/insight-card';
 import { GuideTarget } from '@/guide/guide-target';
 import { isOrderTask, useTaskGuide } from '@/guide/task-guide';
 import { useFinishGuide } from '@/guide/use-finish-guide';
+import { useToast } from '@/components/toast';
 
 export default function InstrumentDetail() {
   const theme = useTheme();
@@ -51,6 +52,7 @@ export default function InstrumentDetail() {
   const watchlist = useWatchlist();
   const add = useAddWatchlist();
   const remove = useRemoveWatchlist();
+  const toast = useToast();
   const watched = (watchlist.data ?? []).some((i) => i.id === id);
 
   const positions = usePositions();
@@ -76,11 +78,13 @@ export default function InstrumentDetail() {
   }, [item, guide, advanceGuide, finishGuide]);
 
   function toggleWatch() {
+    if (!item) return;
     if (watched) {
-      remove.mutate(id);
+      remove.mutate(id, { onError: () => toast.show('Takip listesinden çıkarılamadı') });
       return;
     }
-    add.mutate(id, {
+    add.mutate(item, {
+      onError: () => toast.show('Takip listesine eklenemedi'),
       onSuccess: () => {
         const g = useTaskGuide.getState().active;
         if (g?.type === 'WATCH_ADD' && g.stepId === 'watchStar') finishGuide();

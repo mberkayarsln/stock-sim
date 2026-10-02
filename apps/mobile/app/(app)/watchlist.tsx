@@ -14,6 +14,7 @@ import { ListRowSkeleton } from '@/components/skeleton';
 import { GuideTarget } from '@/guide/guide-target';
 import { startsFromHoldings, useTaskGuide } from '@/guide/task-guide';
 import { StockLogo } from '@/components/stock-logo';
+import { useToast } from '@/components/toast';
 
 function WatchRow({ item, onRemove }: { item: InstrumentView; onRemove: (id: string) => void }) {
   const theme = useTheme();
@@ -55,6 +56,7 @@ export default function WatchlistScreen() {
   const insets = useSafeAreaInsets();
   const watchlist = useWatchlist();
   const remove = useRemoveWatchlist();
+  const toast = useToast();
   const items = watchlist.data ?? [];
 
   useSymbolSubscription(items.map((i) => i.symbol));
@@ -86,7 +88,7 @@ export default function WatchlistScreen() {
           ) : items.length > 0 ? (
             items.map((item, index) => (
               <GuideTarget key={item.id} step="pickStock" when={watchlistGuide && index === 0} radius={0}>
-                <WatchRow item={item} onRemove={(id) => remove.mutate(id)} />
+                <WatchRow item={item} onRemove={(id) => remove.mutate(id, { onError: () => toast.show('Takip listesinden çıkarılamadı') })} />
               </GuideTarget>
             ))
           ) : (

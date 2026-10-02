@@ -140,22 +140,51 @@ export function useWatchlist() {
   });
 }
 
-export function useAddWatchlist() {
+const WATCHLIST_KEY = ['watchlist'];
+const WATCHLIST_MUTATION = ['watchlist-mutation'];
+
+interface WatchlistContext {
+  previous: WatchlistItemView[] | undefined;
+}
+
+function useWatchlistMutation<TVar>(
+  request: (v: TVar) => Promise<unknown>,
+  apply: (list: WatchlistItemView[], v: TVar) => WatchlistItemView[],
+) {
   const qc = useQueryClient();
-  return useMutation({
-    mutationFn: (instrumentId: string) =>
-      apiFetch<WatchlistItemView>('/watchlist', { method: 'POST', body: JSON.stringify({ instrumentId }) }),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['watchlist'] }),
+  return useMutation<unknown, Error, TVar, WatchlistContext>({
+    mutationKey: WATCHLIST_MUTATION,
+    mutationFn: request,
+    onMutate: async (v) => {
+      await qc.cancelQueries({ queryKey: WATCHLIST_KEY });
+      const previous = qc.getQueryData<WatchlistItemView[]>(WATCHLIST_KEY);
+      qc.setQueryData<WatchlistItemView[]>(WATCHLIST_KEY, (list) => apply(list ?? [], v));
+      return { previous };
+    },
+    onError: (_error, _v, context) => {
+      if (context) qc.setQueryData(WATCHLIST_KEY, context.previous);
+    },
+    onSettled: () => {
+      if (qc.isMutating({ mutationKey: WATCHLIST_MUTATION }) <= 1) {
+        qc.invalidateQueries({ queryKey: WATCHLIST_KEY });
+      }
+    },
   });
 }
 
+export function useAddWatchlist() {
+  return useWatchlistMutation<InstrumentView>(
+    (instrument) =>
+      apiFetch<WatchlistItemView>('/watchlist', { method: 'POST', body: JSON.stringify({ instrumentId: instrument.id }) }),
+    (list, instrument) => (list.some((i) => i.id === instrument.id) ? list : [...list, instrument]),
+  );
+}
+
 export function useRemoveWatchlist() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: (instrumentId: string) =>
-      apiFetch<void>(`/watchlist/${instrumentId}`, { method: 'DELETE' }),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['watchlist'] }),
-  });
+  return useWatchlistMutation<string>(
+    (instrumentId) => apiFetch<void>(`/watchlist/${instrumentId}`, { method: 'DELETE' }),
+    (list, instrumentId) => list.filter((i) => i.id !== instrumentId),
+  );
 }
 
 export function useProfile() {
