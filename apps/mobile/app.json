@@ -6,6 +6,7 @@
     "version": "0.0.1",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
+    "icon": "./assets/images/icon.png",
     "newArchEnabled": true,
     "ios": {
       "bundleIdentifier": "com.stocksim.app",
@@ -13,7 +14,12 @@
       "usesAppleSignIn": true
     },
     "android": {
-      "package": "com.stocksim.app"
+      "package": "com.stocksim.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      }
     },
     "plugins": [
       "expo-router",
