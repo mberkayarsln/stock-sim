@@ -10,8 +10,8 @@
       "durationMin": 2,
       "objective": "Hisse senedinin bir şirketteki ortaklık payı olduğunu ve fiyatın neden değiştiğini anlamak.",
       "cards": [
-        { "title": "Hisse senedi nedir?", "body": "Hisse senedi, bir şirketin sermayesini temsil eden eşit paylardan biridir. Bir hisse satın aldığınızda o şirkete küçük bir oranda ortak olursunuz." },
-        { "title": "Borsa nedir?", "body": "Borsa, hisse senetlerinin belirli kurallar çerçevesinde alınıp satıldığı düzenli bir piyasadır. Alıcılar ve satıcılar burada karşılaşır." },
+        { "title": "Hisse senedi nedir?", "body": "Hisse senedi, bir şirketin sermayesini temsil eden eşit paylardan biridir. Bir hisse satın aldığınızda o şirkete küçük bir oranda ortak olursunuz.", "visual": {"type": "illustration", "params": {"name": "lesson-1-1-company"}} },
+        { "title": "Borsa nedir?", "body": "Borsa, hisse senetlerinin belirli kurallar çerçevesinde alınıp satıldığı düzenli bir piyasadır. Alıcılar ve satıcılar burada karşılaşır.", "visual": {"type": "illustration", "params": {"name": "lesson-1-1-exchange"}} },
         { "title": "Fiyat neden değişir?", "body": "Bir hisseyi almak isteyenler satmak isteyenlerden fazla olduğunda fiyat yükselir, az olduğunda düşer. Şirket haberleri, finansal sonuçlar ve genel ekonomik koşullar bu dengeyi etkiler." },
         { "title": "Bu uygulamada", "body": "Uygulamada ABD borsalarında işlem gören gerçek hisse senetlerini görürsünüz. Fiyatlar gerçektir; işlemlerde kullanılan para ise sanaldır." }
       ],
@@ -29,9 +29,9 @@
       "objective": "Son işlem fiyatını, alış-satış tekliflerini ve makas kavramını öğrenmek.",
       "cards": [
         { "title": "Fiyat bir anlaşmadır", "body": "Ekranda gördüğünüz fiyat, en son gerçekleşen işlemin fiyatıdır. Bir alıcı ile bir satıcı bu fiyatta anlaşmıştır." },
-        { "title": "Alış ve satış teklifleri", "body": "Piyasada her an alıcılar alış teklifi, satıcılar ise satış teklifi verir. En yüksek alış teklifi ile en düşük satış teklifi arasındaki farka makas (spread) denir." },
+        { "title": "Alış ve satış teklifleri", "body": "Piyasada her an alıcılar alış teklifi, satıcılar ise satış teklifi verir. En yüksek alış teklifi ile en düşük satış teklifi arasındaki farka makas (spread) denir.", "visual": {"type": "bidAsk"} },
         { "title": "Makasın önemi", "body": "Hemen almak istediğinizde satıcının istediği fiyatı, hemen satmak istediğinizde alıcının teklif ettiği fiyatı kabul etmiş olursunuz. Az işlem gören hisselerde makas genişler." },
-        { "title": "Grafik işlemlerin geçmişidir", "body": "Hisse detayındaki grafik, zaman içinde gerçekleşen işlemlerin fiyatlarını gösterir." }
+        { "title": "Grafik işlemlerin geçmişidir", "body": "Hisse detayındaki grafik, zaman içinde gerçekleşen işlemlerin fiyatlarını gösterir.", "visual": {"type": "trend"} }
       ],
       "quiz": [
         { "question": "Ekranda gördüğünüz fiyat neyi gösterir?", "options": ["En son gerçekleşen işlemin fiyatını", "Şirketin gerçek değerini", "Ertesi günün fiyatını"], "correctIndex": 0, "explanation": "Ekrandaki fiyat son işlem fiyatıdır. Şirketin gerçek değeri ise ayrı bir değerlendirme konusudur." },
@@ -48,7 +48,7 @@
       "cards": [
         { "title": "Sanal hesabınız", "body": "Hesabınız sanal bir bakiyeyle açılır. Bu bakiyeyle gerçek fiyatlardan hisse alıp satabilirsiniz. Elde edilen kâr ve zarar da sanaldır." },
         { "title": "Fiyatların kaynağı", "body": "ABD'de birden fazla borsa bulunur. Uygulamadaki fiyatlar bunlardan biri olan IEX'teki işlemlerden anlık olarak alınır. Bu nedenle başka kaynaklardaki fiyatlarla küçük farklar görülebilir." },
-        { "title": "Piyasa saatleri", "body": "ABD borsaları hafta içi New York saatiyle 09:30-16:00 arasında açıktır. Bu, Türkiye saatiyle yaklaşık 16:30-23:00 (Mart-Kasım) ve 17:30-00:00 (Kasım-Mart) aralığına karşılık gelir." },
+        { "title": "Piyasa saatleri", "body": "ABD borsaları hafta içi New York saatiyle 09:30-16:00 arasında açıktır. Bu, Türkiye saatiyle yaklaşık 16:30-23:00 (Mart-Kasım) ve 17:30-00:00 (Kasım-Mart) aralığına karşılık gelir.", "visual": {"type": "marketHours"} },
         { "title": "Piyasa kapalıyken verilen emir", "body": "Piyasa kapalıyken verdiğiniz emir bekletilir ve seans açıldığında işleme alınır." }
       ],
       "quiz": [
@@ -63,8 +63,8 @@
       "durationMin": 3,
       "objective": "Market emrin hızlı gerçekleştiğini ancak fiyat garantisi sunmadığını anlamak.",
       "cards": [
-        { "title": "Market emir nedir?", "body": "Market emir, hissenin o anki piyasa fiyatından alınması veya satılması talimatıdır. En hızlı gerçekleşen emir tipidir." },
-        { "title": "Fiyat garantisi", "body": "Market emir, ekranda gördüğünüz fiyattan değil, emrin işleme alındığı andaki fiyattan gerçekleşir. Aradaki farka kayma (slippage) denir." },
+        { "title": "Market emir nedir?", "body": "Market emir, hissenin o anki piyasa fiyatından alınması veya satılması talimatıdır. En hızlı gerçekleşen emir tipidir.", "visual": {"type": "marketSpeed"} },
+        { "title": "Fiyat garantisi", "body": "Market emir, ekranda gördüğünüz fiyattan değil, emrin işleme alındığı andaki fiyattan gerçekleşir. Aradaki farka kayma (slippage) denir.", "visual": {"type": "compare"} },
         { "title": "Bu uygulamada", "body": "Market emriniz o anki son fiyattan hemen gerçekleşir. Piyasa kapalıysa emir, seans açıldığında işleme alınır." },
         { "title": "Kullanım alanı", "body": "Market emir, fiyattan çok işlemin hemen gerçekleşmesinin önemli olduğu durumlarda tercih edilir. Hızlı hareket eden veya az işlem gören hisselerde kayma büyüyebilir." }
       ],
@@ -82,9 +82,9 @@
       "objective": "Limit emrin fiyat kontrolü sağladığını ancak gerçekleşme garantisi sunmadığını anlamak.",
       "cards": [
         { "title": "Limit emir nedir?", "body": "Limit emir, belirlediğiniz fiyattan veya daha iyi bir fiyattan alım ya da satım talimatıdır. İşlem fiyatını siz belirlersiniz." },
-        { "title": "Alışta ve satışta limit", "body": "Limit alış emri, belirlediğiniz fiyatta veya altında gerçekleşir. Limit satış emri ise belirlediğiniz fiyatta veya üstünde gerçekleşir." },
+        { "title": "Alışta ve satışta limit", "body": "Limit alış emri, belirlediğiniz fiyatta veya altında gerçekleşir. Limit satış emri ise belirlediğiniz fiyatta veya üstünde gerçekleşir.", "visual": {"type": "limitZone"} },
         { "title": "Gerçekleşme garantisi", "body": "Fiyat belirlediğiniz seviyeye ulaşmazsa emir gerçekleşmez ve bekler. Bu, fiyat kontrolünün karşılığında üstlenilen risktir." },
-        { "title": "Gün ve GTC emirleri", "body": "Gün emri, gerçekleşmediği takdirde seans sonunda iptal edilir. GTC (iptal edilene kadar geçerli) emri ise siz iptal edene kadar geçerliliğini korur." },
+        { "title": "Gün ve GTC emirleri", "body": "Gün emri, gerçekleşmediği takdirde seans sonunda iptal edilir. GTC (iptal edilene kadar geçerli) emri ise siz iptal edene kadar geçerliliğini korur.", "visual": {"type": "validity"} },
         { "title": "Bekleyen emirler", "body": "Limit emirleriniz Emirler sekmesinde \"Bekleyen\" başlığı altında listelenir. Bu ekrandan emirlerinizi iptal edebilirsiniz." }
       ],
       "quiz": [
@@ -101,8 +101,8 @@
       "objective": "Her işlemin bir maliyeti olduğunu ve işlem sıklığı arttıkça bu maliyetin büyüdüğünü görmek.",
       "cards": [
         { "title": "Komisyon nedir?", "body": "Aracı kurumlar her işlem için bir ücret alır; buna komisyon denir. Bu uygulamada komisyon, işlem tutarının %0,04'üdür. Gerçek aracı kurumlarda oranlar farklılık gösterir." },
-        { "title": "Örnek hesaplama", "body": "$1.000 tutarındaki bir alışta komisyon $0,40'tır. Aynı hisseyi sattığınızda ayrıca bir komisyon daha ödenir." },
-        { "title": "Maliyetlerin birikmesi", "body": "Sık işlem yapan bir yatırımcı, fiyatlar hiç değişmese bile her işlemde komisyon öder. Bu küçük tutarlar zamanla önemli bir maliyete dönüşebilir." },
+        { "title": "Örnek hesaplama", "body": "$1.000 tutarındaki bir alışta komisyon $0,40'tır. Aynı hisseyi sattığınızda ayrıca bir komisyon daha ödenir.", "visual": {"type": "calc"} },
+        { "title": "Maliyetlerin birikmesi", "body": "Sık işlem yapan bir yatırımcı, fiyatlar hiç değişmese bile her işlemde komisyon öder. Bu küçük tutarlar zamanla önemli bir maliyete dönüşebilir.", "visual": {"type": "bars"} },
         { "title": "Toplam maliyet", "body": "Emir ekranındaki \"Toplam ödenecek\" tutarı, alışta işlem tutarı ile komisyonun toplamıdır. \"Tahmini net gelir\" ise satışta işlem tutarından komisyonun düşülmesiyle bulunur." }
       ],
       "quiz": [

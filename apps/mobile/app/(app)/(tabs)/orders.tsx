@@ -8,6 +8,7 @@ import { useCancelOrder, useOrders, useQuotes } from '@/api/hooks';
 import { OrderView } from '@/api/types';
 import { ListRowSkeleton } from '@/components/skeleton';
 import { useToast } from '@/components/toast';
+import { Illustration } from '@/illustrations/themed-svg';
 
 type Tab = 'pending' | 'history';
 
@@ -108,7 +109,7 @@ export default function OrdersScreen() {
           <ListRowSkeleton count={5} />
         ) : tab === 'pending' ? (
           pending.length === 0 ? (
-            <Empty title="Bekleyen emrin yok" desc="Limit emirlerin gerçekleşene kadar burada görünür." />
+            <Empty art="empty-orders" title="Bekleyen emrin yok" desc="Limit emirlerin gerçekleşene kadar burada görünür." />
           ) : (
             pending.map((o) => {
               const busy = cancelling.has(o.id);
@@ -144,7 +145,7 @@ export default function OrdersScreen() {
             })
           )
         ) : history.length === 0 ? (
-          <Empty title="Geçmiş emrin yok" desc="Gerçekleşen, reddedilen ve iptal emirler burada görünür." />
+          <Empty art="empty-history" title="Geçmiş emrin yok" desc="Gerçekleşen, reddedilen ve iptal emirler burada görünür." />
         ) : (
           history.map((o) => {
             const done = o.status === 'FILLED';
@@ -186,9 +187,10 @@ export default function OrdersScreen() {
   );
 }
 
-function Empty({ title, desc }: { title: string; desc: string }) {
+function Empty({ art, title, desc }: { art: string; title: string; desc: string }) {
   return (
     <View style={styles.empty}>
+      <Illustration name={art} style={styles.emptyArt} />
       <AppText variant="emphasis">{title}</AppText>
       <AppText variant="body" color="muted" style={{ textAlign: 'center' }}>{desc}</AppText>
     </View>
@@ -208,4 +210,5 @@ const styles = StyleSheet.create({
   statusRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   dot: { width: 6, height: 6, borderRadius: 3 },
   empty: { alignItems: 'center', gap: 8, paddingVertical: 48, paddingHorizontal: 24 },
+  emptyArt: { width: 140, marginBottom: 8 },
 });

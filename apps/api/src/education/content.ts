@@ -1,9 +1,67 @@
 import { readdirSync, readFileSync } from 'fs';
 import { join, resolve } from 'path';
 
+export const VISUAL_TYPES = [
+  'bidAsk',
+  'trend',
+  'marketHours',
+  'compare',
+  'marketSpeed',
+  'limitZone',
+  'validity',
+  'calc',
+  'bars',
+  'avgCost',
+  'realizedPnl',
+  'stagedBuy',
+  'positionImpact',
+  'accountValue',
+  'candleAnatomy',
+  'timeframes',
+  'trendTypes',
+  'supportResistance',
+  'volume',
+  'movingAverage',
+  'rsi',
+  'incomeStatement',
+  'eps',
+  'peRatio',
+  'marketCap',
+  'balanceSheet',
+  'cashVsProfit',
+  'earningsGap',
+  'riskReturn',
+  'riskReward',
+  'tradePlan',
+  'correlation',
+  'dca',
+  'rebalance',
+  'compounding',
+  'benchmark',
+  'sectorCycle',
+  'dividend',
+  'stockSplit',
+  'liquidity',
+  'fxEffect',
+  'econCalendar',
+  'overtrading',
+  'journalEntry',
+  'leverage',
+  'callOption',
+  'illustration',
+] as const;
+
+export type VisualType = (typeof VISUAL_TYPES)[number];
+
+export interface Visual {
+  type: VisualType;
+  params?: Record<string, unknown>;
+}
+
 export interface Card {
   title: string;
   body: string;
+  visual?: Visual;
 }
 
 export interface QuizQuestion {
@@ -83,6 +141,14 @@ function toLesson(level: number, raw: RawLesson, file: string): Lesson {
   const order = raw.code.split('.')[1];
   if (!order || raw.cards.length === 0) {
     throw new Error(`${file}: invalid lesson ${raw.code}`);
+  }
+  for (const card of raw.cards) {
+    if (card.visual && !VISUAL_TYPES.includes(card.visual.type)) {
+      throw new Error(`${file}: ${raw.code} has an unknown visual type ${String(card.visual.type)}`);
+    }
+    if (card.visual?.type === 'illustration' && !/^[a-z0-9-]+$/.test(String(card.visual.params?.name ?? ''))) {
+      throw new Error(`${file}: ${raw.code} has an illustration visual without a valid name`);
+    }
   }
   for (const q of raw.quiz) {
     if (q.correctIndex < 0 || q.correctIndex >= q.options.length) {

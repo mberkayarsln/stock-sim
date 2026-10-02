@@ -10,6 +10,7 @@ import { errorHaptic } from '@/haptics';
 import { resetAndPush, resetTo } from '@/navigation';
 import { LessonCard, QuizQuestion, LessonTask } from '@/api/types';
 import { useTaskGuide } from '@/guide/task-guide';
+import { LessonVisual } from '@/lesson-visuals/lesson-visual';
 
 type Step =
   | { kind: 'card'; card: LessonCard }
@@ -156,6 +157,7 @@ export default function LessonScreen() {
               <AppText style={styles.bigTitle}>{step.card.title}</AppText>
               <AppText variant="emphasis" style={{ fontWeight: '400', lineHeight: 25 }}>{step.card.body}</AppText>
             </View>
+            {step.card.visual ? <LessonVisual visual={step.card.visual} /> : null}
           </>
         ) : step.kind === 'quiz' ? (
           <QuizStep

@@ -10,7 +10,7 @@
       "durationMin": 3,
       "objective": "Faiz değişimlerinin hisse fiyatlarını nasıl etkileyebileceğini anlamak.",
       "cards": [
-        { "title": "Faiz, paranın fiyatıdır", "body": "Faiz, borçlanmanın maliyeti ve paranın güvenli araçlarda tutulmasının getirisidir. Ekonominin tüm alanlarını etkiler." },
+        { "title": "Faiz, paranın fiyatıdır", "body": "Faiz, borçlanmanın maliyeti ve paranın güvenli araçlarda tutulmasının getirisidir. Ekonominin tüm alanlarını etkiler.", "visual": {"type": "illustration", "params": {"name": "lesson-6-1-interest"}} },
         { "title": "Borçlanma maliyeti", "body": "Faizler yükseldiğinde şirketlerin borçlanma maliyeti artar. Bu durum kârları baskılayabilir ve büyüme yatırımlarını yavaşlatabilir." },
         { "title": "Alternatif yatırım araçları", "body": "Mevduat ve tahvil gibi daha düşük riskli araçların getirisi arttığında, bazı yatırımcılar hisse senetlerinden bu araçlara yönelir." },
         { "title": "Gelecekteki kârların bugünkü değeri", "body": "Yüksek faiz, ileride elde edilmesi beklenen kârların bugünkü değerini düşürür. Kârlarını büyük ölçüde gelecekte elde etmesi beklenen büyüme şirketleri faize daha duyarlıdır." },
@@ -29,7 +29,7 @@
       "objective": "Enflasyonun paranın ve şirketlerin değeri üzerindeki etkisini anlamak.",
       "cards": [
         { "title": "Enflasyon nedir?", "body": "Enflasyon, mal ve hizmet fiyatlarının genel düzeyindeki artıştır. Enflasyon dönemlerinde aynı tutarla zamanla daha az mal ve hizmet satın alınabilir." },
-        { "title": "Nakdin değer kaybı", "body": "Yıllık %5 enflasyon ortamında, getiri sağlamayan nakdin satın alma gücü her yıl yaklaşık %5 azalır." },
+        { "title": "Nakdin değer kaybı", "body": "Yıllık %5 enflasyon ortamında, getiri sağlamayan nakdin satın alma gücü her yıl yaklaşık %5 azalır.", "visual": {"type": "illustration", "params": {"name": "lesson-6-2-inflation"}} },
         { "title": "Faiz ile ilişkisi", "body": "Yüksek enflasyon, merkez bankalarını faiz artırmaya yönlendirir. Bu durum, önceki derste ele alındığı gibi hisse senetlerini etkileyebilir." },
         { "title": "Fiyatlama gücü", "body": "Maliyetleri arttığında satış fiyatlarını da artırabilen şirketler enflasyona karşı daha dayanıklıdır. Bu özelliğe fiyatlama gücü denir." }
       ],
@@ -45,7 +45,7 @@
       "durationMin": 2,
       "objective": "Merkez bankası kararlarının piyasaları neden etkilediğini anlamak.",
       "cards": [
-        { "title": "Görev ve araçlar", "body": "Merkez bankalarının temel görevi fiyat istikrarını sağlamaktır; en önemli araçları politika faizidir. ABD'nin merkez bankası Fed'dir (Federal Rezerv)." },
+        { "title": "Görev ve araçlar", "body": "Merkez bankalarının temel görevi fiyat istikrarını sağlamaktır; en önemli araçları politika faizidir. ABD'nin merkez bankası Fed'dir (Federal Rezerv).", "visual": {"type": "illustration", "params": {"name": "lesson-6-3-central-bank"}} },
         { "title": "Faiz kararları", "body": "Enflasyon yüksek olduğunda merkez bankaları faiz artırarak ekonomiyi yavaşlatmayı, durgunluk dönemlerinde ise faiz indirerek canlandırmayı hedefler." },
         { "title": "Toplantılar ve açıklamalar", "body": "Faiz kararlarının açıklandığı günlerde ve yetkililerin konuşmalarında piyasalarda sert hareketler görülebilir. Kararın yanı sıra gelecek döneme ilişkin verilen sinyaller de önemlidir." },
         { "title": "Beklentilerin rolü", "body": "Piyasa, beklenen kararı önceden fiyatlar. Beklentilerden farklı çıkan kararlar daha büyük fiyat hareketlerine yol açar." }
@@ -64,7 +64,7 @@
       "cards": [
         { "title": "İki ayrı etken", "body": "Türkiye'den ABD hissesine yatırım yapıldığında getiri iki etkene bağlıdır: hissenin dolar bazındaki fiyat değişimi ve doların Türk lirası karşısındaki değer değişimi." },
         { "title": "Kurun olumlu etkisi", "body": "Hisse fiyatı dolar bazında değişmese bile dolar Türk lirası karşısında değer kazanırsa, yatırım Türk lirası bazında kâr sağlar." },
-        { "title": "Kurun olumsuz etkisi", "body": "Hisse dolar bazında %10 yükselirken dolar Türk lirası karşısında %10 değer kaybederse, yatırım Türk lirası bazında yaklaşık başa baş, hatta hafif zararda olur." },
+        { "title": "Kurun olumsuz etkisi", "body": "Hisse dolar bazında %10 yükselirken dolar Türk lirası karşısında %10 değer kaybederse, yatırım Türk lirası bazında yaklaşık başa baş, hatta hafif zararda olur.", "visual": {"type": "fxEffect"} },
         { "title": "Bu uygulamada", "body": "Uygulamada hesabınız ve tüm sonuçlar dolar bazındadır. Gerçek parayla yatırım yaparken kur riski ayrıca değerlendirilmelidir." }
       ],
       "quiz": [
@@ -81,7 +81,7 @@
       "cards": [
         { "title": "Ekonomik takvim", "body": "Enflasyon, istihdam, büyüme ve faiz kararları gibi veriler önceden belirlenmiş tarihlerde açıklanır. Bu tarihleri gösteren listeye ekonomik takvim denir." },
         { "title": "Başlıca veriler", "body": "Tüketici fiyatları (enflasyon), istihdam ve işsizlik, ekonomik büyüme ile merkez bankası kararları piyasaları en çok etkileyen veriler arasındadır." },
-        { "title": "Beklenti ve gerçekleşme", "body": "Her veri için piyasada bir beklenti bulunur. Piyasa esas olarak açıklanan verinin beklentiden ne kadar saptığına tepki verir." },
+        { "title": "Beklenti ve gerçekleşme", "body": "Her veri için piyasada bir beklenti bulunur. Piyasa esas olarak açıklanan verinin beklentiden ne kadar saptığına tepki verir.", "visual": {"type": "econCalendar"} },
         { "title": "Açıklama anı", "body": "Önemli bir verinin açıklandığı dakikalarda fiyatlar sert ve hızlı hareket edebilir. Bu sırada verilen market emirlerde kayma artabilir." }
       ],
       "quiz": [
@@ -99,7 +99,7 @@
         { "title": "Boğa piyasası", "body": "Boğa piyasası, fiyatların uzun süre genel olarak yükseldiği ve iyimserliğin hâkim olduğu dönemdir." },
         { "title": "Ayı piyasası", "body": "Yaygın tanıma göre ayı piyasası, bir endeksin zirvesinden %20 veya daha fazla düştüğü dönemdir. Bu dönemlerde kötümserlik hâkimdir." },
         { "title": "Düzeltme", "body": "Zirveden %10 ile %20 arasındaki düşüşlere düzeltme denir. Düzeltmeler, yükselen piyasalarda da sıkça görülür." },
-        { "title": "Ekonomik döngüler", "body": "Ekonomi büyüme ve daralma dönemlerinden geçer; piyasalar da bu döngülere eşlik eder. Döngülerin ne zaman başlayıp sona ereceği önceden kesin olarak bilinemez." },
+        { "title": "Ekonomik döngüler", "body": "Ekonomi büyüme ve daralma dönemlerinden geçer; piyasalar da bu döngülere eşlik eder. Döngülerin ne zaman başlayıp sona ereceği önceden kesin olarak bilinemez.", "visual": {"type": "illustration", "params": {"name": "lesson-6-6-cycles"}} },
         { "title": "Geçmiş ve gelecek", "body": "ABD piyasası tarihsel olarak büyük düşüşlerin ardından uzun vadede toparlanmıştır. Ancak toparlanma süreleri farklılık göstermiştir ve gelecekte aynı şekilde gerçekleşeceği garanti değildir." }
       ],
       "quiz": [

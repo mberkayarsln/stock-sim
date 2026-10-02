@@ -15,6 +15,7 @@ import { GuideTarget } from '@/guide/guide-target';
 import { startsFromHoldings, useTaskGuide } from '@/guide/task-guide';
 import { StockLogo } from '@/components/stock-logo';
 import { useToast } from '@/components/toast';
+import { Illustration } from '@/illustrations/themed-svg';
 
 function WatchRow({ item, onRemove }: { item: InstrumentView; onRemove: (id: string) => void }) {
   const theme = useTheme();
@@ -93,6 +94,7 @@ export default function WatchlistScreen() {
             ))
           ) : (
             <View style={styles.empty}>
+              <Illustration name="empty-watchlist" style={styles.emptyArt} />
               <AppText variant="emphasis">Listen boş</AppText>
               <AppText variant="body" color="muted" style={{ textAlign: 'center' }}>Keşfet'ten hisse bulup takip etmeye başla.</AppText>
             </View>
@@ -111,4 +113,5 @@ const styles = StyleSheet.create({
   rowInner: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 14, borderBottomWidth: 1 },
   delete: { width: 96, alignItems: 'center', justifyContent: 'center' },
   empty: { alignItems: 'center', gap: 8, paddingVertical: 48, paddingHorizontal: 24 },
+  emptyArt: { width: 140, marginBottom: 8 },
 });

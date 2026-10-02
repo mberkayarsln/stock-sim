@@ -11,7 +11,7 @@
       "objective": "Yüksek getiri beklentisinin yüksek riskle birlikte geldiğini anlamak.",
       "cards": [
         { "title": "Risk nedir?", "body": "Risk, bir yatırımın sonucunun beklenenden farklı olma, özellikle de kayıpla sonuçlanma olasılığıdır." },
-        { "title": "Risk ve getiri ilişkisi", "body": "Genel olarak daha yüksek getiri beklentisi, daha yüksek risk üstlenmeyi gerektirir. Düşük riskli araçlar sınırlı, yüksek riskli araçlar ise daha yüksek ancak belirsiz getiri sunar." },
+        { "title": "Risk ve getiri ilişkisi", "body": "Genel olarak daha yüksek getiri beklentisi, daha yüksek risk üstlenmeyi gerektirir. Düşük riskli araçlar sınırlı, yüksek riskli araçlar ise daha yüksek ancak belirsiz getiri sunar.", "visual": {"type": "riskReturn"} },
         { "title": "Garanti edilen yüksek getiri", "body": "Risksiz ve yüksek getirili olarak sunulan tekliflere ihtiyatla yaklaşılmalıdır. Gerçek piyasalarda bu iki özellik bir arada bulunmaz." },
         { "title": "Risk profili", "body": "Bir yatırımcının katlanabileceği dalgalanma düzeyi; yaşına, gelirine, hedeflerine ve kişisel özelliklerine bağlıdır. Uygun risk düzeyi her yatırımcı için farklıdır." }
       ],
@@ -28,7 +28,7 @@
       "objective": "Bir işlem öncesinde olası kazanç ile olası kaybı karşılaştırabilmek.",
       "cards": [
         { "title": "İşlem öncesi değerlendirme", "body": "Her işlem öncesinde iki soru değerlendirilmelidir: Fiyat beklenen seviyeye ulaşırsa ne kadar kazanılır? Beklenti gerçekleşmezse en fazla ne kadar kaybedilir?" },
-        { "title": "Örnek hesaplama", "body": "$50'dan alınan bir hissede hedef $60, zarar sınırı $45 ise olası kazanç $10, olası kayıp $5'tir. Bu durumda risk/getiri oranı 1'e 2'dir." },
+        { "title": "Örnek hesaplama", "body": "$50'dan alınan bir hissede hedef $60, zarar sınırı $45 ise olası kazanç $10, olası kayıp $5'tir. Bu durumda risk/getiri oranı 1'e 2'dir.", "visual": {"type": "riskReward"} },
         { "title": "Oranın önemi", "body": "Olası kazancın olası kayıptan büyük olduğu işlemlerde, tüm işlemler kârlı sonuçlanmasa bile toplamda olumlu bir sonuç elde edilebilir." },
         { "title": "Oranın sınırı", "body": "Hedefin gerçekçi olması gerekir. Kâğıt üzerinde 1'e 5 görünen ancak hedefe ulaşma olasılığı çok düşük olan bir işlem, iyi bir işlem sayılmaz." }
       ],
@@ -46,7 +46,7 @@
       "cards": [
         { "title": "Çıkış planı", "body": "Alım yapmadan önce iki fiyat belirlenmelidir: kâr alınacak hedef fiyat ve zararın kesileceği sınır. Böylece karar anında duygusal etkiler devreye girmeden plan hazır olur." },
         { "title": "Zarar kesme", "body": "Zarar kesme, fiyat belirlenen sınıra ulaştığında plana uyarak satış yapılmasıdır. Küçük bir zararın kabul edilmesi, daha büyük bir zarara dönüşmesini önleyebilir." },
-        { "title": "Hedefin emre dönüştürülmesi", "body": "Kâr hedefi, limit satış emriyle önceden girilebilir. Fiyat hedefe ulaştığında emir otomatik olarak işleme alınır." },
+        { "title": "Hedefin emre dönüştürülmesi", "body": "Kâr hedefi, limit satış emriyle önceden girilebilir. Fiyat hedefe ulaştığında emir otomatik olarak işleme alınır.", "visual": {"type": "tradePlan"} },
         { "title": "Stop emri", "body": "Gerçek aracı kurumlarda, fiyat belirli bir seviyenin altına indiğinde otomatik satış yapan stop emirleri bulunur. Bu emir tipi uygulamada yer almadığından zarar sınırının kullanıcı tarafından takip edilmesi gerekir." },
         { "title": "Plana bağlılık", "body": "Fiyat zarar sınırına yaklaştığında sınırı aşağı çekmek yaygın bir hatadır. Plan, yalnızca yeni ve önemli bir bilgi ortaya çıktığında değiştirilmelidir." }
       ],
@@ -63,7 +63,7 @@
       "durationMin": 2,
       "objective": "Birlikte hareket eden varlıkların yeterli çeşitlendirme sağlamadığını anlamak.",
       "cards": [
-        { "title": "Korelasyon nedir?", "body": "Korelasyon, iki varlığın fiyatlarının birlikte hareket etme eğilimidir. Biri yükselirken diğeri de yükseliyorsa aralarındaki korelasyon yüksektir." },
+        { "title": "Korelasyon nedir?", "body": "Korelasyon, iki varlığın fiyatlarının birlikte hareket etme eğilimidir. Biri yükselirken diğeri de yükseliyorsa aralarındaki korelasyon yüksektir.", "visual": {"type": "correlation"} },
         { "title": "Görünürdeki çeşitlendirme", "body": "Birlikte hareket eden beş hisseye yatırım yapmak, tek bir büyük pozisyona benzer. Hisse sayısı fazla görünse de risk dağılmaz." },
         { "title": "Etkin çeşitlendirme", "body": "Farklı sektörlerden ve farklı ekonomik etkenlere bağlı varlıklar seçmek, varlıkların birlikte değer kaybetme olasılığını azaltır." },
         { "title": "Kriz dönemleri", "body": "Sert düşüşlerde, normal koşullarda birbirinden bağımsız hareket eden varlıklar bile birlikte değer kaybedebilir. Korelasyon, çeşitlendirmeye en çok ihtiyaç duyulan dönemlerde artabilir." }
@@ -82,7 +82,7 @@
       "cards": [
         { "title": "Yöntem", "body": "Düzenli alım yönteminde, örneğin her ay olmak üzere belirli aralıklarla, fiyattan bağımsız olarak aynı tutarda alım yapılır." },
         { "title": "Yöntemin avantajı", "body": "Sabit tutarla alım yapıldığında fiyat düşükken daha fazla, yüksekken daha az adet satın alınır." },
-        { "title": "Örnek hesaplama", "body": "İki ay boyunca $100'lık alım yapıldığını varsayalım: ilk ay fiyat $10 iken 10 adet, ikinci ay fiyat $5 iken 20 adet alınır. Toplam $200 ile 30 adet alınmış olur; ortalama maliyet yaklaşık $6,67'dir." },
+        { "title": "Örnek hesaplama", "body": "İki ay boyunca $100'lık alım yapıldığını varsayalım: ilk ay fiyat $10 iken 10 adet, ikinci ay fiyat $5 iken 20 adet alınır. Toplam $200 ile 30 adet alınmış olur; ortalama maliyet yaklaşık $6,67'dir.", "visual": {"type": "dca"} },
         { "title": "Yöntemin sınırı", "body": "Düzenli alım, uygun zamanı bekleme baskısını azaltır. Ancak sürekli değer kaybeden bir varlıkta zararı önlemez." }
       ],
       "quiz": [
@@ -99,7 +99,7 @@
       "cards": [
         { "title": "Hedef dağılım", "body": "Portföy için bir hedef dağılım belirlenir; örneğin nakit ve farklı sektörlerdeki hisseler arasında belirli oranlar." },
         { "title": "Dağılımın değişmesi", "body": "Fiyatlar değiştikçe değer kazanan varlıkların payı artar, değer kaybedenlerin payı azalır. Zamanla portföy hedeflenenden daha riskli bir hale gelebilir." },
-        { "title": "Dengeleme işlemi", "body": "Belirli aralıklarla payı artan varlıkların bir kısmı satılır ve payı azalan varlıklara eklenerek hedef dağılıma geri dönülür." },
+        { "title": "Dengeleme işlemi", "body": "Belirli aralıklarla payı artan varlıkların bir kısmı satılır ve payı azalan varlıklara eklenerek hedef dağılıma geri dönülür.", "visual": {"type": "rebalance"} },
         { "title": "İşlem maliyeti", "body": "Her işlem komisyon maliyeti doğurur. Dengelemenin çok sık yapılması maliyetleri gereksiz yere artırır." }
       ],
       "quiz": [
@@ -115,7 +115,7 @@
       "objective": "İki farklı yatırım yaklaşımının gerekliliklerini karşılaştırmak.",
       "cards": [
         { "title": "Uzun vadeli yatırım", "body": "Uzun vadeli yatırımda hisseler yıllarca elde tutulmak amacıyla satın alınır. Kısa vadeli dalgalanmalara katlanılır ve az sayıda işlem yapılır." },
-        { "title": "Zamanın etkisi", "body": "Uzun vadede elde edilen getiriler de zamanla yeni getiri üretebilir. Buna bileşik büyüme denir ve süre uzadıkça etkisi artar." },
+        { "title": "Zamanın etkisi", "body": "Uzun vadede elde edilen getiriler de zamanla yeni getiri üretebilir. Buna bileşik büyüme denir ve süre uzadıkça etkisi artar.", "visual": {"type": "compounding"} },
         { "title": "Kısa vadeli işlem", "body": "Kısa vadeli işlemde fiyat hareketlerinden kısa sürede kazanç elde edilmesi hedeflenir. Bu yaklaşım sürekli takip, katı disiplin ve etkin risk yönetimi gerektirir; işlem maliyetleri de daha yüksektir." },
         { "title": "Araştırma bulguları", "body": "Pek çok araştırma, sık işlem yapan bireysel yatırımcıların önemli bir kısmının uzun vadede piyasa endekslerinin gerisinde kaldığını göstermektedir." },
         { "title": "Uygun yaklaşımın seçimi", "body": "Yaklaşım; ayrılabilecek zamana, bilgi düzeyine ve dalgalanmaya katlanma kapasitesine göre seçilmelidir. Kısa vadeli açılan bir pozisyonu zarar ettikten sonra uzun vadeli olarak yeniden tanımlamak yaygın bir hatadır." }
@@ -134,7 +134,7 @@
       "cards": [
         { "title": "Kârın yeterliliği", "body": "Kâr elde etmek olumlu bir sonuçtur, ancak tek başına yeterli bir ölçüt değildir. Asıl değerlendirilmesi gereken, aynı dönemde basit bir alternatife göre elde edilen sonuçtur." },
         { "title": "Karşılaştırma ölçütü", "body": "ABD hisseleri için genellikle S&P 500 gibi geniş kapsamlı bir endeks karşılaştırma ölçütü olarak kullanılır." },
-        { "title": "Örnek değerlendirme", "body": "Bir yılda portföy %8, endeks ise %15 getiri sağlamışsa portföy kâr etmiş olsa da tek bir endeks fonuna yapılan yatırım daha iyi bir sonuç verecektir." },
+        { "title": "Örnek değerlendirme", "body": "Bir yılda portföy %8, endeks ise %15 getiri sağlamışsa portföy kâr etmiş olsa da tek bir endeks fonuna yapılan yatırım daha iyi bir sonuç verecektir.", "visual": {"type": "benchmark"} },
         { "title": "Riskin hesaba katılması", "body": "Endeksin biraz üzerinde getiri elde etmek için çok daha yüksek risk üstlenildiyse sonuç göründüğü kadar başarılı değildir. Getiriyle birlikte yaşanan dalgalanma da değerlendirilmelidir." }
       ],
       "quiz": [

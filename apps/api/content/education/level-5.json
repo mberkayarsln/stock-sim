@@ -10,7 +10,7 @@
       "durationMin": 3,
       "objective": "Endeksin ne olduğunu ve piyasanın genel durumunu nasıl yansıttığını anlamak.",
       "cards": [
-        { "title": "Endeks nedir?", "body": "Endeks, belirli bir hisse grubunun toplu performansını tek bir değerle gösteren göstergedir. Piyasanın veya bir sektörün genel seyrini izlemek için kullanılır." },
+        { "title": "Endeks nedir?", "body": "Endeks, belirli bir hisse grubunun toplu performansını tek bir değerle gösteren göstergedir. Piyasanın veya bir sektörün genel seyrini izlemek için kullanılır.", "visual": {"type": "illustration", "params": {"name": "lesson-5-1-index"}} },
         { "title": "Başlıca ABD endeksleri", "body": "S&P 500, ABD'nin 500 büyük şirketini kapsar. Nasdaq-100, Nasdaq'ta işlem gören finans dışı en büyük 100 şirketi; Dow Jones ise 30 büyük şirketi içerir." },
         { "title": "Ağırlıklandırma yöntemi", "body": "S&P 500'de şirketlerin endeks üzerindeki etkisi piyasa değerleriyle orantılıdır. Dow Jones'ta ise hisse fiyatı yüksek olan şirketlerin etkisi daha fazladır." },
         { "title": "Türkiye'deki örnek", "body": "Borsa İstanbul'un en bilinen endeksi, en büyük 100 şirketi kapsayan BIST 100'dür." },
@@ -29,7 +29,7 @@
       "objective": "Tek bir alımla birden fazla hisseye yatırım yapmanın yollarını tanımak.",
       "cards": [
         { "title": "Yatırım fonu nedir?", "body": "Yatırım fonu, çok sayıda yatırımcıdan toplanan birikimin bir portföy yöneticisi veya belirli kurallar çerçevesinde yönetildiği yapıdır." },
-        { "title": "ETF", "body": "ETF (borsa yatırım fonu), borsada bir hisse gibi gün içinde alınıp satılabilen fondur. Tek bir ETF alımıyla çok sayıda hisseye birlikte yatırım yapılabilir." },
+        { "title": "ETF", "body": "ETF (borsa yatırım fonu), borsada bir hisse gibi gün içinde alınıp satılabilen fondur. Tek bir ETF alımıyla çok sayıda hisseye birlikte yatırım yapılabilir.", "visual": {"type": "illustration", "params": {"name": "lesson-5-2-etf"}} },
         { "title": "Endeks ETF'leri", "body": "Birçok ETF, bir endeksi birebir takip edecek şekilde oluşturulur. Bu sayede tek bir alımla geniş bir çeşitlendirme sağlanır." },
         { "title": "Gider oranı", "body": "Fonlar, yönetim hizmeti karşılığında her yıl küçük bir ücret keser. Bu oran uzun vadede getiriyi etkilediği için benzer fonlar karşılaştırılırken dikkate alınmalıdır." },
         { "title": "Bu uygulamada", "body": "Uygulamadaki katalogda hisselerin yanı sıra ETF'ler de yer alır. Hisse detayındaki \"Tür\" satırında ETF ibaresiyle ayırt edilebilirler." }
@@ -47,7 +47,7 @@
       "objective": "Sektörlerin farklı ekonomik koşullarda farklı performans gösterdiğini görmek.",
       "cards": [
         { "title": "Sektör nedir?", "body": "Sektör, benzer faaliyet alanında çalışan şirketlerin oluşturduğu gruptur: teknoloji, sağlık, finans, enerji, tüketim, sanayi ve kamu hizmetleri gibi." },
-        { "title": "Döngüsel sektörler", "body": "Döngüsel sektörler, ekonominin güçlü olduğu dönemlerde hızla büyüyen, zayıf olduğu dönemlerde ise zorlanan sektörlerdir. Otomobil, seyahat ve lüks tüketim harcamaları ekonomik daralmalarda ilk azalan kalemler arasındadır." },
+        { "title": "Döngüsel sektörler", "body": "Döngüsel sektörler, ekonominin güçlü olduğu dönemlerde hızla büyüyen, zayıf olduğu dönemlerde ise zorlanan sektörlerdir. Otomobil, seyahat ve lüks tüketim harcamaları ekonomik daralmalarda ilk azalan kalemler arasındadır.", "visual": {"type": "sectorCycle"} },
         { "title": "Savunmacı sektörler", "body": "Savunmacı sektörler, ekonomik koşullardan bağımsız olarak talebin sürdüğü sektörlerdir: gıda, temel ihtiyaçlar, sağlık, elektrik ve su hizmetleri gibi." },
         { "title": "Sektör dağılımının önemi", "body": "Portföyün tek bir sektörde yoğunlaşması, o sektörün olumsuz bir döneminin tüm portföyü etkilemesine yol açar. Sektör dağılımı, çeşitlendirmenin bir parçasıdır." }
       ],
@@ -65,7 +65,7 @@
       "cards": [
         { "title": "Temettü nedir?", "body": "Temettü, şirketin kârının bir bölümünü ortaklarına nakit olarak dağıtmasıdır. Her hisse için belirli bir tutar ödenir." },
         { "title": "Temettü verimi", "body": "Temettü verimi, yıllık temettünün hisse fiyatına oranıdır. Hisse başına yılda $2 temettü ödeyen ve fiyatı $50 olan bir hissenin temettü verimi %4'tür." },
-        { "title": "Hak kullanım tarihi", "body": "Temettüden yararlanabilmek için hissenin bu tarihten önce satın alınmış olması gerekir. Bu tarihte hisse fiyatı genellikle temettü tutarı kadar düşer; dolayısıyla temettü ek bir kazanç anlamına gelmez." },
+        { "title": "Hak kullanım tarihi", "body": "Temettüden yararlanabilmek için hissenin bu tarihten önce satın alınmış olması gerekir. Bu tarihte hisse fiyatı genellikle temettü tutarı kadar düşer; dolayısıyla temettü ek bir kazanç anlamına gelmez.", "visual": {"type": "dividend"} },
         { "title": "Temettü politikası", "body": "Hızlı büyüyen şirketler kârlarını dağıtmak yerine genellikle büyümeye yatırır. Temettü dağıtılmaması tek başına olumsuz bir gösterge değildir." },
         { "title": "Bu uygulamada", "body": "Uygulamada temettü ödemeleri simüle edilmez. Bu kavram, gerçek yatırım sürecinde sıkça karşılaşılacağı için anlatılmaktadır." }
       ],
@@ -81,7 +81,7 @@
       "durationMin": 2,
       "objective": "Halka arzın ne olduğunu ve hangi riskleri barındırdığını anlamak.",
       "cards": [
-        { "title": "Halka arz nedir?", "body": "Halka arz, bir şirketin hisselerini ilk kez borsada yatırımcılara sunmasıdır. Bu süreçten sonra şirketin hisseleri borsada alınıp satılabilir." },
+        { "title": "Halka arz nedir?", "body": "Halka arz, bir şirketin hisselerini ilk kez borsada yatırımcılara sunmasıdır. Bu süreçten sonra şirketin hisseleri borsada alınıp satılabilir.", "visual": {"type": "illustration", "params": {"name": "lesson-5-5-ipo"}} },
         { "title": "Halka arzın amacı", "body": "Şirket, halka arz yoluyla büyümesi için sermaye toplar. Mevcut ortaklar da paylarının bir kısmını satma imkânı elde eder." },
         { "title": "İlk işlem günleri", "body": "İşlem görmeye yeni başlayan hisselerde fiyat sert dalgalanmalar gösterebilir. Yoğun ilgi, ilk gün fiyatın yükselmesine ve ardından düşmesine yol açabilir." },
         { "title": "Sınırlı bilgi", "body": "Halka yeni arz edilen şirketlerin borsa geçmişi ve kamuya açık bilgileri sınırlıdır. Bu durum, şirketin doğru değerlendirilmesini zorlaştırır." }
@@ -99,7 +99,7 @@
       "objective": "Hisse sayısını değiştiren kurumsal işlemleri tanımak.",
       "cards": [
         { "title": "Hisse bölünmesi", "body": "Hisse bölünmesinde şirket her hisseyi birden fazla hisseye ayırır. İkiye bölünmede 1 hisse 2 hisseye dönüşür ve hisse fiyatı yarıya iner." },
-        { "title": "Toplam değer", "body": "Bölünmeden önce $200 fiyatlı 10 hissenin değeri $2.000'dır. Bölünmeden sonra $100 fiyatlı 20 hissenin değeri de yine $2.000'dır. Toplam değer değişmez; yalnızca hisse sayısı ve fiyatı değişir." },
+        { "title": "Toplam değer", "body": "Bölünmeden önce $200 fiyatlı 10 hissenin değeri $2.000'dır. Bölünmeden sonra $100 fiyatlı 20 hissenin değeri de yine $2.000'dır. Toplam değer değişmez; yalnızca hisse sayısı ve fiyatı değişir.", "visual": {"type": "stockSplit"} },
         { "title": "Bölünmenin amacı", "body": "Hisse fiyatı çok yükseldiğinde, küçük yatırımcıların erişimini kolaylaştırmak amacıyla bölünme yapılabilir." },
         { "title": "Geri alım", "body": "Geri alımda şirket kendi hisselerini piyasadan satın alır ve dolaşımdaki hisse sayısı azalır. Aynı kâr daha az hisseye bölündüğü için hisse başına kâr artar." }
       ],
@@ -116,7 +116,7 @@
       "objective": "Likidite kavramını ve seans dışı işlemlerin risklerini anlamak.",
       "cards": [
         { "title": "Likidite nedir?", "body": "Likidite, bir hissenin fiyatı belirgin biçimde etkilenmeden hızlıca alınıp satılabilmesidir. Yoğun işlem gören hisselerin likiditesi yüksektir." },
-        { "title": "Likidite ve makas", "body": "Likiditesi yüksek hisselerde alış ve satış teklifleri birbirine yakındır ve makas dardır. Az işlem gören hisselerde ise makas genişler ve kayma artar." },
+        { "title": "Likidite ve makas", "body": "Likiditesi yüksek hisselerde alış ve satış teklifleri birbirine yakındır ve makas dardır. Az işlem gören hisselerde ise makas genişler ve kayma artar.", "visual": {"type": "liquidity"} },
         { "title": "Seans dışı işlemler", "body": "ABD'de normal seansın öncesinde ve sonrasında da işlem yapılabilir. Bu saatlerde katılım düşük olduğundan fiyatlar daha oynak, makas ise daha geniştir." },
         { "title": "Bu uygulamada", "body": "Emirler yalnızca normal seans saatlerinde (New York saatiyle 09:30-16:00) işleme alınır. Seans dışında verilen emirler açılışı bekler." }
       ],

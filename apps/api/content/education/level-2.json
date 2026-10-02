@@ -11,7 +11,7 @@
       "objective": "Aynı hisseden birden fazla alım yapıldığında maliyetin nasıl hesaplandığını anlamak.",
       "cards": [
         { "title": "Ortalama maliyet nedir?", "body": "Aynı hisseyi farklı fiyatlardan birden fazla kez satın aldığınızda, elinizdeki hisselerin adet başına ortalama fiyatına ortalama maliyet denir." },
-        { "title": "Hesaplama yöntemi", "body": "Ödenen toplam tutar toplam adede bölünür. Örneğin 10 adet $100'dan ve 10 adet $120'den alım yapıldığında toplam $2.200 ödenmiş olur. 20 adet için ortalama maliyet $110'dur." },
+        { "title": "Hesaplama yöntemi", "body": "Ödenen toplam tutar toplam adede bölünür. Örneğin 10 adet $100'dan ve 10 adet $120'den alım yapıldığında toplam $2.200 ödenmiş olur. 20 adet için ortalama maliyet $110'dur.", "visual": {"type": "avgCost"} },
         { "title": "Adet ağırlığı", "body": "Ortalama, alım sayısına göre değil adede göre hesaplanır. 10 adet $100'dan ve 30 adet $120'den alındığında ortalama maliyet $110 değil, $115 olur." },
         { "title": "Satışın etkisi", "body": "Hisselerinizin bir kısmını sattığınızda kalan hisselerin ortalama maliyeti değişmez; yalnızca adet azalır." },
         { "title": "Bu uygulamada", "body": "Ana sayfadaki varlık satırında \"ort.\" ile gösterilen değer ortalama maliyetinizdir. Bu uygulamada komisyon ortalama maliyete dahil edilmez." }
@@ -31,7 +31,7 @@
       "cards": [
         { "title": "Gerçekleşmemiş kâr/zarar", "body": "Elinizde tuttuğunuz hissenin güncel fiyatı ile ortalama maliyetiniz arasındaki farka gerçekleşmemiş kâr/zarar (K/Z) denir. Fiyat değiştikçe bu tutar da değişir." },
         { "title": "Gerçekleşmiş kâr/zarar", "body": "Hisseyi sattığınızda, satılan kısım için kâr veya zarar kesinleşir. Buna gerçekleşmiş K/Z denir." },
-        { "title": "Örnek hesaplama", "body": "Ortalama maliyetiniz $110 iken 5 adedi $130'dan satarsanız gerçekleşmiş kârınız (130 − 110) × 5 = $100 olur. Komisyon bu tutardan düşülür." },
+        { "title": "Örnek hesaplama", "body": "Ortalama maliyetiniz $110 iken 5 adedi $130'dan satarsanız gerçekleşmiş kârınız (130 − 110) × 5 = $100 olur. Komisyon bu tutardan düşülür.", "visual": {"type": "realizedPnl"} },
         { "title": "Zarar durumunda", "body": "Fiyat maliyetinizin altındayken satış yaparsanız zarar kesinleşir. Satış yapılmadığı sürece zarar kâğıt üzerindedir; ancak bu, fiyatın mutlaka geri döneceği anlamına gelmez." },
         { "title": "Bu uygulamada", "body": "Ana sayfadaki yeşil ve kırmızı tutarlar gerçekleşmemiş K/Z'yi gösterir. Emirler > Geçmiş bölümündeki satış satırında görünen K/Z ise gerçekleşmiştir." }
       ],
@@ -50,7 +50,7 @@
       "cards": [
         { "title": "Nakit de bir pozisyondur", "body": "Yatırılmayan para atıl değildir. Hisse fiyatlarındaki düşüşlerden etkilenmez ve uygun bir fırsat ortaya çıktığında kullanılabilir." },
         { "title": "Tek seferde yatırım", "body": "Bakiyenin tamamı tek seferde yatırıldığında, hemen ardından gelebilecek bir düşüşte ek alım yapma imkânı kalmaz." },
-        { "title": "Kademeli alım", "body": "Bir pozisyonu tek seferde değil birkaç parça halinde oluşturmak, uygun olmayan bir anda alım yapma riskini azaltır. Hiçbir yöntem en iyi fiyatı garanti etmez." },
+        { "title": "Kademeli alım", "body": "Bir pozisyonu tek seferde değil birkaç parça halinde oluşturmak, uygun olmayan bir anda alım yapma riskini azaltır. Hiçbir yöntem en iyi fiyatı garanti etmez.", "visual": {"type": "stagedBuy"} },
         { "title": "Emir öncesi kontrol", "body": "Emir ekranında kullanılabilir nakdinizi ve alabileceğiniz en fazla adedi görebilirsiniz. Bekleyen limit alış emirleri için ayrılan tutar kullanılabilir nakitten düşülür." }
       ],
       "quiz": [
@@ -66,7 +66,7 @@
       "objective": "Tek bir hisseye bağlı riski azaltmanın yollarını öğrenmek.",
       "cards": [
         { "title": "Yoğunlaşma riski", "body": "Paranın tamamı tek bir hisseye yatırıldığında, o şirkete özgü olumsuz bir gelişme portföyün tamamını etkiler." },
-        { "title": "Birden fazla hisse", "body": "Yatırımı farklı şirketlere dağıtmak, bunlardan birinde yaşanabilecek sert bir düşüşün portföy üzerindeki etkisini azaltır." },
+        { "title": "Birden fazla hisse", "body": "Yatırımı farklı şirketlere dağıtmak, bunlardan birinde yaşanabilecek sert bir düşüşün portföy üzerindeki etkisini azaltır.", "visual": {"type": "illustration", "params": {"name": "lesson-2-4-baskets"}} },
         { "title": "Farklı sektörler", "body": "Aynı sektördeki şirketler çoğu zaman benzer yönde hareket eder. Teknoloji, sağlık ve enerji gibi farklı sektörlere yayılmak çeşitlendirmeyi güçlendirir." },
         { "title": "Çeşitlendirmenin sınırı", "body": "Genel piyasa düştüğünde hisselerin çoğu birlikte değer kaybedebilir. Çeşitlendirme riski azaltır, ancak ortadan kaldırmaz." }
       ],
@@ -84,7 +84,7 @@
       "objective": "Bir pozisyonun portföydeki payının toplam riski nasıl belirlediğini anlamak.",
       "cards": [
         { "title": "Oynaklık", "body": "Bazı hisselerin fiyatı gün içinde çok az, bazılarınınki ise çok fazla değişir. Fiyatın dalgalanma derecesine oynaklık (volatilite) denir." },
-        { "title": "Portföydeki pay", "body": "Bir hissenin riskini yalnızca oynaklığı değil, portföydeki payı da belirler. Portföyün yarısını oluşturan bir hisse %20 düşerse portföy %10 değer kaybeder." },
+        { "title": "Portföydeki pay", "body": "Bir hissenin riskini yalnızca oynaklığı değil, portföydeki payı da belirler. Portföyün yarısını oluşturan bir hisse %20 düşerse portföy %10 değer kaybeder.", "visual": {"type": "positionImpact"} },
         { "title": "Alım öncesi değerlendirme", "body": "Alım yapmadan önce \"Bu hisse %30 düşerse portföyüm ne kadar etkilenir?\" sorusunu değerlendirmek faydalıdır. Sonuç kabul edilebilir değilse pozisyon gereğinden büyüktür." },
         { "title": "Kayıp toleransı", "body": "Gerçek parayla yatırım yaparken yalnızca kaybedilmesi göze alınabilecek tutarlar kullanılmalıdır. Bu alışkanlığı sanal bakiyeyle kazanabilirsiniz." }
       ],
@@ -100,7 +100,7 @@
       "durationMin": 2,
       "objective": "Hesap değerini, başlangıçtan bu yana K/Z'yi ve yüzde ile tutar arasındaki farkı doğru yorumlamak.",
       "cards": [
-        { "title": "Hesap değeri", "body": "Ana sayfadaki sanal hesap değeri, nakdinizin ve hisselerinizin güncel değerinin toplamıdır. Bu iki kalemi ayrı satırlarda görebilirsiniz." },
+        { "title": "Hesap değeri", "body": "Ana sayfadaki sanal hesap değeri, nakdinizin ve hisselerinizin güncel değerinin toplamıdır. Bu iki kalemi ayrı satırlarda görebilirsiniz.", "visual": {"type": "accountValue"} },
         { "title": "Başlangıçtan bu yana", "body": "Bu değer, hesap değerinin başlangıç bakiyesine göre farkını gösterir. Gerçekleşmiş ve gerçekleşmemiş K/Z ile ödenen komisyonları birlikte kapsar." },
         { "title": "Yüzde ve tutar", "body": "$100 kâr, $1.000'lık bir pozisyonda %10'a, $10.000'lık bir pozisyonda ise %1'e karşılık gelir. Pozisyonları karşılaştırırken yüzdeleri esas almak daha doğrudur." },
         { "title": "Kısa vadeli dalgalanmalar", "body": "Günlük fiyat hareketleri sık ve çoğu zaman rastlantısaldır. Kararları tek bir günün sonucuna göre değil, daha uzun bir dönemin değerlendirmesine göre vermek gerekir." }

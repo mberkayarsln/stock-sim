@@ -9,6 +9,7 @@ import { useInstrumentSearch } from '@/api/hooks';
 import { InstrumentView } from '@/api/types';
 import { ListRowSkeleton } from '@/components/skeleton';
 import { StockLogo } from '@/components/stock-logo';
+import { Illustration } from '@/illustrations/themed-svg';
 
 export default function SearchScreen() {
   const theme = useTheme();
@@ -86,6 +87,7 @@ export default function SearchScreen() {
 
         {!hasQuery && recent.length === 0 ? (
           <View style={styles.empty}>
+            <Illustration name="empty-search" style={styles.emptyArt} />
             <AppText variant="emphasis">Henüz bir şey aramadın</AppText>
             <AppText variant="body" color="muted" style={{ textAlign: 'center' }}>Baktığın hisseler burada listelenir.</AppText>
           </View>
@@ -112,4 +114,5 @@ const styles = StyleSheet.create({
   headBtn: { height: 44, paddingHorizontal: 8, justifyContent: 'center' },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 10, borderBottomWidth: 1 },
   empty: { alignItems: 'center', gap: 8, paddingVertical: 48, paddingHorizontal: 24 },
+  emptyArt: { width: 140, marginBottom: 8 },
 });

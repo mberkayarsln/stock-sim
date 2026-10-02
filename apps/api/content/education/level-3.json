@@ -12,7 +12,7 @@
       "cards": [
         { "title": "Mum ve dönem", "body": "Mum grafiğinde her mum belirli bir zaman dilimini temsil eder. Bu uygulamada 1G görünümünde her mum 5 dakikayı, 1A görünümünde ise bir günü gösterir." },
         { "title": "Dört temel değer", "body": "Her mum, ilgili dönemin açılış, kapanış, en yüksek ve en düşük fiyatını gösterir." },
-        { "title": "Gövde ve fitil", "body": "Mumun kalın kısmı (gövde) açılış ile kapanış arasını gösterir. Üstteki ve alttaki ince çizgiler (fitil) ise dönem içinde görülen en yüksek ve en düşük fiyatı ifade eder." },
+        { "title": "Gövde ve fitil", "body": "Mumun kalın kısmı (gövde) açılış ile kapanış arasını gösterir. Üstteki ve alttaki ince çizgiler (fitil) ise dönem içinde görülen en yüksek ve en düşük fiyatı ifade eder.", "visual": {"type": "candleAnatomy"} },
         { "title": "Mumun rengi", "body": "Kapanış fiyatı açılışın üzerindeyse mum yükselen mumdur ve yeşil gösterilir. Kapanış açılışın altındaysa mum düşen mumdur ve kırmızı gösterilir." },
         { "title": "Fitillerin anlamı", "body": "Uzun bir üst fitil, fiyatın yükseldiğini ancak satış baskısıyla geri çekildiğini gösterir. Tek bir mum sonraki hareketi öngörmez; yalnızca ilgili dönemi özetler." }
       ],
@@ -29,7 +29,7 @@
       "durationMin": 2,
       "objective": "Aynı hissenin farklı zaman dilimlerinde farklı bir görünüm sunabileceğini anlamak.",
       "cards": [
-        { "title": "Farklı dönemler, farklı görünüm", "body": "Bir hisse gün içinde düşüşte, son bir yılda ise yükselişte olabilir. Grafik, seçilen döneme göre farklı bir tablo ortaya koyar." },
+        { "title": "Farklı dönemler, farklı görünüm", "body": "Bir hisse gün içinde düşüşte, son bir yılda ise yükselişte olabilir. Grafik, seçilen döneme göre farklı bir tablo ortaya koyar.", "visual": {"type": "timeframes"} },
         { "title": "Kısa zaman dilimleri", "body": "Gün içi grafikler küçük ve çoğu zaman rastlantısal dalgalanmalar içerir. Bu hareketlerin büyük kısmı uzun vadede belirleyici değildir." },
         { "title": "Uzun zaman dilimleri", "body": "1Y ve 5Y gibi uzun zaman dilimleri genel eğilimi daha net gösterir; tek tek günlerin etkisi azalır." },
         { "title": "Yatırım vadesine uygun görünüm", "body": "Birkaç yıl elde tutulması planlanan bir hisse için gün içi dalgalanmalara göre karar vermek yanıltıcı olabilir." }
@@ -47,7 +47,7 @@
       "durationMin": 3,
       "objective": "Yükselen, düşen ve yatay seyri birbirinden ayırt edebilmek.",
       "cards": [
-        { "title": "Trend nedir?", "body": "Trend, fiyatın belirli bir süre boyunca izlediği genel yöndür. Günlük iniş çıkışlar yerine fiyat hareketinin bütünü değerlendirilir." },
+        { "title": "Trend nedir?", "body": "Trend, fiyatın belirli bir süre boyunca izlediği genel yöndür. Günlük iniş çıkışlar yerine fiyat hareketinin bütünü değerlendirilir.", "visual": {"type": "trendTypes"} },
         { "title": "Yükselen trend", "body": "Yükselen trendde her tepe ve her dip bir öncekinden daha yüksektir. Fiyat dalgalansa da kademeli olarak yükselir." },
         { "title": "Düşen trend", "body": "Düşen trendde tepeler ve dipler giderek alçalır. Her toparlanma bir öncekinden daha düşük bir seviyede sona erer." },
         { "title": "Yatay seyir", "body": "Yatay seyirde fiyat belirli bir aralıkta hareket eder ve belirgin bir yön göstermez." },
@@ -67,7 +67,7 @@
       "cards": [
         { "title": "Destek", "body": "Destek, fiyatın düşüş sırasında defalarca durup yükselişe geçtiği seviyedir. Bu seviyede alıcıların devreye girdiği kabul edilir." },
         { "title": "Direnç", "body": "Direnç, fiyatın yükseliş sırasında defalarca durup geri çekildiği seviyedir. Bu seviyede satış baskısının arttığı kabul edilir." },
-        { "title": "Seviye değil bölge", "body": "Destek ve direnç kesin bir fiyat değil, yaklaşık bir aralıktır. Fiyat bu bölgeyi kısa süreliğine aşıp geri dönebilir." },
+        { "title": "Seviye değil bölge", "body": "Destek ve direnç kesin bir fiyat değil, yaklaşık bir aralıktır. Fiyat bu bölgeyi kısa süreliğine aşıp geri dönebilir.", "visual": {"type": "supportResistance"} },
         { "title": "Kırılma", "body": "Fiyat bir direnci güçlü biçimde aştığında bu seviye zaman zaman yeni bir desteğe dönüşür. Aynı şekilde kırılan bir destek dirence dönüşebilir." },
         { "title": "Limit emirlerle ilişkisi", "body": "Birçok yatırımcı limit alış emirlerini destek, limit satış emirlerini ise direnç seviyelerine yakın verir. Bu nedenle söz konusu seviyeler çoğu zaman etkili olur, ancak her zaman değil." }
       ],
@@ -84,7 +84,7 @@
       "objective": "Fiyat hareketinin arkasındaki işlem miktarını yorumlayabilmek.",
       "cards": [
         { "title": "Hacim nedir?", "body": "Hacim, belirli bir sürede el değiştiren hisse miktarıdır ve piyasadaki işlem yoğunluğunu gösterir." },
-        { "title": "Katılımın göstergesi", "body": "Yüksek hacimle gerçekleşen bir fiyat hareketi, çok sayıda alıcı ve satıcının bu harekete katıldığını gösterir." },
+        { "title": "Katılımın göstergesi", "body": "Yüksek hacimle gerçekleşen bir fiyat hareketi, çok sayıda alıcı ve satıcının bu harekete katıldığını gösterir.", "visual": {"type": "volume"} },
         { "title": "Düşük hacim", "body": "Az sayıda işlemle gerçekleşen sert bir hareket daha kırılgan olabilir. Bu durumda küçük bir emir bile fiyatı belirgin biçimde etkileyebilir." },
         { "title": "Bu uygulamada", "body": "Hisse detayındaki hacim yalnızca IEX'te gerçekleşen işlemlerden hesaplanır ve ABD'deki toplam işlem hacminin küçük bir kısmını oluşturur. Bu değer mutlak bir rakam olarak değil, karşılaştırma amacıyla kullanılmalıdır." }
       ],
@@ -102,7 +102,7 @@
       "cards": [
         { "title": "Tanım", "body": "Hareketli ortalama, son belirli sayıdaki kapanış fiyatının ortalamasıdır. Her yeni günde en eski veri çıkarılıp yenisi eklendiği için ortalama sürekli güncellenir." },
         { "title": "Örnek hesaplama", "body": "Son 5 günün kapanış fiyatları $10, $12, $11, $13 ve $14 ise 5 günlük hareketli ortalama $12'dir." },
-        { "title": "Dalgalanmaları yumuşatma", "body": "Hareketli ortalama günlük iniş çıkışları dengeler ve genel yönün daha kolay görülmesini sağlar. 50 ve 200 günlük ortalamalar yaygın olarak kullanılır." },
+        { "title": "Dalgalanmaları yumuşatma", "body": "Hareketli ortalama günlük iniş çıkışları dengeler ve genel yönün daha kolay görülmesini sağlar. 50 ve 200 günlük ortalamalar yaygın olarak kullanılır.", "visual": {"type": "movingAverage"} },
         { "title": "Yorumlama", "body": "Fiyatın ortalamanın üzerinde seyretmesi genellikle yükselen, altında seyretmesi ise düşen bir eğilim olarak yorumlanır." },
         { "title": "Gecikme etkisi", "body": "Ortalama geçmiş fiyatlardan hesaplandığı için yön değişimlerini geç yansıtır. Bu gösterge uygulamanın grafiğinde yer almaz; ancak diğer platformlarda sıkça karşılaşılan bir kavramdır." }
       ],
@@ -120,7 +120,7 @@
       "cards": [
         { "title": "Momentum", "body": "Momentum, fiyatın ne kadar hızlı ve güçlü hareket ettiğini ifade eder. Sert ve kesintisiz bir yükseliş güçlü bir momentuma işaret eder." },
         { "title": "RSI nedir?", "body": "RSI (göreceli güç endeksi), son dönemdeki yükselişlerin düşüşlere göre gücünü 0 ile 100 arasında bir değerle gösterir. Hesaplamada genellikle son 14 dönem kullanılır." },
-        { "title": "Yaygın yorum", "body": "RSI'ın 70'in üzerinde olması \"aşırı alım\", 30'un altında olması ise \"aşırı satım\" olarak yorumlanır." },
+        { "title": "Yaygın yorum", "body": "RSI'ın 70'in üzerinde olması \"aşırı alım\", 30'un altında olması ise \"aşırı satım\" olarak yorumlanır.", "visual": {"type": "rsi"} },
         { "title": "Yanıltıcı durumlar", "body": "Aşırı alım, fiyatın hemen düşeceği anlamına gelmez. Güçlü trendlerde RSI uzun süre 70'in üzerinde kalabilir." },
         { "title": "Tek başına yeterli değildir", "body": "RSI, değerlendirmeye katkı sağlayan bir veridir. Trend, hacim ve şirketin durumu ile birlikte ele alınmalıdır." }
       ],
@@ -138,7 +138,7 @@
       "cards": [
         { "title": "Geçmiş ve gelecek", "body": "Grafikler gerçekleşmiş fiyat hareketlerini gösterir. Benzer bir görünüm geçmişte belirli bir yönde sonuçlanmış olsa da bu durumun tekrarlanması garanti değildir." },
         { "title": "Olasılık, kesinlik değil", "body": "Teknik analiz, bir hareketin gerçekleşme olasılığı hakkında fikir verir. Olumlu görünen bir kurulum da zararla sonuçlanabilir." },
-        { "title": "Haberlerin etkisi", "body": "Beklenmedik bir şirket haberi veya ekonomik veri, grafik üzerindeki tüm seviyeleri kısa sürede geçersiz kılabilir." },
+        { "title": "Haberlerin etkisi", "body": "Beklenmedik bir şirket haberi veya ekonomik veri, grafik üzerindeki tüm seviyeleri kısa sürede geçersiz kılabilir.", "visual": {"type": "illustration", "params": {"name": "lesson-3-8-news"}} },
         { "title": "Bütüncül değerlendirme", "body": "Tek bir gösterge yerine birden fazla gösterge, şirketin temel durumu ve kişisel risk planı birlikte değerlendirilmelidir. Bir sonraki seviyede şirketlerin temel analizi ele alınmaktadır." }
       ],
       "quiz": [

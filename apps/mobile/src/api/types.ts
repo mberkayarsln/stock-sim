@@ -100,9 +100,15 @@ export interface UpdateProfileInput {
   lastName?: string;
 }
 
+export interface LessonVisualSpec {
+  type: string;
+  params?: Record<string, unknown>;
+}
+
 export interface LessonCard {
   title: string;
   body: string;
+  visual?: LessonVisualSpec;
 }
 
 export interface QuizQuestion {
