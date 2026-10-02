@@ -7,9 +7,10 @@ import { DIAGRAM_SVGS, ILLUSTRATION_SVGS } from './svgs';
 import { DIAGRAM_SVGS_2, ILLUSTRATION_SVGS_2 } from './svgs-2';
 import { DIAGRAM_SVGS_3 } from './svgs-3';
 import { DIAGRAM_SVGS_4 } from './svgs-4';
+import { ILLUSTRATION_SVGS_EXTRA } from './svgs-extra';
 
 const DIAGRAMS: Record<string, string> = { ...DIAGRAM_SVGS, ...DIAGRAM_SVGS_2, ...DIAGRAM_SVGS_3, ...DIAGRAM_SVGS_4 };
-const ILLUSTRATIONS: Record<string, string> = { ...ILLUSTRATION_SVGS, ...ILLUSTRATION_SVGS_2 };
+const ILLUSTRATIONS: Record<string, string> = { ...ILLUSTRATION_SVGS, ...ILLUSTRATION_SVGS_2, ...ILLUSTRATION_SVGS_EXTRA };
 
 function aspectOf(xml: string): number {
   const m = xml.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);

@@ -11,6 +11,7 @@ import { resetAndPush, resetTo } from '@/navigation';
 import { LessonCard, QuizQuestion, LessonTask } from '@/api/types';
 import { useTaskGuide } from '@/guide/task-guide';
 import { LessonVisual } from '@/lesson-visuals/lesson-visual';
+import { Illustration } from '@/illustrations/themed-svg';
 
 type Step =
   | { kind: 'card'; card: LessonCard }
@@ -86,15 +87,11 @@ export default function LessonScreen() {
   if (done) {
     return (
       <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
-        <View style={{ flex: 1, paddingHorizontal: 24, paddingTop: 72, gap: 32 }}>
-          <View style={{ gap: 16 }}>
-            <View style={[styles.doneIcon, { backgroundColor: c.brandSubtle }]}>
-              <Svg width={28} height={28} viewBox="0 0 20 20" fill="none" stroke={c.brandText} strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round"><Path d="M4.5 10.5l3.5 3.5 7.5-8" /></Svg>
-            </View>
-            <View style={{ gap: 6 }}>
-              <AppText style={styles.doneTitle}>Ders tamamlandı</AppText>
-              <AppText variant="emphasis" color="muted" style={{ fontWeight: '400' }}>{detail.code} {detail.title}</AppText>
-            </View>
+        <View style={{ flex: 1, paddingHorizontal: 24, justifyContent: 'center', gap: 24 }}>
+          <Illustration name="lesson-complete" style={styles.doneArt} />
+          <View style={{ gap: 6, alignItems: 'center' }}>
+            <AppText style={styles.doneTitle}>Ders tamamlandı</AppText>
+            <AppText variant="emphasis" color="muted" style={{ fontWeight: '400', textAlign: 'center' }}>{detail.code} {detail.title}</AppText>
           </View>
         </View>
         <View style={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 28 }}>
@@ -300,6 +297,6 @@ const styles = StyleSheet.create({
   taskDoneDot: { width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   primary: { height: 52, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   secondary: { height: 52, borderRadius: 12, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-  doneIcon: { width: 56, height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center' },
+  doneArt: { width: 240, alignSelf: 'center' },
   doneTitle: { fontSize: 32, fontWeight: '600', letterSpacing: -0.64, lineHeight: 37 },
 });
