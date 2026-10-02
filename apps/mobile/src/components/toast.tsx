@@ -33,6 +33,17 @@ const ToastContext = createContext<ToastContextValue | undefined>(undefined);
 const DISMISS_DISTANCE = 24;
 const DISMISS_VELOCITY = 400;
 
+const exiting = () => {
+  'worklet';
+  return {
+    initialValues: { transform: [{ translateY: 0 }], opacity: 1 },
+    animations: {
+      transform: [{ translateY: withTiming(-120, { duration: 180 }) }],
+      opacity: withTiming(0, { duration: 180 }),
+    },
+  };
+};
+
 function ToastCard({ item, onDismiss }: { item: ToastItem; onDismiss: (id: number) => void }) {
   const theme = useTheme();
   const translateY = useSharedValue(0);
@@ -60,32 +71,20 @@ function ToastCard({ item, onDismiss }: { item: ToastItem; onDismiss: (id: numbe
     opacity: fade(translateY.value),
   }));
 
-  const exiting = () => {
-    'worklet';
-    const from = translateY.value;
-    return {
-      initialValues: { transform: [{ translateY: from }], opacity: fade(from) },
-      animations: {
-        transform: [{ translateY: withTiming(from - 120, { duration: 180 }) }],
-        opacity: withTiming(0, { duration: 180 }),
-      },
-    };
-  };
-
   return (
-    <GestureDetector gesture={pan}>
-      <Animated.View
-        entering={FadeInUp.duration(200)}
-        exiting={exiting}
-        style={[
-          styles.toast,
-          { backgroundColor: theme.colors.raised, borderColor: theme.colors.border },
-          animated,
-        ]}
-      >
-        <AppText variant="bodyMedium">{item.message}</AppText>
-      </Animated.View>
-    </GestureDetector>
+    <Animated.View entering={FadeInUp.duration(200)} exiting={exiting} style={styles.slot}>
+      <GestureDetector gesture={pan}>
+        <Animated.View
+          style={[
+            styles.toast,
+            { backgroundColor: theme.colors.raised, borderColor: theme.colors.border },
+            animated,
+          ]}
+        >
+          <AppText variant="bodyMedium">{item.message}</AppText>
+        </Animated.View>
+      </GestureDetector>
+    </Animated.View>
   );
 }
 
@@ -134,6 +133,9 @@ const styles = StyleSheet.create({
     right: 16,
     gap: 8,
     alignItems: 'center',
+  },
+  slot: {
+    maxWidth: '100%',
   },
   toast: {
     paddingHorizontal: 16,
