@@ -7,6 +7,15 @@ import {
 } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import Animated, {
+  FadeInUp,
+  runOnJS,
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring,
+  withTiming,
+} from 'react-native-reanimated';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from './app-text';
 
@@ -21,40 +30,89 @@ interface ToastContextValue {
 
 const ToastContext = createContext<ToastContextValue | undefined>(undefined);
 
-export function ToastProvider({ children }: { children: React.ReactNode }) {
+const DISMISS_DISTANCE = 24;
+const DISMISS_VELOCITY = 400;
+
+function ToastCard({ item, onDismiss }: { item: ToastItem; onDismiss: (id: number) => void }) {
   const theme = useTheme();
+  const translateY = useSharedValue(0);
+
+  const pan = Gesture.Pan()
+    .activeOffsetY([-8, 8])
+    .onUpdate((e) => {
+      translateY.value = e.translationY < 0 ? e.translationY : e.translationY * 0.2;
+    })
+    .onEnd((e) => {
+      if (e.translationY < -DISMISS_DISTANCE || e.velocityY < -DISMISS_VELOCITY) {
+        runOnJS(onDismiss)(item.id);
+      } else {
+        translateY.value = withSpring(0);
+      }
+    });
+
+  const fade = (y: number) => {
+    'worklet';
+    return Math.max(1 + Math.min(y, 0) / 120, 0);
+  };
+
+  const animated = useAnimatedStyle(() => ({
+    transform: [{ translateY: translateY.value }],
+    opacity: fade(translateY.value),
+  }));
+
+  const exiting = () => {
+    'worklet';
+    const from = translateY.value;
+    return {
+      initialValues: { transform: [{ translateY: from }], opacity: fade(from) },
+      animations: {
+        transform: [{ translateY: withTiming(from - 120, { duration: 180 }) }],
+        opacity: withTiming(0, { duration: 180 }),
+      },
+    };
+  };
+
+  return (
+    <GestureDetector gesture={pan}>
+      <Animated.View
+        entering={FadeInUp.duration(200)}
+        exiting={exiting}
+        style={[
+          styles.toast,
+          { backgroundColor: theme.colors.raised, borderColor: theme.colors.border },
+          animated,
+        ]}
+      >
+        <AppText variant="bodyMedium">{item.message}</AppText>
+      </Animated.View>
+    </GestureDetector>
+  );
+}
+
+export function ToastProvider({ children }: { children: React.ReactNode }) {
   const insets = useSafeAreaInsets();
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const nextId = useRef(0);
 
-  const show = useCallback((message: string) => {
-    const id = nextId.current++;
-    setToasts((prev) => [...prev, { id, message }]);
-    setTimeout(() => {
-      setToasts((prev) => prev.filter((t) => t.id !== id));
-    }, 3200);
+  const dismiss = useCallback((id: number) => {
+    setToasts((prev) => prev.filter((t) => t.id !== id));
   }, []);
+
+  const show = useCallback(
+    (message: string) => {
+      const id = nextId.current++;
+      setToasts((prev) => [...prev, { id, message }]);
+      setTimeout(() => dismiss(id), 3200);
+    },
+    [dismiss],
+  );
 
   return (
     <ToastContext.Provider value={{ show }}>
       {children}
-      <View
-        style={[styles.host, { top: insets.top + 8 }]}
-        pointerEvents="none"
-      >
+      <View style={[styles.host, { top: insets.top + 8 }]} pointerEvents="box-none">
         {toasts.map((t) => (
-          <View
-            key={t.id}
-            style={[
-              styles.toast,
-              {
-                backgroundColor: theme.colors.raised,
-                borderColor: theme.colors.border,
-              },
-            ]}
-          >
-            <AppText variant="bodyMedium">{t.message}</AppText>
-          </View>
+          <ToastCard key={t.id} item={t} onDismiss={dismiss} />
         ))}
       </View>
     </ToastContext.Provider>
