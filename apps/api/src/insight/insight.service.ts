@@ -142,7 +142,7 @@ export class InsightService {
     const position = positions.find((p) => p.symbol.toUpperCase() === symbol);
     const bucket = position ? summary.byCurrency.find((b) => b.currency === position.currency) : undefined;
     if (!position || !position.marketValue || !bucket || D(bucket.equity).isZero()) {
-      return { point: { label: 'Portföyün', text: 'Bu hisse portföyünde yok.' }, concentrated: false };
+      return { point: { label: 'Portföyün', text: 'Bu hisse portföyünüzde bulunmuyor.' }, concentrated: false };
     }
 
     const weight = D(position.marketValue).dividedBy(bucket.equity).times(100);

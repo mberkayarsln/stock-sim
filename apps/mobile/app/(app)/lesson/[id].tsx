@@ -65,7 +65,7 @@ export default function LessonScreen() {
       <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 32, gap: 16 }}>
         <AppText variant="emphasis" style={{ textAlign: 'center' }}>{locked ? 'Bu ders henüz kilitli' : 'Ders yüklenemedi'}</AppText>
         <AppText variant="body" color="muted" style={{ textAlign: 'center' }}>
-          {locked ? 'Önceki dersleri bitirince açılır.' : 'Bağlantını kontrol edip tekrar dene.'}
+          {locked ? 'Önceki dersler tamamlandığında açılır.' : 'Bağlantınızı kontrol ederek tekrar deneyin.'}
         </AppText>
         <Pressable style={[styles.primary, { backgroundColor: c.brand, alignSelf: 'stretch' }]} onPress={() => router.back()}>
           <AppText variant="bodyMedium" style={{ color: '#fff', fontWeight: '600' }}>Geri dön</AppText>
@@ -178,7 +178,7 @@ export default function LessonScreen() {
                 </View>
                 <View style={{ flex: 1, gap: 2 }}>
                   <AppText variant="bodyMedium" color="brandText" style={{ fontWeight: '600' }}>Görev tamamlandı</AppText>
-                  <AppText variant="caption">Bu görevi tamamladın.</AppText>
+                  <AppText variant="caption">Bu görev tamamlandı.</AppText>
                 </View>
               </View>
             ) : (
@@ -187,10 +187,10 @@ export default function LessonScreen() {
                   <View style={[styles.taskDot, { borderColor: c.muted }]} />
                   <View style={{ flex: 1, gap: 2 }}>
                     <AppText variant="bodyMedium" style={{ fontWeight: '500' }}>Bekliyor</AppText>
-                    <AppText variant="caption" color="muted">Göreve git'e bas; yapman gereken adımlar sırayla yanıp sönecek.</AppText>
+                    <AppText variant="caption" color="muted">"Göreve git" düğmesine bastığınızda yapılacak adımlar sırayla vurgulanacaktır.</AppText>
                   </View>
                 </View>
-                <AppText variant="body" color="muted" style={{ lineHeight: 23 }}>Görev dersi bloklamaz. Dersi şimdi bitirip görevi sonra da yapabilirsin.</AppText>
+                <AppText variant="body" color="muted" style={{ lineHeight: 23 }}>Görev, dersin tamamlanmasına engel değildir. Dersi şimdi tamamlayıp görevi daha sonra yapabilirsiniz.</AppText>
               </>
             )}
           </>
@@ -271,8 +271,8 @@ function QuizStep({ step, selected, answered, onSelect }: { step: { quiz: QuizQu
       </View>
       {wrong ? (
         <View style={[styles.explain, { backgroundColor: c.surface }]}>
-          <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>Tam değil, bir daha dene</AppText>
-          <AppText variant="body" color="muted" style={{ lineHeight: 22 }}>Başka bir seçeneği işaretle.</AppText>
+          <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>Tam değil, tekrar deneyin</AppText>
+          <AppText variant="body" color="muted" style={{ lineHeight: 22 }}>Başka bir seçeneği işaretleyin.</AppText>
         </View>
       ) : correct ? (
         <View style={[styles.explain, { backgroundColor: c.brandSubtle }]}>

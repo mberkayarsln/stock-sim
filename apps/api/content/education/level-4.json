@@ -6,18 +6,18 @@
     {
       "code": "4.1",
       "version": 1,
-      "title": "Şirket nasıl para kazanır",
+      "title": "Şirketlerin gelir modeli",
       "durationMin": 2,
-      "objective": "Hisse fiyatının uzun vadede şirketin kazancına bağlı olduğunu görmek.",
+      "objective": "Hisse fiyatının uzun vadede şirketin kazancıyla ilişkili olduğunu görmek.",
       "cards": [
-        { "title": "Hisse bir şirkettir.", "body": "Grafik yalnızca fiyatı gösterir. Temel analiz ise fiyatın arkasındaki şirkete bakar: ne satıyor, ne kadar kazanıyor, ne kadar borcu var." },
-        { "title": "İş modeli.", "body": "Her şirketin bir para kazanma yolu vardır: ürün satmak, abonelik, reklam, hizmet ücreti gibi. Önce şirketin parayı nereden kazandığını anla." },
-        { "title": "Uzun vadede kazanç belirler.", "body": "Kısa vadede fiyatı haberler ve duygular oynatır. Uzun vadede ise hisse fiyatı büyük ölçüde şirketin ne kadar kâr ettiği ve edeceğiyle ilişkilidir." },
-        { "title": "Anlamadığın işe dikkat.", "body": "Nasıl para kazandığını açıklayamadığın bir şirketin haberlerini ve sonuçlarını da doğru yorumlayamazsın." }
+        { "title": "Hissenin arkasındaki şirket", "body": "Grafikler yalnızca fiyatı gösterir. Temel analiz ise fiyatın arkasındaki şirketi inceler: ne sattığını, ne kadar kazandığını ve ne kadar borcu olduğunu." },
+        { "title": "İş modeli", "body": "Her şirketin bir gelir elde etme yöntemi vardır: ürün satışı, abonelik, reklam veya hizmet ücreti gibi. Analize, şirketin gelirini nereden elde ettiğini anlamakla başlamak gerekir." },
+        { "title": "Kazancın belirleyiciliği", "body": "Kısa vadede fiyatı haberler ve piyasa duyarlılığı etkiler. Uzun vadede ise hisse fiyatı büyük ölçüde şirketin mevcut ve beklenen kârıyla ilişkilidir." },
+        { "title": "İş modelini anlamak", "body": "Gelir modeli anlaşılmayan bir şirketin haberlerini ve finansal sonuçlarını doğru yorumlamak güçtür." }
       ],
       "quiz": [
-        { "question": "Temel analiz neye odaklanır?", "options": ["Yalnızca grafik çizgilerine", "Fiyatın arkasındaki şirketin durumuna", "Sadece işlem saatlerine"], "correctIndex": 1, "explanation": "Temel analiz şirketin gelirini, kârını, borcunu ve iş modelini inceler." },
-        { "question": "Uzun vadede hisse fiyatıyla en çok ilişkili olan nedir?", "options": ["Şirketin kazancı", "Hissenin logosu", "Günlük haber sayısı"], "correctIndex": 0, "explanation": "Kısa vadeli dalgalanmalar bir yana, uzun vadede kâr ve kâr beklentisi belirleyicidir." }
+        { "question": "Temel analiz neye odaklanır?", "options": ["Yalnızca grafik çizgilerine", "Fiyatın arkasındaki şirketin durumuna", "Yalnızca işlem saatlerine"], "correctIndex": 1, "explanation": "Temel analiz, şirketin gelirini, kârını, borcunu ve iş modelini inceler." },
+        { "question": "Uzun vadede hisse fiyatıyla en çok ilişkili olan unsur hangisidir?", "options": ["Şirketin kazancı", "Şirketin logosu", "Günlük haber sayısı"], "correctIndex": 0, "explanation": "Kısa vadeli dalgalanmalar dışında, uzun vadede belirleyici olan kâr ve kâr beklentisidir." }
       ]
     },
     {
@@ -25,17 +25,17 @@
       "version": 1,
       "title": "Gelir tablosu",
       "durationMin": 3,
-      "objective": "Hasılat, gider ve net kâr ilişkisini okuyabilmek.",
+      "objective": "Hasılat, gider ve net kâr arasındaki ilişkiyi okuyabilmek.",
       "cards": [
-        { "title": "Gelir tablosu nedir?", "body": "Şirketin belirli bir dönemde ne kadar sattığını, ne kadar harcadığını ve sonunda ne kadar kâr ettiğini gösteren özettir." },
-        { "title": "Hasılat.", "body": "Şirketin satışlarından elde ettiği toplam paradır. Tablonun en üst satırıdır; bu yüzden \"üst satır\" da denir." },
-        { "title": "Giderler ve faaliyet kârı.", "body": "Hasılattan ürün maliyetleri, maaşlar, kira gibi işletme giderleri düşülünce faaliyet kârı kalır." },
-        { "title": "Net kâr.", "body": "Faaliyet kârından faiz ve vergi de düşülünce net kâr kalır. En alt satırdır; ortaklara düşen gerçek kazançtır." },
-        { "title": "Kâr marjı.", "body": "Net kârın hasılata oranıdır. $1.000.000 hasılattan $100.000 net kâr kalıyorsa net kâr marjı %10'dur. Yüksek marj, satılan her dolardan daha fazla kâr demektir." }
+        { "title": "Gelir tablosu nedir?", "body": "Gelir tablosu, şirketin belirli bir dönemdeki satışlarını, giderlerini ve bu dönemin sonunda elde ettiği kârı gösteren finansal tablodur." },
+        { "title": "Hasılat", "body": "Hasılat, şirketin satışlarından elde ettiği toplam gelirdir. Tablonun en üst satırında yer aldığı için \"üst satır\" olarak da anılır." },
+        { "title": "Giderler ve faaliyet kârı", "body": "Hasılattan ürün maliyetleri, personel giderleri ve kira gibi işletme giderleri düşüldüğünde faaliyet kârı elde edilir." },
+        { "title": "Net kâr", "body": "Faaliyet kârından faiz ve vergi giderleri de düşüldüğünde net kâr bulunur. Tablonun en alt satırında yer alan net kâr, ortaklara düşen gerçek kazancı ifade eder." },
+        { "title": "Kâr marjı", "body": "Net kâr marjı, net kârın hasılata oranıdır. $1.000.000 hasılattan $100.000 net kâr elde ediliyorsa net kâr marjı %10'dur. Yüksek marj, satışların daha büyük bir kısmının kâra dönüştüğünü gösterir." }
       ],
       "quiz": [
-        { "question": "Hasılat nedir?", "options": ["Vergiden sonra kalan kâr", "Şirketin borç toplamı", "Satışlardan elde edilen toplam para"], "correctIndex": 2, "explanation": "Hasılat, hiçbir gider düşülmeden önceki satış gelirinin toplamıdır." },
-        { "question": "$500.000 hasılat ve $50.000 net kârı olan şirketin net kâr marjı kaçtır?", "options": ["%5", "%10", "%50"], "correctIndex": 1, "explanation": "50.000 ÷ 500.000 = 0,10, yani %10." }
+        { "question": "Hasılat nedir?", "options": ["Vergiden sonra kalan kâr", "Şirketin toplam borcu", "Satışlardan elde edilen toplam gelir"], "correctIndex": 2, "explanation": "Hasılat, herhangi bir gider düşülmeden önceki toplam satış gelirini ifade eder." },
+        { "question": "$500.000 hasılatı ve $50.000 net kârı olan bir şirketin net kâr marjı nedir?", "options": ["%5", "%10", "%50"], "correctIndex": 1, "explanation": "50.000 ÷ 500.000 = 0,10, yani %10." }
       ]
     },
     {
@@ -43,16 +43,16 @@
       "version": 1,
       "title": "Hisse başına kâr",
       "durationMin": 2,
-      "objective": "Net kârın bir hisseye düşen payını hesaplamak.",
+      "objective": "Net kârın bir hisseye düşen payını hesaplayabilmek.",
       "cards": [
-        { "title": "Tanım.", "body": "Hisse başına kâr, net kârın toplam hisse sayısına bölünmesidir. İngilizce kısaltmasıyla EPS olarak da görürsün." },
-        { "title": "Örnek.", "body": "Net kârı $10 milyon, toplam 5 milyon hissesi olan bir şirketin hisse başına kârı $2'dir." },
-        { "title": "Büyümesi önemli.", "body": "Yıldan yıla artan hisse başına kâr, şirketin ortaklarına düşen kazancın büyüdüğünü gösterir." },
-        { "title": "Sulanma.", "body": "Şirket yeni hisse çıkarırsa aynı kâr daha fazla hisseye bölünür ve hisse başına kâr düşer. Buna sulanma denir." }
+        { "title": "Tanım", "body": "Hisse başına kâr, net kârın toplam hisse sayısına bölünmesiyle bulunur. Finansal kaynaklarda İngilizce kısaltmasıyla EPS olarak da yer alır." },
+        { "title": "Örnek hesaplama", "body": "Net kârı $10 milyon ve toplam hisse sayısı 5 milyon olan bir şirketin hisse başına kârı $2'dir." },
+        { "title": "Büyümenin önemi", "body": "Yıldan yıla artan hisse başına kâr, ortaklara düşen kazancın büyüdüğünü gösterir." },
+        { "title": "Sulanma", "body": "Şirket yeni hisse ihraç ettiğinde aynı kâr daha fazla hisseye bölünür ve hisse başına kâr düşer. Bu duruma sulanma denir." }
       ],
       "quiz": [
-        { "question": "Net kâr $6 milyon, hisse sayısı 3 milyon. Hisse başına kâr kaçtır?", "options": ["$2", "$3", "$18"], "correctIndex": 0, "explanation": "6.000.000 ÷ 3.000.000 = $2." },
-        { "question": "Şirket kârı aynı kalırken yeni hisse çıkarırsa hisse başına kâra ne olur?", "options": ["Artar", "Değişmez", "Düşer"], "correctIndex": 2, "explanation": "Aynı kâr daha fazla hisseye bölündüğü için her hisseye daha az düşer." }
+        { "question": "Net kârı $6 milyon ve hisse sayısı 3 milyon olan bir şirketin hisse başına kârı nedir?", "options": ["$2", "$3", "$18"], "correctIndex": 0, "explanation": "6.000.000 ÷ 3.000.000 = $2." },
+        { "question": "Kâr aynı kalırken şirket yeni hisse ihraç ederse hisse başına kâr nasıl değişir?", "options": ["Artar", "Değişmez", "Düşer"], "correctIndex": 2, "explanation": "Aynı kâr daha fazla hisseye bölündüğü için her hisseye düşen pay azalır." }
       ]
     },
     {
@@ -60,17 +60,17 @@
       "version": 1,
       "title": "F/K oranı",
       "durationMin": 3,
-      "objective": "Fiyat/kazanç oranını hesaplayıp doğru yorumlamak.",
+      "objective": "Fiyat/kazanç oranını hesaplayabilmek ve doğru yorumlayabilmek.",
       "cards": [
-        { "title": "Tanım.", "body": "F/K oranı, hisse fiyatının hisse başına kâra bölünmesidir. Yatırımcıların şirketin $1'lık yıllık kârı için kaç dolar ödediğini gösterir." },
-        { "title": "Örnek.", "body": "Fiyat $40, hisse başına kâr $2 ise F/K 20'dir. Yani yatırımcılar $1'lık kâr için $20 ödüyor." },
-        { "title": "Yüksek F/K.", "body": "Yatırımcıların güçlü bir büyüme beklediğini gösterebilir; ya da hissenin pahalı olduğunu. Beklenti karşılanmazsa fiyat sert düşebilir." },
-        { "title": "Düşük F/K.", "body": "Hissenin ucuz olduğunu gösterebilir; ya da piyasanın şirkette bir sorun gördüğünü. Düşük F/K tek başına fırsat demek değildir." },
-        { "title": "Karşılaştırarak kullan.", "body": "F/K'yı aynı sektördeki şirketlerle ve şirketin kendi geçmişiyle karşılaştır. Zarar eden şirketlerde F/K anlamlı değildir." }
+        { "title": "Tanım", "body": "F/K oranı, hisse fiyatının hisse başına kâra bölünmesiyle bulunur. Yatırımcıların şirketin $1'lık yıllık kârı için ne kadar ödediğini gösterir." },
+        { "title": "Örnek hesaplama", "body": "Hisse fiyatı $40 ve hisse başına kâr $2 ise F/K oranı 20'dir. Bu, yatırımcıların $1'lık kâr için $20 ödediği anlamına gelir." },
+        { "title": "Yüksek F/K", "body": "Yüksek F/K, yatırımcıların güçlü bir büyüme beklediğini ya da hissenin pahalı fiyatlandığını gösterebilir. Beklentiler karşılanmazsa fiyatta sert düşüşler yaşanabilir." },
+        { "title": "Düşük F/K", "body": "Düşük F/K, hissenin görece ucuz olduğunu ya da piyasanın şirkette bir risk gördüğünü gösterebilir. Tek başına bir alım fırsatı olarak değerlendirilmemelidir." },
+        { "title": "Karşılaştırmalı kullanım", "body": "F/K oranı, aynı sektördeki şirketlerle ve şirketin geçmiş değerleriyle karşılaştırılarak yorumlanmalıdır. Zarar eden şirketlerde F/K oranı anlamlı değildir." }
       ],
       "quiz": [
-        { "question": "Fiyat $60, hisse başına kâr $3. F/K kaçtır?", "options": ["20", "3", "180"], "correctIndex": 0, "explanation": "60 ÷ 3 = 20." },
-        { "question": "Düşük bir F/K oranı neyi kesin olarak gösterir?", "options": ["Hissenin kesin ucuz olduğunu", "Tek başına kesin bir şey göstermez", "Şirketin iflas edeceğini"], "correctIndex": 1, "explanation": "Düşük F/K ucuzluk da olabilir, piyasanın gördüğü bir sorun da. Diğer verilerle birlikte yorumlanır." }
+        { "question": "Hisse fiyatı $60 ve hisse başına kâr $3 ise F/K oranı nedir?", "options": ["20", "3", "180"], "correctIndex": 0, "explanation": "60 ÷ 3 = 20." },
+        { "question": "Düşük bir F/K oranı neyi kesin olarak gösterir?", "options": ["Hissenin kesinlikle ucuz olduğunu", "Tek başına kesin bir sonuç göstermez", "Şirketin iflas edeceğini"], "correctIndex": 1, "explanation": "Düşük F/K görece ucuzluğu da, piyasanın gördüğü bir riski de yansıtabilir. Diğer verilerle birlikte yorumlanmalıdır." }
       ]
     },
     {
@@ -78,16 +78,16 @@
       "version": 1,
       "title": "Piyasa değeri",
       "durationMin": 2,
-      "objective": "Şirketin büyüklüğünü hisse fiyatından değil piyasa değerinden okumak.",
+      "objective": "Şirket büyüklüğünün hisse fiyatından değil piyasa değerinden anlaşıldığını öğrenmek.",
       "cards": [
-        { "title": "Tanım.", "body": "Piyasa değeri, hisse fiyatı ile toplam hisse sayısının çarpımıdır. Borsanın o şirkete biçtiği toplam değerdir." },
-        { "title": "Örnek.", "body": "1 milyon hissesi olan ve hissesi $50'dan işlem gören bir şirketin piyasa değeri $50 milyondur." },
-        { "title": "Fiyat tek başına yanıltır.", "body": "$10'lık bir hisse, $500'lık bir hisseden \"daha ucuz\" değildir. Hisse sayıları farklıysa $10'lık şirket çok daha değerli olabilir." },
-        { "title": "Ölçek.", "body": "Şirketler piyasa değerine göre büyük, orta ve küçük ölçekli diye ayrılır. Küçük şirketler genellikle daha oynaktır." }
+        { "title": "Tanım", "body": "Piyasa değeri, hisse fiyatı ile toplam hisse sayısının çarpımıdır ve borsanın şirkete biçtiği toplam değeri ifade eder." },
+        { "title": "Örnek hesaplama", "body": "1 milyon hissesi bulunan ve hisse fiyatı $50 olan bir şirketin piyasa değeri $50 milyondur." },
+        { "title": "Hisse fiyatının yanıltıcılığı", "body": "$10'lık bir hisse, $500'lık bir hisseden daha ucuz bir şirkete ait olmak zorunda değildir. Hisse sayıları farklı olduğunda $10'lık hissenin ait olduğu şirket daha değerli olabilir." },
+        { "title": "Şirket ölçeği", "body": "Şirketler piyasa değerlerine göre büyük, orta ve küçük ölçekli olarak sınıflandırılır. Küçük ölçekli şirketlerin hisseleri genellikle daha oynaktır." }
       ],
       "quiz": [
-        { "question": "Piyasa değeri nasıl hesaplanır?", "options": ["Net kâr × hisse sayısı", "Hasılat − gider", "Hisse fiyatı × toplam hisse sayısı"], "correctIndex": 2, "explanation": "Fiyat ile hisse sayısının çarpımı şirketin toplam borsa değeridir." },
-        { "question": "Hisse fiyatı $10 olan bir şirket, $500 olan bir şirketten her zaman daha küçük müdür?", "options": ["Hayır, hisse sayısına bağlıdır", "Evet, her zaman", "Evet, fiyat büyüklüğü gösterir"], "correctIndex": 0, "explanation": "Büyüklük piyasa değerine bakılarak anlaşılır; hisse fiyatı tek başına bir şey söylemez." }
+        { "question": "Piyasa değeri nasıl hesaplanır?", "options": ["Net kâr × hisse sayısı", "Hasılat − giderler", "Hisse fiyatı × toplam hisse sayısı"], "correctIndex": 2, "explanation": "Hisse fiyatı ile hisse sayısının çarpımı, şirketin borsadaki toplam değerini verir." },
+        { "question": "Hisse fiyatı $10 olan bir şirket, hisse fiyatı $500 olan bir şirketten her zaman daha küçük müdür?", "options": ["Hayır, hisse sayısına bağlıdır", "Evet, her zaman", "Evet, fiyat büyüklüğü gösterir"], "correctIndex": 0, "explanation": "Şirket büyüklüğü piyasa değerine göre değerlendirilir; hisse fiyatı tek başına bu konuda bilgi vermez." }
       ]
     },
     {
@@ -95,17 +95,17 @@
       "version": 1,
       "title": "Bilanço",
       "durationMin": 3,
-      "objective": "Varlık, borç ve özkaynak ilişkisini anlamak.",
+      "objective": "Varlık, borç ve özkaynak arasındaki ilişkiyi anlamak.",
       "cards": [
-        { "title": "Bir anın fotoğrafı.", "body": "Gelir tablosu bir dönemi, bilanço ise belirli bir tarihteki durumu gösterir: şirketin neyi var, kime ne kadar borcu var." },
-        { "title": "Temel denklem.", "body": "Varlıklar = borçlar + özkaynak. Şirketin sahip olduğu her şey ya borçla ya da ortakların parasıyla finanse edilmiştir." },
-        { "title": "Varlıklar.", "body": "Nakit, alacaklar, stoklar, binalar ve makineler gibi şirketin sahip olduğu değerlerdir." },
-        { "title": "Borç ve özkaynak.", "body": "Borçlar ödenmesi gereken yükümlülüklerdir. Özkaynak, borçlar düşüldükten sonra ortaklara kalan paydır." },
-        { "title": "Borca dikkat.", "body": "Özkaynağına göre çok borcu olan bir şirket, satışlar düştüğünde ya da faizler yükseldiğinde zorlanabilir." }
+        { "title": "Belirli bir andaki durum", "body": "Gelir tablosu bir dönemi özetlerken bilanço, belirli bir tarihteki finansal durumu gösterir: şirketin sahip olduklarını ve yükümlülüklerini." },
+        { "title": "Temel denklem", "body": "Varlıklar = borçlar + özkaynak. Şirketin sahip olduğu tüm varlıklar ya borçla ya da ortakların sermayesiyle finanse edilmiştir." },
+        { "title": "Varlıklar", "body": "Varlıklar; nakit, alacaklar, stoklar, binalar ve makineler gibi şirketin sahip olduğu ekonomik değerlerdir." },
+        { "title": "Borçlar ve özkaynak", "body": "Borçlar, şirketin ödemekle yükümlü olduğu tutarlardır. Özkaynak ise borçlar düşüldükten sonra ortaklara kalan paydır." },
+        { "title": "Borçluluk düzeyi", "body": "Özkaynağına oranla yüksek borcu bulunan bir şirket, satışların düştüğü veya faizlerin yükseldiği dönemlerde zorlanabilir." }
       ],
       "quiz": [
-        { "question": "Bilançonun temel denklemi hangisidir?", "options": ["Hasılat = gider + kâr", "Varlıklar = borçlar + özkaynak", "Fiyat = kâr × hisse sayısı"], "correctIndex": 1, "explanation": "Şirketin tüm varlıkları, borçları ile ortaklarının payının toplamına eşittir." },
-        { "question": "Özkaynak nedir?", "options": ["Borçlar düşüldükten sonra ortaklara kalan pay", "Şirketin toplam satışları", "Bankaya olan borç"], "correctIndex": 0, "explanation": "Özkaynak = varlıklar − borçlar." }
+        { "question": "Bilançonun temel denklemi hangisidir?", "options": ["Hasılat = gider + kâr", "Varlıklar = borçlar + özkaynak", "Fiyat = kâr × hisse sayısı"], "correctIndex": 1, "explanation": "Şirketin tüm varlıkları, borçları ile ortakların payının toplamına eşittir." },
+        { "question": "Özkaynak nedir?", "options": ["Borçlar düşüldükten sonra ortaklara kalan pay", "Şirketin toplam satışları", "Bankalara olan borç"], "correctIndex": 0, "explanation": "Özkaynak, varlıklardan borçların düşülmesiyle bulunur." }
       ]
     },
     {
@@ -113,33 +113,33 @@
       "version": 1,
       "title": "Nakit akışı",
       "durationMin": 2,
-      "objective": "Kâr ile nakdin aynı şey olmadığını görmek.",
+      "objective": "Kâr ile nakdin aynı kavram olmadığını anlamak.",
       "cards": [
-        { "title": "Kâr, nakit değildir.", "body": "Bir satış yapıldığı anda kâra yazılabilir ama para daha sonra tahsil edilebilir. Kâr eden bir şirketin kasası boş olabilir." },
-        { "title": "Faaliyet nakdi.", "body": "Şirketin asıl işinden fiilen kasaya giren nakittir. Sağlıklı şirketlerde düzenli olarak pozitiftir." },
-        { "title": "Serbest nakit akışı.", "body": "Faaliyet nakdinden yeni makine, bina gibi yatırım harcamaları düşülünce kalan paradır. Borç ödemek, temettü dağıtmak ya da büyümek için kullanılabilir." },
-        { "title": "Uyarı işareti.", "body": "Yıllarca kâr açıklayıp sürekli nakit yakan bir şirket dikkatle incelenmelidir." }
+        { "title": "Kâr ve nakit farkı", "body": "Bir satış gerçekleştiği anda kâra yansıtılabilir; ancak tahsilat daha sonra yapılabilir. Bu nedenle kâr eden bir şirketin nakit sıkıntısı yaşaması mümkündür." },
+        { "title": "Faaliyetlerden nakit akışı", "body": "Faaliyetlerden nakit akışı, şirketin ana faaliyetlerinden fiilen elde ettiği nakdi gösterir. Sağlıklı şirketlerde bu değer düzenli olarak pozitiftir." },
+        { "title": "Serbest nakit akışı", "body": "Faaliyetlerden elde edilen nakitten makine ve bina gibi yatırım harcamaları düşüldüğünde serbest nakit akışı bulunur. Bu tutar borç ödemesi, temettü dağıtımı veya büyüme için kullanılabilir." },
+        { "title": "Dikkat edilmesi gereken durum", "body": "Uzun süre kâr açıklamasına rağmen sürekli negatif nakit akışı olan şirketlerin finansal durumu dikkatle incelenmelidir." }
       ],
       "quiz": [
-        { "question": "Kâr eden bir şirketin nakdi azalıyor olabilir mi?", "options": ["Hayır, kâr her zaman nakittir", "Yalnızca zarar ederse", "Evet, kâr ile nakit aynı şey değildir"], "correctIndex": 2, "explanation": "Satış kâra yazılsa da tahsilat gecikebilir, yatırım harcamaları nakdi eritebilir." },
-        { "question": "Serbest nakit akışı nasıl bulunur?", "options": ["Faaliyet nakdi − yatırım harcamaları", "Hasılat − vergi", "Net kâr × F/K"], "correctIndex": 0, "explanation": "Asıl işten gelen nakitten yatırımlar düşülünce şirketin serbestçe kullanabileceği para kalır." }
+        { "question": "Kâr eden bir şirketin nakdi azalıyor olabilir mi?", "options": ["Hayır, kâr her zaman nakittir", "Yalnızca zarar ettiğinde", "Evet, kâr ile nakit aynı kavram değildir"], "correctIndex": 2, "explanation": "Satış kâra yansıtılsa da tahsilat gecikebilir ve yatırım harcamaları nakdi azaltabilir." },
+        { "question": "Serbest nakit akışı nasıl hesaplanır?", "options": ["Faaliyetlerden nakit akışı − yatırım harcamaları", "Hasılat − vergi", "Net kâr × F/K"], "correctIndex": 0, "explanation": "Ana faaliyetlerden elde edilen nakitten yatırım harcamaları düşüldüğünde, şirketin serbestçe kullanabileceği tutar bulunur." }
       ]
     },
     {
       "code": "4.8",
       "version": 1,
-      "title": "Bilanço dönemi ve beklentiler",
+      "title": "Finansal sonuçlar ve beklentiler",
       "durationMin": 3,
-      "objective": "Şirket sonuçlarının neden fiyatı sert oynattığını anlamak.",
+      "objective": "Şirketlerin finansal sonuçlarının fiyatı neden sert biçimde etkileyebildiğini anlamak.",
       "cards": [
-        { "title": "Çeyreklik sonuçlar.", "body": "ABD'deki şirketler üç ayda bir finansal sonuçlarını açıklar. Bu dönemlerde hisse fiyatları genellikle daha oynaktır." },
-        { "title": "Beklenti fiyatlanır.", "body": "Analistler sonuçlar için tahmin yapar ve bu beklenti fiyata önceden yansır. Önemli olan sonucun iyi olması değil, beklentiye göre nasıl geldiğidir." },
-        { "title": "İyi sonuç, düşen fiyat.", "body": "Kâr artsa bile beklentinin altında kalırsa fiyat düşebilir. Tersine, kötü ama beklenenden iyi bir sonuç fiyatı yükseltebilir." },
-        { "title": "Seans dışı açıklamalar.", "body": "Sonuçlar çoğunlukla piyasa açılmadan önce ya da kapandıktan sonra açıklanır. Ertesi açılışta fiyat bir önceki kapanıştan çok farklı bir seviyeden başlayabilir; buna boşluk (gap) denir." }
+        { "title": "Çeyreklik sonuçlar", "body": "ABD'deki şirketler finansal sonuçlarını üç ayda bir açıklar. Bu dönemlerde hisse fiyatları genellikle daha oynak seyreder." },
+        { "title": "Beklentilerin fiyatlanması", "body": "Analistler finansal sonuçlara ilişkin tahminlerde bulunur ve bu beklentiler fiyata önceden yansır. Belirleyici olan, sonucun beklentiye göre nasıl gerçekleştiğidir." },
+        { "title": "Beklenti ve fiyat tepkisi", "body": "Kâr artsa bile sonuç beklentinin altında kalırsa fiyat düşebilir. Buna karşılık zayıf ancak beklenenden iyi bir sonuç fiyatı yükseltebilir." },
+        { "title": "Seans dışı açıklamalar", "body": "Sonuçlar çoğunlukla piyasa açılmadan önce veya kapandıktan sonra açıklanır. Bu durumda bir sonraki açılış, önceki kapanıştan belirgin biçimde farklı bir fiyattan gerçekleşebilir; buna boşluk (gap) denir." }
       ],
       "quiz": [
-        { "question": "Bir şirketin kârı arttığı halde hissesi neden düşebilir?", "options": ["Kâr artışı her zaman düşüş getirir", "Sonuç beklentinin altında kaldığı için", "Komisyon arttığı için"], "correctIndex": 1, "explanation": "Fiyat, beklentiyi zaten içerir; sonuç beklentiyi karşılamazsa hayal kırıklığı fiyatı düşürebilir." },
-        { "question": "ABD'deki şirketler sonuçlarını ne sıklıkla açıklar?", "options": ["Her gün", "On yılda bir", "Üç ayda bir"], "correctIndex": 2, "explanation": "Çeyreklik raporlar üç ayda bir, yıllık rapor ise yılda bir yayınlanır." }
+        { "question": "Kârı artan bir şirketin hisse fiyatı neden düşebilir?", "options": ["Kâr artışı her zaman düşüşe yol açar", "Sonuç beklentinin altında kaldığı için", "Komisyon arttığı için"], "correctIndex": 1, "explanation": "Fiyat, beklentiyi önceden yansıtır; sonuç beklentiyi karşılamazsa fiyat düşebilir." },
+        { "question": "ABD'deki şirketler finansal sonuçlarını hangi sıklıkla açıklar?", "options": ["Her gün", "On yılda bir", "Üç ayda bir"], "correctIndex": 2, "explanation": "Çeyreklik raporlar üç ayda bir, yıllık rapor ise yılda bir kez yayımlanır." }
       ]
     }
   ]

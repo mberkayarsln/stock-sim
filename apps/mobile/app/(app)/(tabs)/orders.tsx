@@ -49,7 +49,7 @@ export default function OrdersScreen() {
     cancel.mutate(o.id, {
       onSuccess: () => toast.show(`${o.symbol} emri iptal edildi`),
       onError: () => {
-        toast.show('Emir iptal edilemedi, tekrar dene');
+        toast.show('Emir iptal edilemedi, lütfen tekrar deneyin');
         setCancelling((prev) => {
           const next = new Set(prev);
           next.delete(o.id);

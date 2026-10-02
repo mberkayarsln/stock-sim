@@ -14,10 +14,10 @@ interface Slide {
 }
 
 const SLIDES: Slide[] = [
-  { icon: 'wallet', title: 'Sanal parayla, gerçek piyasada.', body: 'Gerçek hisse fiyatlarıyla işlem yaparsın, ama para sanal. Kaybetmekten korkmadan öğren.' },
-  { icon: 'bolt', title: 'Fiyatlar anlık.', body: "Fiyatlar ABD'deki IEX borsasının işlemlerinden anlık gelir. Başka kaynaklardaki fiyatlarla küçük farklar görebilirsin." },
-  { icon: 'book', title: 'Yaparak öğren.', body: 'Öğren sekmesindeki kısa dersler seni adım adım götürür; her derste uygulamada küçük bir görev var.' },
-  { icon: 'shield', title: 'Bu bir simülasyon.', body: 'Gerçek para veya gerçek hisse işlemi yoktur. İçerikler yatırım tavsiyesi değildir.' },
+  { icon: 'wallet', title: 'Sanal bakiye, gerçek piyasa', body: 'Gerçek hisse fiyatlarıyla işlem yaparsınız; kullanılan para ise sanaldır. Piyasayı kayıp riski olmadan öğrenebilirsiniz.' },
+  { icon: 'bolt', title: 'Anlık fiyatlar', body: "Fiyatlar ABD'deki IEX borsasında gerçekleşen işlemlerden anlık olarak alınır. Başka kaynaklardaki fiyatlarla küçük farklar görülebilir." },
+  { icon: 'book', title: 'Uygulamalı eğitim', body: 'Öğren sekmesindeki kısa dersler sizi adım adım yönlendirir; her derste uygulama içinde yapılacak küçük bir görev bulunur.' },
+  { icon: 'shield', title: 'Simülasyon ortamı', body: 'Uygulamada gerçek para veya gerçek hisse işlemi yoktur. İçerikler yatırım tavsiyesi değildir.' },
 ];
 
 function Illustration({ icon, color }: { icon: IconName; color: string }) {

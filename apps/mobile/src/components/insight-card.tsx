@@ -103,7 +103,7 @@ export function InsightCard({ symbol }: { symbol: string | undefined }) {
           onPress={() => router.push(`/(app)/lesson/${data.relatedLesson!.id}`)}
         >
           <AppText variant="caption" color="muted">
-            {data.relatedLesson.locked ? 'İlgili ders · önceki dersleri bitirince açılır' : 'İlgili ders'}
+            {data.relatedLesson.locked ? 'İlgili ders · önceki dersler tamamlandığında açılır' : 'İlgili ders'}
           </AppText>
           <View style={styles.lessonRow}>
             <AppText variant="bodyMedium" color={data.relatedLesson.locked ? 'muted' : 'text'}>

@@ -10,7 +10,7 @@ const MAX_POINT = 200;
 
 const SYSTEM_PROMPT = [
   'Sen bir borsa eğitim uygulamasında hisse verisini sade Türkçeyle betimleyen bir asistansın.',
-  'Kullanıcıya "sen" diye hitap et ama doğrudan tavsiye verme.',
+  'Resmi ve nesnel bir dil kullan. Kullanıcıya doğrudan hitap etme; veriyi üçüncü şahıs anlatımıyla betimle.',
   'Kurallar:',
   '- Yalnızca sana verilen sayıları kullan. Yeni sayı, tarih, haber veya şirket bilgisi uydurma.',
   '- Al, sat, tut önerisi verme. Fiyat hedefi, tahmin veya gelecekle ilgili yorum yapma.',

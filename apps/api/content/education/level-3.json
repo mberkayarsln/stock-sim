@@ -8,54 +8,54 @@
       "version": 1,
       "title": "Mum grafiği",
       "durationMin": 3,
-      "objective": "Bir mumun gösterdiği dört değeri okuyabilmek.",
+      "objective": "Bir mumun gösterdiği dört fiyat değerini okuyabilmek.",
       "cards": [
-        { "title": "Bir mum, bir dönem.", "body": "Mum grafiğinde her mum belirli bir süreyi gösterir. Bu uygulamada 1G görünümünde her mum 5 dakikayı, 1A görünümünde bir günü temsil eder." },
-        { "title": "Dört değer.", "body": "Her mum o dönemin açılış, kapanış, en yüksek ve en düşük fiyatını gösterir." },
-        { "title": "Gövde ve fitil.", "body": "Kalın kısım (gövde) açılış ile kapanış arasıdır. Üstteki ve alttaki ince çizgiler (fitil) dönem içinde görülen en yüksek ve en düşük fiyattır." },
-        { "title": "Renk yönü söyler.", "body": "Kapanış açılıştan yüksekse mum yükselen mumdur (yeşil), düşükse düşen mumdur (kırmızı)." },
-        { "title": "Fitiller de konuşur.", "body": "Uzun bir üst fitil, fiyatın yükseğe çıktığını ama satıcıların onu geri ittiğini gösterir. Tek bir mum bir sonraki hareketi söylemez, yalnızca o dönemi anlatır." }
+        { "title": "Mum ve dönem", "body": "Mum grafiğinde her mum belirli bir zaman dilimini temsil eder. Bu uygulamada 1G görünümünde her mum 5 dakikayı, 1A görünümünde ise bir günü gösterir." },
+        { "title": "Dört temel değer", "body": "Her mum, ilgili dönemin açılış, kapanış, en yüksek ve en düşük fiyatını gösterir." },
+        { "title": "Gövde ve fitil", "body": "Mumun kalın kısmı (gövde) açılış ile kapanış arasını gösterir. Üstteki ve alttaki ince çizgiler (fitil) ise dönem içinde görülen en yüksek ve en düşük fiyatı ifade eder." },
+        { "title": "Mumun rengi", "body": "Kapanış fiyatı açılışın üzerindeyse mum yükselen mumdur ve yeşil gösterilir. Kapanış açılışın altındaysa mum düşen mumdur ve kırmızı gösterilir." },
+        { "title": "Fitillerin anlamı", "body": "Uzun bir üst fitil, fiyatın yükseldiğini ancak satış baskısıyla geri çekildiğini gösterir. Tek bir mum sonraki hareketi öngörmez; yalnızca ilgili dönemi özetler." }
       ],
       "quiz": [
-        { "question": "Yeşil (yükselen) bir mumda kapanış nerededir?", "options": ["Açılışın altında", "Açılışın üstünde", "Açılışla aynı yerde"], "correctIndex": 1, "explanation": "Yükselen mumda dönem, başladığından daha yüksek bir fiyatla kapanmıştır." },
-        { "question": "Uzun bir üst fitil neyi anlatır?", "options": ["Fiyat yükseğe çıkmış ama geri çekilmiş", "Fiyat hiç değişmemiş", "Hacim çok düşük"], "correctIndex": 0, "explanation": "Üst fitil dönemin en yüksek fiyatıdır; gövdenin çok üstündeyse fiyat orada tutunamamıştır." }
+        { "question": "Yükselen (yeşil) bir mumda kapanış fiyatı nerededir?", "options": ["Açılışın altında", "Açılışın üstünde", "Açılışla aynı seviyede"], "correctIndex": 1, "explanation": "Yükselen mumda dönem, başladığı fiyattan daha yüksek bir fiyatla kapanmıştır." },
+        { "question": "Uzun bir üst fitil neyi gösterir?", "options": ["Fiyatın yükseldiğini ancak geri çekildiğini", "Fiyatın hiç değişmediğini", "Hacmin çok düşük olduğunu"], "correctIndex": 0, "explanation": "Üst fitil dönemin en yüksek fiyatını gösterir; gövdenin çok üzerindeyse fiyat o seviyede tutunamamıştır." }
       ],
-      "task": { "type": "TOGGLE_CHART", "text": "Bir hissenin detayını aç ve grafiği mum görünümüne çevir.", "target": "discover" }
+      "task": { "type": "TOGGLE_CHART", "text": "Bir hissenin detayını açarak grafiği mum görünümüne geçirin.", "target": "discover" }
     },
     {
       "code": "3.2",
       "version": 1,
       "title": "Zaman dilimleri",
       "durationMin": 2,
-      "objective": "Aynı hissenin farklı dönemlerde çok farklı görünebileceğini anlamak.",
+      "objective": "Aynı hissenin farklı zaman dilimlerinde farklı bir görünüm sunabileceğini anlamak.",
       "cards": [
-        { "title": "Aynı hisse, farklı resim.", "body": "Bir hisse bugün düşüşte, son bir yılda ise yükselişte olabilir. Grafik, seçtiğin döneme göre bambaşka bir hikâye anlatır." },
-        { "title": "Kısa dilim gürültülüdür.", "body": "Gün içi grafikler küçük ve rastgele dalgalanmalarla doludur. Bu hareketlerin çoğu uzun vadede önemsizdir." },
-        { "title": "Uzun dilim yönü gösterir.", "body": "1Y ve 5Y gibi uzun dilimler genel eğilimi daha net gösterir; tek tek günlerin etkisi azalır." },
-        { "title": "Ufkuna uygun dilime bak.", "body": "Birkaç yıl tutmayı düşündüğün bir hisse için gün içi dalgalanmalara göre karar vermek seni yanıltabilir." }
+        { "title": "Farklı dönemler, farklı görünüm", "body": "Bir hisse gün içinde düşüşte, son bir yılda ise yükselişte olabilir. Grafik, seçilen döneme göre farklı bir tablo ortaya koyar." },
+        { "title": "Kısa zaman dilimleri", "body": "Gün içi grafikler küçük ve çoğu zaman rastlantısal dalgalanmalar içerir. Bu hareketlerin büyük kısmı uzun vadede belirleyici değildir." },
+        { "title": "Uzun zaman dilimleri", "body": "1Y ve 5Y gibi uzun zaman dilimleri genel eğilimi daha net gösterir; tek tek günlerin etkisi azalır." },
+        { "title": "Yatırım vadesine uygun görünüm", "body": "Birkaç yıl elde tutulması planlanan bir hisse için gün içi dalgalanmalara göre karar vermek yanıltıcı olabilir." }
       ],
       "quiz": [
-        { "question": "Bir hisse 1G grafikte düşüşte, 5Y grafikte yükselişte olabilir mi?", "options": ["Hayır, grafikler hep aynı yönü gösterir", "Sadece hafta sonları", "Evet, farklı dönemleri gösterirler"], "correctIndex": 2, "explanation": "Kısa dönemdeki bir düşüş, uzun dönemdeki yükselişin içinde küçük bir dalga olabilir." },
-        { "question": "Uzun vadeli bir yatırımcı için hangi görünüm daha anlamlıdır?", "options": ["1Y veya 5Y", "Yalnızca 1G", "Son 5 dakika"], "correctIndex": 0, "explanation": "Uzun vadeli kararlar uzun dönemli eğilime bakılarak verilir." }
+        { "question": "Bir hisse 1G grafiğinde düşüşte, 5Y grafiğinde yükselişte görünebilir mi?", "options": ["Hayır, grafikler her zaman aynı yönü gösterir", "Yalnızca hafta sonlarında", "Evet, farklı dönemleri gösterirler"], "correctIndex": 2, "explanation": "Kısa dönemdeki bir düşüş, uzun dönemli bir yükselişin içindeki küçük bir dalgalanma olabilir." },
+        { "question": "Uzun vadeli bir yatırımcı için hangi görünüm daha anlamlıdır?", "options": ["1Y veya 5Y", "Yalnızca 1G", "Son 5 dakika"], "correctIndex": 0, "explanation": "Uzun vadeli kararlar, uzun dönemli eğilim dikkate alınarak verilir." }
       ],
-      "task": { "type": "CHANGE_TIMEFRAME", "text": "Bir hissenin detayında zaman dilimini 1Y'ye çevir ve 1G ile farkına bak.", "target": "discover" }
+      "task": { "type": "CHANGE_TIMEFRAME", "text": "Bir hissenin detayında zaman dilimini 1Y olarak değiştirin ve 1G görünümüyle karşılaştırın.", "target": "discover" }
     },
     {
       "code": "3.3",
       "version": 1,
       "title": "Trend",
       "durationMin": 3,
-      "objective": "Yükselen, düşen ve yatay seyri ayırt edebilmek.",
+      "objective": "Yükselen, düşen ve yatay seyri birbirinden ayırt edebilmek.",
       "cards": [
-        { "title": "Trend nedir?", "body": "Fiyatın belirli bir süre boyunca izlediği genel yöndür. Günlük iniş çıkışlara rağmen resmin bütününe bakarsın." },
-        { "title": "Yükselen trend.", "body": "Her tepe bir öncekinden, her dip de bir öncekinden yüksektir. Fiyat inip çıksa da basamak basamak yukarı gider." },
-        { "title": "Düşen trend.", "body": "Tepeler ve dipler giderek alçalır. Her toparlanma bir öncekinden daha aşağıda biter." },
-        { "title": "Yatay seyir.", "body": "Fiyat belirli bir aralıkta gidip gelir, belirgin bir yön yoktur." },
-        { "title": "Trend garanti değildir.", "body": "Trend geçmişi anlatır. Bir haber, beklenmedik bir sonuç ya da genel piyasadaki bir değişim trendi aniden tersine çevirebilir." }
+        { "title": "Trend nedir?", "body": "Trend, fiyatın belirli bir süre boyunca izlediği genel yöndür. Günlük iniş çıkışlar yerine fiyat hareketinin bütünü değerlendirilir." },
+        { "title": "Yükselen trend", "body": "Yükselen trendde her tepe ve her dip bir öncekinden daha yüksektir. Fiyat dalgalansa da kademeli olarak yükselir." },
+        { "title": "Düşen trend", "body": "Düşen trendde tepeler ve dipler giderek alçalır. Her toparlanma bir öncekinden daha düşük bir seviyede sona erer." },
+        { "title": "Yatay seyir", "body": "Yatay seyirde fiyat belirli bir aralıkta hareket eder ve belirgin bir yön göstermez." },
+        { "title": "Trendin sınırı", "body": "Trend geçmiş fiyat hareketini özetler. Bir haber, beklenmedik bir sonuç veya genel piyasadaki bir değişim trendi aniden tersine çevirebilir." }
       ],
       "quiz": [
-        { "question": "Yükselen bir trendin temel özelliği nedir?", "options": ["Fiyatın hiç düşmemesi", "Daha yüksek tepeler ve daha yüksek dipler", "Hacmin sıfır olması"], "correctIndex": 1, "explanation": "Yükselen trendde de düşüşler olur; ama her dip bir öncekinden yukarıda kalır." },
-        { "question": "Bir trendin devam etmesi garanti midir?", "options": ["Evet, trend hep sürer", "Evet, en az bir ay sürer", "Hayır, her an tersine dönebilir"], "correctIndex": 2, "explanation": "Trend bir eğilimdir, kural değildir." }
+        { "question": "Yükselen trendin temel özelliği nedir?", "options": ["Fiyatın hiç düşmemesi", "Giderek yükselen tepeler ve dipler", "Hacmin sıfır olması"], "correctIndex": 1, "explanation": "Yükselen trendde de düşüşler yaşanır; ancak her dip bir öncekinin üzerinde kalır." },
+        { "question": "Bir trendin devam etmesi garanti midir?", "options": ["Evet, trendler her zaman sürer", "Evet, en az bir ay sürer", "Hayır, her an tersine dönebilir"], "correctIndex": 2, "explanation": "Trend bir eğilimdir; kesin bir kural değildir." }
       ]
     },
     {
@@ -63,17 +63,17 @@
       "version": 1,
       "title": "Destek ve direnç",
       "durationMin": 3,
-      "objective": "Fiyatın sık döndüğü seviyeleri tanımak.",
+      "objective": "Fiyatın sıklıkla yön değiştirdiği seviyeleri tanımak.",
       "cards": [
-        { "title": "Destek.", "body": "Fiyatın düşerken defalarca durup geri döndüğü seviyedir. Orada alıcıların devreye girdiği düşünülür." },
-        { "title": "Direnç.", "body": "Fiyatın yükselirken defalarca takılıp geri döndüğü seviyedir. Orada satıcıların arttığı düşünülür." },
-        { "title": "Çizgi değil, bölge.", "body": "Destek ve direnç kesin bir fiyat değil, yaklaşık bir aralıktır. Fiyat bu bölgeyi biraz aşıp geri dönebilir." },
-        { "title": "Kırılma.", "body": "Fiyat bir direnci güçlü şekilde aşarsa o seviye bazen yeni bir desteğe dönüşür. Tersi de geçerlidir: kırılan destek dirence dönüşebilir." },
-        { "title": "Limit emirlerle ilişkisi.", "body": "Birçok yatırımcı limit alış emirlerini destek, limit satış emirlerini direnç yakınına koyar. Bu yüzden bu seviyeler çoğu zaman gerçekten işe yarar, ama her zaman değil." }
+        { "title": "Destek", "body": "Destek, fiyatın düşüş sırasında defalarca durup yükselişe geçtiği seviyedir. Bu seviyede alıcıların devreye girdiği kabul edilir." },
+        { "title": "Direnç", "body": "Direnç, fiyatın yükseliş sırasında defalarca durup geri çekildiği seviyedir. Bu seviyede satış baskısının arttığı kabul edilir." },
+        { "title": "Seviye değil bölge", "body": "Destek ve direnç kesin bir fiyat değil, yaklaşık bir aralıktır. Fiyat bu bölgeyi kısa süreliğine aşıp geri dönebilir." },
+        { "title": "Kırılma", "body": "Fiyat bir direnci güçlü biçimde aştığında bu seviye zaman zaman yeni bir desteğe dönüşür. Aynı şekilde kırılan bir destek dirence dönüşebilir." },
+        { "title": "Limit emirlerle ilişkisi", "body": "Birçok yatırımcı limit alış emirlerini destek, limit satış emirlerini ise direnç seviyelerine yakın verir. Bu nedenle söz konusu seviyeler çoğu zaman etkili olur, ancak her zaman değil." }
       ],
       "quiz": [
-        { "question": "Direnç nedir?", "options": ["Fiyatın yükselirken defalarca takıldığı seviye", "Fiyatın en düşük olduğu gün", "Komisyon oranı"], "correctIndex": 0, "explanation": "Direnç, yükselişin sık sık durduğu bölgedir." },
-        { "question": "Güçlü şekilde kırılan bir direnç sonra ne olabilir?", "options": ["Kalıcı olarak yok olur", "Yeni bir destek gibi çalışabilir", "Hisse işleme kapanır"], "correctIndex": 1, "explanation": "Buna rol değişimi denir; eski tavan yeni taban olabilir, ama bu da garanti değildir." }
+        { "question": "Direnç nedir?", "options": ["Fiyatın yükselirken defalarca durduğu seviye", "Fiyatın en düşük olduğu gün", "Komisyon oranı"], "correctIndex": 0, "explanation": "Direnç, yükselişin sıklıkla durduğu fiyat bölgesidir." },
+        { "question": "Güçlü biçimde kırılan bir direnç seviyesine ne olabilir?", "options": ["Kalıcı olarak ortadan kalkar", "Yeni bir destek seviyesi işlevi görebilir", "Hisse işleme kapanır"], "correctIndex": 1, "explanation": "Bu duruma rol değişimi denir; eski direnç yeni bir destek olabilir. Ancak bu da garanti değildir." }
       ]
     },
     {
@@ -81,16 +81,16 @@
       "version": 1,
       "title": "Hacim",
       "durationMin": 2,
-      "objective": "Fiyat hareketinin arkasındaki işlem miktarını anlamak.",
+      "objective": "Fiyat hareketinin arkasındaki işlem miktarını yorumlayabilmek.",
       "cards": [
-        { "title": "Hacim nedir?", "body": "Belirli bir sürede el değiştiren hisse miktarıdır. Ne kadar çok işlem yapıldığını gösterir." },
-        { "title": "Katılımı gösterir.", "body": "Yüksek hacimle gelen bir fiyat hareketi, çok sayıda alıcı ve satıcının o harekete katıldığını gösterir." },
-        { "title": "Düşük hacim.", "body": "Az işlemle gelen sert bir hareket daha kırılgan olabilir; küçük bir emir bile fiyatı kolayca oynatabilir." },
-        { "title": "Bu uygulamada.", "body": "Hisse detayındaki hacim yalnızca IEX'teki işlemlerden hesaplanır. ABD'deki toplam işlemin küçük bir kısmıdır; karşılaştırma için kullan, mutlak rakam olarak alma." }
+        { "title": "Hacim nedir?", "body": "Hacim, belirli bir sürede el değiştiren hisse miktarıdır ve piyasadaki işlem yoğunluğunu gösterir." },
+        { "title": "Katılımın göstergesi", "body": "Yüksek hacimle gerçekleşen bir fiyat hareketi, çok sayıda alıcı ve satıcının bu harekete katıldığını gösterir." },
+        { "title": "Düşük hacim", "body": "Az sayıda işlemle gerçekleşen sert bir hareket daha kırılgan olabilir. Bu durumda küçük bir emir bile fiyatı belirgin biçimde etkileyebilir." },
+        { "title": "Bu uygulamada", "body": "Hisse detayındaki hacim yalnızca IEX'te gerçekleşen işlemlerden hesaplanır ve ABD'deki toplam işlem hacminin küçük bir kısmını oluşturur. Bu değer mutlak bir rakam olarak değil, karşılaştırma amacıyla kullanılmalıdır." }
       ],
       "quiz": [
-        { "question": "Hacim neyi ölçer?", "options": ["Şirketin kârını", "Hissenin fiyatını", "Belirli bir sürede işlem gören miktarı"], "correctIndex": 2, "explanation": "Hacim, o dönemde ne kadar alım-satım yapıldığıdır." },
-        { "question": "Uygulamadaki hacim neden toplam piyasa hacminden düşüktür?", "options": ["Yalnızca IEX işlemlerini kapsadığı için", "Hafta sonları sayılmadığı için", "Komisyon düşüldüğü için"], "correctIndex": 0, "explanation": "Fiyatlar ve hacim tek bir borsadan (IEX) gelir; diğer borsalardaki işlemler dahil değildir." }
+        { "question": "Hacim neyi ölçer?", "options": ["Şirketin kârını", "Hissenin fiyatını", "Belirli bir sürede işlem gören miktarı"], "correctIndex": 2, "explanation": "Hacim, ilgili dönemde gerçekleşen alım-satım miktarını gösterir." },
+        { "question": "Uygulamadaki hacim neden toplam piyasa hacminden düşüktür?", "options": ["Yalnızca IEX işlemlerini kapsadığı için", "Hafta sonları hesaba katılmadığı için", "Komisyon düşüldüğü için"], "correctIndex": 0, "explanation": "Fiyat ve hacim verileri tek bir borsadan (IEX) alınır; diğer borsalardaki işlemler dahil değildir." }
       ]
     },
     {
@@ -98,17 +98,17 @@
       "version": 1,
       "title": "Hareketli ortalama",
       "durationMin": 3,
-      "objective": "Hareketli ortalamanın ne olduğunu ve neden gecikmeli olduğunu anlamak.",
+      "objective": "Hareketli ortalamanın ne olduğunu ve neden gecikmeli bir gösterge olduğunu anlamak.",
       "cards": [
-        { "title": "Tanım.", "body": "Hareketli ortalama, son belirli sayıdaki kapanış fiyatının ortalamasıdır. Her yeni gün en eski gün çıkar, yenisi eklenir; ortalama böylece \"hareket eder\"." },
-        { "title": "Örnek.", "body": "Son 5 günün kapanışı $10, $12, $11, $13 ve $14 ise 5 günlük hareketli ortalama $12'dir." },
-        { "title": "Gürültüyü yumuşatır.", "body": "Günlük iniş çıkışları düzleştirir ve genel yönü daha kolay görmeni sağlar. 50 ve 200 günlük ortalamalar yaygın kullanılır." },
-        { "title": "Nasıl yorumlanır?", "body": "Fiyat ortalamanın üstündeyse genellikle yükselen, altındaysa düşen bir eğilim olarak yorumlanır." },
-        { "title": "Gecikmelidir.", "body": "Ortalama geçmiş fiyatlardan hesaplandığı için dönüşleri geç gösterir. Bu uygulamanın grafiğinde yer almaz; kavramı başka platformlarda göreceğin için öğreniyorsun." }
+        { "title": "Tanım", "body": "Hareketli ortalama, son belirli sayıdaki kapanış fiyatının ortalamasıdır. Her yeni günde en eski veri çıkarılıp yenisi eklendiği için ortalama sürekli güncellenir." },
+        { "title": "Örnek hesaplama", "body": "Son 5 günün kapanış fiyatları $10, $12, $11, $13 ve $14 ise 5 günlük hareketli ortalama $12'dir." },
+        { "title": "Dalgalanmaları yumuşatma", "body": "Hareketli ortalama günlük iniş çıkışları dengeler ve genel yönün daha kolay görülmesini sağlar. 50 ve 200 günlük ortalamalar yaygın olarak kullanılır." },
+        { "title": "Yorumlama", "body": "Fiyatın ortalamanın üzerinde seyretmesi genellikle yükselen, altında seyretmesi ise düşen bir eğilim olarak yorumlanır." },
+        { "title": "Gecikme etkisi", "body": "Ortalama geçmiş fiyatlardan hesaplandığı için yön değişimlerini geç yansıtır. Bu gösterge uygulamanın grafiğinde yer almaz; ancak diğer platformlarda sıkça karşılaşılan bir kavramdır." }
       ],
       "quiz": [
-        { "question": "Son 5 kapanış $20, $22, $21, $23, $24. 5 günlük hareketli ortalama kaç?", "options": ["$21", "$22", "$23"], "correctIndex": 1, "explanation": "20 + 22 + 21 + 23 + 24 = 110. 110 ÷ 5 = $22." },
-        { "question": "Hareketli ortalama neden gecikmeli bir göstergedir?", "options": ["Geçmiş fiyatlardan hesaplandığı için", "Sadece hafta sonu güncellendiği için", "Tahmin yaptığı için"], "correctIndex": 0, "explanation": "Yeni bir hareket ortalamaya ancak birkaç gün içinde yansır." }
+        { "question": "Son 5 kapanış $20, $22, $21, $23 ve $24 ise 5 günlük hareketli ortalama nedir?", "options": ["$21", "$22", "$23"], "correctIndex": 1, "explanation": "20 + 22 + 21 + 23 + 24 = 110. 110 ÷ 5 = $22." },
+        { "question": "Hareketli ortalama neden gecikmeli bir göstergedir?", "options": ["Geçmiş fiyatlardan hesaplandığı için", "Yalnızca hafta sonları güncellendiği için", "Tahmin yaptığı için"], "correctIndex": 0, "explanation": "Yeni bir fiyat hareketi ortalamaya ancak birkaç gün içinde yansır." }
       ]
     },
     {
@@ -116,17 +116,17 @@
       "version": 1,
       "title": "Momentum ve RSI",
       "durationMin": 3,
-      "objective": "Momentumu ve RSI göstergesini doğru yorumlamak.",
+      "objective": "Momentum kavramını ve RSI göstergesini doğru yorumlamak.",
       "cards": [
-        { "title": "Momentum.", "body": "Fiyatın ne kadar hızlı ve güçlü hareket ettiğidir. Sert ve sürekli bir yükseliş güçlü momentum demektir." },
-        { "title": "RSI nedir?", "body": "RSI (göreceli güç endeksi), son dönemdeki yükselişlerin düşüşlere göre ne kadar güçlü olduğunu 0 ile 100 arasında bir sayıyla gösterir. Genellikle son 14 dönem kullanılır." },
-        { "title": "Yaygın yorum.", "body": "RSI 70'in üzerindeyse \"aşırı alım\", 30'un altındaysa \"aşırı satım\" olarak yorumlanır." },
-        { "title": "Tuzağa dikkat.", "body": "Aşırı alım, fiyatın hemen düşeceği anlamına gelmez. Güçlü trendlerde RSI uzun süre 70'in üzerinde kalabilir." },
-        { "title": "Tek başına sinyal değil.", "body": "RSI bir bilgi parçasıdır. Trend, hacim ve şirketin durumuyla birlikte değerlendirilir." }
+        { "title": "Momentum", "body": "Momentum, fiyatın ne kadar hızlı ve güçlü hareket ettiğini ifade eder. Sert ve kesintisiz bir yükseliş güçlü bir momentuma işaret eder." },
+        { "title": "RSI nedir?", "body": "RSI (göreceli güç endeksi), son dönemdeki yükselişlerin düşüşlere göre gücünü 0 ile 100 arasında bir değerle gösterir. Hesaplamada genellikle son 14 dönem kullanılır." },
+        { "title": "Yaygın yorum", "body": "RSI'ın 70'in üzerinde olması \"aşırı alım\", 30'un altında olması ise \"aşırı satım\" olarak yorumlanır." },
+        { "title": "Yanıltıcı durumlar", "body": "Aşırı alım, fiyatın hemen düşeceği anlamına gelmez. Güçlü trendlerde RSI uzun süre 70'in üzerinde kalabilir." },
+        { "title": "Tek başına yeterli değildir", "body": "RSI, değerlendirmeye katkı sağlayan bir veridir. Trend, hacim ve şirketin durumu ile birlikte ele alınmalıdır." }
       ],
       "quiz": [
-        { "question": "RSI hangi aralıkta değer alır?", "options": ["−100 ile 100", "0 ile 1.000", "0 ile 100"], "correctIndex": 2, "explanation": "RSI her zaman 0 ile 100 arasındadır." },
-        { "question": "RSI 75 ise en doğru yorum hangisi?", "options": ["Hisse yarın kesin düşecek", "Son dönemde güçlü yükseliş var; aşırı alım olarak yorumlanır ama düşüş garanti değil", "Hisse işlem görmüyor"], "correctIndex": 1, "explanation": "Yüksek RSI yükselişin güçlü olduğunu söyler; yönün değişeceğini garanti etmez." }
+        { "question": "RSI hangi aralıkta değer alır?", "options": ["−100 ile 100", "0 ile 1.000", "0 ile 100"], "correctIndex": 2, "explanation": "RSI her zaman 0 ile 100 arasında bir değer alır." },
+        { "question": "RSI değerinin 75 olması en doğru biçimde nasıl yorumlanır?", "options": ["Hisse ertesi gün kesinlikle düşer", "Son dönemde güçlü bir yükseliş vardır; aşırı alım olarak yorumlanır ancak düşüş garanti değildir", "Hisse işlem görmemektedir"], "correctIndex": 1, "explanation": "Yüksek RSI, yükselişin güçlü olduğunu gösterir; yönün değişeceğini garanti etmez." }
       ]
     },
     {
@@ -134,16 +134,16 @@
       "version": 1,
       "title": "Teknik analizin sınırları",
       "durationMin": 2,
-      "objective": "Grafiklerin ne söyleyip ne söyleyemeyeceğini bilmek.",
+      "objective": "Grafiklerden hangi bilgilerin çıkarılabileceğini ve hangilerinin çıkarılamayacağını bilmek.",
       "cards": [
-        { "title": "Geçmiş, gelecek değildir.", "body": "Grafikler olmuş olanı gösterir. Aynı görüntü geçmişte bir yöne gittiyse bu sefer de aynısını yapacağı garanti değildir." },
-        { "title": "Olasılık, kesinlik değil.", "body": "Teknik analiz bir şeyin olma ihtimali hakkında fikir verir. İyi bir kurulum da zararla sonuçlanabilir." },
-        { "title": "Haberler her şeyi değiştirir.", "body": "Beklenmedik bir şirket haberi ya da ekonomik veri, grafikteki her çizgiyi bir anda geçersiz kılabilir." },
-        { "title": "Birlikte kullan.", "body": "Tek bir gösterge yerine birkaçını, şirketin temel durumunu ve kendi risk planını birlikte düşün. Bir sonraki seviye şirketin kendisine odaklanıyor." }
+        { "title": "Geçmiş ve gelecek", "body": "Grafikler gerçekleşmiş fiyat hareketlerini gösterir. Benzer bir görünüm geçmişte belirli bir yönde sonuçlanmış olsa da bu durumun tekrarlanması garanti değildir." },
+        { "title": "Olasılık, kesinlik değil", "body": "Teknik analiz, bir hareketin gerçekleşme olasılığı hakkında fikir verir. Olumlu görünen bir kurulum da zararla sonuçlanabilir." },
+        { "title": "Haberlerin etkisi", "body": "Beklenmedik bir şirket haberi veya ekonomik veri, grafik üzerindeki tüm seviyeleri kısa sürede geçersiz kılabilir." },
+        { "title": "Bütüncül değerlendirme", "body": "Tek bir gösterge yerine birden fazla gösterge, şirketin temel durumu ve kişisel risk planı birlikte değerlendirilmelidir. Bir sonraki seviyede şirketlerin temel analizi ele alınmaktadır." }
       ],
       "quiz": [
-        { "question": "Teknik analiz ne sağlar?", "options": ["Olasılıklar hakkında fikir", "Kesin fiyat tahmini", "Zarar etmeme garantisi"], "correctIndex": 0, "explanation": "Teknik analiz ihtimalleri değerlendirmeye yardım eder, geleceği bilmez." },
-        { "question": "Beklenmedik bir şirket haberi karşısında grafik formasyonlarına ne olabilir?", "options": ["Hiç etkilenmezler", "Anında geçersiz kalabilirler", "Daha güvenilir olurlar"], "correctIndex": 1, "explanation": "Haber fiyatı bir anda farklı bir seviyeye taşıyabilir; önceki çizgiler anlamını yitirebilir." }
+        { "question": "Teknik analiz ne sağlar?", "options": ["Olasılıklar hakkında fikir", "Kesin fiyat tahmini", "Zarar etmeme garantisi"], "correctIndex": 0, "explanation": "Teknik analiz olasılıkları değerlendirmeye yardımcı olur; geleceği kesin olarak öngörmez." },
+        { "question": "Beklenmedik bir şirket haberi grafik formasyonlarını nasıl etkileyebilir?", "options": ["Hiç etkilemez", "Formasyonları kısa sürede geçersiz kılabilir", "Formasyonları daha güvenilir hale getirir"], "correctIndex": 1, "explanation": "Haber, fiyatı kısa sürede farklı bir seviyeye taşıyabilir; önceki seviyeler anlamını yitirebilir." }
       ]
     }
   ]

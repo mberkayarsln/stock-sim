@@ -94,7 +94,7 @@ export default function OrderScreen() {
           const need = g.count ?? 3;
           if (after < need) {
             useTaskGuide.getState().clear();
-            toast.show(`${after}/${need} farklı hisse · görevi bitirmek için bir tane daha al`);
+            toast.show(`${after}/${need} farklı hisse · görevi tamamlamak için bir hisse daha alın`);
             router.back();
             return;
           }

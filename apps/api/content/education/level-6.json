@@ -6,19 +6,19 @@
     {
       "code": "6.1",
       "version": 1,
-      "title": "Faiz ve hisseler",
+      "title": "Faiz ve hisse senetleri",
       "durationMin": 3,
-      "objective": "Faiz değişimlerinin hisse fiyatlarını nasıl etkileyebildiğini anlamak.",
+      "objective": "Faiz değişimlerinin hisse fiyatlarını nasıl etkileyebileceğini anlamak.",
       "cards": [
-        { "title": "Faiz, paranın fiyatıdır.", "body": "Faiz, borç almanın maliyeti ve parayı güvenli yerde tutmanın getirisidir. Ekonominin her yerini etkiler." },
-        { "title": "Borçlanma pahalanır.", "body": "Faizler yükselince şirketlerin borç maliyeti artar. Bu, kârları baskılayabilir ve büyüme yatırımlarını yavaşlatabilir." },
-        { "title": "Alternatifler cazipleşir.", "body": "Mevduat ve tahvil gibi daha güvenli araçların getirisi artınca bazı yatırımcılar hisseden bu araçlara geçer." },
-        { "title": "Gelecekteki kârın bugünkü değeri.", "body": "Yüksek faiz, yıllar sonra gelmesi beklenen kârların bugünkü değerini düşürür. Kârını daha çok gelecekte bekleyen büyüme şirketleri faize daha duyarlıdır." },
-        { "title": "Eğilim, kural değil.", "body": "Faiz düşüşleri genellikle hisseleri destekler, artışları baskılar. Ama piyasayı aynı anda başka birçok etken de etkiler." }
+        { "title": "Faiz, paranın fiyatıdır", "body": "Faiz, borçlanmanın maliyeti ve paranın güvenli araçlarda tutulmasının getirisidir. Ekonominin tüm alanlarını etkiler." },
+        { "title": "Borçlanma maliyeti", "body": "Faizler yükseldiğinde şirketlerin borçlanma maliyeti artar. Bu durum kârları baskılayabilir ve büyüme yatırımlarını yavaşlatabilir." },
+        { "title": "Alternatif yatırım araçları", "body": "Mevduat ve tahvil gibi daha düşük riskli araçların getirisi arttığında, bazı yatırımcılar hisse senetlerinden bu araçlara yönelir." },
+        { "title": "Gelecekteki kârların bugünkü değeri", "body": "Yüksek faiz, ileride elde edilmesi beklenen kârların bugünkü değerini düşürür. Kârlarını büyük ölçüde gelecekte elde etmesi beklenen büyüme şirketleri faize daha duyarlıdır." },
+        { "title": "Genel eğilim", "body": "Faiz indirimleri genellikle hisse senetlerini destekler, faiz artışları ise baskılar. Ancak piyasa aynı anda birçok farklı etkenin etkisi altındadır." }
       ],
       "quiz": [
-        { "question": "Faizlerin yükselmesi şirketleri genelde nasıl etkiler?", "options": ["Borç maliyetini artırır", "Borcu tamamen ortadan kaldırır", "Hiç etkilemez"], "correctIndex": 0, "explanation": "Daha yüksek faiz, borçlu şirketlerin daha fazla faiz ödemesi demektir." },
-        { "question": "Faiz artışına genellikle hangi şirketler daha duyarlıdır?", "options": ["Kârını bugün dağıtan olgun şirketler", "Kârını daha çok gelecekte bekleyen büyüme şirketleri", "Hiçbiri"], "correctIndex": 1, "explanation": "Uzak gelecekteki kârların bugünkü değeri faiz yükselince daha çok düşer." }
+        { "question": "Faizlerin yükselmesi şirketleri genellikle nasıl etkiler?", "options": ["Borçlanma maliyetini artırır", "Borçları tamamen ortadan kaldırır", "Etkilemez"], "correctIndex": 0, "explanation": "Yüksek faiz, borçlu şirketlerin daha fazla faiz ödemesi anlamına gelir." },
+        { "question": "Faiz artışlarına genellikle hangi şirketler daha duyarlıdır?", "options": ["Kârını bugün dağıtan olgun şirketler", "Kârını büyük ölçüde gelecekte elde etmesi beklenen büyüme şirketleri", "Hiçbiri"], "correctIndex": 1, "explanation": "Uzak gelecekteki kârların bugünkü değeri, faizler yükseldiğinde daha fazla azalır." }
       ]
     },
     {
@@ -26,16 +26,16 @@
       "version": 1,
       "title": "Enflasyon",
       "durationMin": 2,
-      "objective": "Enflasyonun paranın ve şirketlerin değerine etkisini anlamak.",
+      "objective": "Enflasyonun paranın ve şirketlerin değeri üzerindeki etkisini anlamak.",
       "cards": [
-        { "title": "Enflasyon nedir?", "body": "Mal ve hizmet fiyatlarının genel olarak artmasıdır. Aynı parayla zamanla daha az şey alabilirsin." },
-        { "title": "Nakit erir.", "body": "Yıllık %5 enflasyonda, getirisi olmayan nakdin alım gücü her yıl yaklaşık %5 azalır." },
-        { "title": "Faizle bağlantısı.", "body": "Yüksek enflasyon merkez bankalarını faiz artırmaya iter. Bu da önceki derste gördüğün gibi hisseleri etkileyebilir." },
-        { "title": "Fiyatlama gücü.", "body": "Maliyetleri artınca fiyatlarını da artırabilen şirketler enflasyona daha dayanıklıdır. Buna fiyatlama gücü denir." }
+        { "title": "Enflasyon nedir?", "body": "Enflasyon, mal ve hizmet fiyatlarının genel düzeyindeki artıştır. Enflasyon dönemlerinde aynı tutarla zamanla daha az mal ve hizmet satın alınabilir." },
+        { "title": "Nakdin değer kaybı", "body": "Yıllık %5 enflasyon ortamında, getiri sağlamayan nakdin satın alma gücü her yıl yaklaşık %5 azalır." },
+        { "title": "Faiz ile ilişkisi", "body": "Yüksek enflasyon, merkez bankalarını faiz artırmaya yönlendirir. Bu durum, önceki derste ele alındığı gibi hisse senetlerini etkileyebilir." },
+        { "title": "Fiyatlama gücü", "body": "Maliyetleri arttığında satış fiyatlarını da artırabilen şirketler enflasyona karşı daha dayanıklıdır. Bu özelliğe fiyatlama gücü denir." }
       ],
       "quiz": [
-        { "question": "Enflasyon neyi azaltır?", "options": ["Paranın alım gücünü", "Şirket sayısını", "İşlem saatlerini"], "correctIndex": 0, "explanation": "Fiyatlar genel olarak artınca aynı parayla daha az şey alınır." },
-        { "question": "Fiyatlama gücü olan şirket ne yapabilir?", "options": ["Hiç vergi ödemez", "Maliyetler artınca fiyatlarını da artırabilir", "Hisse sayısını sabit tutar"], "correctIndex": 1, "explanation": "Müşteri kaybetmeden fiyat artırabilmek, enflasyonda kârı korumaya yardım eder." }
+        { "question": "Enflasyon neyi azaltır?", "options": ["Paranın satın alma gücünü", "Şirket sayısını", "İşlem saatlerini"], "correctIndex": 0, "explanation": "Fiyatların genel düzeyi arttığında aynı tutarla daha az mal ve hizmet satın alınabilir." },
+        { "question": "Fiyatlama gücüne sahip bir şirket ne yapabilir?", "options": ["Vergi ödemekten muaf olur", "Maliyetler arttığında satış fiyatlarını da artırabilir", "Hisse sayısını sabit tutar"], "correctIndex": 1, "explanation": "Müşteri kaybetmeden fiyat artırabilmek, enflasyonist dönemlerde kârlılığın korunmasına yardımcı olur." }
       ]
     },
     {
@@ -43,33 +43,33 @@
       "version": 1,
       "title": "Merkez bankaları",
       "durationMin": 2,
-      "objective": "Merkez bankası kararlarının piyasaları neden oynattığını anlamak.",
+      "objective": "Merkez bankası kararlarının piyasaları neden etkilediğini anlamak.",
       "cards": [
-        { "title": "Görevleri.", "body": "Merkez bankaları fiyat istikrarını korumaya çalışır; en önemli araçları politika faizidir. ABD'nin merkez bankası Fed'dir." },
-        { "title": "Faiz kararları.", "body": "Enflasyon yüksekse faiz artırarak ekonomiyi soğutmaya, durgunlukta faiz indirerek canlandırmaya çalışırlar." },
-        { "title": "Toplantılar ve açıklamalar.", "body": "Karar günlerinde ve yetkililerin konuşmalarında piyasalar sert hareket edebilir. Yalnızca karar değil, gelecekle ilgili verilen ipuçları da önemlidir." },
-        { "title": "Yine beklenti.", "body": "Tıpkı şirket sonuçlarında olduğu gibi, piyasa beklenen kararı önceden fiyatlar. Sürpriz kararlar daha büyük hareketlere yol açar." }
+        { "title": "Görev ve araçlar", "body": "Merkez bankalarının temel görevi fiyat istikrarını sağlamaktır; en önemli araçları politika faizidir. ABD'nin merkez bankası Fed'dir (Federal Rezerv)." },
+        { "title": "Faiz kararları", "body": "Enflasyon yüksek olduğunda merkez bankaları faiz artırarak ekonomiyi yavaşlatmayı, durgunluk dönemlerinde ise faiz indirerek canlandırmayı hedefler." },
+        { "title": "Toplantılar ve açıklamalar", "body": "Faiz kararlarının açıklandığı günlerde ve yetkililerin konuşmalarında piyasalarda sert hareketler görülebilir. Kararın yanı sıra gelecek döneme ilişkin verilen sinyaller de önemlidir." },
+        { "title": "Beklentilerin rolü", "body": "Piyasa, beklenen kararı önceden fiyatlar. Beklentilerden farklı çıkan kararlar daha büyük fiyat hareketlerine yol açar." }
       ],
       "quiz": [
-        { "question": "Merkez bankasının en önemli aracı hangisidir?", "options": ["Hisse bölünmesi", "Temettü", "Politika faizi"], "correctIndex": 2, "explanation": "Faiz kararlarıyla ekonomideki para ve kredi koşullarını etkiler." },
-        { "question": "Beklenen bir faiz kararı açıklandığında piyasa neden bazen hiç tepki vermez?", "options": ["Karar zaten önceden fiyatlandığı için", "Borsa o gün kapalı olduğu için", "Faiz hisseleri etkilemediği için"], "correctIndex": 0, "explanation": "Beklenen haber fiyata önceden yansır; tepkiyi sürprizler yaratır." }
+        { "question": "Merkez bankasının en önemli aracı hangisidir?", "options": ["Hisse bölünmesi", "Temettü", "Politika faizi"], "correctIndex": 2, "explanation": "Merkez bankası, faiz kararlarıyla ekonomideki para ve kredi koşullarını etkiler." },
+        { "question": "Beklenen bir faiz kararı açıklandığında piyasa neden bazen tepki vermez?", "options": ["Karar önceden fiyatlandığı için", "Borsa o gün kapalı olduğu için", "Faiz hisseleri etkilemediği için"], "correctIndex": 0, "explanation": "Beklenen bir gelişme fiyata önceden yansır; belirgin tepkiler genellikle sürpriz kararlarla ortaya çıkar." }
       ]
     },
     {
       "code": "6.4",
       "version": 1,
-      "title": "Dolar kuru ve sen",
+      "title": "Döviz kuru riski",
       "durationMin": 3,
-      "objective": "ABD hisselerinde kurun ayrı bir risk kaynağı olduğunu görmek.",
+      "objective": "ABD hisselerine yapılan yatırımlarda kurun ayrı bir risk kaynağı olduğunu görmek.",
       "cards": [
-        { "title": "İki ayrı hareket.", "body": "Türkiye'den ABD hissesi aldığında getirin iki şeye bağlıdır: hissenin dolar bazındaki hareketi ve doların TL karşısındaki hareketi." },
-        { "title": "Kur sana yardım edebilir.", "body": "Hisse dolar bazında hiç değişmese bile dolar TL karşısında değer kazanırsa TL bazında kâr edersin." },
-        { "title": "Kur sana karşı da çalışabilir.", "body": "Hisse dolar bazında %10 yükselip dolar TL karşısında %10 değer kaybederse TL bazında yaklaşık yerinde sayarsın, hatta biraz geride kalırsın." },
-        { "title": "Bu uygulamada.", "body": "Hesabın ve tüm sonuçların dolar bazındadır. Gerçek parayla yatırım yaparken kur riskini ayrıca düşünmelisin." }
+        { "title": "İki ayrı etken", "body": "Türkiye'den ABD hissesine yatırım yapıldığında getiri iki etkene bağlıdır: hissenin dolar bazındaki fiyat değişimi ve doların Türk lirası karşısındaki değer değişimi." },
+        { "title": "Kurun olumlu etkisi", "body": "Hisse fiyatı dolar bazında değişmese bile dolar Türk lirası karşısında değer kazanırsa, yatırım Türk lirası bazında kâr sağlar." },
+        { "title": "Kurun olumsuz etkisi", "body": "Hisse dolar bazında %10 yükselirken dolar Türk lirası karşısında %10 değer kaybederse, yatırım Türk lirası bazında yaklaşık başa baş, hatta hafif zararda olur." },
+        { "title": "Bu uygulamada", "body": "Uygulamada hesabınız ve tüm sonuçlar dolar bazındadır. Gerçek parayla yatırım yaparken kur riski ayrıca değerlendirilmelidir." }
       ],
       "quiz": [
-        { "question": "Hisse dolar bazında %20 yükseldi, dolar/TL kuru değişmedi. TL bazında getirin yaklaşık ne olur?", "options": ["%0", "%40", "%20"], "correctIndex": 2, "explanation": "Kur sabitken TL bazındaki getiri dolar bazındakiyle aynıdır." },
-        { "question": "Hisse dolar bazında sabit kaldı, dolar TL karşısında %15 değer kazandı. TL bazında ne olur?", "options": ["Yaklaşık %15 kâr", "%15 zarar", "Hiçbir şey değişmez"], "correctIndex": 0, "explanation": "Elindeki dolar varlığının TL karşılığı %15 artmıştır." }
+        { "question": "Hisse dolar bazında %20 yükselmiş ve dolar/TL kuru değişmemişse Türk lirası bazında getiri yaklaşık ne kadardır?", "options": ["%0", "%40", "%20"], "correctIndex": 2, "explanation": "Kur sabit kaldığında Türk lirası bazındaki getiri dolar bazındaki getiriyle aynıdır." },
+        { "question": "Hisse dolar bazında sabit kalmış, dolar ise Türk lirası karşısında %15 değer kazanmışsa Türk lirası bazında sonuç nedir?", "options": ["Yaklaşık %15 kâr", "%15 zarar", "Değişiklik olmaz"], "correctIndex": 0, "explanation": "Dolar cinsinden varlığın Türk lirası karşılığı %15 artmıştır." }
       ]
     },
     {
@@ -77,34 +77,34 @@
       "version": 1,
       "title": "Ekonomik göstergeler",
       "durationMin": 2,
-      "objective": "Piyasayı oynatan ekonomik verileri tanımak.",
+      "objective": "Piyasaları etkileyen başlıca ekonomik verileri tanımak.",
       "cards": [
-        { "title": "Takvim.", "body": "Enflasyon, istihdam, büyüme ve faiz kararları gibi veriler önceden belirlenmiş tarihlerde açıklanır. Bu tarihleri gösteren listeye ekonomik takvim denir." },
-        { "title": "Önemli veriler.", "body": "Enflasyon (tüketici fiyatları), istihdam ve işsizlik, ekonomik büyüme ve merkez bankası kararları piyasayı en çok etkileyenler arasındadır." },
-        { "title": "Beklenti ve gerçekleşen.", "body": "Her veri için bir beklenti vardır. Piyasa asıl olarak açıklanan rakamın beklentiden ne kadar saptığına tepki verir." },
-        { "title": "Açıklama anı.", "body": "Önemli bir veri açıklandığı dakikalarda fiyatlar sert ve hızlı hareket edebilir. Bu anlarda market emirde kayma artabilir." }
+        { "title": "Ekonomik takvim", "body": "Enflasyon, istihdam, büyüme ve faiz kararları gibi veriler önceden belirlenmiş tarihlerde açıklanır. Bu tarihleri gösteren listeye ekonomik takvim denir." },
+        { "title": "Başlıca veriler", "body": "Tüketici fiyatları (enflasyon), istihdam ve işsizlik, ekonomik büyüme ile merkez bankası kararları piyasaları en çok etkileyen veriler arasındadır." },
+        { "title": "Beklenti ve gerçekleşme", "body": "Her veri için piyasada bir beklenti bulunur. Piyasa esas olarak açıklanan verinin beklentiden ne kadar saptığına tepki verir." },
+        { "title": "Açıklama anı", "body": "Önemli bir verinin açıklandığı dakikalarda fiyatlar sert ve hızlı hareket edebilir. Bu sırada verilen market emirlerde kayma artabilir." }
       ],
       "quiz": [
-        { "question": "Piyasa bir ekonomik veriye esas olarak neye göre tepki verir?", "options": ["Açıklandığı saate göre", "Rakamın beklentiden ne kadar saptığına göre", "Verinin uzunluğuna göre"], "correctIndex": 1, "explanation": "Beklenti zaten fiyattadır; sürpriz kısmı fiyatı hareket ettirir." },
-        { "question": "Önemli veri açıklanırken market emir vermenin riski nedir?", "options": ["Kaymanın artabilmesi", "Emrin iptal edilmesi", "Komisyonun iki katına çıkması"], "correctIndex": 0, "explanation": "Fiyat saniyeler içinde sert hareket edebildiği için beklediğinden farklı fiyattan gerçekleşebilir." }
+        { "question": "Piyasa bir ekonomik veriye esas olarak neye göre tepki verir?", "options": ["Verinin açıklandığı saate", "Verinin beklentiden ne kadar saptığına", "Verinin içeriğinin uzunluğuna"], "correctIndex": 1, "explanation": "Beklenti fiyata önceden yansır; fiyatı hareket ettiren, verinin beklentiden sapan kısmıdır." },
+        { "question": "Önemli bir veri açıklanırken market emir vermenin riski nedir?", "options": ["Kaymanın artabilmesi", "Emrin iptal edilmesi", "Komisyonun iki katına çıkması"], "correctIndex": 0, "explanation": "Fiyat saniyeler içinde sert hareket edebildiğinden emir, beklenenden farklı bir fiyattan gerçekleşebilir." }
       ]
     },
     {
       "code": "6.6",
       "version": 1,
-      "title": "Boğa, ayı ve döngüler",
+      "title": "Boğa, ayı ve piyasa döngüleri",
       "durationMin": 3,
-      "objective": "Piyasaların uzun yükseliş ve düşüş dönemlerinden geçtiğini anlamak.",
+      "objective": "Piyasaların uzun süreli yükseliş ve düşüş dönemlerinden geçtiğini anlamak.",
       "cards": [
-        { "title": "Boğa piyasası.", "body": "Fiyatların uzun süre genel olarak yükseldiği, iyimserliğin hâkim olduğu dönemdir." },
-        { "title": "Ayı piyasası.", "body": "Yaygın tanıma göre bir endeksin zirvesinden %20 veya daha fazla düştüğü dönemdir. Kötümserlik hâkimdir." },
-        { "title": "Düzeltme.", "body": "Zirveden %10 ile %20 arasındaki düşüşlere düzeltme denir. Yükselen piyasalarda bile sık görülür." },
-        { "title": "Döngüler.", "body": "Ekonomi büyüme ve daralma dönemlerinden geçer; piyasalar da buna eşlik eder. Döngülerin ne zaman başlayıp biteceğini önceden kimse kesin bilemez." },
-        { "title": "Geçmiş ve gelecek.", "body": "ABD piyasası tarihte büyük düşüşlerden sonra uzun vadede toparlandı; ama bunun ne kadar sürdüğü değişti ve gelecekte de böyle olacağı garanti değildir." }
+        { "title": "Boğa piyasası", "body": "Boğa piyasası, fiyatların uzun süre genel olarak yükseldiği ve iyimserliğin hâkim olduğu dönemdir." },
+        { "title": "Ayı piyasası", "body": "Yaygın tanıma göre ayı piyasası, bir endeksin zirvesinden %20 veya daha fazla düştüğü dönemdir. Bu dönemlerde kötümserlik hâkimdir." },
+        { "title": "Düzeltme", "body": "Zirveden %10 ile %20 arasındaki düşüşlere düzeltme denir. Düzeltmeler, yükselen piyasalarda da sıkça görülür." },
+        { "title": "Ekonomik döngüler", "body": "Ekonomi büyüme ve daralma dönemlerinden geçer; piyasalar da bu döngülere eşlik eder. Döngülerin ne zaman başlayıp sona ereceği önceden kesin olarak bilinemez." },
+        { "title": "Geçmiş ve gelecek", "body": "ABD piyasası tarihsel olarak büyük düşüşlerin ardından uzun vadede toparlanmıştır. Ancak toparlanma süreleri farklılık göstermiştir ve gelecekte aynı şekilde gerçekleşeceği garanti değildir." }
       ],
       "quiz": [
-        { "question": "Yaygın tanıma göre ayı piyasası nedir?", "options": ["%5'lik düşüş", "Zirveden %20 veya daha fazla düşüş", "Her kırmızı gün"], "correctIndex": 1, "explanation": "%20 eşiği yaygın kullanılan bir tanımdır; %10-20 arası düşüşe düzeltme denir." },
-        { "question": "Piyasa döngülerinin zamanlaması hakkında hangisi doğrudur?", "options": ["Takvimle önceden bellidir", "Her 4 yılda bir tekrarlanır", "Kimse kesin olarak önceden bilemez"], "correctIndex": 2, "explanation": "Döngüler vardır ama başlangıç ve bitişleri öngörülemez." }
+        { "question": "Yaygın tanıma göre ayı piyasası nedir?", "options": ["%5'lik düşüş", "Zirveden %20 veya daha fazla düşüş", "Her düşüşle kapanan gün"], "correctIndex": 1, "explanation": "%20 eşiği yaygın olarak kullanılan bir tanımdır; %10 ile %20 arasındaki düşüşlere düzeltme denir." },
+        { "question": "Piyasa döngülerinin zamanlaması hakkında hangisi doğrudur?", "options": ["Takvime göre önceden bellidir", "Her 4 yılda bir tekrarlanır", "Önceden kesin olarak bilinemez"], "correctIndex": 2, "explanation": "Döngüler mevcuttur; ancak başlangıç ve bitiş zamanları öngörülemez." }
       ]
     }
   ]

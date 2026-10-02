@@ -9,9 +9,9 @@ import { AppText } from '@/components/app-text';
 const SUPPORT_EMAIL = 'destek@borsasim.app';
 
 const FAQ = [
-  { q: 'Bu gerçek para mı?', a: 'Hayır. Borsa Sim tamamen bir simülasyondur; gerçek para veya gerçek hisse işlemi yoktur. Bakiyen sanaldır.' },
+  { q: 'Bu gerçek para mı?', a: 'Hayır. Borsa Sim tamamen bir simülasyondur; gerçek para veya gerçek hisse işlemi yoktur. Bakiyeniz sanaldır.' },
   { q: 'Fiyatlar gerçek mi?', a: 'Evet. ABD borsalarından gerçek zamanlı fiyat verisi (Alpaca IEX) kullanılır. Piyasa kapalıyken son işlem fiyatı gösterilir.' },
-  { q: 'Emrim neden hemen gerçekleşmedi?', a: 'Piyasa kapalıyken piyasa emri bekler ve açılıştaki ilk fiyatta gerçekleşir. Limit emirler ise belirlediğin fiyat şartı sağlanınca gerçekleşir.' },
+  { q: 'Emrim neden hemen gerçekleşmedi?', a: 'Piyasa kapalıyken piyasa emri bekler ve açılıştaki ilk fiyatta gerçekleşir. Limit emirler ise belirlediğiniz fiyat koşulu sağlanınca gerçekleşir.' },
   { q: 'Komisyon var mı?', a: 'Her işlemde %0,04 sanal komisyon uygulanır. Gerçek koşulları yansıtmak için sıfır komisyon kullanılmaz.' },
 ];
 
