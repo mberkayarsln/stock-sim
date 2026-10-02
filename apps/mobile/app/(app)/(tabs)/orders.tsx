@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { formatNumber, currencySymbol } from '@/format/money';
-import { useCancelOrder, useOrders } from '@/api/hooks';
+import { useCancelOrder, useOrders, useQuotes } from '@/api/hooks';
 import { OrderView } from '@/api/types';
 import { ListRowSkeleton } from '@/components/skeleton';
 import { useToast } from '@/components/toast';
@@ -67,6 +67,18 @@ export default function OrdersScreen() {
 
   const all = orders.data ?? [];
   const pending = all.filter((o) => o.status === 'PENDING' || o.status === 'NEW');
+  const marketSymbols = [...new Set(pending.filter((o) => o.type === 'MARKET').map((o) => o.symbol))];
+  const quotes = useQuotes(marketSymbols);
+  const lastPrice = new Map((quotes.data ?? []).map((q) => [q.symbol.toUpperCase(), q.price]));
+
+  function pendingAmount(o: OrderView): string {
+    const sym = currencySymbol(o.currency);
+    if (o.type === 'LIMIT' && o.limitPrice) {
+      return `${sym}${formatNumber(Number(o.limitPrice) * Number(o.quantity))}`;
+    }
+    const price = lastPrice.get(o.symbol.toUpperCase());
+    return price ? `≈ ${sym}${formatNumber(Number(price) * Number(o.quantity))}` : 'Piyasa fiyatı';
+  }
   const history = all.filter((o) => o.status !== 'PENDING' && o.status !== 'NEW');
 
   return (
@@ -114,7 +126,7 @@ export default function OrdersScreen() {
                   </View>
                   <View style={styles.right}>
                     <AppText variant="bodyMedium" tabular style={{ fontWeight: '500', opacity: busy ? 0.5 : 1 }}>
-                      {currencySymbol(o.currency)}{formatNumber(Number(o.limitPrice ?? o.filledPrice ?? 0) * Number(o.quantity))}
+                      {pendingAmount(o)}
                     </AppText>
                     {busy ? (
                       <View style={[styles.cancelBtn, styles.cancelBusy]}>
