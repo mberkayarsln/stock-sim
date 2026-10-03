@@ -53,7 +53,8 @@ export default function OrderScreen() {
   const [type, setType] = useState<OrderType>('MARKET');
   const [tif, setTif] = useState<TimeInForce>('DAY');
   const [qty, setQty] = useState(1);
-  const [limit, setLimit] = useState('');
+  const [limitInput, setLimit] = useState('');
+  const limit = limitInput.trim().replace(',', '.');
 
   if (!item) {
     return <View style={{ flex: 1, backgroundColor: c.bg }} />;
@@ -186,7 +187,7 @@ export default function OrderScreen() {
               <Row border label={t('order.limitPrice')} hint={t('order.last', { price: lastPrice > 0 ? money(lastPrice) : '—' })}>
                 <View style={[styles.limitBox, { borderColor: c.border, backgroundColor: c.surface }]}>
                   <AppText style={{ fontSize: 17, color: c.muted }}>{sym}</AppText>
-                  <TextInput value={limit} onChangeText={setLimit} keyboardType="decimal-pad" placeholder="0" placeholderTextColor={c.muted} style={[styles.limitInput, { color: c.text }]} />
+                  <TextInput value={limitInput} onChangeText={setLimit} keyboardType="decimal-pad" placeholder="0" placeholderTextColor={c.muted} style={[styles.limitInput, { color: c.text }]} />
                 </View>
               </Row>
             </GuideSafe>
