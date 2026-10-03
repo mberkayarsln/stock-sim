@@ -2,7 +2,6 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme, useThemeControl } from '@/theme/theme-provider';
-import { useSettings } from '@/store/settings';
 import { AppText } from '@/components/app-text';
 import { useToast } from '@/components/toast';
 import { useAuth } from '@/auth/auth-provider';
@@ -60,8 +59,6 @@ export default function SettingsScreen() {
   const insets = useSafeAreaInsets();
   const toast = useToast();
   const { override, setOverride } = useThemeControl();
-  const changeDisplay = useSettings((s) => s.changeDisplay);
-  const setChangeDisplay = useSettings((s) => s.setChangeDisplay);
   const languagePref = useLanguage((s) => s.pref);
   const setLanguagePref = useLanguage((s) => s.setPref);
   const { t } = useTranslation();
@@ -110,7 +107,7 @@ export default function SettingsScreen() {
               />
             </View>
           </View>
-          <View style={[styles.row, { borderBottomWidth: 1, borderBottomColor: c.border }]}>
+          <View style={styles.row}>
             <AppText variant="body">{t('settings.language')}</AppText>
             <View style={{ width: 200 }}>
               <Segment<LanguagePref>
@@ -120,22 +117,6 @@ export default function SettingsScreen() {
                   { label: 'Türkçe', value: 'tr' },
                   { label: 'English', value: 'en' },
                   { label: t('settings.system'), value: 'system' },
-                ]}
-              />
-            </View>
-          </View>
-          <View style={styles.row}>
-            <View style={{ flex: 1, minWidth: 0 }}>
-              <AppText variant="body">{t('settings.changeDisplay')}</AppText>
-              <AppText variant="caption" color="muted">{t('settings.inLists')}</AppText>
-            </View>
-            <View style={{ width: 200 }}>
-              <Segment
-                value={changeDisplay}
-                onChange={setChangeDisplay}
-                options={[
-                  { label: t('settings.percent'), value: 'percent' },
-                  { label: t('settings.amount'), value: 'amount' },
                 ]}
               />
             </View>

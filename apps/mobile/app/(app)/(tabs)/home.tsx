@@ -149,6 +149,8 @@ export default function HomeScreen() {
             const price = priceOf(p.symbol, p.price);
             const value = price ? Number(price) * Number(p.quantity) : null;
             const pPnl = price ? (Number(price) - Number(p.avgCost)) * Number(p.quantity) : null;
+            const cost = Number(p.avgCost) * Number(p.quantity);
+            const pPct = pPnl != null && cost > 0 ? (pPnl / cost) * 100 : null;
             return (
               <GuideTarget key={p.instrumentId} step="pickStock" when={p.instrumentId === homePulseId} radius={0}>
               <Pressable
@@ -169,6 +171,7 @@ export default function HomeScreen() {
                   {pPnl != null ? (
                     <AppText variant="caption" tabular style={{ fontWeight: '500', color: pPnl >= 0 ? c.up : c.down }}>
                       {pPnl >= 0 ? '+' : '−'}{currencySymbol(p.currency)}{formatNumber(Math.abs(pPnl))}
+                      {pPct != null ? ` (${pct(formatNumber(Math.abs(pPct)))})` : ''}
                     </AppText>
                   ) : null}
                 </View>
