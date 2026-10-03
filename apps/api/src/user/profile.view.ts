@@ -1,5 +1,6 @@
 export interface ProfileView {
   email: string;
+  hasPassword: boolean;
   firstName: string | null;
   lastName: string | null;
   onboardingDone: boolean;

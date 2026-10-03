@@ -122,4 +122,15 @@ describe('UserService', () => {
     expect(fetchMock).not.toHaveBeenCalled();
     expect(prisma.user.delete).not.toHaveBeenCalled();
   });
+
+  it('reports whether the sign-in account has a password', async () => {
+    const user = { id: 'u1', supabaseId: '00000000-0000-0000-0000-000000000001', email: 'a@b.c', firstName: null, lastName: null, onboardingDoneAt: null, tourDoneAt: null, notifyOrders: true, notifyPriceAlerts: true, showTips: false };
+    const db = { ...prisma, user: { ...prisma.user, findUnique: jest.fn().mockResolvedValue(user) }, $queryRaw: jest.fn() };
+    const svc = new UserService(db as unknown as PrismaService, new AppConfig(), new EventEmitter2(), noApple);
+
+    db.$queryRaw.mockResolvedValueOnce([{ has_password: false }]);
+    expect((await svc.getProfile('u1')).hasPassword).toBe(false);
+    db.$queryRaw.mockResolvedValueOnce([{ has_password: true }]);
+    expect((await svc.getProfile('u1')).hasPassword).toBe(true);
+  });
 });

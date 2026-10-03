@@ -10,9 +10,10 @@ import { AppleTokenRevoker } from './apple-token-revoker';
 
 type FirstRunStep = 'onboarding' | 'tour';
 
-function toProfileView(user: User): ProfileView {
+function toProfileView(user: User, hasPassword: boolean): ProfileView {
   return {
     email: user.email,
+    hasPassword,
     firstName: user.firstName,
     lastName: user.lastName,
     onboardingDone: user.onboardingDoneAt !== null,
@@ -74,7 +75,7 @@ export class UserService {
     if (!user) {
       throw new NotFoundException('User not found');
     }
-    return toProfileView(user);
+    return toProfileView(user, await this.hasPassword(user.supabaseId));
   }
 
   async updateProfile(userId: string, dto: UpdateProfileDto): Promise<ProfileView> {
@@ -88,7 +89,7 @@ export class UserService {
         showTips: dto.showTips,
       },
     });
-    return toProfileView(user);
+    return toProfileView(user, await this.hasPassword(user.supabaseId));
   }
 
   async deleteAccount(userId: string, supabaseId: string, appleAuthorizationCode?: string): Promise<void> {
@@ -117,6 +118,13 @@ export class UserService {
     await this.prisma.user.delete({ where: { id: userId } });
     this.ensured.delete(supabaseId);
     this.emitter.emit(USER_DELETED, { userId } satisfies UserDeletedEvent);
+  }
+
+  private async hasPassword(supabaseId: string): Promise<boolean> {
+    const rows = await this.prisma.$queryRaw<{ has_password: boolean }[]>`
+      SELECT (encrypted_password IS NOT NULL AND encrypted_password <> '') AS has_password
+      FROM auth.users WHERE id = ${supabaseId}::uuid`;
+    return rows[0]?.has_password ?? false;
   }
 
   async markFirstRunDone(userId: string, step: FirstRunStep): Promise<void> {
