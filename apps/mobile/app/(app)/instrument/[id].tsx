@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Svg, { Path } from 'react-native-svg';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { PriceChart, ChartType } from '@/components/price-chart';
@@ -18,6 +19,7 @@ import {
   useQuote,
   useRemoveWatchlist,
   useWatchlist,
+  usePriceAlerts,
 } from '@/api/hooks';
 import { useSymbolSubscription } from '@/ws/use-symbol-subscription';
 import { useLivePrice } from '@/ws/price-store';
@@ -57,6 +59,8 @@ export default function InstrumentDetail() {
   const toast = useToast();
   const { t } = useTranslation();
   const watched = (watchlist.data ?? []).some((i) => i.id === id);
+  const priceAlerts = usePriceAlerts(id);
+  const hasAlerts = (priceAlerts.data ?? []).length > 0;
 
   const positions = usePositions();
   const positionQty = Number((positions.data ?? []).find((p) => p.instrumentId === id)?.quantity ?? '0');
@@ -137,11 +141,19 @@ export default function InstrumentDetail() {
           <AppText style={{ fontSize: 30, color: c.text, lineHeight: 32 }}>‹</AppText>
         </Pressable>
         {item ? (
-          <GuideTarget step="watchStar" radius={22}>
-            <Pressable hitSlop={12} style={styles.iconBtn} onPress={toggleWatch}>
-              <AppText style={{ fontSize: 22, color: c.brand, lineHeight: 24 }}>{watched ? '★' : '☆'}</AppText>
+          <View style={{ flexDirection: 'row' }}>
+            <Pressable hitSlop={8} style={styles.iconBtn} onPress={() => router.push(`/(app)/alert/${item.id}?symbol=${item.symbol}`)}>
+              <Svg width={21} height={21} viewBox="0 0 20 20" fill={hasAlerts ? c.brand : 'none'} stroke={c.brand} strokeWidth={1.8} strokeLinejoin="round">
+                <Path d="M5 8a5 5 0 0110 0v4l1.5 2.5h-13L5 12z" />
+                <Path d="M8 17h4" fill="none" strokeLinecap="round" />
+              </Svg>
             </Pressable>
-          </GuideTarget>
+            <GuideTarget step="watchStar" radius={22}>
+              <Pressable hitSlop={12} style={styles.iconBtn} onPress={toggleWatch}>
+                <AppText style={{ fontSize: 22, color: c.brand, lineHeight: 24 }}>{watched ? '★' : '☆'}</AppText>
+              </Pressable>
+            </GuideTarget>
+          </View>
         ) : null}
       </View>
 

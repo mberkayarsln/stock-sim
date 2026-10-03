@@ -7,6 +7,7 @@ import { supabase } from '@/auth/supabase';
 import { useAuth } from '@/auth/auth-provider';
 import { signInMethod } from '@/auth/sign-in-method';
 import { authErrorMessage } from '@/auth/auth-errors';
+import { authenticate, biometricsAvailable, useAppLock } from '@/security/app-lock';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { useToast } from '@/components/toast';
@@ -38,8 +39,20 @@ export default function SecurityScreen() {
   const [confirm, setConfirm] = useState('');
   const [show, setShow] = useState(false);
   const [pending, setPending] = useState(false);
-  const [face, setFace] = useState(true);
-  const [twoFa, setTwoFa] = useState(false);
+  const lockEnabled = useAppLock((s) => s.enabled);
+  const setLockEnabled = useAppLock((s) => s.setEnabled);
+
+  async function toggleLock() {
+    if (lockEnabled) {
+      setLockEnabled(false);
+      return;
+    }
+    if (!(await biometricsAvailable())) {
+      toast.show(t('security.biometricsUnavailable'));
+      return;
+    }
+    if (await authenticate(t('lock.prompt'), t('common.cancel'))) setLockEnabled(true);
+  }
 
   const rules = [
     { label: t('security.ruleLength'), ok: next.length >= 8 },
@@ -135,8 +148,7 @@ export default function SecurityScreen() {
 
         <AppText variant="caption" color="muted" style={styles.groupHead}>{t('security.signInSecurity')}</AppText>
         <View style={{ borderTopWidth: 1, borderTopColor: c.border }}>
-          <ToggleRow label={t('security.faceId')} hint={t('security.faceIdHint')} on={face} onToggle={() => setFace((v) => !v)} border />
-          <ToggleRow label={t('security.twoFactor')} hint={t('security.twoFactorHint')} on={twoFa} onToggle={() => setTwoFa((v) => !v)} border />
+          <ToggleRow label={t('security.faceId')} hint={t('security.faceIdHint')} on={lockEnabled} onToggle={toggleLock} border />
         </View>
       </ScrollView>
     </View>

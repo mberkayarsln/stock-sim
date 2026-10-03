@@ -17,6 +17,8 @@ function toProfileView(user: User): ProfileView {
     lastName: user.lastName,
     onboardingDone: user.onboardingDoneAt !== null,
     tourDone: user.tourDoneAt !== null,
+    notifyOrders: user.notifyOrders,
+    notifyPriceAlerts: user.notifyPriceAlerts,
   };
 }
 
@@ -80,6 +82,8 @@ export class UserService {
       data: {
         firstName: dto.firstName,
         lastName: dto.lastName,
+        notifyOrders: dto.notifyOrders,
+        notifyPriceAlerts: dto.notifyPriceAlerts,
       },
     });
     return toProfileView(user);

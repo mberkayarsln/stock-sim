@@ -16,6 +16,7 @@ const KIND_MAP: Record<NotificationKind, NotificationClientKind> = {
   ORDER_FILLED: 'order',
   ORDER_REJECTED: 'alert',
   ORDER_EXPIRED: 'expired',
+  PRICE_ALERT: 'info',
 };
 
 export function toNotificationView(row: Notification): NotificationView {

@@ -16,6 +16,8 @@ import {
   QuoteView,
   UpdateProfileInput,
   WatchlistItemView,
+  AlertDirection,
+  PriceAlertView,
 } from './types';
 import { Timeframe, TIMEFRAMES } from '@/format/timeframe';
 
@@ -203,9 +205,17 @@ export function useDeleteAccount() {
 
 export function useUpdateProfile() {
   const qc = useQueryClient();
-  return useMutation({
-    mutationFn: (input: UpdateProfileInput) =>
-      apiFetch<ProfileView>('/me', { method: 'PATCH', body: JSON.stringify(input) }),
+  return useMutation<ProfileView, Error, UpdateProfileInput, { previous: ProfileView | undefined }>({
+    mutationFn: (input) => apiFetch<ProfileView>('/me', { method: 'PATCH', body: JSON.stringify(input) }),
+    onMutate: async (input) => {
+      await qc.cancelQueries({ queryKey: ['profile'] });
+      const previous = qc.getQueryData<ProfileView>(['profile']);
+      if (previous) qc.setQueryData<ProfileView>(['profile'], { ...previous, ...input });
+      return { previous };
+    },
+    onError: (_error, _input, context) => {
+      if (context?.previous) qc.setQueryData(['profile'], context.previous);
+    },
     onSuccess: (data) => qc.setQueryData(['profile'], data),
   });
 }
@@ -243,28 +253,58 @@ export function useCompleteTask() {
   });
 }
 
+const NOTIFICATIONS_KEY = ['notifications'];
+const NOTIFICATIONS_MUTATION = ['notifications-mutation'];
+
 export function useNotifications() {
   return useQuery({
-    queryKey: ['notifications'],
+    queryKey: NOTIFICATIONS_KEY,
     queryFn: () => apiFetch<NotificationView[]>('/notifications'),
     refetchInterval: 30000,
   });
 }
 
-export function useMarkAllNotificationsRead() {
+interface NotificationsContext {
+  previous: NotificationView[] | undefined;
+}
+
+function useNotificationsMutation<TVar>(
+  request: (v: TVar) => Promise<unknown>,
+  apply: (list: NotificationView[], v: TVar) => NotificationView[],
+) {
   const qc = useQueryClient();
-  return useMutation({
-    mutationFn: () => apiFetch<void>('/notifications/read-all', { method: 'POST' }),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['notifications'] }),
+  return useMutation<unknown, Error, TVar, NotificationsContext>({
+    mutationKey: NOTIFICATIONS_MUTATION,
+    mutationFn: request,
+    onMutate: async (v) => {
+      await qc.cancelQueries({ queryKey: NOTIFICATIONS_KEY });
+      const previous = qc.getQueryData<NotificationView[]>(NOTIFICATIONS_KEY);
+      qc.setQueryData<NotificationView[]>(NOTIFICATIONS_KEY, (list) => apply(list ?? [], v));
+      return { previous };
+    },
+    onError: (_error, _v, context) => {
+      if (context) qc.setQueryData(NOTIFICATIONS_KEY, context.previous);
+    },
+    onSettled: () => {
+      if (qc.isMutating({ mutationKey: NOTIFICATIONS_MUTATION }) <= 1) {
+        qc.invalidateQueries({ queryKey: NOTIFICATIONS_KEY });
+      }
+    },
   });
 }
 
+export function useMarkAllNotificationsRead() {
+  return useNotificationsMutation<void>(
+    () => apiFetch<void>('/notifications/read-all', { method: 'POST' }),
+    (list) => list.map((n) => (n.read ? n : { ...n, read: true })),
+  );
+}
+
 export function useMarkNotificationRead() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: (id: string) => apiFetch<void>(`/notifications/${id}/read`, { method: 'POST' }),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['notifications'] }),
-  });
+  return useNotificationsMutation<string>(
+    (id) => apiFetch<void>(`/notifications/${id}/read`, { method: 'POST' }),
+    (list, id) => list.map((n) => (n.id === id && !n.read ? { ...n, read: true } : n)),
+  );
 }
 
 export function useInsight(symbol: string | undefined) {
@@ -274,5 +314,41 @@ export function useInsight(symbol: string | undefined) {
     enabled: !!symbol,
     staleTime: 5 * 60 * 1000,
     retry: 1,
+  });
+}
+
+export function usePriceAlerts(instrumentId: string | undefined) {
+  return useQuery({
+    queryKey: ['alerts', instrumentId],
+    queryFn: () => apiFetch<PriceAlertView[]>(`/alerts?instrumentId=${instrumentId}`),
+    enabled: !!instrumentId,
+  });
+}
+
+export function useCreatePriceAlert() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (input: { instrumentId: string; direction: AlertDirection; targetPrice: string }) =>
+      apiFetch<PriceAlertView>('/alerts', { method: 'POST', body: JSON.stringify(input) }),
+    onSuccess: (alert) => {
+      qc.setQueryData<PriceAlertView[]>(['alerts', alert.instrumentId], (list) => [alert, ...(list ?? [])]);
+    },
+  });
+}
+
+export function useDeletePriceAlert(instrumentId: string | undefined) {
+  const qc = useQueryClient();
+  const key = ['alerts', instrumentId];
+  return useMutation<void, Error, string, { previous: PriceAlertView[] | undefined }>({
+    mutationFn: (id) => apiFetch<void>(`/alerts/${id}`, { method: 'DELETE' }),
+    onMutate: async (id) => {
+      await qc.cancelQueries({ queryKey: key });
+      const previous = qc.getQueryData<PriceAlertView[]>(key);
+      qc.setQueryData<PriceAlertView[]>(key, (list) => (list ?? []).filter((a) => a.id !== id));
+      return { previous };
+    },
+    onError: (_error, _id, context) => {
+      if (context) qc.setQueryData(key, context.previous);
+    },
   });
 }

@@ -1,8 +1,9 @@
 import { Injectable } from '@nestjs/common';
-import { Currency, Instrument, NotificationKind, Order } from '@prisma/client';
+import { Currency, Instrument, NotificationKind, Order, PriceAlert } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { Language } from '../common/i18n/language';
 import { NotificationView, toNotificationView } from './notification.view';
+import { PushService } from './push.service';
 
 const SYMBOLS: Record<Currency, string> = { USD: '$', TRY: '₺', EUR: '€' };
 
@@ -19,6 +20,9 @@ const TEXT = {
     rejectedBody: 'Emir kabul edilmedi',
     expired: (symbol: string) => `${symbol} limit emri süresi doldu`,
     quantity: (qty: string) => `${qty} adet`,
+    alertAbove: (symbol: string, target: string) => `${symbol} ${target} üzerine çıktı`,
+    alertBelow: (symbol: string, target: string) => `${symbol} ${target} altına indi`,
+    alertBody: (price: string) => `Son fiyat ${price}`,
   },
   en: {
     filled: (symbol: string, buy: boolean) => `${symbol} ${buy ? 'buy' : 'sell'} order filled`,
@@ -26,14 +30,21 @@ const TEXT = {
     rejectedBody: 'The order was not accepted',
     expired: (symbol: string) => `${symbol} limit order expired`,
     quantity: (qty: string) => `${qty} ${qty === '1' ? 'share' : 'shares'}`,
+    alertAbove: (symbol: string, target: string) => `${symbol} rose above ${target}`,
+    alertBelow: (symbol: string, target: string) => `${symbol} fell below ${target}`,
+    alertBody: (price: string) => `Last price ${price}`,
   },
 };
 
 type OrderWithInstrument = Order & { instrument: Instrument };
+type AlertWithInstrument = PriceAlert & { instrument: Instrument };
 
 @Injectable()
 export class NotificationsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly push: PushService,
+  ) {}
 
   async createForOrder(orderId: string, kind: NotificationKind): Promise<void> {
     const order = await this.prisma.order.findUnique({
@@ -47,6 +58,29 @@ export class NotificationsService {
     await this.prisma.notification.create({
       data: { userId: order.userId, kind, title, body, orderId },
     });
+    const user = await this.prisma.user.findUnique({ where: { id: order.userId }, select: { notifyOrders: true } });
+    if (user?.notifyOrders) {
+      await this.push.sendToUser(order.userId, (lang) => this.build(order, kind, lang), { type: 'order', orderId });
+    }
+  }
+
+  async createForPriceAlert(alertId: string): Promise<void> {
+    const alert = await this.prisma.priceAlert.findUnique({ where: { id: alertId }, include: { instrument: true } });
+    if (!alert || !alert.triggeredAt) {
+      return;
+    }
+    const { title, body } = this.buildAlert(alert, 'tr');
+    await this.prisma.notification.create({
+      data: { userId: alert.userId, kind: NotificationKind.PRICE_ALERT, title, body, priceAlertId: alert.id },
+    });
+    const user = await this.prisma.user.findUnique({ where: { id: alert.userId }, select: { notifyPriceAlerts: true } });
+    if (user?.notifyPriceAlerts) {
+      await this.push.sendToUser(alert.userId, (lang) => this.buildAlert(alert, lang), {
+        type: 'priceAlert',
+        instrumentId: alert.instrumentId,
+        symbol: alert.instrument.symbol,
+      });
+    }
   }
 
   async list(userId: string, lang: Language): Promise<NotificationView[]> {
@@ -61,9 +95,18 @@ export class NotificationsService {
       include: { instrument: true },
     });
     const byId = new Map(orders.map((o) => [o.id, o]));
+    const alertIds = rows.map((r) => r.priceAlertId).filter((id): id is string => id !== null);
+    const alerts = await this.prisma.priceAlert.findMany({
+      where: { id: { in: alertIds }, userId },
+      include: { instrument: true },
+    });
+    const alertById = new Map(alerts.map((a) => [a.id, a]));
     return rows.map((row) => {
       const order = row.orderId ? byId.get(row.orderId) : undefined;
-      return toNotificationView(order ? { ...row, ...this.build(order, row.kind, lang) } : row);
+      if (order) return toNotificationView({ ...row, ...this.build(order, row.kind, lang) });
+      const alert = row.priceAlertId ? alertById.get(row.priceAlertId) : undefined;
+      if (alert) return toNotificationView({ ...row, ...this.buildAlert(alert, lang) });
+      return toNotificationView(row);
     });
   }
 
@@ -73,6 +116,17 @@ export class NotificationsService {
 
   async markAllRead(userId: string): Promise<void> {
     await this.prisma.notification.updateMany({ where: { userId, read: false }, data: { read: true } });
+  }
+
+  private buildAlert(alert: AlertWithInstrument, lang: Language): { title: string; body: string } {
+    const text = TEXT[lang];
+    const sym = SYMBOLS[alert.instrument.currency];
+    const target = `${sym}${alert.targetPrice.toString()}`;
+    const symbol = alert.instrument.symbol;
+    return {
+      title: alert.direction === 'ABOVE' ? text.alertAbove(symbol, target) : text.alertBelow(symbol, target),
+      body: text.alertBody(`${sym}${(alert.triggeredPrice ?? alert.targetPrice).toString()}`),
+    };
   }
 
   private build(order: OrderWithInstrument, kind: NotificationKind, lang: Language): { title: string; body: string } {

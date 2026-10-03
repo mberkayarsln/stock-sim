@@ -1,4 +1,4 @@
-import { IsOptional, IsString, Matches, MaxLength } from 'class-validator';
+import { IsBoolean, IsOptional, IsString, Matches, MaxLength } from 'class-validator';
 
 const NAME_PATTERN = /^[A-Za-zÀ-ÖØ-öø-ɏ]+(?:[ '’.-][A-Za-zÀ-ÖØ-öø-ɏ]+)*\.?$/;
 
@@ -14,4 +14,12 @@ export class UpdateProfileDto {
   @MaxLength(50)
   @Matches(NAME_PATTERN)
   lastName?: string;
+
+  @IsOptional()
+  @IsBoolean()
+  notifyOrders?: boolean;
+
+  @IsOptional()
+  @IsBoolean()
+  notifyPriceAlerts?: boolean;
 }

@@ -47,20 +47,28 @@ enum NotificationKind {
   ORDER_FILLED
   ORDER_REJECTED
   ORDER_EXPIRED
+  PRICE_ALERT
+}
+
+enum AlertDirection {
+  ABOVE
+  BELOW
 }
 
 model User {
-  id               String    @id @default(uuid())
-  supabaseId       String    @unique
-  email            String    @unique
-  firstName        String?
-  lastName         String?
-  phone            String?
-  birthDate        String?
-  onboardingDoneAt DateTime?
-  tourDoneAt       DateTime?
-  createdAt        DateTime  @default(now())
-  updatedAt        DateTime  @updatedAt
+  id                String    @id @default(uuid())
+  supabaseId        String    @unique
+  email             String    @unique
+  firstName         String?
+  lastName          String?
+  phone             String?
+  birthDate         String?
+  onboardingDoneAt  DateTime?
+  tourDoneAt        DateTime?
+  notifyOrders      Boolean   @default(true)
+  notifyPriceAlerts Boolean   @default(true)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
 
   wallets        Wallet[]
   orders         Order[]
@@ -68,6 +76,8 @@ model User {
   watchlist      WatchlistItem[]
   notifications  Notification[]
   lessonProgress LessonProgress[]
+  pushTokens     PushToken[]
+  priceAlerts    PriceAlert[]
 
   @@map("users")
 }
@@ -113,6 +123,7 @@ model Instrument {
   orders         Order[]
   positions      Position[]
   watchlistItems WatchlistItem[]
+  priceAlerts    PriceAlert[]
 
   @@unique([exchange, symbol])
   @@map("instruments")
@@ -160,19 +171,52 @@ model Order {
 }
 
 model Notification {
-  id        String           @id @default(uuid())
-  userId    String
-  kind      NotificationKind
-  title     String
-  body      String
-  read      Boolean          @default(false)
-  orderId   String?
-  createdAt DateTime         @default(now())
+  id           String           @id @default(uuid())
+  userId       String
+  kind         NotificationKind
+  title        String
+  body         String
+  read         Boolean          @default(false)
+  orderId      String?
+  priceAlertId String?
+  createdAt    DateTime         @default(now())
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, createdAt])
   @@map("notifications")
+}
+
+model PushToken {
+  id        String   @id @default(uuid())
+  userId    String
+  token     String   @unique
+  language  String   @default("tr")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("push_tokens")
+}
+
+model PriceAlert {
+  id             String         @id @default(uuid())
+  userId         String
+  instrumentId   String
+  direction      AlertDirection
+  targetPrice    Decimal        @db.Decimal(20, 8)
+  createdAt      DateTime       @default(now())
+  triggeredAt    DateTime?
+  triggeredPrice Decimal?       @db.Decimal(20, 8)
+
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  instrument Instrument @relation(fields: [instrumentId], references: [id])
+
+  @@index([userId, instrumentId])
+  @@index([triggeredAt])
+  @@map("price_alerts")
 }
 
 model Position {

@@ -95,11 +95,15 @@ export interface ProfileView {
   lastName: string | null;
   onboardingDone: boolean;
   tourDone: boolean;
+  notifyOrders: boolean;
+  notifyPriceAlerts: boolean;
 }
 
 export interface UpdateProfileInput {
   firstName?: string;
   lastName?: string;
+  notifyOrders?: boolean;
+  notifyPriceAlerts?: boolean;
 }
 
 export interface LessonVisualSpec {
@@ -200,4 +204,14 @@ export interface InsightView {
   summary: string;
   points: { label: string; text: string }[];
   relatedLesson: { id: string; code: string; title: string; locked: boolean } | null;
+}
+
+export type AlertDirection = 'ABOVE' | 'BELOW';
+
+export interface PriceAlertView {
+  id: string;
+  instrumentId: string;
+  direction: AlertDirection;
+  targetPrice: string;
+  createdAt: string;
 }

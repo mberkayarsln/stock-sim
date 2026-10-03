@@ -9,6 +9,7 @@ import {
 import type { Session } from '@supabase/supabase-js';
 import { queryClient } from '@/api/query-client';
 import { useTaskGuide } from '@/guide/task-guide';
+import { unregisterPush } from '@/notifications/push';
 import { supabase } from './supabase';
 
 function clearUserData(): void {
@@ -57,6 +58,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       session,
       loading,
       signOut: async () => {
+        await unregisterPush();
         await supabase.auth.signOut();
       },
     }),

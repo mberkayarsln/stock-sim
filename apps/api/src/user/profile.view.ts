@@ -4,4 +4,6 @@ export interface ProfileView {
   lastName: string | null;
   onboardingDone: boolean;
   tourDone: boolean;
+  notifyOrders: boolean;
+  notifyPriceAlerts: boolean;
 }

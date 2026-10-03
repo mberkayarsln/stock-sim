@@ -15,6 +15,7 @@ import { WatchlistModule } from './watchlist/watchlist.module';
 import { NotificationsModule } from './notifications/notifications.module';
 import { EducationModule } from './education/education.module';
 import { InsightModule } from './insight/insight.module';
+import { AlertsModule } from './alerts/alerts.module';
 
 @Module({
   imports: [
@@ -37,6 +38,7 @@ import { InsightModule } from './insight/insight.module';
     NotificationsModule,
     EducationModule,
     InsightModule,
+    AlertsModule,
     HealthModule,
   ],
 })

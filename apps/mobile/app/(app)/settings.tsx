@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -10,6 +9,7 @@ import { useAuth } from '@/auth/auth-provider';
 import { useTour } from '@/tour/tour-store';
 import { resetTo } from '@/navigation';
 import { useLanguage, type LanguagePref } from '@/i18n';
+import { useProfile, useUpdateProfile } from '@/api/hooks';
 import { useTranslation } from 'react-i18next';
 
 function Toggle({ on, onToggle }: { on: boolean; onToggle: () => void }) {
@@ -75,8 +75,12 @@ export default function SettingsScreen() {
     setTimeout(() => useTour.getState().start(userId), 500);
   }
 
-  const [notifFill, setNotifFill] = useState(true);
-  const [notifPrice, setNotifPrice] = useState(false);
+  const profile = useProfile();
+  const updateProfile = useUpdateProfile();
+  const notifyOrders = profile.data?.notifyOrders ?? true;
+  const notifyPriceAlerts = profile.data?.notifyPriceAlerts ?? true;
+  const setNotify = (input: { notifyOrders?: boolean; notifyPriceAlerts?: boolean }) =>
+    updateProfile.mutate(input, { onError: () => toast.show(t('settings.saveFailed')) });
   const themeValue = override ?? 'system';
 
   return (
@@ -121,7 +125,7 @@ export default function SettingsScreen() {
             </View>
           </View>
           <View style={styles.row}>
-            <View>
+            <View style={{ flex: 1, minWidth: 0 }}>
               <AppText variant="body">{t('settings.changeDisplay')}</AppText>
               <AppText variant="caption" color="muted">{t('settings.inLists')}</AppText>
             </View>
@@ -141,18 +145,18 @@ export default function SettingsScreen() {
         <View>
           <AppText variant="caption" color="muted" style={styles.secLabel}>{t('settings.notifications')}</AppText>
           <View style={[styles.row, { borderBottomWidth: 1, borderBottomColor: c.border }]}>
-            <View>
+            <View style={{ flex: 1, minWidth: 0 }}>
               <AppText variant="body">{t('settings.orderFilled')}</AppText>
               <AppText variant="caption" color="muted">{t('settings.orderFilledHint')}</AppText>
             </View>
-            <Toggle on={notifFill} onToggle={() => setNotifFill((v) => !v)} />
+            <Toggle on={notifyOrders} onToggle={() => setNotify({ notifyOrders: !notifyOrders })} />
           </View>
           <View style={[styles.row, { borderBottomWidth: 1, borderBottomColor: c.border }]}>
-            <View>
+            <View style={{ flex: 1, minWidth: 0 }}>
               <AppText variant="body">{t('settings.priceAlert')}</AppText>
               <AppText variant="caption" color="muted">{t('settings.priceAlertHint')}</AppText>
             </View>
-            <Toggle on={notifPrice} onToggle={() => setNotifPrice((v) => !v)} />
+            <Toggle on={notifyPriceAlerts} onToggle={() => setNotify({ notifyPriceAlerts: !notifyPriceAlerts })} />
           </View>
         </View>
 

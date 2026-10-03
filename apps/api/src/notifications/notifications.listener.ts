@@ -3,6 +3,7 @@ import { OnEvent } from '@nestjs/event-emitter';
 import { NotificationKind } from '@prisma/client';
 import { ORDER_EXPIRED, ORDER_FILLED, ORDER_REJECTED, OrderEvent } from '../matching/events';
 import { NotificationsService } from './notifications.service';
+import { PRICE_ALERT_TRIGGERED, PriceAlertTriggeredEvent } from '../alerts/events';
 
 @Injectable()
 export class NotificationsListener {
@@ -16,6 +17,11 @@ export class NotificationsListener {
   @OnEvent(ORDER_REJECTED)
   onRejected(event: OrderEvent): Promise<void> {
     return this.notifications.createForOrder(event.orderId, NotificationKind.ORDER_REJECTED);
+  }
+
+  @OnEvent(PRICE_ALERT_TRIGGERED)
+  onPriceAlert(event: PriceAlertTriggeredEvent): Promise<void> {
+    return this.notifications.createForPriceAlert(event.alertId);
   }
 
   @OnEvent(ORDER_EXPIRED)

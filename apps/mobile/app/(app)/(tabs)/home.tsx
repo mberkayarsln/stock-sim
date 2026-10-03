@@ -6,7 +6,7 @@ import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { formatNumber, pct, separators, splitDecimal } from '@/format/money';
 import { currencySymbol } from '@/format/money';
-import { usePortfolio, usePositions, useWatchlist } from '@/api/hooks';
+import { useNotifications, usePortfolio, usePositions, useWatchlist } from '@/api/hooks';
 import { useDisplayName } from '@/auth/use-display-name';
 import { STARTING_CASH, currencyName } from '@/api/config';
 import { useSymbolSubscription } from '@/ws/use-symbol-subscription';
@@ -58,6 +58,8 @@ export default function HomeScreen() {
   const full = formatNumber(equity);
   const [intPart, decPart] = splitDecimal(full);
 
+  const notifications = useNotifications();
+  const hasUnread = (notifications.data ?? []).some((n) => !n.read);
   const { first: name, initials, loading: nameLoading } = useDisplayName(t('common.investor'));
 
   return (
@@ -76,7 +78,7 @@ export default function HomeScreen() {
                 <Path d="M5 8a5 5 0 0110 0v4l1.5 2.5h-13L5 12z" />
                 <Path d="M8 17h4" />
               </Svg>
-              <View style={[styles.dot, { backgroundColor: c.brand, borderColor: c.bg }]} />
+              {hasUnread ? <View style={[styles.dot, { backgroundColor: c.brand, borderColor: c.bg }]} /> : null}
             </Pressable>
           </TourTarget>
         </View>
