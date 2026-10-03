@@ -184,9 +184,9 @@ export default function SignUp() {
           </View>
           <AppText variant="caption" color="muted" style={{ flex: 1, lineHeight: 19 }}>
             {t('auth.agreePrefix')}
-            <AppText variant="caption" color="brandText" style={{ fontWeight: '500' }}>{t('auth.agreeTerms')}</AppText>
+            <AppText variant="caption" color="brandText" style={{ fontWeight: '500' }} onPress={() => router.push({ pathname: '/legal', params: { tab: 'terms' } })} suppressHighlighting>{t('auth.agreeTerms')}</AppText>
             {t('auth.agreeAnd')}
-            <AppText variant="caption" color="brandText" style={{ fontWeight: '500' }}>{t('auth.agreePrivacy')}</AppText>
+            <AppText variant="caption" color="brandText" style={{ fontWeight: '500' }} onPress={() => router.push({ pathname: '/legal', params: { tab: 'privacy' } })} suppressHighlighting>{t('auth.agreePrivacy')}</AppText>
             {t('auth.agreeSuffix')}
           </AppText>
         </Pressable>

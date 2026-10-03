@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
@@ -18,7 +18,8 @@ export default function LegalScreen() {
   const theme = useTheme();
   const c = theme.colors;
   const insets = useSafeAreaInsets();
-  const [tab, setTab] = useState<Tab>('terms');
+  const params = useLocalSearchParams<{ tab?: string }>();
+  const [tab, setTab] = useState<Tab>(params.tab === 'privacy' ? 'privacy' : 'terms');
   const { t } = useTranslation();
   const prefix = tab === 'terms' ? 'terms' : 'privacy';
   const sections = Array.from({ length: SECTION_COUNT }, (_, i) => ({
