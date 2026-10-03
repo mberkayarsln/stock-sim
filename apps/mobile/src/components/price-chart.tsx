@@ -1,11 +1,15 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { LayoutChangeEvent, StyleSheet, View } from 'react-native';
-import { CandlestickChart, LineChart } from 'react-native-wagmi-charts';
+import Animated, { runOnJS, SharedValue, useAnimatedReaction, useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
+import { CandlestickChart, LineChart, useCandlestickChart, useLineChart } from 'react-native-wagmi-charts';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from './app-text';
 import { CandleView } from '@/api/types';
 import { formatNumber } from '@/format/money';
 import { useTranslation } from 'react-i18next';
+import { scrubDateFormatter, ScrubDateMode } from '@/format/date';
+import { useLanguage } from '@/i18n';
+import { scrubHaptic } from '@/haptics';
 
 export type ChartType = 'candle' | 'line';
 
@@ -14,13 +18,57 @@ const AXIS_GUTTER = 56;
 interface PriceChartProps {
   candles: CandleView[];
   type: ChartType;
+  dateMode: ScrubDateMode;
   height?: number;
 }
 
-export function PriceChart({ candles, type, height = 220 }: PriceChartProps) {
+type DateFormat = ReturnType<typeof scrubDateFormatter>;
+
+function useScrubHaptics(index: SharedValue<number>) {
+  useAnimatedReaction(
+    () => index.value,
+    (current, previous) => {
+      if (current >= 0 && previous !== null && current !== previous) runOnJS(scrubHaptic)();
+    },
+  );
+}
+
+function LineScrubHaptics() {
+  const { currentIndex } = useLineChart();
+  useScrubHaptics(currentIndex);
+  return null;
+}
+
+function CandleScrubDate({ format, width }: { format: DateFormat; width: number }) {
+  const theme = useTheme();
+  const { currentX, currentIndex } = useCandlestickChart();
+  const labelWidth = useSharedValue(0);
+  useScrubHaptics(currentIndex);
+
+  const animated = useAnimatedStyle(() => {
+    const left = Math.min(Math.max(currentX.value - labelWidth.value / 2, 0), Math.max(width - labelWidth.value, 0));
+    return { opacity: currentIndex.value >= 0 ? 1 : 0, transform: [{ translateX: left }] };
+  });
+
+  return (
+    <Animated.View
+      pointerEvents="none"
+      onLayout={(e) => {
+        labelWidth.value = e.nativeEvent.layout.width;
+      }}
+      style={[styles.scrubDate, { backgroundColor: theme.colors.surface }, animated]}
+    >
+      <CandlestickChart.DatetimeText format={format} style={[styles.dateText, { color: theme.colors.muted }]} />
+    </Animated.View>
+  );
+}
+
+export function PriceChart({ candles, type, dateMode, height = 220 }: PriceChartProps) {
   const theme = useTheme();
   const { t } = useTranslation();
+  const language = useLanguage((s) => s.language);
   const [width, setWidth] = useState(0);
+  const dateFormat = useMemo(() => scrubDateFormatter(dateMode, language), [dateMode, language]);
 
   const onLayout = (e: LayoutChangeEvent) =>
     setWidth(e.nativeEvent.layout.width);
@@ -92,15 +140,20 @@ export function PriceChart({ candles, type, height = 220 }: PriceChartProps) {
                 <CandlestickChart.Tooltip textStyle={{ color: theme.colors.text }} />
               </CandlestickChart.Crosshair>
             </CandlestickChart>
+            <CandleScrubDate format={dateFormat} width={plotWidth} />
           </CandlestickChart.Provider>
         ) : (
           <LineChart.Provider data={lineData} yRange={{ min, max }}>
             <LineChart height={height} width={plotWidth}>
               <LineChart.Path color={lineColor} width={2} />
               <LineChart.CursorCrosshair color={theme.colors.muted}>
-                <LineChart.Tooltip textStyle={{ color: theme.colors.text }} />
+                <LineChart.Tooltip style={styles.lineTooltip}>
+                  <LineChart.PriceText style={{ color: theme.colors.text }} />
+                  <LineChart.DatetimeText format={dateFormat} style={[styles.dateText, { color: theme.colors.muted }]} />
+                </LineChart.Tooltip>
               </LineChart.CursorCrosshair>
             </LineChart>
+            <LineScrubHaptics />
           </LineChart.Provider>
         )
       ) : null}
@@ -117,6 +170,9 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderStyle: 'dashed',
   },
+  scrubDate: { position: 'absolute', top: 0, left: 0, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 6 },
+  dateText: { fontSize: 11, fontWeight: '500' },
+  lineTooltip: { alignItems: 'center' },
   axis: {
     position: 'absolute',
     right: 0,

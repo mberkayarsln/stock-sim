@@ -126,8 +126,8 @@ export default function InstrumentDetail() {
   const chgColor = periodChange == null ? c.muted : periodChange > 0 ? c.up : periodChange < 0 ? c.down : c.muted;
   const sign = periodChange == null ? '' : periodChange > 0 ? '+' : periodChange < 0 ? '−' : '';
 
-  const dayLow = candles.length ? Math.min(...candles.map((k) => Number(k.l))) : null;
-  const dayHigh = candles.length ? Math.max(...candles.map((k) => Number(k.h))) : null;
+  const periodLow = candles.length ? Math.min(...candles.map((k) => Number(k.l))) : null;
+  const periodHigh = candles.length ? Math.max(...candles.map((k) => Number(k.h))) : null;
   const volume = candles.reduce((s, k) => s + Number(k.v) * Number(k.c), 0);
 
   return (
@@ -182,7 +182,7 @@ export default function InstrumentDetail() {
             {candlesLoading ? (
               <ChartSkeleton />
             ) : (
-              <PriceChart candles={candles} type={chartType} />
+              <PriceChart candles={candles} type={chartType} dateMode={timeframe === '1G' ? 'time' : timeframe === '1H' ? 'dateTime' : 'date'} />
             )}
           </View>
 
@@ -205,8 +205,8 @@ export default function InstrumentDetail() {
           </View>
 
           <View style={styles.stats}>
-            <Stat label={t('instrument.dayRange')} value={dayLow != null ? `${sym}${formatNumber(dayLow)} – ${sym}${formatNumber(dayHigh!)}` : '—'} />
-            <Stat label={t('instrument.volume')} value={volume > 0 ? formatVolume(volume, sym) : '—'} />
+            <Stat label={t(`instrument.range${timeframe}`)} value={periodLow != null ? `${sym}${formatNumber(periodLow)} – ${sym}${formatNumber(periodHigh!)}` : '—'} />
+            <Stat label={t(`instrument.volume${timeframe}`)} value={volume > 0 ? formatVolume(volume, sym) : '—'} />
             <Stat label={t('instrument.type')} value={item.type} />
             {positionQty > 0 ? <Stat label={t('instrument.inPortfolio')} value={t('common.units', { n: formatNumber(positionQty, 0) })} /> : <View style={{ width: '50%' }} />}
           </View>

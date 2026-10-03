@@ -9,6 +9,7 @@ import { DIAGRAM_SVGS_3 } from './svgs-3';
 import { DIAGRAM_SVGS_4 } from './svgs-4';
 import { ILLUSTRATION_SVGS_EXTRA } from './svgs-extra';
 import { diagramToEnglish } from './diagram-en';
+import { anchorMixedText } from './text-anchor';
 import { useLanguage } from '@/i18n';
 
 const DIAGRAMS: Record<string, string> = { ...DIAGRAM_SVGS, ...DIAGRAM_SVGS_2, ...DIAGRAM_SVGS_3, ...DIAGRAM_SVGS_4 };
@@ -33,21 +34,22 @@ function ThemedSvg({ xml, fill, style }: { xml: string; fill?: boolean; style?: 
   );
 }
 
-const ENGLISH_CACHE = new Map<string, string>();
+const DIAGRAM_CACHE = new Map<string, string>();
 
-function englishDiagram(type: string, xml: string): string {
-  const cached = ENGLISH_CACHE.get(type);
+function prepareDiagram(type: string, xml: string, language: string): string {
+  const key = `${language}:${type}`;
+  const cached = DIAGRAM_CACHE.get(key);
   if (cached) return cached;
-  const translated = diagramToEnglish(type, xml);
-  ENGLISH_CACHE.set(type, translated);
-  return translated;
+  const prepared = anchorMixedText(language === 'en' ? diagramToEnglish(type, xml) : xml);
+  DIAGRAM_CACHE.set(key, prepared);
+  return prepared;
 }
 
 export function Diagram({ type, style }: { type: string; style?: StyleProp<ViewStyle> }) {
   const language = useLanguage((s) => s.language);
   const xml = DIAGRAMS[type];
   if (!xml) return null;
-  return <ThemedSvg xml={language === 'en' ? englishDiagram(type, xml) : xml} style={style} />;
+  return <ThemedSvg xml={prepareDiagram(type, xml, language)} style={style} />;
 }
 
 export function Illustration({ name, fill, style }: { name: string; fill?: boolean; style?: StyleProp<ViewStyle> }) {

@@ -13,3 +13,7 @@ export function successHaptic(): void {
 export function errorHaptic(): void {
   Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(() => undefined);
 }
+
+export function scrubHaptic(): void {
+  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => undefined);
+}
