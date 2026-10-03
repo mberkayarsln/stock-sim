@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
-import { AppState, Pressable, StyleSheet, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { AppState, Image, Pressable, StyleSheet, View } from 'react-native';
 import * as LocalAuthentication from 'expo-local-authentication';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
@@ -53,12 +53,17 @@ export function AppLockGate() {
   const restored = useAppLock((s) => s.restored);
   const backgroundedAt = useRef<number | null>(null);
   const prompting = useRef(false);
+  const [failed, setFailed] = useState(false);
 
   const tryUnlock = async () => {
     if (prompting.current) return;
     prompting.current = true;
+    setFailed(false);
     try {
       if (await authenticate(t('lock.prompt'), t('common.cancel'))) useAppLock.getState().unlock();
+      else setFailed(true);
+    } catch {
+      setFailed(true);
     } finally {
       prompting.current = false;
     }
@@ -83,16 +88,20 @@ export function AppLockGate() {
   if (!restored || !locked) return null;
   return (
     <View style={[StyleSheet.absoluteFill, styles.overlay, { backgroundColor: c.bg }]}>
-      <AppText variant="section">{t('lock.title')}</AppText>
-      <AppText variant="body" color="muted" style={{ textAlign: 'center' }}>{t('lock.subtitle')}</AppText>
-      <Pressable style={[styles.button, { backgroundColor: c.brand }]} onPress={tryUnlock}>
-        <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>{t('lock.unlock')}</AppText>
+      <Pressable onPress={tryUnlock} hitSlop={16}>
+        <Image source={require('../../assets/images/icon.png')} style={styles.icon} />
       </Pressable>
+      {failed ? (
+        <Pressable style={[styles.button, { backgroundColor: c.brand }]} onPress={tryUnlock}>
+          <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>{t('lock.unlock')}</AppText>
+        </Pressable>
+      ) : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  overlay: { alignItems: 'center', justifyContent: 'center', gap: 12, paddingHorizontal: 32, zIndex: 1000 },
-  button: { marginTop: 12, height: 52, alignSelf: 'stretch', borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  overlay: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: 32, zIndex: 1000 },
+  icon: { width: 96, height: 96, borderRadius: 22 },
+  button: { position: 'absolute', left: 32, right: 32, bottom: 64, height: 52, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
 });

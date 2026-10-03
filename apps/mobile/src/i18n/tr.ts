@@ -214,8 +214,6 @@ export const tr = {
     deleteFailed: 'Uyarı silinemedi.',
   },
   lock: {
-    title: 'Borsa Sim kilitli',
-    subtitle: 'Devam etmek için kimliğinizi doğrulayın.',
     unlock: 'Kilidi aç',
     prompt: 'Borsa Sim kilidini açın',
   },

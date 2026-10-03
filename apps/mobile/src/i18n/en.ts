@@ -216,8 +216,6 @@ export const en: Messages = {
     deleteFailed: 'The alert could not be deleted.',
   },
   lock: {
-    title: 'Borsa Sim is locked',
-    subtitle: 'Verify your identity to continue.',
     unlock: 'Unlock',
     prompt: 'Unlock Borsa Sim',
   },
