@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { useRef, useState } from 'react';
+import { NativeScrollEvent, NativeSyntheticEvent, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
@@ -22,13 +22,20 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
   const theme = useTheme();
   const c = theme.colors;
   const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
+  const scrollRef = useRef<ScrollView>(null);
   const [index, setIndex] = useState(0);
+  const [height, setHeight] = useState(0);
   const { t } = useTranslation();
 
-  const slide = SLIDES[index];
   const last = index === SLIDES.length - 1;
 
-  const next = () => (last ? onDone() : setIndex((i) => i + 1));
+  const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const page = Math.round(e.nativeEvent.contentOffset.x / width);
+    setIndex(Math.max(0, Math.min(SLIDES.length - 1, page)));
+  };
+
+  const next = () => (last ? onDone() : scrollRef.current?.scrollTo({ x: (index + 1) * width, animated: true }));
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
@@ -38,12 +45,28 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
         </Pressable>
       </View>
 
-      <View style={{ flex: 1, paddingHorizontal: 24, paddingTop: 8, gap: 32 }}>
-        <Illustration name={slide.art} fill />
-        <View style={{ gap: 12, minHeight: 170 }}>
-          <AppText style={styles.title}>{t(`onboarding.title${slide.n}`)}</AppText>
-          <AppText variant="emphasis" color="muted" style={{ fontWeight: '400', lineHeight: 25 }}>{t(`onboarding.body${slide.n}`)}</AppText>
-        </View>
+      <View style={{ flex: 1 }} onLayout={(e) => setHeight(e.nativeEvent.layout.height)}>
+        {height > 0 ? (
+          <ScrollView
+            ref={scrollRef}
+            horizontal
+            pagingEnabled
+            bounces={false}
+            showsHorizontalScrollIndicator={false}
+            scrollEventThrottle={16}
+            onScroll={onScroll}
+          >
+            {SLIDES.map((slide) => (
+              <View key={slide.n} style={{ width, height, paddingHorizontal: 24, paddingTop: 8, gap: 32 }}>
+                <Illustration name={slide.art} fill />
+                <View style={{ gap: 12, minHeight: 170 }}>
+                  <AppText style={styles.title}>{t(`onboarding.title${slide.n}`)}</AppText>
+                  <AppText variant="emphasis" color="muted" style={{ fontWeight: '400', lineHeight: 25 }}>{t(`onboarding.body${slide.n}`)}</AppText>
+                </View>
+              </View>
+            ))}
+          </ScrollView>
+        ) : null}
       </View>
 
       <View style={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: insets.bottom + 28, gap: 20 }}>
