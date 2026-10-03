@@ -1,0 +1,69 @@
+{
+  "tips": [
+    {
+      "id": "home-account-value",
+      "screen": "home",
+      "order": 1,
+      "tr": { "title": "Hesap değeriniz", "body": "Üstteki tutar, nakdiniz ile hisselerinizin güncel değerinin toplamıdır. Değişim, başlangıç bakiyenize göre hesaplanır." },
+      "en": { "title": "Your account value", "body": "The amount at the top is the sum of your cash and the current value of your stocks. The change is calculated against your starting balance." }
+    },
+    {
+      "id": "home-average-cost",
+      "screen": "home",
+      "order": 2,
+      "condition": "hasPosition",
+      "tr": { "title": "Ortalama maliyet", "body": "Aynı hisseyi farklı fiyatlardan aldığınızda maliyetiniz ortalama alınır. Varlık satırında \"ort.\" olarak gösterilir." },
+      "en": { "title": "Average cost", "body": "When you buy the same stock at different prices, your cost is averaged. It is shown as \"avg.\" in the holding row." }
+    },
+    {
+      "id": "discover-watchlist",
+      "screen": "discover",
+      "order": 1,
+      "tr": { "title": "Takip listesi", "body": "Bir hissenin detayında ★ simgesine dokunarak onu takip listenize ekleyebilirsiniz." },
+      "en": { "title": "Watchlist", "body": "Tap the ★ icon on a stock's detail screen to add it to your watchlist." }
+    },
+    {
+      "id": "instrument-scrub",
+      "screen": "instrument",
+      "order": 1,
+      "tr": { "title": "Geçmiş fiyatlar", "body": "Grafiğe basılı tutup parmağınızı kaydırarak geçmiş fiyatları ve tarihlerini görebilirsiniz." },
+      "en": { "title": "Past prices", "body": "Press and hold the chart, then slide your finger to see past prices and their dates." }
+    },
+    {
+      "id": "instrument-price-alert",
+      "screen": "instrument",
+      "order": 2,
+      "tr": { "title": "Fiyat uyarısı", "body": "Sağ üstteki zil simgesiyle bir hedef fiyat belirleyebilirsiniz. Fiyat o seviyeye ulaştığında bildirim alırsınız." },
+      "en": { "title": "Price alert", "body": "Use the bell icon at the top right to set a target price. You will be notified when the price reaches that level." }
+    },
+    {
+      "id": "order-types",
+      "screen": "order",
+      "order": 1,
+      "tr": { "title": "Market ve limit emir", "body": "Market emir, anlık fiyattan hemen gerçekleşir. Limit emir ise belirlediğiniz fiyata ulaşılana kadar bekler." },
+      "en": { "title": "Market and limit orders", "body": "A market order fills immediately at the current price. A limit order waits until the price you set is reached." }
+    },
+    {
+      "id": "order-commission",
+      "screen": "order",
+      "order": 2,
+      "tr": { "title": "Komisyon", "body": "Her işlemde %0,04 komisyon uygulanır. Alışta toplam tutara eklenir, satışta gelirden düşülür." },
+      "en": { "title": "Commission", "body": "A 0.04% commission applies to every trade. It is added to the total when buying and deducted from the proceeds when selling." }
+    },
+    {
+      "id": "orders-cancel",
+      "screen": "orders",
+      "order": 1,
+      "condition": "hasPendingOrder",
+      "tr": { "title": "Bekleyen emirler", "body": "Henüz gerçekleşmemiş emirlerinizi bu listeden iptal edebilirsiniz. İptal edilen emir için ayrılan nakit veya hisse serbest kalır." },
+      "en": { "title": "Pending orders", "body": "You can cancel orders that have not yet filled from this list. The cash or shares reserved for a cancelled order are released." }
+    },
+    {
+      "id": "learn-tasks",
+      "screen": "learn",
+      "order": 1,
+      "tr": { "title": "Dersler ve görevler", "body": "Dersler sırayla açılır. Görevli derslerde öğrendiklerinizi uygulama içinde deneyerek pekiştirebilirsiniz." },
+      "en": { "title": "Lessons and tasks", "body": "Lessons unlock in order. In lessons with a task, you reinforce what you have learned by trying it in the app." }
+    }
+  ]
+}

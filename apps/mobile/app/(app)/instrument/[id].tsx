@@ -27,6 +27,7 @@ import { Skeleton } from '@/components/skeleton';
 import { ChartSkeleton } from '@/components/chart-skeleton';
 import { StockLogo } from '@/components/stock-logo';
 import { InsightCard } from '@/components/insight-card';
+import { TipCard } from '@/components/tip-card';
 import { GuideTarget } from '@/guide/guide-target';
 import { isOrderTask, useTaskGuide } from '@/guide/task-guide';
 import { useFinishGuide } from '@/guide/use-finish-guide';
@@ -222,6 +223,8 @@ export default function InstrumentDetail() {
             <Stat label={t('instrument.type')} value={item.type} />
             {positionQty > 0 ? <Stat label={t('instrument.inPortfolio')} value={t('common.units', { n: formatNumber(positionQty, 0) })} /> : <View style={{ width: '50%' }} />}
           </View>
+
+          <TipCard screen="instrument" style={{ marginHorizontal: 16, marginTop: 24 }} />
 
           <InsightCard symbol={symbol} />
         </ScrollView>

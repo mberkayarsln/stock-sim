@@ -219,6 +219,9 @@ export const en: Messages = {
     unlock: 'Unlock',
     prompt: 'Unlock Borsa Sim',
   },
+  tips: {
+    gotIt: 'Got it',
+  },
   chart: {
     noData: 'No data',
   },
@@ -327,6 +330,8 @@ export const en: Messages = {
     priceAlertHint: 'When an alert you set is triggered',
     saveFailed: 'The setting could not be saved. Please try again.',
     other: 'Other',
+    showTips: 'Show tips',
+    showTipsHint: 'Short usage tips on screens',
     replayTour: 'Show app tour',
     help: 'Help and support',
     legal: 'Privacy and terms of use',

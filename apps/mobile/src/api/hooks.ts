@@ -18,6 +18,7 @@ import {
   WatchlistItemView,
   AlertDirection,
   PriceAlertView,
+  TipView,
 } from './types';
 import { Timeframe, TIMEFRAMES } from '@/format/timeframe';
 
@@ -350,5 +351,28 @@ export function useDeletePriceAlert(instrumentId: string | undefined) {
     onError: (_error, _id, context) => {
       if (context) qc.setQueryData(key, context.previous);
     },
+  });
+}
+
+export type TipScreen = 'home' | 'discover' | 'instrument' | 'order' | 'orders' | 'learn';
+
+export function useTip(screen: TipScreen, enabled: boolean) {
+  return useQuery({
+    queryKey: ['tips', screen],
+    queryFn: () => apiFetch<{ tip: TipView | null }>(`/education/tips?screen=${screen}`),
+    enabled,
+    staleTime: 0,
+  });
+}
+
+export function useDismissTip(screen: TipScreen) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => apiFetch<void>(`/education/tips/${id}/dismiss`, { method: 'POST' }),
+    onMutate: async () => {
+      await qc.cancelQueries({ queryKey: ['tips', screen] });
+      qc.setQueryData(['tips', screen], { tip: null });
+    },
+    onSettled: () => qc.invalidateQueries({ queryKey: ['tips', screen] }),
   });
 }

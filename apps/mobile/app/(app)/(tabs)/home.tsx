@@ -8,6 +8,7 @@ import { formatNumber, pct, separators, splitDecimal } from '@/format/money';
 import { currencySymbol } from '@/format/money';
 import { useNotifications, usePortfolio, usePositions, useWatchlist } from '@/api/hooks';
 import { useDisplayName } from '@/auth/use-display-name';
+import { TipCard } from '@/components/tip-card';
 import { STARTING_CASH, currencyName } from '@/api/config';
 import { useSymbolSubscription } from '@/ws/use-symbol-subscription';
 import { usePriceStore } from '@/ws/price-store';
@@ -82,6 +83,8 @@ export default function HomeScreen() {
             </Pressable>
           </TourTarget>
         </View>
+
+        <TipCard screen="home" style={{ marginHorizontal: 16, marginTop: 8 }} />
 
         <TourTarget id="equity" style={styles.equity}>
           <AppText variant="caption" color="muted">{t('home.accountValue')}</AppText>

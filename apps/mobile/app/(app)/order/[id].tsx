@@ -7,6 +7,7 @@ import { AppText } from '@/components/app-text';
 import { useToast } from '@/components/toast';
 import { formatNumber, currencySymbol, pct } from '@/format/money';
 import { useTranslation } from 'react-i18next';
+import { TipCard } from '@/components/tip-card';
 import { i18n } from '@/i18n';
 import { useInstrument, usePlaceOrder, usePortfolio, usePositions, useQuote } from '@/api/hooks';
 import { COMMISSION_RATE } from '@/api/config';
@@ -147,6 +148,7 @@ export default function OrderScreen() {
       </View>
 
       <ScrollView contentContainerStyle={{ padding: 16, paddingTop: 0, gap: 16 }}>
+        <TipCard screen="order" />
         <View style={[styles.sides, { backgroundColor: c.surface }]}>
           {(['BUY', 'SELL'] as const).map((s) => {
             const selected = s === side;

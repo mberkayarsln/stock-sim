@@ -6,4 +6,5 @@ export interface ProfileView {
   tourDone: boolean;
   notifyOrders: boolean;
   notifyPriceAlerts: boolean;
+  showTips: boolean;
 }

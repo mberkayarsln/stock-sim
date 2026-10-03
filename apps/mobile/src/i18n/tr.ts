@@ -217,6 +217,9 @@ export const tr = {
     unlock: 'Kilidi aç',
     prompt: 'Borsa Sim kilidini açın',
   },
+  tips: {
+    gotIt: 'Anladım',
+  },
   chart: {
     noData: 'Veri yok',
   },
@@ -325,6 +328,8 @@ export const tr = {
     priceAlertHint: 'Kurduğunuz uyarı tetiklenince',
     saveFailed: 'Ayar kaydedilemedi. Lütfen tekrar deneyin.',
     other: 'Diğer',
+    showTips: 'İpuçlarını göster',
+    showTipsHint: 'Ekranlarda kısa kullanım ipuçları',
     replayTour: 'Uygulama tanıtımını göster',
     help: 'Yardım ve destek',
     legal: 'Gizlilik ve kullanım koşulları',

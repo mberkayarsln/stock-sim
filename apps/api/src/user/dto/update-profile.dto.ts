@@ -22,4 +22,8 @@ export class UpdateProfileDto {
   @IsOptional()
   @IsBoolean()
   notifyPriceAlerts?: boolean;
+
+  @IsOptional()
+  @IsBoolean()
+  showTips?: boolean;
 }

@@ -67,6 +67,7 @@ model User {
   tourDoneAt        DateTime?
   notifyOrders      Boolean   @default(true)
   notifyPriceAlerts Boolean   @default(true)
+  showTips          Boolean   @default(false)
   createdAt         DateTime  @default(now())
   updatedAt         DateTime  @updatedAt
 
@@ -78,6 +79,7 @@ model User {
   lessonProgress LessonProgress[]
   pushTokens     PushToken[]
   priceAlerts    PriceAlert[]
+  tipProgress    TipProgress[]
 
   @@map("users")
 }
@@ -234,4 +236,16 @@ model Position {
 
   @@unique([userId, instrumentId])
   @@map("positions")
+}
+
+model TipProgress {
+  id          String   @id @default(uuid())
+  userId      String
+  tipId       String
+  dismissedAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, tipId])
+  @@map("tip_progress")
 }

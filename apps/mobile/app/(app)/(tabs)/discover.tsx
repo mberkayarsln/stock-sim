@@ -14,6 +14,7 @@ import { GuideTarget } from '@/guide/guide-target';
 import { startsFromHoldings, useTaskGuide } from '@/guide/task-guide';
 import { StockLogo } from '@/components/stock-logo';
 import { useTranslation } from 'react-i18next';
+import { TipCard } from '@/components/tip-card';
 
 export default function DiscoverScreen() {
   const theme = useTheme();
@@ -61,6 +62,8 @@ export default function DiscoverScreen() {
             <AppText variant="body" color="muted">{t('discover.search')}</AppText>
           </Pressable>
         </View>
+
+        <TipCard screen="discover" style={{ marginHorizontal: 16, marginTop: 16 }} />
 
         <AppText variant="emphasis" style={styles.secTitle}>{t('discover.popular')}</AppText>
 

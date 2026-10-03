@@ -12,6 +12,7 @@ import { Illustration } from '@/illustrations/themed-svg';
 import { i18n } from '@/i18n';
 import { shortDateTime } from '@/format/date';
 import { useTranslation } from 'react-i18next';
+import { TipCard } from '@/components/tip-card';
 
 type Tab = 'pending' | 'history';
 
@@ -99,6 +100,7 @@ export default function OrdersScreen() {
         style={{ borderTopWidth: 1, borderTopColor: c.border }}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} />}
       >
+        <TipCard screen="orders" style={{ margin: 16, marginBottom: 4 }} />
         {orders.isLoading ? (
           <ListRowSkeleton count={5} />
         ) : tab === 'pending' ? (

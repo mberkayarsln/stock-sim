@@ -9,6 +9,7 @@ import { ListRowSkeleton } from '@/components/skeleton';
 import { useEducationOverview } from '@/api/hooks';
 import { LessonListItem, LevelView } from '@/api/types';
 import { useTranslation } from 'react-i18next';
+import { TipCard } from '@/components/tip-card';
 
 export default function LearnScreen() {
   const theme = useTheme();
@@ -32,6 +33,8 @@ export default function LearnScreen() {
         <View style={styles.head}>
           <AppText variant="title">{t('learn.title')}</AppText>
         </View>
+
+        <TipCard screen="learn" style={{ marginHorizontal: 16, marginBottom: 8 }} />
 
         {overview.isLoading ? (
           <ListRowSkeleton count={5} />

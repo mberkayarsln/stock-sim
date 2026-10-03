@@ -97,6 +97,7 @@ export interface ProfileView {
   tourDone: boolean;
   notifyOrders: boolean;
   notifyPriceAlerts: boolean;
+  showTips: boolean;
 }
 
 export interface UpdateProfileInput {
@@ -104,6 +105,7 @@ export interface UpdateProfileInput {
   lastName?: string;
   notifyOrders?: boolean;
   notifyPriceAlerts?: boolean;
+  showTips?: boolean;
 }
 
 export interface LessonVisualSpec {
@@ -214,4 +216,10 @@ export interface PriceAlertView {
   direction: AlertDirection;
   targetPrice: string;
   createdAt: string;
+}
+
+export interface TipView {
+  id: string;
+  title: string;
+  body: string;
 }
