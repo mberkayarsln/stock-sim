@@ -7,6 +7,7 @@ import { AccountCashService } from '../portfolio/account/account-cash.service';
 import { PositionService } from '../portfolio/position/position.service';
 import { commissionFor } from './commission';
 import { ORDER_FILLED } from './events';
+import { transitionOpenOrder } from './order-transition';
 
 interface BuyOptions {
   releaseReservedCash?: Prisma.Decimal;
@@ -81,16 +82,13 @@ export class FillExecutor {
     commission: Prisma.Decimal,
     realizedPnl: Prisma.Decimal | null,
   ): Promise<Order> {
-    const updated = await tx.order.update({
-      where: { id: order.id },
-      data: {
-        status: 'FILLED',
-        filledPrice: fillPrice,
-        filledQuantity: order.quantity,
-        commission,
-        realizedPnl,
-        filledAt: new Date(),
-      },
+    const updated = await transitionOpenOrder(tx, order.id, {
+      status: 'FILLED',
+      filledPrice: fillPrice,
+      filledQuantity: order.quantity,
+      commission,
+      realizedPnl,
+      filledAt: new Date(),
     });
     this.emitter.emit(ORDER_FILLED, { orderId: order.id, userId: order.userId });
     return updated;

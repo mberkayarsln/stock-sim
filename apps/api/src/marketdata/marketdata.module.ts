@@ -8,6 +8,7 @@ import { MARKET_DATA_PROVIDER } from './provider/market-data-provider.interface'
 import { PriceGateway } from './gateway/price.gateway';
 import { SubscriptionRegistry } from './gateway/subscription.registry';
 import { LogoService } from './logo/logo.service';
+import { MarketSubscriptions } from './market-subscriptions.service';
 import { LogoController } from './logo/logo.controller';
 
 @Module({
@@ -18,10 +19,11 @@ import { LogoController } from './logo/logo.controller';
     MarketQuoteService,
     MarketCandlesService,
     SubscriptionRegistry,
+    MarketSubscriptions,
     PriceGateway,
     AlpacaRealtimeProvider,
     { provide: MARKET_DATA_PROVIDER, useExisting: AlpacaRealtimeProvider },
   ],
-  exports: [PriceCache, MarketQuoteService, MarketCandlesService, MARKET_DATA_PROVIDER],
+  exports: [PriceCache, MarketQuoteService, MarketCandlesService, MarketSubscriptions, MARKET_DATA_PROVIDER],
 })
 export class MarketDataModule {}

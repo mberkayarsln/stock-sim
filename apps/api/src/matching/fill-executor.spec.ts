@@ -6,6 +6,7 @@ import { AccountCashService } from '../portfolio/account/account-cash.service';
 import { PositionService } from '../portfolio/position/position.service';
 import { PrismaTx } from '../common/prisma/transaction';
 import { D } from '../common/prisma/decimal';
+import { OrderNoLongerOpenError } from './order-transition';
 
 function order(overrides: Partial<Order> = {}): Order {
   return {
@@ -34,20 +35,25 @@ function order(overrides: Partial<Order> = {}): Order {
 describe('FillExecutor', () => {
   let cash: jest.Mocked<AccountCashService>;
   let positions: jest.Mocked<PositionService>;
-  let tx: { order: { update: jest.Mock }; position: { findUnique: jest.Mock } };
+  let tx: { order: { updateMany: jest.Mock; findUniqueOrThrow: jest.Mock }; position: { findUnique: jest.Mock } };
+  let emitter: EventEmitter2;
   let executor: FillExecutor;
   let updated: Record<string, unknown> | undefined;
 
   beforeEach(() => {
     updated = undefined;
     tx = {
-      order: { update: jest.fn().mockImplementation(({ data }) => { updated = data; return { ...order(), ...data }; }) },
+      order: {
+        updateMany: jest.fn().mockImplementation(({ data }) => { updated = data; return { count: 1 }; }),
+        findUniqueOrThrow: jest.fn().mockImplementation(() => ({ ...order(), ...updated })),
+      },
       position: { findUnique: jest.fn().mockResolvedValue({ avgCost: D('100') }) },
     };
     cash = { debit: jest.fn(), credit: jest.fn(), reserve: jest.fn(), release: jest.fn() } as unknown as jest.Mocked<AccountCashService>;
     positions = { applyBuy: jest.fn(), applySell: jest.fn(), release: jest.fn() } as unknown as jest.Mocked<PositionService>;
     const config = Object.assign(new AppConfig(), { COMMISSION_RATE: 0.0004 });
-    executor = new FillExecutor(cash, positions, config, new EventEmitter2());
+    emitter = new EventEmitter2();
+    executor = new FillExecutor(cash, positions, config, emitter);
   });
 
   it('debits cash with notional + commission on buy', async () => {
@@ -70,5 +76,16 @@ describe('FillExecutor', () => {
   it('releases reserved cash before debiting on a limit buy fill', async () => {
     await executor.fillBuy(tx as unknown as PrismaTx, order(), D('110'), Currency.USD, { releaseReservedCash: D('1200') });
     expect(cash.release).toHaveBeenCalledWith(tx, 'u1', Currency.USD, D('1200'));
+  });
+
+  it('only fills an order that is still open', async () => {
+    tx.order.updateMany.mockResolvedValueOnce({ count: 0 });
+    const filled = jest.fn();
+    emitter.on('order.filled', filled);
+    await expect(executor.fillBuy(tx as unknown as PrismaTx, order({ status: 'PENDING' }), D('120'), Currency.USD)).rejects.toBeInstanceOf(
+      OrderNoLongerOpenError,
+    );
+    expect(tx.order.updateMany).toHaveBeenCalledWith(expect.objectContaining({ where: { id: 'o1', status: { in: ['NEW', 'PENDING'] } } }));
+    expect(filled).not.toHaveBeenCalled();
   });
 });

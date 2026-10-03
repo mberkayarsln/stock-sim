@@ -12,6 +12,8 @@ import { PositionService } from '../portfolio/position/position.service';
 import { MarketQuoteService } from '../marketdata/market-quote.service';
 import { MarketCalendar } from './calendar/market-calendar';
 import { FillExecutor } from './fill-executor';
+import { OrderNoLongerOpenError, transitionOpenOrder } from './order-transition';
+import { PendingOrderBook } from './pending-order-book';
 import { ORDER_REJECTED } from './events';
 import { PlaceOrderDto } from './dto/place-order.dto';
 import { OrderView } from './order-view';
@@ -29,6 +31,7 @@ export class OrderService {
     private readonly positions: PositionService,
     private readonly fills: FillExecutor,
     private readonly emitter: EventEmitter2,
+    private readonly book: PendingOrderBook,
   ) {}
 
   private rate(): Prisma.Decimal {
@@ -123,6 +126,10 @@ export class OrderService {
     if (view.status === 'REJECTED') {
       this.emitter.emit(ORDER_REJECTED, { orderId, userId });
     }
+    if (view.status === 'PENDING') {
+      const pending = await this.prisma.order.findUniqueOrThrow({ where: { id: orderId } });
+      this.book.add(pending, instrument.symbol, currency);
+    }
     return view;
   }
 
@@ -137,18 +144,26 @@ export class OrderService {
     const instrument = await this.instruments.findById(order.instrumentId);
     const currency = instrument.currency;
 
-    await this.prisma.$transaction(async (tx) => {
-      if (order.type === OrderType.LIMIT && order.limitPrice) {
-        if (order.side === OrderSide.BUY) {
-          const notional = order.limitPrice.times(order.quantity);
-          const blocked = notional.plus(notional.times(this.rate()));
-          await this.cash.release(tx, userId, currency, blocked);
-        } else {
-          await this.positions.release(tx, userId, order.instrumentId, order.quantity);
+    try {
+      await this.prisma.$transaction(async (tx) => {
+        if (order.type === OrderType.LIMIT && order.limitPrice) {
+          if (order.side === OrderSide.BUY) {
+            const notional = order.limitPrice.times(order.quantity);
+            const blocked = notional.plus(notional.times(this.rate()));
+            await this.cash.release(tx, userId, currency, blocked);
+          } else {
+            await this.positions.release(tx, userId, order.instrumentId, order.quantity);
+          }
         }
+        await transitionOpenOrder(tx, orderId, { status: 'CANCELLED', cancelledAt: new Date() });
+      });
+    } catch (error) {
+      if (error instanceof OrderNoLongerOpenError) {
+        throw new BadRequestException('Only pending orders can be cancelled');
       }
-      await tx.order.update({ where: { id: orderId }, data: { status: 'CANCELLED', cancelledAt: new Date() } });
-    });
+      throw error;
+    }
+    this.book.remove(orderId);
 
     return this.getById(userId, orderId);
   }
@@ -174,6 +189,6 @@ export class OrderService {
   }
 
   private reject(tx: PrismaTx, orderId: string, reason: string): Promise<unknown> {
-    return tx.order.update({ where: { id: orderId }, data: { status: 'REJECTED', rejectReason: reason } });
+    return transitionOpenOrder(tx, orderId, { status: 'REJECTED', rejectReason: reason });
   }
 }

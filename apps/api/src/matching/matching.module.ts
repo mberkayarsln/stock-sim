@@ -7,11 +7,12 @@ import { FillExecutor } from './fill-executor';
 import { OrderService } from './order.service';
 import { OrderController } from './order.controller';
 import { MatchingOrchestrator } from './matching.orchestrator';
+import { PendingOrderBook } from './pending-order-book';
 
 @Module({
   imports: [InstrumentModule, MarketDataModule, PortfolioModule],
   controllers: [OrderController],
-  providers: [MarketCalendar, FillExecutor, OrderService, MatchingOrchestrator],
+  providers: [MarketCalendar, FillExecutor, OrderService, MatchingOrchestrator, PendingOrderBook],
   exports: [OrderService, FillExecutor, MarketCalendar],
 })
 export class MatchingModule {}

@@ -1,4 +1,4 @@
-import { Inject, Logger } from '@nestjs/common';
+import { Logger } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import {
   ConnectedSocket,
@@ -14,8 +14,7 @@ import { SupabaseTokenVerifier } from '../../common/auth/supabase-token.verifier
 import { Quote } from '../domain/quote';
 import { PriceCache } from '../price-cache';
 import { PRICE_TICK } from '../events';
-import { MARKET_DATA_PROVIDER, MarketDataProvider } from '../provider/market-data-provider.interface';
-import { SubscriptionRegistry } from './subscription.registry';
+import { MarketSubscriptions } from '../market-subscriptions.service';
 
 interface QuoteMessage {
   symbol: string;
@@ -34,9 +33,8 @@ export class PriceGateway implements OnGatewayConnection, OnGatewayDisconnect {
 
   constructor(
     private readonly verifier: SupabaseTokenVerifier,
-    private readonly registry: SubscriptionRegistry,
+    private readonly subscriptions: MarketSubscriptions,
     private readonly cache: PriceCache,
-    @Inject(MARKET_DATA_PROVIDER) private readonly provider: MarketDataProvider,
   ) {}
 
   async handleConnection(client: Socket): Promise<void> {
@@ -61,9 +59,7 @@ export class PriceGateway implements OnGatewayConnection, OnGatewayDisconnect {
       return;
     }
     for (const symbol of symbols) {
-      if (this.registry.release(symbol)) {
-        this.provider.unsubscribe([symbol]);
-      }
+      this.subscriptions.release(symbol);
     }
   }
 
@@ -77,9 +73,7 @@ export class PriceGateway implements OnGatewayConnection, OnGatewayDisconnect {
       }
       symbols.add(symbol);
       void client.join(symbol);
-      if (this.registry.acquire(symbol)) {
-        this.provider.subscribe([symbol]);
-      }
+      this.subscriptions.hold(symbol);
       const cached = this.cache.get(symbol);
       if (cached) {
         client.emit('price', toMessage(cached));
@@ -99,9 +93,7 @@ export class PriceGateway implements OnGatewayConnection, OnGatewayDisconnect {
         continue;
       }
       void client.leave(symbol);
-      if (this.registry.release(symbol)) {
-        this.provider.unsubscribe([symbol]);
-      }
+      this.subscriptions.release(symbol);
     }
   }
 
