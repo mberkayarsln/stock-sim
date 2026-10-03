@@ -50,15 +50,17 @@ enum NotificationKind {
 }
 
 model User {
-  id         String   @id @default(uuid())
-  supabaseId String   @unique
-  email      String   @unique
-  firstName  String?
-  lastName   String?
-  phone      String?
-  birthDate  String?
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
+  id               String    @id @default(uuid())
+  supabaseId       String    @unique
+  email            String    @unique
+  firstName        String?
+  lastName         String?
+  phone            String?
+  birthDate        String?
+  onboardingDoneAt DateTime?
+  tourDoneAt       DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
 
   wallets        Wallet[]
   orders         Order[]
@@ -108,8 +110,8 @@ model Instrument {
   createdAt DateTime       @default(now())
   updatedAt DateTime       @updatedAt
 
-  orders        Order[]
-  positions     Position[]
+  orders         Order[]
+  positions      Position[]
   watchlistItems WatchlistItem[]
 
   @@unique([exchange, symbol])

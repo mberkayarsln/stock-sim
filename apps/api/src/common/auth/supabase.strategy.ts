@@ -4,16 +4,12 @@ import { ExtractJwt, Strategy } from 'passport-jwt';
 import { passportJwtSecret } from 'jwks-rsa';
 import { AppConfig } from '../../config/app-config';
 import { AuthenticatedUser } from './authenticated-user';
+import { identityFromClaims, SupabaseUserMetadata } from './identity';
 
 interface SupabaseJwtPayload {
   sub: string;
   email?: string;
-  user_metadata?: {
-    name?: string;
-    full_name?: string;
-    given_name?: string;
-    family_name?: string;
-  };
+  user_metadata?: SupabaseUserMetadata;
 }
 
 @Injectable()
@@ -36,15 +32,6 @@ export class SupabaseStrategy extends PassportStrategy(Strategy, 'supabase') {
     if (!payload.sub || !payload.email) {
       throw new UnauthorizedException('Invalid token payload');
     }
-    const meta = payload.user_metadata ?? {};
-    let firstName = meta.given_name;
-    let lastName = meta.family_name;
-    const fullName = meta.name ?? meta.full_name;
-    if (!firstName && fullName) {
-      const parts = fullName.trim().split(/\s+/);
-      firstName = parts[0];
-      lastName = parts.slice(1).join(' ') || undefined;
-    }
-    return { supabaseId: payload.sub, email: payload.email, firstName, lastName };
+    return identityFromClaims(payload.sub, payload.email, payload.user_metadata);
   }
 }

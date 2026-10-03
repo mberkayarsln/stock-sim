@@ -1,15 +1,9 @@
 import { create } from 'zustand';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { isFirstRunDone, markFirstRunDone } from '@/onboarding/first-run';
 import { TOUR_STEPS } from './steps';
 
-const doneKey = (userId: string) => `tour_done:${userId}`;
-
-export async function isTourDone(userId: string): Promise<boolean> {
-  try {
-    return !!(await AsyncStorage.getItem(doneKey(userId)));
-  } catch {
-    return false;
-  }
+export function isTourDone(userId: string): Promise<boolean> {
+  return isFirstRunDone('tour', userId);
 }
 
 interface TourState {
@@ -36,7 +30,7 @@ export const useTour = create<TourState>((set, get) => ({
   },
   stop: () => {
     const { userId } = get();
-    if (userId) AsyncStorage.setItem(doneKey(userId), '1').catch(() => undefined);
+    if (userId) markFirstRunDone('tour', userId);
     set({ active: false, index: 0 });
   },
 }));

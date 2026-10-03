@@ -1,17 +1,35 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
-import { Currency, Prisma } from '@prisma/client';
+import { BadGatewayException, Injectable, Logger, NotFoundException, ServiceUnavailableException } from '@nestjs/common';
+import { EventEmitter2 } from '@nestjs/event-emitter';
+import { Currency, Prisma, User } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { AppConfig } from '../config/app-config';
 import { UpdateProfileDto } from './dto/update-profile.dto';
 import { ProfileView } from './profile.view';
+import { USER_DELETED, UserDeletedEvent } from './user.events';
+import { AppleTokenRevoker } from './apple-token-revoker';
+
+type FirstRunStep = 'onboarding' | 'tour';
+
+function toProfileView(user: User): ProfileView {
+  return {
+    email: user.email,
+    firstName: user.firstName,
+    lastName: user.lastName,
+    onboardingDone: user.onboardingDoneAt !== null,
+    tourDone: user.tourDoneAt !== null,
+  };
+}
 
 @Injectable()
 export class UserService {
-  private readonly ensured = new Map<string, string>();
+  private readonly logger = new Logger(UserService.name);
+  private readonly ensured = new Map<string, { id: string; named: boolean }>();
 
   constructor(
     private readonly prisma: PrismaService,
     private readonly config: AppConfig,
+    private readonly emitter: EventEmitter2,
+    private readonly apple: AppleTokenRevoker,
   ) {}
 
   async ensureUser(
@@ -20,8 +38,8 @@ export class UserService {
     meta?: { firstName?: string; lastName?: string },
   ): Promise<{ id: string }> {
     const cached = this.ensured.get(supabaseId);
-    if (cached) {
-      return { id: cached };
+    if (cached && (cached.named || !meta?.firstName)) {
+      return { id: cached.id };
     }
     const existing = await this.prisma.user.findUnique({ where: { supabaseId } });
     const backfill =
@@ -44,7 +62,7 @@ export class UserService {
       },
     });
 
-    this.ensured.set(supabaseId, user.id);
+    this.ensured.set(supabaseId, { id: user.id, named: !!user.firstName });
     return { id: user.id };
   }
 
@@ -53,11 +71,7 @@ export class UserService {
     if (!user) {
       throw new NotFoundException('User not found');
     }
-    return {
-      email: user.email,
-      firstName: user.firstName,
-      lastName: user.lastName,
-    };
+    return toProfileView(user);
   }
 
   async updateProfile(userId: string, dto: UpdateProfileDto): Promise<ProfileView> {
@@ -68,10 +82,39 @@ export class UserService {
         lastName: dto.lastName,
       },
     });
-    return {
-      email: user.email,
-      firstName: user.firstName,
-      lastName: user.lastName,
-    };
+    return toProfileView(user);
+  }
+
+  async deleteAccount(userId: string, supabaseId: string, appleAuthorizationCode?: string): Promise<void> {
+    const key = this.config.SUPABASE_SERVICE_ROLE_KEY;
+    if (!key) {
+      throw new ServiceUnavailableException('Account deletion is not configured');
+    }
+    if (appleAuthorizationCode) {
+      if (!this.apple.configured) {
+        throw new ServiceUnavailableException('Apple sign-in revocation is not configured');
+      }
+      try {
+        await this.apple.revokeWithAuthorizationCode(appleAuthorizationCode);
+      } catch (error) {
+        this.logger.warn(`Apple revocation failed: ${String(error)}`);
+        throw new BadGatewayException('Could not revoke Sign in with Apple');
+      }
+    }
+    const response = await fetch(`${this.config.SUPABASE_URL}/auth/v1/admin/users/${encodeURIComponent(supabaseId)}`, {
+      method: 'DELETE',
+      headers: { apikey: key, Authorization: `Bearer ${key}` },
+    });
+    if (!response.ok && response.status !== 404) {
+      throw new BadGatewayException('Could not delete the sign-in account');
+    }
+    await this.prisma.user.delete({ where: { id: userId } });
+    this.ensured.delete(supabaseId);
+    this.emitter.emit(USER_DELETED, { userId } satisfies UserDeletedEvent);
+  }
+
+  async markFirstRunDone(userId: string, step: FirstRunStep): Promise<void> {
+    const field = step === 'onboarding' ? 'onboardingDoneAt' : 'tourDoneAt';
+    await this.prisma.user.updateMany({ where: { id: userId, [field]: null }, data: { [field]: new Date() } });
   }
 }

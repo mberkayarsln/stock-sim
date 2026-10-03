@@ -64,6 +64,11 @@ export const tr = {
     security: 'Şifre ve güvenlik',
     settings: 'Ayarlar',
     signOut: 'Çıkış yap',
+    deleteAccount: 'Hesabı sil',
+    deleteTitle: 'Hesabınız silinsin mi?',
+    deleteMessage: 'Hesabınız ve tüm verileriniz (portföy, emirler, takip listesi, ders ilerlemesi) kalıcı olarak silinir. Bu işlem geri alınamaz.',
+    deleteConfirm: 'Kalıcı olarak sil',
+    deleteFailed: 'Hesap silinemedi. Lütfen tekrar deneyin.',
   },
   home: {
     hello: 'Merhaba, {{name}}',
@@ -301,7 +306,6 @@ export const tr = {
     replayTour: 'Uygulama tanıtımını göster',
     help: 'Yardım ve destek',
     legal: 'Gizlilik ve kullanım koşulları',
-    version: 'Sürüm',
   },
   security: {
     title: 'Şifre ve güvenlik',

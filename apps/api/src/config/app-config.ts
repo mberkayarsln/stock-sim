@@ -11,6 +11,12 @@ export class AppConfig implements Env {
   SUPABASE_JWKS_URI!: string;
   SUPABASE_JWT_ISSUER!: string;
   SUPABASE_JWT_AUD!: string;
+  SUPABASE_SERVICE_ROLE_KEY?: string;
+
+  APPLE_TEAM_ID?: string;
+  APPLE_KEY_ID?: string;
+  APPLE_PRIVATE_KEY?: string;
+  APPLE_CLIENT_ID!: string;
 
   ALPACA_KEY_ID!: string;
   ALPACA_SECRET_KEY!: string;

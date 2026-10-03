@@ -7,24 +7,22 @@ import { AppText } from '@/components/app-text';
 import { formatNumber, pct, separators, splitDecimal } from '@/format/money';
 import { currencySymbol } from '@/format/money';
 import { usePortfolio, usePositions, useWatchlist } from '@/api/hooks';
+import { useDisplayName } from '@/auth/use-display-name';
 import { STARTING_CASH, currencyName } from '@/api/config';
 import { useSymbolSubscription } from '@/ws/use-symbol-subscription';
 import { usePriceStore } from '@/ws/price-store';
-import { useAuth } from '@/auth/auth-provider';
 import { Skeleton, ListRowSkeleton } from '@/components/skeleton';
 import { StockLogo } from '@/components/stock-logo';
 import { CurrencyFlag } from '@/components/currency-flag';
 import { GuideTarget } from '@/guide/guide-target';
 import { startsFromHoldings, useTaskGuide } from '@/guide/task-guide';
 import { TourTarget } from '@/tour/tour-target';
-import { currentLanguage } from '@/i18n';
 import { useTranslation } from 'react-i18next';
 
 export default function HomeScreen() {
   const theme = useTheme();
   const c = theme.colors;
   const insets = useSafeAreaInsets();
-  const { session } = useAuth();
   const { t } = useTranslation();
 
   const portfolio = usePortfolio();
@@ -60,9 +58,7 @@ export default function HomeScreen() {
   const full = formatNumber(equity);
   const [intPart, decPart] = splitDecimal(full);
 
-  const email = session?.user.email ?? '';
-  const name = email ? email.split('@')[0] : t('common.investor');
-  const initials = name.slice(0, 2).toLocaleUpperCase(currentLanguage());
+  const { first: name, initials, loading: nameLoading } = useDisplayName(t('common.investor'));
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
@@ -70,9 +66,9 @@ export default function HomeScreen() {
         <View style={styles.top}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
             <View style={[styles.avatar, { backgroundColor: c.brandSubtle }]}>
-              <AppText variant="caption" color="brandText" style={{ fontWeight: '600' }}>{initials}</AppText>
+              {nameLoading ? null : <AppText variant="caption" color="brandText" style={{ fontWeight: '600' }}>{initials}</AppText>}
             </View>
-            <AppText variant="emphasis">{t('home.hello', { name })}</AppText>
+            {nameLoading ? <Skeleton width={120} height={18} /> : <AppText variant="emphasis">{t('home.hello', { name })}</AppText>}
           </View>
           <TourTarget id="bell">
             <Pressable style={styles.bell} onPress={() => router.push('/(app)/notifications')} hitSlop={6}>

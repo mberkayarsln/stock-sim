@@ -3,10 +3,19 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react';
 import type { Session } from '@supabase/supabase-js';
+import { queryClient } from '@/api/query-client';
+import { useTaskGuide } from '@/guide/task-guide';
 import { supabase } from './supabase';
+
+function clearUserData(): void {
+  queryClient.clear();
+  useTaskGuide.getState().clear();
+  useTaskGuide.getState().dismissCompleted();
+}
 
 interface AuthContextValue {
   session: Session | null;
@@ -19,15 +28,25 @@ const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
+  const userIdRef = useRef<string | null | undefined>(undefined);
 
   useEffect(() => {
+    const apply = (next: Session | null) => {
+      const userId = next?.user.id ?? null;
+      if (userIdRef.current !== undefined && userIdRef.current !== userId) {
+        clearUserData();
+      }
+      userIdRef.current = userId;
+      setSession(next);
+    };
+
     supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session);
+      apply(data.session);
       setLoading(false);
     });
 
     const { data: sub } = supabase.auth.onAuthStateChange((_event, next) => {
-      setSession(next);
+      apply(next);
     });
 
     return () => sub.subscription.unsubscribe();

@@ -126,4 +126,14 @@ describe('MatchingOrchestrator', () => {
     expect(subscriptions.release).toHaveBeenCalledWith('ABC');
   });
 
+  it('drops the pending orders of a deleted user', () => {
+    const { subscriptions, book } = setup(pendingLimitBuy());
+    book.add({ ...pendingLimitBuy(), id: 'o2', userId: 'u2' }, 'XYZ', Currency.USD);
+
+    book.removeUser({ userId: 'u1' });
+
+    expect(book.forSymbol('ABC')).toHaveLength(0);
+    expect(book.forSymbol('XYZ')).toHaveLength(1);
+    expect(subscriptions.release).toHaveBeenCalledWith('ABC');
+  });
 });

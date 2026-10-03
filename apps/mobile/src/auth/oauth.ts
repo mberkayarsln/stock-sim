@@ -37,6 +37,7 @@ export async function signInWithApple(): Promise<boolean> {
   if (givenName) {
     const fullName = [givenName, familyName].filter(Boolean).join(' ');
     await supabase.auth.updateUser({ data: { given_name: givenName, family_name: familyName, full_name: fullName } });
+    await supabase.auth.refreshSession();
   }
   return true;
 }
@@ -78,4 +79,14 @@ export async function signInWithProvider(provider: OAuthProvider): Promise<boole
   }
 
   throw new Error(i18n.t('auth.sessionFailed'));
+}
+
+export async function appleAuthorizationCode(): Promise<string | null> {
+  try {
+    const credential = await AppleAuthentication.signInAsync({ requestedScopes: [] });
+    return credential.authorizationCode ?? null;
+  } catch (e) {
+    if ((e as { code?: string }).code === 'ERR_REQUEST_CANCELED') return null;
+    throw e;
+  }
 }

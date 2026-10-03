@@ -94,7 +94,6 @@ export default function HelpScreen() {
           ))}
         </View>
 
-        <AppText variant="caption" color="muted" style={{ textAlign: 'center', paddingTop: 24 }}>Borsa Sim 1.0.0</AppText>
       </ScrollView>
     </View>
   );

@@ -166,14 +166,10 @@ export default function SettingsScreen() {
             <AppText variant="body">{t('settings.help')}</AppText>
             <AppText style={{ fontSize: 20, color: c.muted }}>›</AppText>
           </Pressable>
-          <Pressable style={[styles.link, { borderBottomWidth: 1, borderBottomColor: c.border }]} onPress={() => router.push('/(app)/legal')}>
+          <Pressable style={styles.link} onPress={() => router.push('/(app)/legal')}>
             <AppText variant="body">{t('settings.legal')}</AppText>
             <AppText style={{ fontSize: 20, color: c.muted }}>›</AppText>
           </Pressable>
-          <View style={styles.link}>
-            <AppText variant="body">{t('settings.version')}</AppText>
-            <AppText variant="body" color="muted" tabular>1.0.0</AppText>
-          </View>
         </View>
       </ScrollView>
     </View>

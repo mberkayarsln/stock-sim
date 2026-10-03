@@ -3,6 +3,7 @@ import * as jwt from 'jsonwebtoken';
 import jwksClient, { JwksClient } from 'jwks-rsa';
 import { AppConfig } from '../../config/app-config';
 import { AuthenticatedUser } from './authenticated-user';
+import { identityFromClaims, SupabaseUserMetadata } from './identity';
 
 @Injectable()
 export class SupabaseTokenVerifier {
@@ -44,6 +45,6 @@ export class SupabaseTokenVerifier {
     if (!payload.sub || !payload.email) {
       throw new UnauthorizedException('Invalid token payload');
     }
-    return { supabaseId: payload.sub, email: payload.email as string };
+    return identityFromClaims(payload.sub, payload.email as string, payload.user_metadata as SupabaseUserMetadata | undefined);
   }
 }

@@ -7,6 +7,7 @@ import { AppText } from '@/components/app-text';
 import { useProfile, useUpdateProfile } from '@/api/hooks';
 import { Skeleton } from '@/components/skeleton';
 import { useTranslation } from 'react-i18next';
+import { nameError } from '@/auth/validation';
 
 export default function PersonalInfoScreen() {
   const theme = useTheme();
@@ -35,8 +36,16 @@ export default function PersonalInfoScreen() {
     setSaved(false);
   };
 
+  const nameMessage = (code: ReturnType<typeof nameError>) =>
+    code === 'required' ? t('validation.required') : code === 'invalid' ? t('validation.nameInvalid') : code === 'tooLong' ? t('validation.nameTooLong') : null;
+  const firstNameError = dirty ? nameMessage(nameError(firstName)) : null;
+  const lastNameError = dirty ? nameMessage(nameError(lastName)) : null;
+  const canSave = dirty && !firstNameError && !lastNameError && !update.isPending;
+  const clean = (name: string) => name.trim().replace(/\s+/g, ' ');
+
   async function save() {
-    await update.mutateAsync({ firstName, lastName });
+    if (!canSave) return;
+    await update.mutateAsync({ firstName: clean(firstName), lastName: clean(lastName) });
     setDirty(false);
     setSaved(true);
   }
@@ -50,8 +59,8 @@ export default function PersonalInfoScreen() {
           <AppText style={{ fontSize: 28, color: c.brandText, lineHeight: 30 }}>‹</AppText>
         </Pressable>
         <AppText variant="emphasis" style={{ textAlign: 'center' }}>{t('personal.title')}</AppText>
-        <Pressable onPress={save} disabled={!dirty || update.isPending} hitSlop={6} style={styles.save}>
-          <AppText variant="emphasis" style={{ color: dirty && !update.isPending ? c.brandText : c.muted }}>{t('personal.save')}</AppText>
+        <Pressable onPress={save} disabled={!canSave} hitSlop={6} style={styles.save}>
+          <AppText variant="emphasis" style={{ color: canSave ? c.brandText : c.muted }}>{t('personal.save')}</AppText>
         </Pressable>
       </View>
 
@@ -67,8 +76,8 @@ export default function PersonalInfoScreen() {
         <ScrollView contentContainerStyle={{ paddingBottom: 24, flexGrow: 1 }}>
           <View style={{ paddingHorizontal: 16, paddingTop: 20, gap: 16 }}>
             <View style={{ flexDirection: 'row', gap: 12 }}>
-              <Field style={{ flex: 1 }} label={t('personal.firstName')} value={firstName} onChange={edit(setFirstName)} inputStyle={inputStyle} muted={c.muted} />
-              <Field style={{ flex: 1 }} label={t('personal.lastName')} value={lastName} onChange={edit(setLastName)} inputStyle={inputStyle} muted={c.muted} />
+              <Field style={{ flex: 1 }} label={t('personal.firstName')} value={firstName} onChange={edit(setFirstName)} inputStyle={[inputStyle, firstNameError ? { borderColor: c.down } : null]} muted={c.muted} hint={firstNameError ?? undefined} hintColor={c.down} />
+              <Field style={{ flex: 1 }} label={t('personal.lastName')} value={lastName} onChange={edit(setLastName)} inputStyle={[inputStyle, lastNameError ? { borderColor: c.down } : null]} muted={c.muted} hint={lastNameError ?? undefined} hintColor={c.down} />
             </View>
             <View style={{ gap: 6 }}>
               <AppText variant="caption" color="muted">{t('personal.email')}</AppText>

@@ -21,6 +21,12 @@ function latestSocialProvider(session: Session): string | undefined {
   return identities[0]?.provider;
 }
 
+export function hasAppleIdentity(session: Session | null): boolean {
+  if (!session) return false;
+  const providers = (session.user.app_metadata?.providers as string[] | undefined) ?? [];
+  return providers.includes('apple') || (session.user.identities ?? []).some((i) => i.provider === 'apple');
+}
+
 export function signInMethod(session: Session | null): SignInMethod {
   if (!session) return { password: true, provider: 'email' };
   const methods = sessionMethods(session.access_token);

@@ -66,6 +66,11 @@ export const en: Messages = {
     security: 'Password and security',
     settings: 'Settings',
     signOut: 'Sign out',
+    deleteAccount: 'Delete account',
+    deleteTitle: 'Delete your account?',
+    deleteMessage: 'Your account and all of your data (portfolio, orders, watchlist, lesson progress) will be permanently deleted. This cannot be undone.',
+    deleteConfirm: 'Delete permanently',
+    deleteFailed: 'The account could not be deleted. Please try again.',
   },
   home: {
     hello: 'Hello, {{name}}',
@@ -303,7 +308,6 @@ export const en: Messages = {
     replayTour: 'Show app tour',
     help: 'Help and support',
     legal: 'Privacy and terms of use',
-    version: 'Version',
   },
   security: {
     title: 'Password and security',

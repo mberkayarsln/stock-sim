@@ -194,6 +194,13 @@ export function useProfile() {
   });
 }
 
+export function useDeleteAccount() {
+  return useMutation({
+    mutationFn: (input: { appleAuthorizationCode?: string }) =>
+      apiFetch<void>('/me', { method: 'DELETE', body: JSON.stringify(input) }),
+  });
+}
+
 export function useUpdateProfile() {
   const qc = useQueryClient();
   return useMutation({

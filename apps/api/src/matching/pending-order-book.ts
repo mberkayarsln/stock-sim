@@ -1,7 +1,9 @@
 import { Injectable, Logger, OnApplicationBootstrap } from '@nestjs/common';
+import { OnEvent } from '@nestjs/event-emitter';
 import { Currency, Order } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { MarketSubscriptions } from '../marketdata/market-subscriptions.service';
+import { USER_DELETED, UserDeletedEvent } from '../user/user.events';
 
 export interface PendingEntry {
   order: Order;
@@ -57,6 +59,14 @@ export class PendingOrderBook implements OnApplicationBootstrap {
       this.bySymbol.delete(key);
       this.subscriptions.release(key);
     }
+  }
+
+  @OnEvent(USER_DELETED)
+  removeUser(event: UserDeletedEvent): void {
+    const ids = [...this.bySymbol.values()].flatMap((entries) =>
+      [...entries.values()].filter((e) => e.order.userId === event.userId).map((e) => e.order.id),
+    );
+    ids.forEach((id) => this.remove(id));
   }
 
   forSymbol(symbol: string): PendingEntry[] {

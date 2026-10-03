@@ -11,6 +11,11 @@ export const envSchema = z.object({
   SUPABASE_JWKS_URI: z.string().url(),
   SUPABASE_JWT_ISSUER: z.string().min(1),
   SUPABASE_JWT_AUD: z.string().min(1),
+  SUPABASE_SERVICE_ROLE_KEY: z.string().optional(),
+  APPLE_TEAM_ID: z.string().optional(),
+  APPLE_KEY_ID: z.string().optional(),
+  APPLE_PRIVATE_KEY: z.string().optional(),
+  APPLE_CLIENT_ID: z.string().default('com.stocksim.app'),
 
   ALPACA_KEY_ID: z.string().min(1),
   ALPACA_SECRET_KEY: z.string().min(1),

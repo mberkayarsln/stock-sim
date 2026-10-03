@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Redirect, Stack } from 'expo-router';
 import { ActivityIndicator, View } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useAuth } from '@/auth/auth-provider';
 import { Onboarding } from '@/onboarding/onboarding';
 import { TaskCompleteModal } from '@/guide/task-complete-modal';
@@ -9,8 +8,7 @@ import { GuideTouchBoundary } from '@/guide/guide-target';
 import { useTaskGuide } from '@/guide/task-guide';
 import { TourOverlay } from '@/tour/tour-overlay';
 import { isTourDone, useTour } from '@/tour/tour-store';
-
-const onboardingKey = (userId: string) => `onboarding_done:${userId}`;
+import { isFirstRunDone, markFirstRunDone } from '@/onboarding/first-run';
 
 export default function AppLayout() {
   const { session, loading } = useAuth();
@@ -20,9 +18,13 @@ export default function AppLayout() {
 
   useEffect(() => {
     if (!userId) return;
-    AsyncStorage.getItem(onboardingKey(userId))
-      .then((v) => setChecked({ userId, done: !!v }))
-      .catch(() => setChecked({ userId, done: false }));
+    let active = true;
+    isFirstRunDone('onboarding', userId).then((done) => {
+      if (active) setChecked({ userId, done });
+    });
+    return () => {
+      active = false;
+    };
   }, [userId]);
 
   const tourChecked = useRef<string | null>(null);
@@ -56,7 +58,7 @@ export default function AppLayout() {
       <Onboarding
         onDone={() => {
           if (!userId) return;
-          AsyncStorage.setItem(onboardingKey(userId), '1').catch(() => undefined);
+          markFirstRunDone('onboarding', userId);
           setChecked({ userId, done: true });
         }}
       />

@@ -24,7 +24,10 @@ export class UserEventsGateway implements OnGatewayConnection {
     }
     try {
       const identity = await this.verifier.verify(token);
-      const { id } = await this.users.ensureUser(identity.supabaseId, identity.email);
+      const { id } = await this.users.ensureUser(identity.supabaseId, identity.email, {
+        firstName: identity.firstName,
+        lastName: identity.lastName,
+      });
       await client.join(room(id));
     } catch {
       client.disconnect();
