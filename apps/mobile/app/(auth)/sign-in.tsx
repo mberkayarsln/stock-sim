@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Image,
+  Keyboard,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -50,8 +51,12 @@ export default function SignIn() {
       email: email.trim(),
       password,
     });
-    if (error) toast.show(authErrorMessage(error));
     setLoading(false);
+    if (error?.code === 'email_not_confirmed') {
+      router.push({ pathname: '/(auth)/verify-email', params: { email: email.trim() } });
+      return;
+    }
+    if (error) toast.show(authErrorMessage(error));
   }
 
   async function oauth(provider: OAuthProvider) {
@@ -173,7 +178,10 @@ export default function SignIn() {
             </View>
             {showPasswordError ? <AppText variant="caption" style={{ color: c.down }}>{passwordError}</AppText> : null}
           </View>
-          <Pressable style={{ alignSelf: 'flex-end' }} onPress={() => toast.show(t('auth.resetSoon'))}>
+          <Pressable style={{ alignSelf: 'flex-end' }} onPress={() => {
+              Keyboard.dismiss();
+              router.push({ pathname: '/(auth)/forgot-password', params: isValidEmail(email) ? { email: email.trim() } : {} });
+            }}>
             <AppText variant="bodyMedium" color="brandText">{t('auth.forgot')}</AppText>
           </Pressable>
         </View>

@@ -75,8 +75,7 @@ export default function SignUp() {
       return;
     }
     if (!data.session) {
-      toast.show(t('auth.signedUpVerify'));
-      router.back();
+      router.replace({ pathname: '/(auth)/verify-email', params: { email: email.trim() } });
     }
   }
 

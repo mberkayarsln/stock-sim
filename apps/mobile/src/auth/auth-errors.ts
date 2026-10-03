@@ -7,6 +7,7 @@ const CODE_KEYS: Record<string, string> = {
   email_exists: 'authError.userExists',
   weak_password: 'authError.weakPassword',
   same_password: 'authError.samePassword',
+  reauthentication_needed: 'authError.reauthNeeded',
   email_address_invalid: 'authError.invalidEmail',
   validation_failed: 'authError.invalidEmail',
   over_email_send_rate_limit: 'authError.rateLimit',
@@ -15,9 +16,10 @@ const CODE_KEYS: Record<string, string> = {
 };
 
 export function authErrorMessage(error: unknown): string {
-  const { code, name } = (error ?? {}) as { code?: string; name?: string };
+  const { code, name, status } = (error ?? {}) as { code?: string; name?: string; status?: number };
   const key = code ? CODE_KEYS[code] : undefined;
   if (key) return i18n.t(key as never);
+  if (status !== undefined && status >= 500) return i18n.t('authError.server');
   if (name === 'AuthRetryableFetchError') return i18n.t('authError.network');
   return i18n.t('authError.generic');
 }
