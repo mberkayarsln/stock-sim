@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import {
   ActivityIndicator,
+  Image,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -88,7 +89,7 @@ export default function SignIn() {
         ]}
       >
         <View style={styles.logoRow}>
-          <View style={[styles.logo, { backgroundColor: c.brand }]} />
+          <Image source={require('../../assets/images/icon.png')} style={styles.logo} />
           <AppText variant="emphasis">Borsa Sim</AppText>
         </View>
 
@@ -203,7 +204,7 @@ export default function SignIn() {
 const styles = StyleSheet.create({
   container: { flexGrow: 1, paddingHorizontal: 24, gap: 24 },
   logoRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  logo: { width: 28, height: 28, borderRadius: 8 },
+  logo: { width: 32, height: 32, borderRadius: 8 },
   btn: {
     height: 52,
     borderRadius: 12,
