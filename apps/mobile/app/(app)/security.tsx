@@ -35,6 +35,8 @@ export default function SecurityScreen() {
   const isEmailUser = method.password;
   const providerLabel = provider === 'google' ? 'Google' : provider === 'apple' ? 'Apple' : provider;
 
+  const [current, setCurrent] = useState('');
+  const [currentError, setCurrentError] = useState<string | null>(null);
   const [next, setNext] = useState('');
   const [confirm, setConfirm] = useState('');
   const [show, setShow] = useState(false);
@@ -59,16 +61,27 @@ export default function SecurityScreen() {
     { label: t('security.ruleDigit'), ok: /\d/.test(next) },
     { label: t('security.ruleUpper'), ok: /[A-ZÇĞİÖŞÜ]/.test(next) },
   ];
-  const valid = rules.every((r) => r.ok) && next === confirm && !pending;
+  const mismatch = confirm.length > 0 && confirm !== next;
+  const valid = current.length > 0 && rules.every((r) => r.ok) && next === confirm && !pending;
 
   async function submit() {
+    const email = session?.user.email;
+    if (!email) return;
     setPending(true);
+    const check = await supabase.auth.signInWithPassword({ email, password: current });
+    if (check.error) {
+      setPending(false);
+      if (check.error.code === 'invalid_credentials') setCurrentError(t('security.currentWrong'));
+      else toast.show(authErrorMessage(check.error));
+      return;
+    }
     const { error } = await supabase.auth.updateUser({ password: next });
     setPending(false);
     if (error) {
       toast.show(authErrorMessage(error));
       return;
     }
+    setCurrent('');
     setNext('');
     setConfirm('');
     toast.show(t('security.updated'));
@@ -103,19 +116,41 @@ export default function SecurityScreen() {
 
         <View style={{ paddingHorizontal: 16, gap: 12 }}>
           {[
-            { label: t('security.newPassword'), value: next, set: setNext },
-            { label: t('security.confirmPassword'), value: confirm, set: setConfirm },
+            {
+              key: 'current',
+              label: t('security.currentPassword'),
+              value: current,
+              set: (v: string) => {
+                setCurrent(v);
+                setCurrentError(null);
+              },
+              error: currentError,
+              content: 'password' as const,
+            },
+            { key: 'next', label: t('security.newPassword'), value: next, set: setNext, error: null, content: 'newPassword' as const },
+            {
+              key: 'confirm',
+              label: t('security.confirmPassword'),
+              value: confirm,
+              set: setConfirm,
+              error: mismatch ? t('security.mismatch') : null,
+              content: 'newPassword' as const,
+            },
           ].map((f) => (
-            <View key={f.label} style={[styles.pwWrap, { borderColor: c.border, backgroundColor: c.surface }]}>
-              <TextInput
-                value={f.value}
-                onChangeText={f.set}
-                placeholder={f.label}
-                placeholderTextColor={c.muted}
-                secureTextEntry={!show}
-                autoCapitalize="none"
-                style={pwInputStyle}
-              />
+            <View key={f.key} style={{ gap: 6 }}>
+              <View style={[styles.pwWrap, { borderColor: f.error ? c.down : c.border, backgroundColor: c.surface }]}>
+                <TextInput
+                  value={f.value}
+                  onChangeText={f.set}
+                  placeholder={f.label}
+                  placeholderTextColor={c.muted}
+                  secureTextEntry={f.key === 'current' || !show}
+                  autoCapitalize="none"
+                  textContentType={f.content}
+                  style={pwInputStyle}
+                />
+              </View>
+              {f.error ? <AppText variant="caption" style={{ color: c.down }}>{f.error}</AppText> : null}
             </View>
           ))}
 
