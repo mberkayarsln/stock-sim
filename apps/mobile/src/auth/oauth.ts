@@ -32,11 +32,11 @@ export async function signInWithApple(): Promise<boolean> {
   });
   if (error) throw error;
 
-  if (credential.fullName?.givenName) {
-    const name = [credential.fullName.givenName, credential.fullName.familyName].filter(Boolean).join(' ');
-    if (name) {
-      await supabase.auth.updateUser({ data: { full_name: name } });
-    }
+  const givenName = credential.fullName?.givenName ?? undefined;
+  const familyName = credential.fullName?.familyName ?? undefined;
+  if (givenName) {
+    const fullName = [givenName, familyName].filter(Boolean).join(' ');
+    await supabase.auth.updateUser({ data: { given_name: givenName, family_name: familyName, full_name: fullName } });
   }
   return true;
 }

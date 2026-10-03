@@ -5,6 +5,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import { supabase } from '@/auth/supabase';
 import { useAuth } from '@/auth/auth-provider';
+import { signInMethod } from '@/auth/sign-in-method';
+import { authErrorMessage } from '@/auth/auth-errors';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { useToast } from '@/components/toast';
@@ -27,8 +29,9 @@ export default function SecurityScreen() {
   const { session } = useAuth();
   const { t } = useTranslation();
 
-  const provider = (session?.user.app_metadata?.provider as string | undefined) ?? 'email';
-  const isEmailUser = provider === 'email';
+  const method = signInMethod(session);
+  const provider = method.provider;
+  const isEmailUser = method.password;
   const providerLabel = provider === 'google' ? 'Google' : provider === 'apple' ? 'Apple' : provider;
 
   const [next, setNext] = useState('');
@@ -50,7 +53,7 @@ export default function SecurityScreen() {
     const { error } = await supabase.auth.updateUser({ password: next });
     setPending(false);
     if (error) {
-      toast.show(t('security.error', { message: error.message }));
+      toast.show(authErrorMessage(error));
       return;
     }
     setNext('');
