@@ -1,0 +1,4 @@
+.badges { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; scroll-margin-top: 96px; }
+.badges a { display: flex; border-radius: 10px; }
+.badges a:hover { opacity: 0.85; }
+.badges img { display: block; max-width: none; }

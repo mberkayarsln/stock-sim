@@ -10,6 +10,8 @@
     "api:dev": "npm run start:dev -w @stock-sim/api",
     "api:build": "npm run build -w @stock-sim/api",
     "api:test": "npm test -w @stock-sim/api",
-    "api:migrate": "npm run prisma:migrate -w @stock-sim/api"
+    "api:migrate": "npm run prisma:migrate -w @stock-sim/api",
+    "web:dev": "npm run dev -w @stock-sim/web",
+    "web:build": "npm run build -w @stock-sim/web"
   }
 }

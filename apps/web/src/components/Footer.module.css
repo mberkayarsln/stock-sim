@@ -1,0 +1,21 @@
+.footer { border-top: 1px solid var(--border); background: var(--surface); }
+.inner { padding-top: 48px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 32px; }
+.top { display: flex; flex-wrap: wrap; gap: 32px var(--col-gap); align-items: flex-start; justify-content: space-between; }
+.who { display: flex; flex-direction: column; gap: 12px; font-size: 15px; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; }
+.links { display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 15px; }
+.links a { text-decoration: none; min-height: 24px; }
+.links a[aria-current] { color: var(--brand-text); }
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  justify-content: space-between;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.note { max-width: 640px; text-wrap: pretty; }
+.copy { flex: none; white-space: nowrap; }

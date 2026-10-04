@@ -9,3 +9,7 @@ coverage
 
 design/
 /*.md
+
+.next
+next-env.d.ts
+apps/web/out
