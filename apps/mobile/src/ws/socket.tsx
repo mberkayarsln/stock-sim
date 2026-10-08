@@ -18,11 +18,19 @@ interface SocketContextValue {
   unsubscribe: (symbols: string[]) => void;
 }
 
-function onOrderFilled(): void {
-  successHaptic();
-  for (const key of ['orders', 'portfolio', 'positions', 'insight', 'notifications']) {
+function invalidate(keys: string[]): void {
+  for (const key of keys) {
     queryClient.invalidateQueries({ queryKey: [key] });
   }
+}
+
+function onOrderFilled(): void {
+  successHaptic();
+  invalidate(['orders', 'portfolio', 'positions', 'insight']);
+}
+
+function onAccountChanged(): void {
+  invalidate(['notifications', 'orders', 'portfolio', 'positions']);
 }
 
 const SocketContext = createContext<SocketContextValue | undefined>(undefined);
@@ -60,6 +68,8 @@ export function SocketProvider({ children }: { children: React.ReactNode }) {
         auth: { token },
       });
       events.on('order.filled', onOrderFilled);
+      events.on('notification.created', onAccountChanged);
+      events.io.on('reconnect', onAccountChanged);
       eventsRef.current = events;
     });
 

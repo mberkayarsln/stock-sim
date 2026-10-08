@@ -4,6 +4,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { Language } from '../common/i18n/language';
 import { NotificationView, toNotificationView } from './notification.view';
 import { PushService } from './push.service';
+import { UserEventsGateway } from './user-events.gateway';
 
 const SYMBOLS: Record<Currency, string> = { USD: '$', TRY: '₺', EUR: '€' };
 
@@ -44,6 +45,7 @@ export class NotificationsService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly push: PushService,
+    private readonly events: UserEventsGateway,
   ) {}
 
   async createForOrder(orderId: string, kind: NotificationKind): Promise<void> {
@@ -58,6 +60,7 @@ export class NotificationsService {
     await this.prisma.notification.create({
       data: { userId: order.userId, kind, title, body, orderId },
     });
+    this.events.notificationCreated(order.userId);
     const user = await this.prisma.user.findUnique({ where: { id: order.userId }, select: { notifyOrders: true } });
     if (user?.notifyOrders) {
       await this.push.sendToUser(order.userId, (lang) => this.build(order, kind, lang), { type: 'order', orderId });
@@ -73,6 +76,7 @@ export class NotificationsService {
     await this.prisma.notification.create({
       data: { userId: alert.userId, kind: NotificationKind.PRICE_ALERT, title, body, priceAlertId: alert.id },
     });
+    this.events.notificationCreated(alert.userId);
     const user = await this.prisma.user.findUnique({ where: { id: alert.userId }, select: { notifyPriceAlerts: true } });
     if (user?.notifyPriceAlerts) {
       await this.push.sendToUser(alert.userId, (lang) => this.buildAlert(alert, lang), {

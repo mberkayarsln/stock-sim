@@ -21,6 +21,7 @@ import {
   TipView,
 } from './types';
 import { Timeframe, TIMEFRAMES } from '@/format/timeframe';
+import { useScreenFocused } from '@/hooks/use-screen-focused';
 
 export function useInstrumentSearch(query: string) {
   const q = query.trim();
@@ -42,11 +43,13 @@ export function useInstrumentsBySymbols(symbols: string[]) {
 
 export function useQuotes(symbols: string[]) {
   const key = [...symbols].map((s) => s.toUpperCase()).sort().join(',');
+  const focused = useScreenFocused();
   return useQuery({
     queryKey: ['quotes', key],
     queryFn: () => apiFetch<QuoteView[]>(`/market/quotes?symbols=${encodeURIComponent(key)}`),
     enabled: key.length > 0,
     refetchInterval: 15000,
+    subscribed: focused,
   });
 }
 
@@ -59,11 +62,13 @@ export function useInstrument(id: string) {
 }
 
 export function useQuote(symbol: string | undefined) {
+  const focused = useScreenFocused();
   return useQuery({
     queryKey: ['quote', symbol],
     queryFn: () => apiFetch<QuoteView>(`/market/quotes/${symbol}`),
     enabled: !!symbol,
     refetchInterval: 15000,
+    subscribed: focused,
   });
 }
 
@@ -261,7 +266,6 @@ export function useNotifications() {
   return useQuery({
     queryKey: NOTIFICATIONS_KEY,
     queryFn: () => apiFetch<NotificationView[]>('/notifications'),
-    refetchInterval: 30000,
   });
 }
 

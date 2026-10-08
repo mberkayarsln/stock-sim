@@ -38,4 +38,8 @@ export class UserEventsGateway implements OnGatewayConnection {
   onFilled(event: OrderFilledEvent): void {
     this.server.to(room(event.userId)).emit('order.filled', { orderId: event.orderId });
   }
+
+  notificationCreated(userId: string): void {
+    this.server?.to(room(userId)).emit('notification.created');
+  }
 }
