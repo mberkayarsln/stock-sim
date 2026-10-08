@@ -12,13 +12,22 @@ export function currencySymbol(currency: string): string {
   return SYMBOLS[currency] ?? `${currency} `;
 }
 
+function fixedFromString(value: string, decimals: number): string | null {
+  const match = /^[-+]?(\d+)(?:\.(\d+))?$/.exec(value.trim());
+  if (!match) return null;
+  const [, int, frac = ''] = match;
+  const scaled = BigInt(int + frac.padEnd(decimals + 1, '0').slice(0, decimals + 1));
+  const digits = ((scaled + BigInt(5)) / BigInt(10)).toString().padStart(decimals + 1, '0');
+  return decimals === 0 ? digits : `${digits.slice(0, -decimals)}.${digits.slice(-decimals)}`;
+}
+
 export function formatNumber(value: string | number, decimals = 2): string {
   const n = typeof value === 'string' ? Number(value) : value;
   if (!Number.isFinite(n)) {
     return '—';
   }
   const { group, decimal } = separators();
-  const fixed = Math.abs(n).toFixed(decimals);
+  const fixed = (typeof value === 'string' ? fixedFromString(value, decimals) : null) ?? Math.abs(n).toFixed(decimals);
   const [int, dec] = fixed.split('.');
   const grouped = int.replace(/\B(?=(\d{3})+(?!\d))/g, group);
   return dec ? `${grouped}${decimal}${dec}` : grouped;

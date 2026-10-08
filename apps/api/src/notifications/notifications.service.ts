@@ -5,6 +5,7 @@ import { Language } from '../common/i18n/language';
 import { NotificationView, toNotificationView } from './notification.view';
 import { PushService } from './push.service';
 import { UserEventsGateway } from './user-events.gateway';
+import { formatPrice } from './format-price';
 
 const SYMBOLS: Record<Currency, string> = { USD: '$', TRY: '₺', EUR: '€' };
 
@@ -125,11 +126,11 @@ export class NotificationsService {
   private buildAlert(alert: AlertWithInstrument, lang: Language): { title: string; body: string } {
     const text = TEXT[lang];
     const sym = SYMBOLS[alert.instrument.currency];
-    const target = `${sym}${alert.targetPrice.toString()}`;
+    const target = `${sym}${formatPrice(alert.targetPrice, lang)}`;
     const symbol = alert.instrument.symbol;
     return {
       title: alert.direction === 'ABOVE' ? text.alertAbove(symbol, target) : text.alertBelow(symbol, target),
-      body: text.alertBody(`${sym}${(alert.triggeredPrice ?? alert.targetPrice).toString()}`),
+      body: text.alertBody(`${sym}${formatPrice(alert.triggeredPrice ?? alert.targetPrice, lang)}`),
     };
   }
 
@@ -140,7 +141,7 @@ export class NotificationsService {
     const qty = text.quantity(order.quantity.toString());
 
     if (kind === NotificationKind.ORDER_FILLED) {
-      const price = order.filledPrice ? `${sym}${order.filledPrice.toString()}` : '';
+      const price = order.filledPrice ? `${sym}${formatPrice(order.filledPrice, lang)}` : '';
       return {
         title: text.filled(symbol, order.side === 'BUY'),
         body: `${qty}${price ? ` @ ${price}` : ''}`,
@@ -153,7 +154,7 @@ export class NotificationsService {
         body: reason ?? text.rejectedBody,
       };
     }
-    const limit = order.limitPrice ? ` · limit ${sym}${order.limitPrice.toString()}` : '';
+    const limit = order.limitPrice ? ` · limit ${sym}${formatPrice(order.limitPrice, lang)}` : '';
     return {
       title: text.expired(symbol),
       body: `${qty}${limit}`,
