@@ -136,6 +136,7 @@ export const tr = {
   },
   watchlist: {
     remove: 'Kaldır',
+    add: 'Takip et',
     title: 'Takip Ettiklerim',
     empty: 'Listeniz boş',
     emptyDesc: 'Keşfet\'ten hisse bulup takip etmeye başlayın.',

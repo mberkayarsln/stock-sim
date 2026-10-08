@@ -138,6 +138,7 @@ export const en: Messages = {
   },
   watchlist: {
     remove: 'Remove',
+    add: 'Watch',
     title: 'Watchlist',
     empty: 'Your list is empty',
     emptyDesc: 'Find stocks in Discover and start following them.',

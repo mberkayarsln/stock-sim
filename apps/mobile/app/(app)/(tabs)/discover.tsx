@@ -1,11 +1,14 @@
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { useRef } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { ScrollView, Swipeable } from 'react-native-gesture-handler';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Line } from 'react-native-svg';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { formatNumber, currencySymbol } from '@/format/money';
-import { useInstrumentsBySymbols, usePositions, useQuotes, useWatchlist } from '@/api/hooks';
+import { useAddWatchlist, useInstrumentsBySymbols, usePositions, useQuotes, useRemoveWatchlist, useWatchlist } from '@/api/hooks';
+import { InstrumentView } from '@/api/types';
 import { POPULAR_SYMBOLS } from '@/api/config';
 import { useSymbolSubscription } from '@/ws/use-symbol-subscription';
 import { usePriceStore } from '@/ws/price-store';
@@ -15,6 +18,59 @@ import { startsFromHoldings, useTaskGuide } from '@/guide/task-guide';
 import { StockLogo } from '@/components/stock-logo';
 import { useTranslation } from 'react-i18next';
 import { TipCard } from '@/components/tip-card';
+import { useToast } from '@/components/toast';
+import { successHaptic } from '@/haptics';
+
+interface DiscoverRowProps {
+  item: InstrumentView;
+  price: string | null;
+  watched: boolean;
+  swipeEnabled: boolean;
+  onToggleWatch: (item: InstrumentView, watched: boolean) => void;
+}
+
+function DiscoverRow({ item, price, watched, swipeEnabled, onToggleWatch }: DiscoverRowProps) {
+  const c = useTheme().colors;
+  const { t } = useTranslation();
+  const swipeable = useRef<Swipeable>(null);
+
+  function toggle() {
+    swipeable.current?.close();
+    onToggleWatch(item, watched);
+  }
+
+  return (
+    <Swipeable
+      ref={swipeable}
+      enabled={swipeEnabled}
+      overshootRight={false}
+      renderRightActions={() => (
+        <Pressable onPress={toggle} style={[styles.action, { backgroundColor: watched ? c.down : c.brand }]}>
+          <AppText variant="bodyMedium" style={{ color: '#fff', fontWeight: '600' }}>
+            {watched ? t('watchlist.remove') : `★ ${t('watchlist.add')}`}
+          </AppText>
+        </Pressable>
+      )}
+    >
+      <Pressable
+        style={[styles.row, { borderBottomColor: c.border, backgroundColor: c.bg }]}
+        onPress={() => router.push(`/(app)/instrument/${item.id}?symbol=${item.symbol}`)}
+      >
+        <StockLogo symbol={item.symbol} size={36} />
+        <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+            <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>{item.symbol}</AppText>
+            {watched ? <AppText variant="caption" style={{ color: c.brand }}>★</AppText> : null}
+          </View>
+          <AppText variant="caption" color="muted" numberOfLines={1}>{item.name}</AppText>
+        </View>
+        <AppText variant="bodyMedium" tabular style={{ fontWeight: '500' }}>
+          {price ? `${currencySymbol(item.currency)}${formatNumber(price)}` : '—'}
+        </AppText>
+      </Pressable>
+    </Swipeable>
+  );
+}
 
 export default function DiscoverScreen() {
   const theme = useTheme();
@@ -37,6 +93,9 @@ export default function DiscoverScreen() {
   const guide = useTaskGuide((s) => s.active);
   const watchlist = useWatchlist();
   const watchedIds = new Set((watchlist.data ?? []).map((i) => i.id));
+  const addWatch = useAddWatchlist();
+  const removeWatch = useRemoveWatchlist();
+  const toast = useToast();
   const positions = usePositions();
   const heldIds = new Set((positions.data ?? []).filter((p) => Number(p.quantity) > 0).map((p) => p.instrumentId));
   const pulseId =
@@ -45,6 +104,15 @@ export default function DiscoverScreen() {
           guide.type === 'WATCH_ADD' ? !watchedIds.has(s.id) : guide.type === 'DIVERSIFY' ? !heldIds.has(s.id) : true,
         )?.id
       : undefined;
+
+  function toggleWatch(item: InstrumentView, watched: boolean) {
+    successHaptic();
+    if (watched) {
+      removeWatch.mutate(item.id, { onError: () => toast.show(t('watchlist.removeFailed')) });
+    } else {
+      addWatch.mutate(item, { onError: () => toast.show(t('watchlist.addFailed')) });
+    }
+  }
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
@@ -75,19 +143,13 @@ export default function DiscoverScreen() {
               const price = priceOf(s.symbol);
               return (
                 <GuideTarget key={s.id} step="pickStock" when={s.id === pulseId} radius={0}>
-                  <Pressable
-                    style={[styles.row, { borderBottomColor: c.border }]}
-                    onPress={() => router.push(`/(app)/instrument/${s.id}?symbol=${s.symbol}`)}
-                  >
-                    <StockLogo symbol={s.symbol} size={36} />
-                    <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
-                      <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>{s.symbol}</AppText>
-                      <AppText variant="caption" color="muted" numberOfLines={1}>{s.name}</AppText>
-                    </View>
-                    <AppText variant="bodyMedium" tabular style={{ fontWeight: '500' }}>
-                      {price ? `${currencySymbol(s.currency)}${formatNumber(price)}` : '—'}
-                    </AppText>
-                  </Pressable>
+                  <DiscoverRow
+                    item={s}
+                    price={price}
+                    watched={watchedIds.has(s.id)}
+                    swipeEnabled={!guide}
+                    onToggleWatch={toggleWatch}
+                  />
                 </GuideTarget>
               );
             })}
@@ -102,4 +164,5 @@ const styles = StyleSheet.create({
   searchPill: { flexDirection: 'row', alignItems: 'center', gap: 8, height: 44, paddingHorizontal: 12, borderRadius: 12, borderWidth: 1 },
   secTitle: { paddingHorizontal: 16, paddingTop: 28, paddingBottom: 8 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 12, borderBottomWidth: 1 },
+  action: { minWidth: 112, paddingHorizontal: 16, alignItems: 'center', justifyContent: 'center' },
 });
