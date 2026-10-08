@@ -1,0 +1,242 @@
+{
+  "level": 3,
+  "title": "Portfolio basics",
+  "sub": "Cost, profit and loss, diversification",
+  "lessons": [
+    {
+      "code": "3.1",
+      "version": 1,
+      "title": "What is a portfolio",
+      "durationMin": 3,
+      "objective": "Understand that a portfolio is a whole made up of cash and positions.",
+      "cards": [
+        { "title": "Portfolio", "body": "A portfolio is the total of all of an investor's investments and cash. Looking at the portfolio as a whole, rather than at individual stocks, shows what result the investments produce together." },
+        { "title": "Parts of a portfolio", "body": "In the context of this course, a portfolio has two parts: cash not yet invested and positions in stocks. The current value of a position is the number of shares held multiplied by the current price." },
+        { "title": "Total portfolio value", "body": "Total portfolio value is cash plus the current value of all positions. For example, if you have $70,000 in cash and positions with a total current value of $30,000, your portfolio is worth $100,000.", "visualBrief": "A single stacked bar: Cash $70,000 at the bottom, Positions $30,000 on top; a Total $100,000 label above the bar." },
+        { "title": "Portfolio weight", "body": "A position's portfolio weight is its current value divided by the total portfolio value. In a $100,000 portfolio, a position with a current value of $20,000 has a weight of 20%. Weight shows how much that position will affect the portfolio's result." },
+        { "title": "Looking at the whole", "body": "A loss in one stock can be offset by gains in other positions, or the other way round. So the overall state of the portfolio and the balance between positions matter more than the result of a single trade." }
+      ],
+      "quiz": [
+        { "question": "How is a position's current value calculated?", "options": ["Shares x purchase price", "Shares x current price", "Current price - purchase price"], "correctIndex": 1, "explanation": "A position's current value is the number of shares multiplied by the stock's current price. The purchase price is used to calculate cost." },
+        { "question": "What is the total value of a portfolio with $50,000 in cash and positions worth $25,000?", "options": ["$75,000", "$25,000", "$50,000"], "correctIndex": 0, "explanation": "Total portfolio value is cash plus the current value of positions: $50,000 + $25,000 = $75,000." },
+        { "question": "In an $80,000 portfolio, what is the weight of a position with a current value of $8,000?", "options": ["8%", "80%", "10%"], "correctIndex": 2, "explanation": "Weight is the position's current value divided by total portfolio value: $8,000 / $80,000 = 10%." }
+      ]
+    },
+    {
+      "code": "3.2",
+      "version": 1,
+      "title": "Average cost",
+      "durationMin": 4,
+      "objective": "Calculate the average cost of purchases made at different prices.",
+      "cards": [
+        { "title": "What is cost", "body": "A position's cost is the total amount you paid for its shares. If you bought a stock in one go, your cost per share is your purchase price. If you bought at different prices at different times, the average cost is calculated." },
+        { "title": "Calculating average cost", "body": "Average cost is the total amount paid divided by the total number of shares. If you bought 2 shares at $100 ($200) and 2 shares at $80 ($160), you paid $360 for 4 shares. Your average cost is $360 / 4 = $90.", "visualBrief": "Calculation table: 1st buy 2 shares x $100 = $200; 2nd buy 2 shares x $80 = $160; Total 4 shares $360; Average cost $90." },
+        { "title": "When quantities differ", "body": "If the quantities bought differ, a simple average of prices is misleading. With 10 shares bought at $50 ($500) and 5 at $62 ($310), the average cost is not $56 but $810 / 15 = $54. The price at which more shares were bought weighs more." },
+        { "title": "Commission and cost", "body": "Some brokers add the commission paid to the cost. In the examples in these lessons, commission is left out of the cost to keep the calculation simple. In real accounts, it is useful to check how your broker shows cost." },
+        { "title": "Adding on a decline", "body": "Buying more of a stock whose price has fallen lowers the average cost. However, it also makes the position bigger. If the price is falling because of a real problem at the company, adding more means the loss is taken on a larger amount." }
+      ],
+      "quiz": [
+        { "question": "What is the average cost after buying 3 shares at $40 and 3 shares at $50?", "options": ["$45", "$90", "$50"], "correctIndex": 0, "explanation": "The total is 3 x $40 + 3 x $50 = $270 for 6 shares. The average cost is $270 / 6 = $45." },
+        { "question": "What is the average cost after buying 30 shares at $20 and 10 shares at $30?", "options": ["$25.00", "$22.50", "$27.50"], "correctIndex": 1, "explanation": "The total is 30 x $20 + 10 x $30 = $900 for 40 shares. The average cost is $900 / 40 = $22.50; the $20 price, bought in larger quantity, pulls the average down." },
+        { "question": "What is the risk of buying more of a falling stock?", "options": ["It raises the average cost", "No commission is charged", "It enlarges a position in a troubled stock"], "correctIndex": 2, "explanation": "Buying more lowers the average cost but makes the position bigger. If the decline comes from a real problem at the company, the loss is taken on a larger amount." }
+      ],
+      "task": { "type": "BUY_MORE", "text": "Buy 1 more share of a stock in your portfolio with a market order.", "target": "home", "params": { "side": "BUY" } }
+    },
+    {
+      "code": "3.3",
+      "version": 1,
+      "title": "Unrealized profit and loss",
+      "durationMin": 3,
+      "objective": "Understand that profit or loss on an open position is not yet final.",
+      "cards": [
+        { "title": "Open position", "body": "A position you have not sold and still hold is called an open position. The value of an open position changes constantly as the stock's price changes." },
+        { "title": "Unrealized profit and loss", "body": "Unrealized profit or loss is the difference between an open position's current value and its cost. For a 4-share position with an average cost of $90, if the price is $96, the current value is $384 and the cost is $360. The unrealized profit is $24.", "visualBrief": "Two bars: Cost $360 and Current value $384; the difference labelled Unrealized profit $24, with 4 shares, average cost $90, price $96 below." },
+        { "title": "Per-share calculation", "body": "You can reach the same result per share: subtract the average cost from the current price and multiply by the number of shares. ($96 - $90) x 4 = $24. If the price falls to $85, the result is ($85 - $90) x 4 = -$20, an unrealized loss." },
+        { "title": "A result on paper", "body": "Unrealized profit or loss is calculated at the price of the moment. As the price changes, a profit can turn into a loss and a loss into a profit. The result is not final until the position is sold." },
+        { "title": "A common misconception", "body": "Ignoring an unrealized loss because nothing has been sold is a common misconception. Even unsold, the position's current value has fallen and your portfolio's value has fallen with it. Not selling does not make the loss disappear." }
+      ],
+      "quiz": [
+        { "question": "For a 10-share position with an average cost of $50, what is the unrealized profit if the price is $55?", "options": ["$5", "$55", "$50"], "correctIndex": 2, "explanation": "The difference per share is $55 - $50 = $5. Multiplied by 10 shares, the unrealized profit is $50." },
+        { "question": "Which statement about unrealized profit and loss is correct?", "options": ["It becomes final when the position is sold", "It stays fixed even if the price changes", "It is only calculated for losing positions"], "correctIndex": 0, "explanation": "Unrealized profit or loss changes with the price. It becomes final, or realized, when the position is sold." },
+        { "question": "For a 20-share position with an average cost of $30, what is the result if the price falls to $27?", "options": ["$60 unrealized profit", "$60 unrealized loss", "$3 unrealized loss"], "correctIndex": 1, "explanation": "The difference per share is $27 - $30 = -$3. Multiplied by 20 shares, the result is -$60, a $60 unrealized loss." }
+      ]
+    },
+    {
+      "code": "3.4",
+      "version": 1,
+      "title": "Realized profit and loss",
+      "durationMin": 4,
+      "objective": "Learn how profit or loss locked in by a sale is calculated.",
+      "cards": [
+        { "title": "Realized profit and loss", "body": "Realized profit or loss is the difference between the proceeds of the shares sold and their cost. It becomes final the moment the sale is executed and does not change, whichever way the price moves afterwards." },
+        { "title": "A partial sale example", "body": "Imagine selling 1 of 4 shares with an average cost of $90 at $96. The realized profit is ($96 - $90) x 1 = $6. The 0.04% commission is about $0.04, so the net realized profit is about $5.96." },
+        { "title": "The remaining position", "body": "After the partial sale, the remaining 3 shares still have an average cost of $90; a sale does not change the average cost. With the price at $96, the remaining position's unrealized profit is ($96 - $90) x 3 = $18.", "visualBrief": "Two-part strip: left, 1 share Sold, Realized profit $6; right, 3 shares Open position, Unrealized profit $18; above, Average cost $90, Price $96." },
+        { "title": "The sum of both results", "body": "A position's total result is the sum of its realized and unrealized profit or loss. In the example, excluding commission, $6 plus $18 is $24, the same as the unrealized profit before the sale. The sale has locked in part of the result." },
+        { "title": "What locking in means", "body": "A realized profit is kept even if the price falls later. A realized loss does not come back even if the price rises later. In real markets, taxes are also usually calculated on realized gains; this topic is covered in the final level." }
+      ],
+      "quiz": [
+        { "question": "5 shares with an average cost of $40 are sold at $46. What is the realized profit, excluding commission?", "options": ["$30", "$6", "$230"], "correctIndex": 0, "explanation": "The profit per share is $46 - $40 = $6. With 5 shares sold, the realized profit is 5 x $6 = $30." },
+        { "question": "What happens to the average cost of the remaining shares after a partial sale?", "options": ["It rises", "It falls", "It does not change"], "correctIndex": 2, "explanation": "Under the average cost method, a sale does not change the cost per share of the remaining shares. Only the number of shares held changes." },
+        { "question": "What happens to a realized loss if the price rises afterwards?", "options": ["It turns into a profit", "It does not change", "It resets to zero"], "correctIndex": 1, "explanation": "A result locked in by a sale is not affected by later price moves. Even if the price rises, the realized loss stays the same." }
+      ],
+      "task": { "type": "PARTIAL_SELL", "text": "Sell 1 share of a stock in your portfolio with a market order; keep the rest of the position.", "target": "home", "params": { "side": "SELL" } }
+    },
+    {
+      "code": "3.5",
+      "version": 1,
+      "title": "Return as percent and amount",
+      "durationMin": 3,
+      "objective": "Interpret return correctly both as a percentage and as an amount.",
+      "cards": [
+        { "title": "Two ways to express return", "body": "Return can be expressed as an amount in dollars or as a percentage. Percentage return is the profit or loss divided by the cost. In a position with a cost of $360, a $24 profit is a return of $24 / $360 = about 6.7%." },
+        { "title": "Why percentage matters", "body": "An amount alone can be misleading. A $100 gain on a $1,000 investment is a 10% return, while a $500 gain on a $50,000 investment is a 1% return. The second investment made more money but performed far worse in relative terms.", "visualBrief": "Two boxes: $1,000 invested, $100 gain, 10%; $50,000 invested, $500 gain, 1%. The percentages highlighted." },
+        { "title": "Why amount matters", "body": "A percentage alone is not enough either. A high return on a small part of the portfolio contributes little to the total. In a $100,000 portfolio, a 50% return on a $1,000 position is only a $500 gain, a 0.5% contribution to the portfolio." },
+        { "title": "Taking time into account", "body": "When evaluating a return, you also need to know the period. A 5% return in one month and 5% over five years are very different results. When comparing investments, it helps to look at the period over which the return was earned." },
+        { "title": "Percent and percentage point", "body": "When a return rises from 4% to 6%, the increase is 2 percentage points, which is a 50% relative increase. A percentage point is the difference between two rates, while a percent expresses a relative change. Mixing them up can make results look different from what they are." }
+      ],
+      "quiz": [
+        { "question": "What percentage return is a $150 profit on a position with a cost of $2,000?", "options": ["15%", "7.5%", "1.5%"], "correctIndex": 1, "explanation": "Percentage return is the profit divided by the cost: $150 / $2,000 = 7.5%." },
+        { "question": "Which is the highest return in relative terms?", "options": ["A $50 gain on a $500 investment", "A $500 gain on a $10,000 investment", "An $800 gain on a $20,000 investment"], "correctIndex": 0, "explanation": "The returns are 10%, 5% and 4%. The investment that made the least money delivered the highest relative return." },
+        { "question": "When a return rises from 3% to 5%, how many percentage points is the increase?", "options": ["67%", "5 percentage points", "2 percentage points"], "correctIndex": 2, "explanation": "A percentage point is the difference between two rates: 5% - 3% = 2 percentage points. The relative increase is about 67%." }
+      ]
+    },
+    {
+      "code": "3.6",
+      "version": 1,
+      "title": "Cash management",
+      "durationMin": 3,
+      "objective": "Understand the role of cash in a portfolio and the consequences of being fully invested.",
+      "cards": [
+        { "title": "The role of cash", "body": "Cash in a portfolio is money not yet invested. It is not affected by price swings, covers unexpected needs and is available when you want to make a new purchase." },
+        { "title": "Being fully invested", "body": "Putting all your cash into stocks increases returns while the market rises. In a sharp decline, however, the whole portfolio is affected and there is nothing left to buy at lower prices. An urgent need may also force you to sell at a loss." },
+        { "title": "Holding too much cash", "body": "A very high cash ratio also has a cost. Cash does not add to returns while the market rises, and in real life it loses purchasing power to inflation. The right level depends on a person's goal and time horizon." },
+        { "title": "Cash ratio", "body": "The cash ratio is cash divided by total portfolio value. A $100,000 portfolio with $15,000 in cash has a cash ratio of 15%. Setting this ratio in advance reduces the chance that decisions are shaped by momentary emotions.", "visualBrief": "Ring chart: Positions 85% and Cash 15%; Total $100,000 in the centre." },
+        { "title": "In this app", "body": "In this app, your cash balance falls by the stock amount and commission when you buy, and rises by the sale proceeds minus commission when you sell. Your cash balance is also part of your portfolio." }
+      ],
+      "quiz": [
+        { "question": "What is the cash ratio of a $60,000 portfolio with $12,000 in cash?", "options": ["20%", "12%", "5%"], "correctIndex": 0, "explanation": "The cash ratio is cash divided by total portfolio value: $12,000 / $60,000 = 20%." },
+        { "question": "Which is a risk of being fully invested?", "options": ["Commissions increase", "No funds left to buy during a decline", "Stocks cannot be sold"], "correctIndex": 1, "explanation": "When all cash is in stocks, a sharp decline affects the whole portfolio and leaves nothing to buy at lower prices." },
+        { "question": "What is a disadvantage of a very high cash ratio?", "options": ["It raises commissions", "It is exposed to price swings", "It adds nothing to returns during rises"], "correctIndex": 2, "explanation": "Cash is not affected by price swings, but it also adds nothing to returns while the market rises." }
+      ]
+    },
+    {
+      "code": "3.7",
+      "version": 1,
+      "title": "Single-stock risk",
+      "durationMin": 3,
+      "objective": "See how relying on a single company makes a portfolio fragile.",
+      "cards": [
+        { "title": "Company-specific events", "body": "A company's share price can change sharply because of events that concern only that company. Results below expectations, a product failure, legal problems or a change in management are examples of such events." },
+        { "title": "The effect of concentration", "body": "If the whole portfolio is in one stock, a 30% fall in that stock means the portfolio also loses 30%. In that case, a $100,000 portfolio falls to $70,000." },
+        { "title": "Weight determines the effect", "body": "If the same 30% fall happens in a position with a 10% portfolio weight, the portfolio's loss is limited to 3%. In a $100,000 portfolio, that is a $3,000 loss on a $10,000 position.", "visualBrief": "Two portfolio bars side by side: left, Single stock, 100% weight, stock -30%, portfolio -30%; right, 10% weight, stock -30%, portfolio -3%." },
+        { "title": "Permanent losses", "body": "Some declines are recovered over time, others are permanent. The shares of companies that go bankrupt or whose business model breaks down may never return to their former value. A portfolio tied to a single stock is unprotected against these permanent losses." },
+        { "title": "The familiar company trap", "body": "Investors often give a high weight to companies they know or work for. Knowing a company well does not mean its stock will not fall. Concentrating in your employer's stock ties both your job and your savings to the same risk." }
+      ],
+      "quiz": [
+        { "question": "If a stock making up 25% of the portfolio falls 20%, how much is the portfolio affected?", "options": ["20%", "5%", "25%"], "correctIndex": 1, "explanation": "The portfolio effect is the weight multiplied by the decline: 25% x 20% = 5%." },
+        { "question": "What is the main risk of a portfolio tied to a single stock?", "options": ["A company-specific event affects the whole portfolio", "Commissions are high", "Prices are not real-time"], "correctIndex": 0, "explanation": "If the portfolio is in one stock, an event that concerns only that company affects the whole portfolio by the same amount." },
+        { "question": "What is the problem with concentrating in your employer's stock?", "options": ["Higher commissions", "The stock cannot be sold", "Job and savings are tied to the same risk"], "correctIndex": 2, "explanation": "If the company has a difficult period, both job security and the stock's value can suffer at the same time." }
+      ]
+    },
+    {
+      "code": "3.8",
+      "version": 1,
+      "title": "Diversification",
+      "durationMin": 4,
+      "objective": "Understand how spreading across several stocks reduces company-specific risk.",
+      "cards": [
+        { "title": "What is diversification", "body": "Diversification means spreading savings across several different investments instead of one. The aim is to prevent a bad result in one investment from determining the outcome of the whole portfolio." },
+        { "title": "An example", "body": "Imagine splitting your portfolio equally across three stocks. If one falls 30% and the other two stay the same, your portfolio loses 10%. Had the same fall happened in a single-stock portfolio, the loss would have been 30%.", "visualBrief": "Three equal bars: Stock A -30%, Stock B 0%, Stock C 0%; a Portfolio total -10% label below." },
+        { "title": "Company-specific risk", "body": "Risk that comes from a company's own problems is called company-specific risk. Because different companies' problems usually do not happen at the same time, this risk falls considerably as the number of stocks grows." },
+        { "title": "Difference matters", "body": "The effect of diversification depends not only on the number of stocks but also on how different they are. Companies in the same line of business are affected by similar conditions. Companies in different fields spread risk better." },
+        { "title": "The price of diversification", "body": "Diversification limits losses but also limits gains. When one stock rises a lot, the portfolio gains less because that stock's weight is small. This is a trade-off accepted in exchange for reducing risk." }
+      ],
+      "quiz": [
+        { "question": "Four stocks, equal weights: one falls 40%, the others are flat. How much is the portfolio affected?", "options": ["40%", "4%", "10%"], "correctIndex": 2, "explanation": "Each stock has a weight of 25%. The portfolio effect is 25% x 40% = 10%." },
+        { "question": "Which risk does diversification reduce the most?", "options": ["Company-specific risk", "The risk of a general market decline", "Commission costs"], "correctIndex": 0, "explanation": "Different companies' problems usually do not happen at the same time. So diversification reduces company-specific risk the most." },
+        { "question": "What increases the effect of diversification?", "options": ["Choosing companies in the same business", "Choosing companies in different fields", "Concentrating on one stock"], "correctIndex": 1, "explanation": "Companies in different fields are affected by different conditions, which spreads risk better." }
+      ],
+      "task": { "type": "DIVERSIFY", "text": "Buy from the Discover tab to bring the number of different stocks in your portfolio to at least 3.", "target": "discover", "params": { "side": "BUY", "count": 3 } }
+    },
+    {
+      "code": "3.9",
+      "version": 1,
+      "title": "Limits of diversification",
+      "durationMin": 3,
+      "objective": "Learn that market-wide risk cannot be removed by diversification.",
+      "cards": [
+        { "title": "Market risk", "body": "Some risks affect not a single company but the whole market. Economic slowdowns, interest rate changes or global crises are examples. This risk that affects the market as a whole is called market risk or systematic risk." },
+        { "title": "Falling together", "body": "In broad market declines, most stocks lose value at the same time. In these periods, a portfolio spread across many stocks also falls. Diversification reduces company-specific risk but does not remove market risk." },
+        { "title": "Diminishing benefit", "body": "As the number of stocks grows, the additional benefit of diversification shrinks. Adding the first few stocks lowers risk noticeably. Beyond a certain number, each additional stock lowers risk very little but makes tracking harder.", "visualBrief": "A curve that falls and flattens: horizontal axis Number of stocks, vertical axis Portfolio risk; the fixed floor the curve approaches labelled Market risk." },
+        { "title": "Over-diversification", "body": "Many small positions make each of them harder to understand and follow. The portfolio can then turn into a random spread instead of a set of deliberate choices. The aim of diversification is not a number but a balanced and understandable structure." },
+        { "title": "Diversification in appearance only", "body": "A portfolio of very similar stocks is not well diversified even if it holds many of them. These stocks are affected by the same conditions and often move together. This tendency is covered in detail in a later level." }
+      ],
+      "quiz": [
+        { "question": "Which risk cannot be removed by diversification?", "options": ["Company-specific risk", "Market risk", "Single-stock risk"], "correctIndex": 1, "explanation": "Market risk affects most stocks at the same time, so adding more stocks does not remove it." },
+        { "question": "How does the additional benefit of diversification change as the number of stocks grows?", "options": ["It keeps growing at the same rate", "It does not change", "It gradually shrinks"], "correctIndex": 2, "explanation": "The first few stocks lower risk noticeably. Beyond a certain number, each additional stock lowers risk very little." },
+        { "question": "Which statement is correct for a portfolio of 15 very similar stocks?", "options": ["It is not well diversified", "It is protected from market risk", "Its company-specific risk is zero"], "correctIndex": 0, "explanation": "Similar stocks are affected by the same conditions and tend to move together. Even with many stocks, the risk is not well spread." }
+      ]
+    },
+    {
+      "code": "3.10",
+      "version": 1,
+      "title": "Asset allocation",
+      "durationMin": 4,
+      "objective": "Understand the logic of allocating across asset classes such as stocks, bonds and cash.",
+      "cards": [
+        { "title": "Asset classes", "body": "Investments with similar characteristics are called an asset class. Stocks, bonds, cash and real estate are the main asset classes. Each class has a different expected return, a different level of risk and a different reaction to market conditions." },
+        { "title": "A quick look at bonds", "body": "A bond is a debt instrument issued by governments or companies to borrow money, and it usually pays regular interest. Bonds generally carry a lower expected return and lower volatility than stocks. They are covered in detail in a later level." },
+        { "title": "Asset allocation", "body": "Asset allocation is how a portfolio is divided across asset classes. For example, a portfolio of 60% stocks, 30% bonds and 10% cash generally fluctuates less than one made up entirely of stocks.", "visualBrief": "Ring chart: Stocks 60%, Bonds 30%, Cash 10%." },
+        { "title": "What determines allocation", "body": "The right allocation depends on a person's goal, time horizon and risk tolerance. A long-term investor who can withstand swings may give stocks more weight. Someone who will need the money soon may prefer lower-volatility classes." },
+        { "title": "Allocation first", "body": "One of the main factors that determines a portfolio's long-term result is the allocation across asset classes rather than which individual stocks are picked. Setting the overall allocation before choosing stocks is therefore a useful starting point." },
+        { "title": "In this app", "body": "In this app, you can buy and sell US stocks and ETFs; bonds are not directly available. Your cash balance can also be thought of as part of your allocation." }
+      ],
+      "quiz": [
+        { "question": "What is a bond?", "options": ["An ownership stake in a company", "A debt instrument that pays regular interest", "A measure that tracks a group of stocks"], "correctIndex": 1, "explanation": "A bond is a debt instrument issued by governments or companies to borrow money. An ownership stake is a stock." },
+        { "question": "In a $50,000 portfolio of 70% stocks, 20% bonds and 10% cash, how much is in bonds?", "options": ["$10,000", "$5,000", "$35,000"], "correctIndex": 0, "explanation": "The bond share is 20%: $50,000 x 20% = $10,000. Stocks are $35,000 and cash is $5,000." },
+        { "question": "Which is more suitable for an investor who will need the money soon?", "options": ["An allocation entirely in stocks", "Concentrating on one stock", "Giving more weight to lower-volatility classes"], "correctIndex": 2, "explanation": "An investor with a short time horizon may not be able to wait for a sharp decline to recover, so lower-volatility classes are more suitable." }
+      ]
+    },
+    {
+      "code": "3.11",
+      "version": 1,
+      "title": "Reading the portfolio screen",
+      "durationMin": 3,
+      "objective": "Interpret the shares, cost and profit and loss in a portfolio together.",
+      "cards": [
+        { "title": "A position row", "body": "Portfolio screens usually show the shares, average cost, current price, current value and profit or loss for each position together. These values are derived from one another; understanding one lets you check the others." },
+        { "title": "Connecting the values", "body": "Take a position of 3 shares with an average cost of $90 and a current price of $96. The cost is $270, the current value $288 and the unrealized profit $18. As a percentage, that is $18 / $270 = a return of about 6.7%.", "visualBrief": "A single position row: Shares 3, Average cost $90, Price $96, Current value $288, Profit/loss $18 (6.7%)." },
+        { "title": "Daily and total change", "body": "The daily change shows how much the value moved since the previous close. Total profit or loss is the change relative to cost. A position can fall during the day and still be in profit overall." },
+        { "title": "Portfolio-level result", "body": "Comparing total portfolio value with the starting capital gives the overall result. If a portfolio that started at $100,000 is worth $101,000, the total return is 1%. This result reflects realized and unrealized profit and loss and commissions paid together." },
+        { "title": "Measured monitoring", "body": "Reviewing your portfolio regularly shows whether weights and the cash ratio still match your plan. Checking prices constantly, however, can lead to overreacting to short-term swings." },
+        { "title": "In this app", "body": "In this app, you see your portfolio on the Home screen. Because your virtual balance started at $100,000, you can follow your overall result by comparing your total portfolio value with that amount." }
+      ],
+      "quiz": [
+        { "question": "What is the current value of a position of 5 shares with an average cost of $40 and a price of $44?", "options": ["$200", "$20", "$220"], "correctIndex": 2, "explanation": "Current value is shares multiplied by the current price: 5 x $44 = $220. The cost is 5 x $40 = $200." },
+        { "question": "What is the percentage return of a position with an average cost of $40 and a current price of $44?", "options": ["10%", "4%", "44%"], "correctIndex": 0, "explanation": "The profit per share is $4, and $4 / $40 = 10%. The number of shares does not change the percentage return." },
+        { "question": "Which statement about a position falling during the day is correct?", "options": ["It is definitely at a loss overall", "It may still be in profit overall", "Its average cost has changed"], "correctIndex": 1, "explanation": "The daily change is measured from the previous close, and total profit or loss from cost. If the price is above cost, the position can be in profit even after a daily fall." }
+      ]
+    },
+    {
+      "code": "3.12",
+      "version": 1,
+      "title": "Level review",
+      "durationMin": 5,
+      "objective": "Reinforce portfolio concepts with a summary and questions.",
+      "cards": [
+        { "title": "Summary: cost and P&L", "body": "Average cost is the total amount paid divided by the total number of shares. Profit or loss on an open position is unrealized and changes with the price; a sale makes it final. A partial sale does not change the average cost of the remaining shares." },
+        { "title": "Summary: portfolio and diversification", "body": "Portfolio value is cash plus the current value of positions. A position's effect on the portfolio is proportional to its weight. Diversification reduces company-specific risk but does not remove market risk." }
+      ],
+      "quiz": [
+        { "question": "What is the average cost after buying 4 shares at $30 and 2 shares at $36?", "options": ["$33", "$32", "$34"], "correctIndex": 1, "explanation": "The total is 4 x $30 + 2 x $36 = $192 for 6 shares. The average cost is $192 / 6 = $32." },
+        { "question": "For a 6-share position with an average cost of $32, what is the unrealized profit if the price is $35?", "options": ["$18", "$3", "$210"], "correctIndex": 0, "explanation": "The profit per share is $35 - $32 = $3. Multiplied by 6 shares, the unrealized profit is $18." },
+        { "question": "2 shares with an average cost of $32 are sold at $35. What is the realized profit, excluding commission?", "options": ["$70", "$3", "$6"], "correctIndex": 2, "explanation": "Each share sold makes $3. With 2 shares sold, the realized profit is $6." },
+        { "question": "In a $40,000 portfolio, what is the weight of a position with a current value of $10,000?", "options": ["40%", "25%", "10%"], "correctIndex": 1, "explanation": "Weight is the position's value divided by the portfolio's value: $10,000 / $40,000 = 25%." },
+        { "question": "Five stocks, equal weights: one falls 50%, the others are flat. How much is the portfolio affected?", "options": ["10%", "50%", "5%"], "correctIndex": 0, "explanation": "Each stock has a weight of 20%. The portfolio effect is 20% x 50% = 10%." },
+        { "question": "What percentage return is a $40 gain on an $800 investment?", "options": ["4%", "8%", "5%"], "correctIndex": 2, "explanation": "Percentage return is the gain divided by the amount invested: $40 / $800 = 5%." },
+        { "question": "What can be expected of a well-diversified portfolio in a general market decline?", "options": ["It is not affected at all", "It can lose value", "It is sure to gain value"], "correctIndex": 1, "explanation": "Diversification does not remove market risk. In broad declines, most stocks lose value together." },
+        { "question": "Which statement about an unrealized loss is correct?", "options": ["It reduces portfolio value even unsold", "It does not affect the portfolio unless sold", "It keeps changing after the sale"], "correctIndex": 0, "explanation": "Even unsold, the position's current value has fallen and the portfolio's value falls with it. A sale makes the result final." }
+      ]
+    }
+  ]
+}

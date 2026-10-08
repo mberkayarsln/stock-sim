@@ -1,0 +1,260 @@
+{
+  "level": 7,
+  "title": "Knowing the company",
+  "sub": "Business model, statements, margins",
+  "lessons": [
+    {
+      "code": "7.1",
+      "version": 1,
+      "title": "Fundamentals and business model",
+      "durationMin": 3,
+      "objective": "Question the purpose of fundamental analysis and how a company makes money.",
+      "cards": [
+        { "title": "Fundamental analysis", "body": "Fundamental analysis is an approach that tries to understand a company's value by looking at its business, financial position and future. While technical analysis focuses on how the price moves, fundamental analysis asks how much the company might be worth." },
+        { "title": "Business model", "body": "A business model is a summary of how a company makes money. Who it sells what to, how much profit it makes on those sales and why customers come back are the key questions of a business model." },
+        { "title": "Revenue sources", "body": "Companies can earn from one-off product sales, regular subscription revenue, advertising or service fees. Recurring revenue, such as monthly subscriptions, makes future revenue more predictable.", "visualBrief": "Four boxes: Product sales, Subscription, Advertising, Service fees; the Subscription box highlighted with a Recurring revenue label." },
+        { "title": "Being understandable", "body": "If you cannot explain a company's business briefly and clearly, it is also hard to judge its future. Many experienced investors make it a rule not to invest in companies whose business model they do not understand." },
+        { "title": "Questions to ask", "body": "Who are the company's customers and why do they choose it? Are there alternatives that could replace its product? Does profitability rise or fall as the company grows? These questions help you understand the business before turning to the numbers." }
+      ],
+      "quiz": [
+        { "question": "What does fundamental analysis focus on?", "options": ["Patterns on price charts", "The company's business, finances and future", "Only trading volume"], "correctIndex": 1, "explanation": "Fundamental analysis looks at a company's business, financial position and future to ask how much it might be worth. Chart patterns belong to technical analysis." },
+        { "question": "What is the advantage of recurring revenue?", "options": ["Future revenue is more predictable", "It is tax-exempt", "It requires no costs"], "correctIndex": 0, "explanation": "Recurring revenue such as subscriptions is earned again every period, which makes the company's future revenue more predictable." },
+        { "question": "Which question does a business model answer?", "options": ["What the share price will be", "Which way the index will go", "How the company makes money"], "correctIndex": 2, "explanation": "A business model summarises who the company sells what to and how it makes a profit from that." }
+      ]
+    },
+    {
+      "code": "7.2",
+      "version": 1,
+      "title": "Competitive advantage",
+      "durationMin": 3,
+      "objective": "Get to know the types of lasting competitive advantage and their effect on profit.",
+      "cards": [
+        { "title": "Profit attracts competitors", "body": "A profitable business attracts competitors over time. As competitors cut prices and offer similar products, profit margins erode. Most companies that sustain high profitability for a long time have an advantage that competitors cannot easily overcome." },
+        { "title": "Economic moat", "body": "A lasting competitive advantage is called an economic moat, after the moat that protects a castle. The wider and deeper the moat, the easier it is for the company to protect its profitability from competitors." },
+        { "title": "Types of moat", "body": "The main competitive advantages are a strong brand, cost advantage, network effects, high switching costs and legal protections such as patents. With network effects, a product becomes more valuable to everyone as more people use it.", "visualBrief": "A castle drawing surrounded by a moat; five labels around it: Brand, Cost advantage, Network effect, Switching costs, Legal protection." },
+        { "title": "Switching costs", "body": "Switching costs are the effort and expense a customer must bear to move to a competitor's product. A company giving up software that holds all its data takes time, money and risk. This gives the current provider pricing power." },
+        { "title": "Moats can erode", "body": "No competitive advantage is permanent. Technological change, new business models or regulation can quickly weaken advantages that look strong. That is why it is worth asking regularly whether a company's moat is widening or narrowing." }
+      ],
+      "quiz": [
+        { "question": "What does an economic moat refer to?", "options": ["A lasting competitive advantage", "A company's amount of debt", "A stock's lowest price"], "correctIndex": 0, "explanation": "An economic moat is a lasting competitive advantage that lets a company protect its profitability from competitors for a long time." },
+        { "question": "What is a network effect?", "options": ["A company having many branches", "A product being sold online", "A product becoming more valuable as users grow"], "correctIndex": 2, "explanation": "With a network effect, each new user makes the product more valuable for the others, which makes it harder for competitors to win users." },
+        { "question": "Which statement about competitive advantages is correct?", "options": ["Once formed, they are permanent", "They can erode with technological change", "Only large companies have them"], "correctIndex": 1, "explanation": "Technological change, new business models and regulation can weaken even strong advantages. No moat is permanent." }
+      ]
+    },
+    {
+      "code": "7.3",
+      "version": 1,
+      "title": "Financial reports",
+      "durationMin": 3,
+      "objective": "Get to know quarterly and annual reports and the three main financial statements.",
+      "cards": [
+        { "title": "Why companies report", "body": "Public companies must disclose their financial position at regular intervals. These reports let investors see how much the company earns, what it owns and how it uses its cash." },
+        { "title": "Quarterly and annual reports", "body": "In the US, companies file a quarterly report (10-Q) every three months and a more detailed annual report (10-K) once a year with the SEC. Annual reports are independently audited. In Türkiye, financial reports are published on KAP." },
+        { "title": "Three main statements", "body": "The income statement shows how much was earned in a period. The balance sheet shows what is owned and what is owed on a particular date. The cash flow statement shows where cash came from and where it went.", "visualBrief": "Three boxes: Income statement (period profit), Balance sheet (assets and liabilities), Cash flow statement (cash in and out); arrows linking them." },
+        { "title": "Notes and commentary", "body": "The notes next to the figures in reports explain accounting methods, risks and unusual items. Sections containing management's assessment show the company's own view. Important information is often found in these sections." },
+        { "title": "Example company", "body": "The lessons in this level use a fictional company to make the numbers concrete. The example company has annual revenue of $500 million. The following lessons go through its income statement, balance sheet and cash flow step by step." }
+      ],
+      "quiz": [
+        { "question": "What does the balance sheet show?", "options": ["How much was earned in a period", "Where cash came from", "Assets and liabilities on a particular date"], "correctIndex": 2, "explanation": "The balance sheet shows what the company owns and what it owes on a particular date. Period earnings are on the income statement." },
+        { "question": "What is a US company's annual report called?", "options": ["10-Q", "10-K", "KAP"], "correctIndex": 1, "explanation": "The annual report is the 10-K and the quarterly report the 10-Q. KAP is the platform where disclosures are published in Türkiye." },
+        { "question": "Why do the notes in reports matter?", "options": ["They explain methods, risks and unusual items", "They set the share price", "They only contain tax information"], "correctIndex": 0, "explanation": "Notes explain how figures were calculated and what risks exist. Important information not visible in the tables is found there." }
+      ]
+    },
+    {
+      "code": "7.4",
+      "version": 1,
+      "title": "Income statement",
+      "durationMin": 5,
+      "objective": "Read the structure from revenue to net income and earnings per share.",
+      "cards": [
+        { "title": "From revenue to net income", "body": "The income statement starts with sales in a period and deducts expenses step by step to reach net income. At the top is revenue, the total income from sales." },
+        { "title": "Gross and operating profit", "body": "Deducting the cost of producing goods from revenue gives gross profit. If the example company has revenue of $500 million and cost of sales of $300 million, gross profit is $200 million. If operating expenses such as marketing, administration and research are $100 million, operating profit is $100 million." },
+        { "title": "Net income", "body": "Deducting interest expense and taxes from operating profit gives net income. If the example company has $10 million of interest expense and $20 million of taxes, its net income is $70 million. Net income is the profit left for shareholders.", "visualBrief": "Waterfall chart, $ millions: Revenue 500, cost -300, Gross profit 200, expenses -100, Operating profit 100, interest and tax -30, Net income 70." },
+        { "title": "EBITDA", "body": "EBITDA (earnings before interest, taxes, depreciation and amortization) is found by adding depreciation and amortization back to operating profit. Depreciation spreads the cost of assets such as machinery and buildings over the years. If the example company has $20 million of depreciation, its EBITDA is $120 million." },
+        { "title": "Earnings per share", "body": "Earnings per share (EPS) is net income divided by the number of shares. If the example company has 35 million shares, EPS is $70 million / 35 million = $2. EPS shows the share of company profit attributable to a single share." },
+        { "title": "The limit of EBITDA", "body": "EBITDA makes it easier to compare operating performance between companies. But because it leaves out real costs such as replacing machinery and the interest burden, it can make profitability look better than it is. It should therefore not be used on its own." }
+      ],
+      "quiz": [
+        { "question": "What is the gross profit of a company with revenue of $800 million and cost of sales of $500 million?", "options": ["$1,300 million", "$300 million", "$500 million"], "correctIndex": 1, "explanation": "Gross profit is revenue minus cost of sales: $800 million - $500 million = $300 million." },
+        { "question": "What is the EPS of a company with net income of $90 million and 30 million shares?", "options": ["$3", "$0.33", "$30"], "correctIndex": 0, "explanation": "EPS is net income divided by the number of shares: $90 million / 30 million = $3." },
+        { "question": "What is the EBITDA of a company with operating profit of $60 million and depreciation of $15 million?", "options": ["$45 million", "$60 million", "$75 million"], "correctIndex": 2, "explanation": "EBITDA is operating profit plus depreciation: $60 million + $15 million = $75 million." }
+      ]
+    },
+    {
+      "code": "7.5",
+      "version": 1,
+      "title": "Profit margins",
+      "durationMin": 3,
+      "objective": "Calculate and interpret gross, operating and net profit margins.",
+      "cards": [
+        { "title": "What is a margin", "body": "A profit margin is a profit line divided by revenue and shows how much profit is left from each $1 of sales. Margins make it easier to compare companies of different sizes and to follow a company's progress over time." },
+        { "title": "Three key margins", "body": "The example company's gross margin is $200 million / $500 million = 40%, its operating margin $100 million / $500 million = 20% and its net margin $70 million / $500 million = 14%. So $14 of net profit is left from every $100 of sales.", "visualBrief": "Three horizontal bars: Gross margin 40%, Operating margin 20%, Net margin 14%; each shown as a percentage of revenue." },
+        { "title": "What margins tell you", "body": "A high gross margin can show the company can sell its product well above cost, meaning it has pricing power. The operating margin reflects how efficiently the company manages its expenses." },
+        { "title": "Comparing within a sector", "body": "Margins vary widely between sectors. Software companies often have gross margins above 70%, while grocery chains commonly stay below 30%. Margins are therefore interpreted against companies in the same sector." },
+        { "title": "Direction of margins", "body": "The trend of margins over time matters as much as their level. Falling margins while revenue grows can signal that the company is cutting prices to grow or that costs are getting out of control. Rising margins can reflect economies of scale or growing pricing power." }
+      ],
+      "quiz": [
+        { "question": "What is the net margin of a company with revenue of $200 million and net income of $30 million?", "options": ["15%", "30%", "6.7%"], "correctIndex": 0, "explanation": "Net margin is net income divided by revenue: $30 million / $200 million = 15%." },
+        { "question": "How are margins most properly compared?", "options": ["With companies in other sectors", "With index points", "With companies in the same sector"], "correctIndex": 2, "explanation": "Margins vary widely between sectors. A meaningful comparison uses companies in the same sector." },
+        { "question": "What can falling margins while revenue grows signal?", "options": ["Pricing power is growing", "Prices were cut to grow", "Expenses fell"], "correctIndex": 1, "explanation": "If sales grow while the profit from each sale shrinks, the company may have cut prices to grow or failed to control costs." }
+      ]
+    },
+    {
+      "code": "7.6",
+      "version": 1,
+      "title": "Balance sheet",
+      "durationMin": 4,
+      "objective": "Read the balance between assets, liabilities and equity.",
+      "cards": [
+        { "title": "The balance sheet equation", "body": "The balance sheet shows what a company owns and owes on a particular date. The basic equation is: assets = liabilities + equity. Part of the assets is financed by debt and the rest by the owners' capital." },
+        { "title": "The example company's balance sheet", "body": "The example company has total assets of $800 million and total liabilities of $500 million. Equity is the difference, $300 million. Equity shows, in accounting terms, the value that would be left for shareholders after all debts are paid.", "visualBrief": "Two-column balance sheet: left, Assets $800 million; right, stacked Liabilities $500 million and Equity $300 million; both columns the same height." },
+        { "title": "Current and non-current assets", "body": "Current assets are those expected to turn into cash within a year, such as cash, trade receivables and inventory. Non-current assets are used over a long time, such as factories, machinery and long-term investments." },
+        { "title": "Short and long-term liabilities", "body": "Current liabilities must be paid within a year, such as amounts owed to suppliers and short-term loans. Non-current liabilities have maturities longer than a year, such as long-term loans and bonds." },
+        { "title": "The limit of the balance sheet", "body": "The balance sheet usually records assets at cost. Important assets such as brand value or employees' know-how often do not appear on it at all. Equity can therefore be very different from the company's market value." }
+      ],
+      "quiz": [
+        { "question": "What is the equity of a company with assets of $600 million and liabilities of $450 million?", "options": ["$1,050 million", "$150 million", "$450 million"], "correctIndex": 1, "explanation": "Equity is assets minus liabilities: $600 million - $450 million = $150 million." },
+        { "question": "Which of these is a current asset?", "options": ["Trade receivables", "A factory building", "A long-term loan"], "correctIndex": 0, "explanation": "Trade receivables are expected to be collected and turn into cash within a year. A factory is a non-current asset and a loan is a liability." },
+        { "question": "Why can equity differ from market value?", "options": ["The balance sheet shows no debt", "The share count changes", "Some values, like brand, are not on the balance sheet"], "correctIndex": 2, "explanation": "Important values such as brand and know-how often do not appear on the balance sheet. The market can price them in." }
+      ]
+    },
+    {
+      "code": "7.7",
+      "version": 1,
+      "title": "Leverage ratios",
+      "durationMin": 5,
+      "objective": "Measure financial resilience with debt-to-equity and the current ratio.",
+      "cards": [
+        { "title": "Why debt matters", "body": "Debt can speed up a company's growth, but interest and principal payments are fixed obligations. When sales fall, these payments continue. Heavily indebted companies can face bankruptcy risk in hard times." },
+        { "title": "Debt-to-equity ratio", "body": "The debt-to-equity ratio is financial debt divided by equity. Of the example company's $500 million of liabilities, $240 million is financial debt such as loans and bonds. The ratio is therefore $240 million / $300 million = 0.8." },
+        { "title": "Net debt and EBITDA", "body": "Net debt is financial debt minus cash. If the example company has $40 million of cash, its net debt is $200 million. Net debt to EBITDA is $200 million / $120 million = about 1.7; the debt equals about 1.7 years of EBITDA.", "visualBrief": "Calculation: Financial debt $240 million, Cash -$40 million, Net debt $200 million; EBITDA $120 million; Net debt / EBITDA about 1.7." },
+        { "title": "Current ratio", "body": "The current ratio is current assets divided by current liabilities and shows the ability to meet debts due within a year. If the example company has $250 million of current assets and $125 million of current liabilities, its current ratio is 2. Ratios below 1 can signal payment strain." },
+        { "title": "Interest coverage ratio", "body": "The interest coverage ratio is operating profit divided by interest expense. For the example company, it is $100 million / $10 million = 10; operating profit is 10 times interest expense. As the ratio falls, the company's ability to cover interest weakens." },
+        { "title": "It depends on the sector", "body": "The right level of debt depends on the sector. Companies with stable revenue, such as utilities, can carry more debt, while the same level can be dangerous for companies with volatile revenue. Debt ratios are also interpreted against companies in the same sector." }
+      ],
+      "quiz": [
+        { "question": "What is the debt-to-equity ratio of a company with $150 million of financial debt and $300 million of equity?", "options": ["2", "0.2", "0.5"], "correctIndex": 2, "explanation": "The ratio is financial debt divided by equity: $150 million / $300 million = 0.5." },
+        { "question": "Which is correct for a company with $90 million of current assets and $120 million of current liabilities?", "options": ["Its current ratio is below 1", "Its current ratio is 2", "It has no debt"], "correctIndex": 0, "explanation": "The current ratio is $90 million / $120 million = 0.75. Below 1 shows short-term debts exceed current assets." },
+        { "question": "With $300 million of debt, $60 million of cash and $80 million of EBITDA, what is net debt to EBITDA?", "options": ["3.75", "3", "2.25"], "correctIndex": 1, "explanation": "Net debt is $300 million - $60 million = $240 million. The ratio is $240 million / $80 million = 3." }
+      ]
+    },
+    {
+      "code": "7.8",
+      "version": 1,
+      "title": "Cash flow statement",
+      "durationMin": 4,
+      "objective": "Tell apart operating, investing and financing cash flows.",
+      "cards": [
+        { "title": "Profit and cash", "body": "Profit on the income statement does not mean cash has come in. For example, sales on credit are recorded as revenue, but the customer may pay months later. The cash flow statement shows how much cash actually came in and went out during the period." },
+        { "title": "Three sections", "body": "Operating cash flow comes from the business itself. Investing cash flow shows purchases and sales of assets. Financing cash flow consists of borrowing, debt repayment, dividends and buybacks.", "visualBrief": "Three-part diagram: Operating, Investing, Financing; arrows from each to a Change in cash box in the middle." },
+        { "title": "Operating cash flow", "body": "Operating cash flow is the cash the company generates from its core business. The example company's net income is $70 million, while its operating cash flow is $110 million. Part of the difference comes from $20 million of depreciation, which needs no cash outflow, and the rest from changes in working capital." },
+        { "title": "Profit and cash in step", "body": "Over the long term, operating cash flow is expected to be close to or above net income. If profit stays high while cash flow stays weak, receivables may not be collected or inventory may be piling up. This is a warning sign that needs careful review." },
+        { "title": "Reading the financing section", "body": "The financing section shows how the company raises cash and how it distributes it to shareholders. A company that keeps borrowing to pay dividends is not funding them from its business. This section gives important clues about whether a dividend is sustainable." }
+      ],
+      "quiz": [
+        { "question": "What are the three sections of the cash flow statement?", "options": ["Revenue, expenses and profit", "Operating, investing and financing", "Assets, liabilities and equity"], "correctIndex": 1, "explanation": "The cash flow statement has three sections: operating, investing and financing. The other options are income statement and balance sheet items." },
+        { "question": "What can it signal if profit stays high while operating cash flow is weak?", "options": ["Receivables are not being collected", "The company has no debt", "The dividend will rise"], "correctIndex": 0, "explanation": "If profit is recorded but cash does not come in, sales may not be getting collected or inventory may be piling up." },
+        { "question": "In which section of the cash flow statement does new borrowing appear?", "options": ["Operating", "Investing", "Financing"], "correctIndex": 2, "explanation": "Borrowing, debt repayment, dividends and buybacks appear in financing cash flow." }
+      ]
+    },
+    {
+      "code": "7.9",
+      "version": 1,
+      "title": "Free cash flow",
+      "durationMin": 3,
+      "objective": "Learn how free cash flow is calculated and why it can differ from profit.",
+      "cards": [
+        { "title": "Capital expenditure", "body": "Companies invest in assets such as machinery, buildings and technology to sustain and grow their business. This spending is called capital expenditure (capex) and appears in the investing section of the cash flow statement." },
+        { "title": "Free cash flow", "body": "Free cash flow is operating cash flow minus capital expenditure. If the example company's operating cash flow is $110 million and its capital expenditure $50 million, its free cash flow is $60 million.", "visualBrief": "Calculation: Operating cash flow $110 million, Capital expenditure -$50 million, Free cash flow $60 million." },
+        { "title": "Why it matters", "body": "Free cash flow is the cash a company can use freely after sustaining its business. It can be used to repay debt, pay dividends, buy back shares or make new investments. Many investors see it as a more reliable measure than profit." },
+        { "title": "Profit but no cash", "body": "A company that looks profitable but keeps spending heavily on capex can have negative free cash flow. This can be normal for companies in a growth phase, but if it lasts, the company becomes dependent on outside financing." },
+        { "title": "Comparing with profit", "body": "Free cash flow divided by net income shows how much of the profit actually turns into cash. For the example company, it is $60 million / $70 million = about 86%. If this ratio stays very low for years, it can call the quality of the profit into question." }
+      ],
+      "quiz": [
+        { "question": "What is the free cash flow of a company with operating cash flow of $200 million and capex of $80 million?", "options": ["$120 million", "$280 million", "$80 million"], "correctIndex": 0, "explanation": "Free cash flow is operating cash flow minus capital expenditure: $200 million - $80 million = $120 million." },
+        { "question": "What can free cash flow be used for?", "options": ["Only paying taxes", "Only increasing revenue", "Debt repayment, dividends and buybacks"], "correctIndex": 2, "explanation": "Free cash flow is the cash left after sustaining the business. It can be used for debt repayment, dividends, buybacks and new investments." },
+        { "question": "What can prolonged negative free cash flow lead to?", "options": ["A falling share count", "Dependence on outside financing", "A rising gross margin"], "correctIndex": 1, "explanation": "A company that cannot generate enough cash from its business has to cover the gap by borrowing or issuing new shares." }
+      ]
+    },
+    {
+      "code": "7.10",
+      "version": 1,
+      "title": "Growth",
+      "durationMin": 3,
+      "objective": "Evaluate revenue and profit growth in terms of sustainability.",
+      "cards": [
+        { "title": "Measuring growth", "body": "Growth is usually measured as the percentage change in revenue and profit from the previous period. If the example company's revenue rises from $500 million to $550 million, annual revenue growth is 10%." },
+        { "title": "Revenue and profit growth", "body": "Revenue growth shows the increase in sales, while profit growth shows how much more is earned from those sales. If the example company's net income rises from $70 million to $77 million, profit has also grown 10%. If revenue rises while profit falls, the growth is not profitable.", "visualBrief": "Two bar groups, Year 1 and Year 2: Revenue from $500 million to $550 million, Net income from $70 million to $77 million; both increases labelled 10%." },
+        { "title": "Sources of growth", "body": "Growth can come from selling more, raising prices, entering new markets or acquiring other companies. Growth from acquisitions should be judged separately from organic growth, which comes from the company's own business." },
+        { "title": "Sustainability", "body": "Very high growth rates cannot last long. As a company gets bigger, achieving the same percentage increase requires much larger amounts of new sales. Doubling $10 million of revenue is far easier than doubling $10 billion." },
+        { "title": "The effect of inflation", "body": "Part of revenue growth can come purely from price increases. When annual inflation is 4%, revenue growth of 5% can show that the volume of products sold barely grew. Inflation should be taken into account when judging growth." }
+      ],
+      "quiz": [
+        { "question": "What is the revenue growth of a company whose revenue rises from $200 million to $230 million?", "options": ["30%", "15%", "13%"], "correctIndex": 1, "explanation": "Growth is the increase divided by the starting value: ($230 million - $200 million) / $200 million = 15%." },
+        { "question": "What is growth from a company's own business, not from acquisitions, called?", "options": ["Organic growth", "Real growth", "Gross growth"], "correctIndex": 0, "explanation": "Growth from a company's existing business is called organic growth. Growth from acquisitions is judged separately." },
+        { "question": "What does falling net income while revenue grows show?", "options": ["The growth is very healthy", "Margins have risen", "The growth is not profitable"], "correctIndex": 2, "explanation": "If sales rise while profit falls, the growth is not creating extra profit. In healthy growth, profit rises along with revenue." }
+      ]
+    },
+    {
+      "code": "7.11",
+      "version": 1,
+      "title": "Management quality",
+      "durationMin": 3,
+      "objective": "Evaluate management's use of capital, transparency and reliability.",
+      "cards": [
+        { "title": "The role of management", "body": "Two companies in the same sector with similar resources can achieve very different results depending on their management's decisions. Management decides how profit is used, which investments are made and how risks are managed." },
+        { "title": "Use of capital", "body": "One of management's most important tasks is to use capital efficiently. Return on equity (ROE) is net income divided by equity and shows how much profit shareholders' capital generates. For the example company, it is $70 million / $300 million = about 23%." },
+        { "title": "Beware of high ROE", "body": "A high ROE does not always mean good management. High debt can shrink equity and inflate ROE artificially. ROE is therefore evaluated together with leverage ratios." },
+        { "title": "Transparency and consistency", "body": "Reliable management teams share their goals clearly, admit mistakes and keep their promises. Comparing past statements with later results helps show how realistic management is. Frequently changing goals and convoluted explanations are warning signs." },
+        { "title": "Aligned interests", "body": "Executives owning a meaningful number of shares can help align their interests with shareholders'. Large bonuses tied to short-term targets can encourage decisions that sacrifice the long term. Executive pay is disclosed in annual reports and general meeting documents." }
+      ],
+      "quiz": [
+        { "question": "What is the ROE of a company with net income of $50 million and equity of $250 million?", "options": ["5%", "25%", "20%"], "correctIndex": 2, "explanation": "ROE is net income divided by equity: $50 million / $250 million = 20%." },
+        { "question": "Why does a high ROE not always show good management?", "options": ["ROE is calculated from revenue", "High debt can inflate ROE artificially", "ROE only applies to banks"], "correctIndex": 1, "explanation": "As debt rises, equity can shrink and the same profit shows a higher ROE. ROE is therefore evaluated together with debt." },
+        { "question": "Which is a warning sign about management?", "options": ["Frequently changing goals", "Clearly shared goals", "Admitting mistakes"], "correctIndex": 0, "explanation": "Frequently changing goals can signal that management is unrealistic or struggling to explain results." }
+      ]
+    },
+    {
+      "code": "7.12",
+      "version": 1,
+      "title": "Earnings season and expectations",
+      "durationMin": 4,
+      "objective": "Understand how results move the price relative to expectations.",
+      "cards": [
+        { "title": "Earnings season", "body": "The weeks when companies announce their quarterly results are called earnings season. In the US, it usually starts a few weeks after each quarter ends. Results are mostly announced outside the regular session, followed by a management conference call." },
+        { "title": "Expectations", "body": "Analysts forecast companies' revenue and earnings per share in advance. The average of these forecasts is called the consensus estimate. The share price reacts by comparing the reported results with that expectation." },
+        { "title": "Expectations and price reaction", "body": "If the market expects EPS of $0.50 and the company reports $0.55, the result beats expectations. But the price reacts not only to the past quarter but also to expectations about the future. A company that reports strong results with a weak outlook can see its stock fall.", "visualBrief": "Two bars: Expected EPS $0.50 and Reported EPS $0.55; the difference labelled Beat expectations." },
+        { "title": "The company's own forecast", "body": "Many companies share their own revenue and profit forecast for the next quarter or year; this is called guidance. Raising or lowering guidance often moves the price more than the reported quarter itself." },
+        { "title": "Sharp moves", "body": "After earnings announcements, stocks can move 10% or more in a single day. Because these moves often happen outside the session, they create price gaps. It is important to consider position size before earnings season accordingly." },
+        { "title": "In this app", "body": "In this app, the AI analysis on a stock's detail screen briefly summarises the stock's recent price movement. It does not include company news or earnings results; for that information, you need to review the company's official disclosures." }
+      ],
+      "quiz": [
+        { "question": "What does the consensus estimate refer to?", "options": ["The company's profit last year", "The average of analyst forecasts", "The stock's target price"], "correctIndex": 1, "explanation": "The consensus estimate is the average of analysts' revenue and EPS forecasts. Reported results are compared against it." },
+        { "question": "Why might a stock fall despite beating expectations?", "options": ["A weak outlook was announced", "Commissions rose", "The share count fell"], "correctIndex": 0, "explanation": "The price also reacts to expectations about the future. If weak guidance comes with a strong quarter, the stock can fall." },
+        { "question": "What is a company's own forecast of future results called?", "options": ["Consensus estimate", "Ex-dividend", "Guidance"], "correctIndex": 2, "explanation": "The revenue and profit forecast a company shares for coming periods is called guidance. The consensus estimate is the analysts' average." }
+      ],
+      "task": { "type": "VIEW_DETAIL", "text": "Open a stock in your watchlist and read the AI analysis on its detail screen.", "target": "watchlist" }
+    },
+    {
+      "code": "7.13",
+      "version": 1,
+      "title": "Level review",
+      "durationMin": 5,
+      "objective": "Reinforce company analysis concepts with a summary and questions.",
+      "cards": [
+        { "title": "Summary: business and statements", "body": "Fundamental analysis examines a company's business and financial position. The income statement shows period profit, the balance sheet assets and liabilities, and the cash flow statement the movement of cash. A lasting competitive advantage lets high profitability last a long time." },
+        { "title": "Summary: ratios", "body": "Margins show the profit left from each sale, leverage ratios financial resilience and free cash flow the cash a company can use freely. Ratios are interpreted against companies in the same sector and the company's own history." }
+      ],
+      "quiz": [
+        { "question": "What is the gross margin of a company with revenue of $400 million and gross profit of $160 million?", "options": ["60%", "40%", "16%"], "correctIndex": 1, "explanation": "Gross margin is gross profit divided by revenue: $160 million / $400 million = 40%." },
+        { "question": "With operating profit of $50 million, interest of $10 million and tax of $8 million, what is net income?", "options": ["$32 million", "$40 million", "$68 million"], "correctIndex": 0, "explanation": "Net income is operating profit minus interest and tax: $50 million - $10 million - $8 million = $32 million." },
+        { "question": "What are the liabilities of a company with assets of $1,000 million and equity of $400 million?", "options": ["$1,400 million", "$400 million", "$600 million"], "correctIndex": 2, "explanation": "From assets = liabilities + equity, liabilities are $1,000 million - $400 million = $600 million." },
+        { "question": "With operating profit of $90 million and interest expense of $15 million, what is interest coverage?", "options": ["1.35", "6", "75"], "correctIndex": 1, "explanation": "Interest coverage is operating profit divided by interest expense: $90 million / $15 million = 6." },
+        { "question": "With operating cash flow of $75 million and capex of $30 million, what is free cash flow?", "options": ["$45 million", "$105 million", "$30 million"], "correctIndex": 0, "explanation": "Free cash flow is operating cash flow minus capital expenditure: $75 million - $30 million = $45 million." },
+        { "question": "What is the EPS of a company with net income of $24 million and 12 million shares?", "options": ["$0.50", "$12", "$2"], "correctIndex": 2, "explanation": "EPS is net income divided by the number of shares: $24 million / 12 million = $2." },
+        { "question": "Which competitive advantage is a product gaining value as its users grow?", "options": ["Cost advantage", "Network effect", "Legal protection"], "correctIndex": 1, "explanation": "Each new user making the product more valuable for others is called a network effect." },
+        { "question": "Which is correct for a company whose revenue rises 8% while net income falls 5%?", "options": ["Its growth is not profitable", "Its margins have risen", "It has no organic growth"], "correctIndex": 0, "explanation": "If sales rise while profit falls, the growth creates no extra profit. The net margin has also fallen." }
+      ]
+    }
+  ]
+}

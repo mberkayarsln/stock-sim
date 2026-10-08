@@ -1,0 +1,238 @@
+{
+  "level": 6,
+  "title": "Teknik göstergeler",
+  "sub": "Ortalamalar, RSI, MACD, Bollinger",
+  "lessons": [
+    {
+      "code": "6.1",
+      "version": 1,
+      "title": "Gösterge nedir",
+      "durationMin": 3,
+      "objective": "Göstergelerin fiyattan türetildiğini ve gecikmeli çalıştığını kavramak.",
+      "cards": [
+        { "title": "Teknik gösterge", "body": "Teknik gösterge, fiyat ve hacim verilerinden belirli bir formülle hesaplanan bir değerdir. Göstergeler, grafikte gözle seçilmesi zor olan eğilimi, hızı veya oynaklığı sayısal olarak özetlemeye çalışır." },
+        { "title": "Gösterge türleri", "body": "Göstergeler genellikle neyi ölçtüklerine göre gruplanır. Trend göstergeleri fiyatın yönünü, momentum göstergeleri hareketin hızını, oynaklık göstergeleri dalgalanmanın büyüklüğünü, hacim göstergeleri ise işlem yoğunluğunu ölçer.", "visualBrief": "Dört kutu: Trend (yön), Momentum (hız), Oynaklık (dalgalanma), Hacim (işlem yoğunluğu)." },
+        { "title": "Göstergeler gecikmelidir", "body": "Göstergelerin çoğu geçmiş fiyatlardan hesaplandığı için fiyatın gerisinden gelir. Fiyat yön değiştirdikten bir süre sonra gösterge de değişir. Bu gecikme, göstergelerin geleceği değil geçmişi özetlediğini hatırlatır." },
+        { "title": "Yeni bilgi üretmez", "body": "Gösterge, grafikte zaten var olan fiyat ve hacim bilgisini farklı bir biçimde gösterir. Şirket, ekonomi veya haberler hakkında yeni bilgi içermez. Bu nedenle göstergeler fiyatı yorumlamaya yardımcı olur, ancak fiyatın neden hareket ettiğini açıklamaz." },
+        { "title": "Bu uygulamada", "body": "Bu uygulamanın grafiklerinde teknik göstergeler gösterilmez. Bu seviyedeki kavramlar, başka platformlarda karşılaşacağınız göstergeleri doğru yorumlayabilmeniz için anlatılmaktadır." }
+      ],
+      "quiz": [
+        { "question": "Teknik gösterge nedir?", "options": ["Şirketin finansal raporu", "Fiyat ve hacimden formülle hesaplanan değer", "Düzenleyici kurumun yayımladığı bir oran"], "correctIndex": 1, "explanation": "Teknik gösterge, fiyat ve hacim verilerinden belirli bir formülle hesaplanır. Şirket veya ekonomi hakkında yeni bilgi içermez." },
+        { "question": "Göstergelerin çoğu neden gecikmelidir?", "options": ["Geçmiş fiyatlardan hesaplandıkları için", "Borsa verileri geç geldiği için", "Komisyon nedeniyle"], "correctIndex": 0, "explanation": "Göstergeler geçmiş fiyatlardan hesaplanır. Bu nedenle fiyat yön değiştirdikten bir süre sonra değişirler." },
+        { "question": "Momentum göstergeleri neyi ölçer?", "options": ["İşlem yoğunluğunu", "Şirketin kârlılığını", "Fiyat hareketinin hızını"], "correctIndex": 2, "explanation": "Momentum göstergeleri fiyat hareketinin hızını ve gücünü ölçer. İşlem yoğunluğunu ise hacim göstergeleri ölçer." }
+      ]
+    },
+    {
+      "code": "6.2",
+      "version": 1,
+      "title": "Basit hareketli ortalama",
+      "durationMin": 4,
+      "objective": "Basit hareketli ortalamanın hesabını ve trendi yumuşatmasını öğrenmek.",
+      "cards": [
+        { "title": "Hareketli ortalama", "body": "Hareketli ortalama, son belirli sayıdaki kapanış fiyatının ortalamasıdır ve her yeni günde yeniden hesaplanır. Yeni günün fiyatı hesaba eklenir, en eski gün çıkarılır. Böylece ortalama zaman içinde fiyatla birlikte hareket eder." },
+        { "title": "Basit ortalama hesabı", "body": "Basit hareketli ortalama (SMA, Simple Moving Average) tüm günlere eşit ağırlık verir. Son beş kapanış $10, $11, $12, $13 ve $14 ise beş günlük ortalama $60 / 5 = $12 olur. Ertesi gün kapanış $15 olursa ortalama $13'e yükselir.", "visualBrief": "Tablo: Gün 1–5 kapanışları $10, $11, $12, $13, $14 ve ortalama $12; Gün 6 kapanışı $15 eklenip Gün 1 çıkınca ortalama $13." },
+        { "title": "Fiyatı yumuşatmak", "body": "Hareketli ortalama günlük dalgalanmaları yumuşatır ve genel yönü daha görünür kılar. Ortalamanın yükselmesi yükselen, düşmesi düşen bir eğilime işaret eder. Fiyatın ortalamanın üzerinde ya da altında olması da eğilim hakkında fikir verir.", "visualBrief": "Dalgalı fiyat çizgisi ve onun içinden geçen daha düzgün bir çizgi; düzgün çizgi Hareketli ortalama etiketli." },
+        { "title": "Dönem seçimi", "body": "Yaygın kullanılan dönemler 20, 50 ve 200 gündür. Kısa dönemli ortalamalar fiyata yakın seyreder ve hızlı tepki verir. 200 günlük gibi uzun dönemli ortalamalar ise yavaş hareket eder ve uzun vadeli eğilimi gösterir." },
+        { "title": "Gecikme", "body": "Hareketli ortalama geçmiş fiyatlardan hesaplandığı için her zaman gecikmelidir. Dönem uzadıkça gecikme de artar. Sert bir dönüşte ortalama, yönün değiştiğini ancak fiyat bir süre yeni yönde ilerledikten sonra gösterir." }
+      ],
+      "quiz": [
+        { "question": "Son dört kapanış $20, $22, $24 ve $26 ise dört günlük basit ortalama nedir?", "options": ["$23", "$26", "$24"], "correctIndex": 0, "explanation": "Dört kapanışın toplamı $92'dir. Basit ortalama $92 / 4 = $23 olur." },
+        { "question": "Hangi ortalama fiyata daha hızlı tepki verir?", "options": ["50 günlük", "200 günlük", "20 günlük"], "correctIndex": 2, "explanation": "Kısa dönemli ortalamalar daha az gün içerdiği için yeni fiyatlardan daha fazla etkilenir ve daha hızlı tepki verir." },
+        { "question": "Hareketli ortalamanın dönemi uzadıkça ne olur?", "options": ["Fiyata daha yakın seyreder", "Gecikme artar", "Gecikme azalır"], "correctIndex": 1, "explanation": "Uzun dönemli ortalama daha fazla geçmiş fiyat içerir. Bu nedenle daha yavaş hareket eder ve gecikmesi artar." }
+      ]
+    },
+    {
+      "code": "6.3",
+      "version": 1,
+      "title": "Üssel hareketli ortalama",
+      "durationMin": 4,
+      "objective": "Üssel ortalamanın son fiyatlara daha fazla ağırlık verdiğini anlamak.",
+      "cards": [
+        { "title": "Üssel hareketli ortalama", "body": "Üssel hareketli ortalama (EMA, Exponential Moving Average), son fiyatlara daha fazla, eski fiyatlara daha az ağırlık verir. Bu nedenle fiyat değişimlerine basit ortalamadan daha hızlı tepki verir." },
+        { "title": "Hesap mantığı", "body": "EMA'da her gün, yeni kapanış ile önceki EMA arasındaki farkın belirli bir oranı eklenir. 9 günlük EMA'da bu oran 2 / (9 + 1) = 0,2'dir. Önceki EMA $50 ve kapanış $56 ise yeni EMA $50 + ($56 - $50) x 0,2 = $51,20 olur.", "visualBrief": "Hesap şeması: Önceki EMA $50, Kapanış $56, Fark $6, Oran 0,2, Eklenen $1,20, Yeni EMA $51,20." },
+        { "title": "SMA ile karşılaştırma", "body": "Fiyat sert biçimde yükseldiğinde EMA, aynı dönemli SMA'dan daha önce yukarı döner. Bu, değişimleri erken yakalamayı sağlar. Ancak daha hızlı tepki, kısa süreli dalgalanmalara da daha fazla tepki vermek anlamına gelir.", "visualBrief": "Sert yükselen fiyat çizgisi; EMA çizgisi fiyata daha yakın ve daha erken dönüyor, SMA çizgisi daha geriden geliyor; iki çizgi etiketli." },
+        { "title": "Hangisi ne zaman", "body": "EMA, kısa vadeli değişimlere duyarlılığın önemli olduğu durumlarda tercih edilir. SMA ise daha sakin ve kararlı bir eğilim çizgisi sunar. İkisi de aynı temel bilgiyi kullanır; aralarındaki fark yalnızca ağırlıklandırma biçimidir." },
+        { "title": "Diğer göstergelerin yapı taşı", "body": "EMA, birçok başka göstergenin hesaplanmasında kullanılır. Bu seviyenin ilerleyen derslerinde anlatılacak MACD, doğrudan iki EMA arasındaki farka dayanır." }
+      ],
+      "quiz": [
+        { "question": "EMA'yı SMA'dan ayıran temel özellik nedir?", "options": ["Son fiyatlara daha fazla ağırlık vermesi", "Yalnızca hacmi kullanması", "Hiç gecikmemesi"], "correctIndex": 0, "explanation": "EMA son fiyatlara daha fazla ağırlık verir. Yine de geçmiş fiyatlardan hesaplandığı için gecikmesi tamamen ortadan kalkmaz." },
+        { "question": "4 günlük EMA'da kullanılan oran nedir?", "options": ["0,25", "0,2", "0,4"], "correctIndex": 2, "explanation": "Oran 2 / (dönem + 1) formülüyle bulunur: 2 / (4 + 1) = 0,4." },
+        { "question": "EMA'nın daha hızlı tepki vermesinin dezavantajı nedir?", "options": ["Hesaplanamaması", "Kısa süreli dalgalanmalara da tepki vermesi", "Uzun vadeli eğilimi daha iyi göstermesi"], "correctIndex": 1, "explanation": "Son fiyatlara daha fazla ağırlık veren EMA, anlamlı değişimlerin yanında kısa süreli dalgalanmalardan da daha çok etkilenir." }
+      ]
+    },
+    {
+      "code": "6.4",
+      "version": 1,
+      "title": "Ortalama kesişimleri",
+      "durationMin": 3,
+      "objective": "Kesişimlerin anlamını ve yatay piyasada yanıltıcılığını öğrenmek.",
+      "cards": [
+        { "title": "Fiyat ve ortalama kesişimi", "body": "Fiyatın hareketli ortalamanın üzerine çıkması, kısa vadede alıcıların güç kazandığına işaret edebilir. Altına inmesi ise satıcıların baskın hale geldiğini gösterebilir. Bu kesişimler, trend değişiminin olası belirtileri olarak izlenir." },
+        { "title": "İki ortalamanın kesişimi", "body": "Kısa dönemli bir ortalamanın uzun dönemli bir ortalamayı yukarı kesmesi yükseliş işareti olarak yorumlanır. 50 günlük ortalamanın 200 günlüğü yukarı kesmesine altın kesişim, aşağı kesmesine ölüm kesişimi denir.", "visualBrief": "İki çizgi: 50 günlük ortalama 200 günlük ortalamayı aşağıdan yukarı kesiyor; kesişim noktası Altın kesişim etiketli." },
+        { "title": "Gecikmenin bedeli", "body": "Kesişimler ortalamalardan oluştuğu için geç gelir. 50 ve 200 günlük ortalamalar kesiştiğinde fiyat yeni yönde önemli bir yol almış olabilir. Bu nedenle kesişimler hareketin başlangıcını değil, devamını yakalamaya yöneliktir." },
+        { "title": "Yatay piyasada yanıltıcı sinyal", "body": "Fiyat yatay seyrederken ortalamalar birbirine yakın kalır ve sık sık kesişir. Her kesişim bir sinyal gibi görünse de fiyat belirgin bir yöne gitmez. Bu durumda kesişimlere göre işlem yapmak art arda küçük kayıplara ve komisyonlara yol açabilir." },
+        { "title": "Kesişimleri yorumlamak", "body": "Kesişimler en çok güçlü ve uzun süren trendlerde işe yarar. Bir kesişimi değerlendirirken trendin genel yapısına, hacme ve destek-direnç seviyelerine de bakmak sinyalin güvenilirliğini artırır." }
+      ],
+      "quiz": [
+        { "question": "50 günlük ortalamanın 200 günlüğü yukarı kesmesine ne denir?", "options": ["Ölüm kesişimi", "Boyun çizgisi", "Altın kesişim"], "correctIndex": 2, "explanation": "Kısa dönemli 50 günlük ortalamanın uzun dönemli 200 günlüğü yukarı kesmesi altın kesişim olarak adlandırılır." },
+        { "question": "Ortalama kesişimleri hangi piyasa koşulunda en çok yanıltır?", "options": ["Güçlü yükselen trendde", "Yatay seyreden piyasada", "Güçlü düşen trendde"], "correctIndex": 1, "explanation": "Yatay piyasada ortalamalar birbirine yakın kalır ve sık sık kesişir. Bu kesişimlerin çoğu belirgin bir harekete dönüşmez." },
+        { "question": "Kesişim sinyallerinin temel dezavantajı nedir?", "options": ["Gecikmeli gelmeleri", "Hiç oluşmamaları", "Yalnızca hacme dayanmaları"], "correctIndex": 0, "explanation": "Kesişimler ortalamalardan oluştuğu için fiyatın gerisinden gelir. Sinyal oluştuğunda hareketin bir bölümü çoktan gerçekleşmiş olabilir." }
+      ]
+    },
+    {
+      "code": "6.5",
+      "version": 1,
+      "title": "RSI",
+      "durationMin": 4,
+      "objective": "RSI'ın aşırı alım ve aşırı satım bölgelerini nasıl gösterdiğini öğrenmek.",
+      "cards": [
+        { "title": "Momentum", "body": "Momentum, fiyat hareketinin hızını ve gücünü ifade eder. Fiyat aynı yönde ilerlerken hareketin yavaşlaması, yönün değişebileceğine dair erken bir işaret olabilir. Momentum göstergeleri bu hızı ölçmeye çalışır." },
+        { "title": "RSI nedir", "body": "Göreceli güç endeksi (RSI, Relative Strength Index), belirli bir dönemdeki ortalama kazançları ortalama kayıplarla karşılaştırır ve sonucu 0 ile 100 arasında bir değer olarak verir. En yaygın kullanılan dönem 14'tür." },
+        { "title": "Hesap mantığı", "body": "RSI, ortalama kazancın ortalama kayba oranından hesaplanır: RSI = 100 - 100 / (1 + oran). Ortalama kazanç ortalama kaybın iki katıysa oran 2'dir ve RSI 100 - 100 / 3 = yaklaşık 66,7 olur. Kazançlar ve kayıplar eşitse RSI 50'dir." },
+        { "title": "Aşırı alım ve aşırı satım", "body": "RSI'ın 70'in üzerinde olması aşırı alım, 30'un altında olması aşırı satım bölgesi olarak yorumlanır. Bu bölgeler, fiyatın kısa sürede çok hızlı hareket ettiğini gösterir.", "visualBrief": "RSI paneli: 70 ve 30 seviyelerinde yatay çizgiler, 70 üstü Aşırı alım, 30 altı Aşırı satım etiketli; RSI çizgisi iki bölgeye de değiyor." },
+        { "title": "Sık yapılan hata", "body": "Aşırı alım, fiyatın hemen düşeceği anlamına gelmez. Güçlü yükselen trendlerde RSI haftalarca 70'in üzerinde kalabilir. Bu nedenle RSI'ı tek başına alım veya satım sinyali olarak kullanmak yanıltıcı olabilir." }
+      ],
+      "quiz": [
+        { "question": "RSI hangi aralıkta değer alır?", "options": ["-100 ile 100", "0 ile 100", "0 ile 1"], "correctIndex": 1, "explanation": "RSI, ortalama kazanç ve kayıpların oranından hesaplanır ve her zaman 0 ile 100 arasında bir değer alır." },
+        { "question": "Ortalama kazanç ile ortalama kayıp eşitse RSI kaçtır?", "options": ["50", "70", "30"], "correctIndex": 0, "explanation": "Eşitlik durumunda oran 1'dir: RSI = 100 - 100 / (1 + 1) = 50." },
+        { "question": "RSI'ın 75 olması hakkında hangisi doğrudur?", "options": ["Fiyat hemen düşecektir", "Hisse ucuzdur", "Fiyat kısa sürede hızlı yükselmiştir"], "correctIndex": 2, "explanation": "70 üzeri, fiyatın kısa sürede hızlı yükseldiğini gösterir. Ancak güçlü trendlerde RSI uzun süre bu bölgede kalabilir; hemen düşüş anlamına gelmez." }
+      ]
+    },
+    {
+      "code": "6.6",
+      "version": 1,
+      "title": "MACD",
+      "durationMin": 4,
+      "objective": "MACD çizgisini, sinyal çizgisini ve histogramı yorumlamak.",
+      "cards": [
+        { "title": "MACD nedir", "body": "MACD (Moving Average Convergence Divergence), iki üssel hareketli ortalama arasındaki farka dayanan bir göstergedir. Genellikle 12 günlük EMA'dan 26 günlük EMA çıkarılarak hesaplanır. Hem trend yönünü hem de momentumu izlemek için kullanılır." },
+        { "title": "Üç bileşen", "body": "MACD çizgisi iki EMA arasındaki farktır. Sinyal çizgisi, MACD çizgisinin 9 günlük EMA'sıdır. Histogram ise MACD çizgisi ile sinyal çizgisi arasındaki farkı çubuklarla gösterir.", "visualBrief": "MACD paneli: MACD çizgisi, sinyal çizgisi ve sıfır çizgisi etrafında yukarı ve aşağı uzanan histogram çubukları; üç bileşen etiketli." },
+        { "title": "Bir örnek", "body": "12 günlük EMA $52 ve 26 günlük EMA $50 ise MACD çizgisi 2'dir. Sinyal çizgisi 1,5 ise histogram 2 - 1,5 = 0,5 olur. Pozitif MACD, kısa vadeli ortalamanın uzun vadelinin üzerinde olduğunu gösterir." },
+        { "title": "Yorumlama", "body": "MACD çizgisinin sinyal çizgisini yukarı kesmesi yükseliş, aşağı kesmesi düşüş işareti olarak yorumlanır. Histogramın küçülmesi, mevcut hareketin hız kaybettiğine işaret edebilir. MACD'nin sıfırın üzerinde olması genel olarak yükselen bir eğilimi gösterir." },
+        { "title": "Sınırlar", "body": "MACD hareketli ortalamalardan türetildiği için gecikmelidir. Yatay piyasalarda sinyal çizgisini sık sık keserek yanıltıcı sinyaller üretebilir. Ayrıca sabit bir üst ve alt sınırı olmadığından aşırı alım veya aşırı satım ölçüsü olarak kullanılmaz." }
+      ],
+      "quiz": [
+        { "question": "MACD çizgisi nasıl hesaplanır?", "options": ["12 günlük EMA - 26 günlük EMA", "26 günlük EMA - 9 günlük EMA", "20 günlük SMA + 2 standart sapma"], "correctIndex": 0, "explanation": "MACD çizgisi, 12 günlük EMA ile 26 günlük EMA arasındaki farktır." },
+        { "question": "MACD 1,8 ve sinyal çizgisi 2,1 ise histogram kaçtır?", "options": ["0,3", "3,9", "-0,3"], "correctIndex": 2, "explanation": "Histogram, MACD çizgisinden sinyal çizgisinin çıkarılmasıyla bulunur: 1,8 - 2,1 = -0,3." },
+        { "question": "Histogramın küçülmesi neye işaret edebilir?", "options": ["Hareketin hızlandığına", "Hareketin hız kaybettiğine", "Hacmin arttığına"], "correctIndex": 1, "explanation": "Histogram, MACD ile sinyal çizgisi arasındaki farktır. Farkın küçülmesi, mevcut hareketin momentum kaybettiğine işaret edebilir." }
+      ]
+    },
+    {
+      "code": "6.7",
+      "version": 1,
+      "title": "Bollinger bantları",
+      "durationMin": 4,
+      "objective": "Bollinger bantlarının oynaklığı nasıl ölçtüğünü öğrenmek.",
+      "cards": [
+        { "title": "Standart sapma", "body": "Standart sapma, fiyatların ortalama etrafında ne kadar dağıldığını ölçen istatistiksel bir değerdir. Fiyatlar ortalamaya yakın kalıyorsa standart sapma küçük, ortalamadan çok uzaklaşıyorsa büyüktür. Oynaklığın sayısal bir ölçüsü olarak kullanılır." },
+        { "title": "Bollinger bantları", "body": "Bollinger bantları genellikle 20 günlük basit ortalama ile bu ortalamanın 2 standart sapma üstünde ve altında çizilen iki banttan oluşur. Ortalama $100 ve standart sapma $3 ise üst bant $106, alt bant $94 olur.", "visualBrief": "Fiyat çizgisi etrafında üç çizgi: ortada Ortalama $100, üstte Üst bant $106, altta Alt bant $94; bantlar arasındaki alan hafif gölgeli." },
+        { "title": "Daralma ve genişleme", "body": "Oynaklık arttığında bantlar genişler, azaldığında daralır. Bantların uzun süre dar kalması sakin bir dönemi gösterir ve bu dönemleri çoğu zaman daha sert hareketler izler. Ancak daralma, hareketin yönü hakkında bilgi vermez.", "visualBrief": "Önce birbirine yaklaşan dar bantlar Daralma etiketli, ardından fiyatın sert hareketiyle açılan geniş bantlar Genişleme etiketli." },
+        { "title": "Banda değmek", "body": "Fiyatın üst banda değmesi kendi başına satış, alt banda değmesi alış sinyali değildir. Güçlü trendlerde fiyat uzun süre bantlardan birine yakın ilerleyebilir. Bantlar yalnızca fiyatın son dönemine göre görece yüksek veya düşük olduğunu gösterir." },
+        { "title": "Bantların kullanımı", "body": "Yatay piyasalarda bantlar fiyatın görece uç noktalarını göstermeye yardımcı olabilir. Trendli piyasalarda ise bantların bir yönde genişlemesi hareketin güçlü olduğunu gösterebilir. Her iki durumda da bantlar tek başına değil, diğer bulgularla birlikte değerlendirilir." }
+      ],
+      "quiz": [
+        { "question": "Ortalama $50 ve standart sapma $2 ise 2 standart sapmalı üst bant nedir?", "options": ["$54", "$52", "$56"], "correctIndex": 0, "explanation": "Üst bant, ortalamaya 2 standart sapma eklenerek bulunur: $50 + 2 x $2 = $54." },
+        { "question": "Bantların daralması neyi gösterir?", "options": ["Fiyatın düşeceğini", "Hacmin arttığını", "Oynaklığın azaldığını"], "correctIndex": 2, "explanation": "Bant genişliği standart sapmaya bağlıdır. Bantların daralması oynaklığın azaldığını gösterir; yön hakkında bilgi vermez." },
+        { "question": "Fiyatın üst banda değmesi hakkında hangisi doğrudur?", "options": ["Kesin bir satış sinyalidir", "Tek başına satış sinyali değildir", "Hissenin ucuz olduğunu gösterir"], "correctIndex": 1, "explanation": "Güçlü trendlerde fiyat uzun süre üst banda yakın ilerleyebilir. Banda değmek yalnızca fiyatın görece yüksek olduğunu gösterir." }
+      ]
+    },
+    {
+      "code": "6.8",
+      "version": 1,
+      "title": "Hacim göstergeleri",
+      "durationMin": 4,
+      "objective": "OBV ve VWAP gibi göstergelerin alım-satım baskısını ölçmesini anlamak.",
+      "cards": [
+        { "title": "Hacim göstergeleri", "body": "Hacim göstergeleri, fiyat hareketlerine eşlik eden işlem yoğunluğunu sayısal olarak özetler. Amaç, alım veya satım baskısının fiyattan önce ya da fiyatla birlikte güçlenip güçlenmediğini görmektir." },
+        { "title": "Denge hacmi (OBV)", "body": "Denge hacmi (OBV, On-Balance Volume), fiyatın yükseldiği günlerin hacmini ekler, düştüğü günlerin hacmini çıkarır. Yükselen bir günde 1.000, düşen bir günde 400, ardından yükselen bir günde 700 adet işlem görürse OBV sırasıyla 1.000, 600 ve 1.300 olur.", "visualBrief": "Üç günlük tablo: Gün 1 yükseliş +1.000, OBV 1.000; Gün 2 düşüş -400, OBV 600; Gün 3 yükseliş +700, OBV 1.300." },
+        { "title": "OBV'yi yorumlamak", "body": "OBV'nin mutlak değeri değil, yönü önemlidir. Fiyat yatay seyrederken OBV'nin yükselmesi, alımların sessizce arttığına işaret edebilir. Fiyat yükselirken OBV'nin düşmesi ise yükselişin geniş bir katılımla desteklenmediğini gösterebilir." },
+        { "title": "Hacim ağırlıklı ortalama fiyat", "body": "Hacim ağırlıklı ortalama fiyat (VWAP, Volume Weighted Average Price), gün içindeki işlemlerin hacimle ağırlıklandırılmış ortalama fiyatıdır. 100 adet $10'dan ve 300 adet $12'den işlem görmüşse VWAP ($1.000 + $3.600) / 400 = $11,50 olur." },
+        { "title": "VWAP'ın kullanımı", "body": "VWAP özellikle kurumsal yatırımcılar tarafından gün içi işlemlerin kalitesini ölçmek için referans olarak kullanılır. VWAP'ın altında alım yapan bir kurum, günün ortalamasından daha iyi fiyat elde etmiş sayılır. Gün içi bir ölçü olduğu için uzun vadeli analizde sınırlı kullanılır." }
+      ],
+      "quiz": [
+        { "question": "OBV, fiyatın düştüğü günün hacmiyle ne yapar?", "options": ["Ekler", "Çıkarır", "Görmezden gelir"], "correctIndex": 1, "explanation": "OBV, fiyatın yükseldiği günlerin hacmini ekler, düştüğü günlerin hacmini çıkarır." },
+        { "question": "50 adet $20'den ve 150 adet $24'ten işlem görmüşse VWAP nedir?", "options": ["$23", "$22", "$24"], "correctIndex": 0, "explanation": "Toplam tutar $1.000 + $3.600 = $4.600, toplam adet 200'dür. VWAP $4.600 / 200 = $23 olur." },
+        { "question": "Fiyat yükselirken OBV düşüyorsa bu ne gösterebilir?", "options": ["Alımların güçlü olduğunu", "Hacmin hiç olmadığını", "Yükselişin geniş katılımla desteklenmediğini"], "correctIndex": 2, "explanation": "Fiyat ile OBV'nin ters yönde hareket etmesi, yükselişe eşlik eden hacmin zayıf olduğuna işaret edebilir." }
+      ]
+    },
+    {
+      "code": "6.9",
+      "version": 1,
+      "title": "Göstergeleri birleştirmek",
+      "durationMin": 3,
+      "objective": "Farklı türde göstergeleri birbirini teyit edecek biçimde kullanmak.",
+      "cards": [
+        { "title": "Tek gösterge yetmez", "body": "Her gösterge piyasanın yalnızca bir yönünü ölçer ve her birinin yanıltıcı sinyal ürettiği dönemler vardır. Tek bir göstergeye dayanarak karar vermek, o göstergenin zayıf noktalarına tamamen açık kalmak demektir." },
+        { "title": "Farklı türleri birleştirmek", "body": "Göstergeleri birleştirirken farklı türlerden seçim yapmak yararlıdır. Örneğin trend için hareketli ortalama, momentum için RSI ve teyit için hacim birlikte kullanılabilir. Üçü aynı yönü gösterdiğinde sinyal daha anlamlı hale gelir.", "visualBrief": "Üç kutu yan yana: Trend (hareketli ortalama), Momentum (RSI), Hacim (OBV); üçünden ortadaki Teyit kutusuna oklar." },
+        { "title": "Aynı bilgiyi tekrarlamak", "body": "Aynı türden birkaç gösterge kullanmak, aynı bilgiyi tekrar tekrar görmek demektir. İki momentum göstergesinin aynı anda aşırı alım göstermesi iki ayrı teyit sayılmaz. Bu durum yanlış bir güven duygusu yaratabilir." },
+        { "title": "Çelişkili sinyaller", "body": "Göstergeler sık sık birbiriyle çelişir; biri yükseliş, diğeri düşüş işaret edebilir. Bu, piyasanın belirsiz olduğunu gösterir. Çelişki durumunda işlem yapmamak da geçerli bir karardır." },
+        { "title": "Sade yaklaşım", "body": "Grafiği çok sayıda göstergeyle doldurmak analizi iyileştirmez, aksine karar vermeyi zorlaştırır. Az sayıda, iyi anlaşılmış ve birbirini tamamlayan gösterge, karmaşık bir düzene göre genellikle daha kullanışlıdır." }
+      ],
+      "quiz": [
+        { "question": "Göstergeleri birleştirirken hangisi daha yararlıdır?", "options": ["Aynı türden çok sayıda gösterge", "Tek bir gösterge", "Farklı türlerden birbirini tamamlayan göstergeler"], "correctIndex": 2, "explanation": "Farklı türden göstergeler piyasanın farklı yönlerini ölçer. Aynı yönü göstermeleri daha anlamlı bir teyit sağlar." },
+        { "question": "İki momentum göstergesinin aynı anda aşırı alım göstermesi için hangisi doğrudur?", "options": ["Büyük ölçüde aynı bilgiyi tekrarlar", "İki bağımsız teyittir", "Kesin bir satış sinyalidir"], "correctIndex": 0, "explanation": "Aynı türden göstergeler benzer verileri benzer biçimde işler. Bu nedenle birbirlerini bağımsız olarak teyit etmezler." },
+        { "question": "Göstergeler birbiriyle çelişiyorsa hangisi makul bir yaklaşımdır?", "options": ["Daha fazla gösterge eklemek", "İşlem yapmamayı da bir seçenek olarak görmek", "En son değişen göstergeye uymak"], "correctIndex": 1, "explanation": "Çelişkili sinyaller piyasanın belirsiz olduğunu gösterir. Bu durumda işlem yapmamak da geçerli bir karardır." }
+      ]
+    },
+    {
+      "code": "6.10",
+      "version": 1,
+      "title": "Aşırı uyum (overfitting)",
+      "durationMin": 3,
+      "objective": "Geçmişe fazla uydurulmuş ayarların geleceğe neden taşınamadığını anlamak.",
+      "cards": [
+        { "title": "Aşırı uyum nedir", "body": "Aşırı uyum (overfitting), bir yöntemin ayarlarının geçmiş verilere o kadar sıkı uydurulmasıdır ki, geçmişteki rastlantısal dalgalanmalar da kural sanılır. Böyle bir yöntem geçmişte mükemmel görünür, ancak yeni verilerde başarısız olur." },
+        { "title": "Nasıl oluşur", "body": "Bir göstergenin dönemini 5'ten 50'ye kadar her değerle, eşik seviyelerini de onlarca farklı değerle denediğinizi düşünün. Yüzlerce kombinasyon arasından biri yalnızca şans eseri geçmişte çok iyi sonuç vermiş olabilir. Bu kombinasyonun gelecekte de işe yarayacağının hiçbir güvencesi yoktur." },
+        { "title": "Bir benzetme", "body": "Bir öğrencinin konuyu öğrenmek yerine geçmiş sınavların cevaplarını ezberlediğini düşünün. Aynı soruları gördüğünde tam puan alır, ancak yeni sorularda başarısız olur. Aşırı uyumlu bir yöntem de geçmiş veriyi ezberler, piyasanın işleyişini öğrenmez." },
+        { "title": "Uyarı işaretleri", "body": "Çok sayıda ayarı olan, ayarlar biraz değiştiğinde sonuçları sert biçimde bozulan ve geçmişte neredeyse hiç zarar etmeyen yöntemler aşırı uyum şüphesi taşır. Gerçek piyasada hiçbir yöntem sürekli kazanmaz.", "visualBrief": "İki bölümlü grafik: Geçmiş veri bölümünde düzgün yükselen Test sonucu, dikey kesikli çizgiden sonra Yeni veri bölümünde dalgalanıp düşen Gerçek sonuç." },
+        { "title": "Korunma yolları", "body": "Sade ve az ayarlı kurallar genellikle daha dayanıklıdır. Bir yöntemi geliştirirken kullanılmayan ayrı bir veri döneminde test etmek de aşırı uyumu ortaya çıkarmaya yardımcı olur. Bu test yöntemleri ileriki bir seviyede ayrıntılı ele alınacaktır." }
+      ],
+      "quiz": [
+        { "question": "Aşırı uyumlu bir yöntem için hangisi doğrudur?", "options": ["Yeni verilerde de aynı başarıyı gösterir", "Geçmişte iyi görünür, yeni verilerde başarısız olabilir", "Hiç ayarı yoktur"], "correctIndex": 1, "explanation": "Aşırı uyumlu yöntem geçmişteki rastlantısal örüntüleri de ezberler. Bu örüntüler gelecekte tekrarlanmadığı için yeni verilerde başarısız olur." },
+        { "question": "Hangisi aşırı uyum şüphesi doğuran bir işarettir?", "options": ["Ayarlar biraz değişince sonuçların sert biçimde bozulması", "Kuralların sade olması", "Yöntemin ayrı bir dönemde de test edilmesi"], "correctIndex": 0, "explanation": "Dayanıklı bir yöntem küçük ayar değişikliklerinde benzer sonuçlar verir. Sonuçların sert biçimde bozulması, ayarların geçmişe fazla uydurulduğunu gösterir." },
+        { "question": "Aşırı uyumdan korunmanın yollarından biri hangisidir?", "options": ["Daha fazla ayar eklemek", "Yalnızca en iyi sonucu veren ayarı seçmek", "Yöntemi ayrı bir veri döneminde test etmek"], "correctIndex": 2, "explanation": "Yöntemin geliştirilmesinde kullanılmayan bir dönemde test edilmesi, başarının şans eseri olup olmadığını anlamaya yardımcı olur." }
+      ]
+    },
+    {
+      "code": "6.11",
+      "version": 1,
+      "title": "Teknik analizin sınırları",
+      "durationMin": 4,
+      "objective": "Teknik analizin olasılık sunduğunu, kesinlik sunmadığını kavramak.",
+      "cards": [
+        { "title": "Olasılık, kesinlik değil", "body": "Teknik analiz, geçmiş fiyat davranışına dayanarak olasılıkları değerlendirmeye çalışır. Bir formasyon veya gösterge sinyali belirli bir hareketin olma ihtimalini artırabilir, ancak sonucu kesinleştirmez. Her yöntem belirli oranda yanılır." },
+        { "title": "Akademik tartışma", "body": "Teknik analizin işlem maliyetleri sonrasında tutarlı bir üstünlük sağlayıp sağlamadığı akademik çalışmalarda tartışmalıdır. Bazı çalışmalar belirli dönemlerde ve piyasalarda işe yarayan örüntüler bulurken, birçoğu bu üstünlüğün zamanla kaybolduğunu gösterir." },
+        { "title": "Kendini gerçekleştirme", "body": "Çok sayıda yatırımcı aynı seviyeyi veya aynı göstergeyi izlediğinde, bu seviyede benzer emirler verilir. Bu durum bazı sinyallerin kısmen kendini gerçekleştirmesine yol açabilir. Ancak aynı nedenle, herkesin beklediği seviyelerde sahte kırılımlar da sık görülür." },
+        { "title": "Sonradan görme yanılgısı", "body": "Geçmiş grafiklere bakıldığında formasyonlar ve sinyaller çok net görünür, çünkü sonuç zaten bilinmektedir. O anda ise aynı grafik belirsiz ve farklı yorumlara açıktır. Bu yanılgı, teknik analizin gücünü olduğundan fazla gösterebilir." },
+        { "title": "Maliyet ve sıklık", "body": "Teknik analize dayalı yaklaşımlar genellikle daha sık işlem gerektirir. Her işlemde ödenen komisyon, makas ve kayma toplam getiriden düşer. Kâğıt üzerinde kârlı görünen bir yöntem, bu maliyetler eklendiğinde zarara dönebilir." },
+        { "title": "Doğru kullanım", "body": "Teknik analiz, işlem zamanlamasını iyileştirmek, risk seviyelerini belirlemek ve piyasanın genel ruh halini okumak için yararlı bir araç olabilir. En sağlıklı kullanımı, risk yönetimiyle ve temel analizle birlikte olanıdır. Temel analiz sonraki seviyede ele alınacaktır." }
+      ],
+      "quiz": [
+        { "question": "Teknik analiz neyi sunar?", "options": ["Olasılıklara dayalı değerlendirmeler", "Kesin fiyat tahminleri", "Şirketin gerçek değerini"], "correctIndex": 0, "explanation": "Teknik analiz geçmiş fiyat davranışına dayanarak olasılıkları değerlendirir. Sonucu kesinleştirmez ve şirketin değerini ölçmez." },
+        { "question": "Sonradan görme yanılgısı teknik analizi nasıl etkiler?", "options": ["Gücünü olduğundan az gösterir", "Hiç etkilemez", "Gücünü olduğundan fazla gösterebilir"], "correctIndex": 2, "explanation": "Sonuç bilindiğinde formasyonlar çok net görünür. O anda belirsiz olan grafiği sonradan net görmek, yöntemin gücünü abartır." },
+        { "question": "Kâğıt üzerinde kârlı görünen bir yöntem neden gerçekte zarar edebilir?", "options": ["Grafikler yanlış çizildiği için", "Komisyon, makas ve kayma getiriden düştüğü için", "Göstergeler gecikmesiz olduğu için"], "correctIndex": 1, "explanation": "Sık işlem yapan yöntemlerde her işlemin maliyeti getiriden düşer. Bu maliyetler kâğıt üzerindeki kârı silebilir." }
+      ]
+    },
+    {
+      "code": "6.12",
+      "version": 1,
+      "title": "Seviye değerlendirmesi",
+      "durationMin": 5,
+      "objective": "Gösterge kavramlarını özet ve sorularla pekiştirmek.",
+      "cards": [
+        { "title": "Özet: ortalamalar ve momentum", "body": "Hareketli ortalamalar fiyatı yumuşatır ve eğilimi gösterir; EMA son fiyatlara daha fazla ağırlık verir. RSI 0 ile 100 arasında momentum ölçer, MACD iki EMA arasındaki farka dayanır. Bu göstergelerin tümü geçmiş fiyatlardan hesaplanır ve gecikmelidir." },
+        { "title": "Özet: oynaklık, hacim ve sınırlar", "body": "Bollinger bantları oynaklığı, OBV ve VWAP ise işlem yoğunluğunu ölçer. Farklı türden göstergeleri birleştirmek teyidi güçlendirir. Aşırı uyumlu yöntemler geçmişte iyi görünür; teknik analiz kesinlik değil, olasılık sunar." }
+      ],
+      "quiz": [
+        { "question": "Son üç kapanış $30, $33 ve $36 ise üç günlük basit ortalama nedir?", "options": ["$36", "$33", "$32"], "correctIndex": 1, "explanation": "Üç kapanışın toplamı $99'dur. Basit ortalama $99 / 3 = $33 olur." },
+        { "question": "Önceki EMA $40, kapanış $45 ve oran 0,2 ise yeni EMA nedir?", "options": ["$41", "$45", "$42"], "correctIndex": 0, "explanation": "Yeni EMA = $40 + ($45 - $40) x 0,2 = $40 + $1 = $41." },
+        { "question": "Ortalama kazanç ortalama kaybın üç katıysa RSI kaçtır?", "options": ["66,7", "50", "75"], "correctIndex": 2, "explanation": "Oran 3'tür: RSI = 100 - 100 / (1 + 3) = 100 - 25 = 75." },
+        { "question": "12 günlük EMA $80, 26 günlük EMA $78 ise MACD çizgisi kaçtır?", "options": ["-2", "2", "158"], "correctIndex": 1, "explanation": "MACD çizgisi, 12 günlük EMA'dan 26 günlük EMA'nın çıkarılmasıyla bulunur: 80 - 78 = 2." },
+        { "question": "Ortalama $70 ve standart sapma $4 ise 2 standart sapmalı alt bant nedir?", "options": ["$62", "$66", "$74"], "correctIndex": 0, "explanation": "Alt bant, ortalamadan 2 standart sapma çıkarılarak bulunur: $70 - 2 x $4 = $62." },
+        { "question": "Önceki OBV 2.000 iken fiyatın düştüğü bir günde 500 adet işlem görürse yeni OBV nedir?", "options": ["2.500", "2.000", "1.500"], "correctIndex": 2, "explanation": "Fiyatın düştüğü günün hacmi OBV'den çıkarılır: 2.000 - 500 = 1.500." },
+        { "question": "Yatay piyasada ortalama kesişimlerine göre işlem yapmanın riski nedir?", "options": ["Hiç sinyal oluşmaması", "Art arda yanıltıcı sinyaller ve maliyetler", "Komisyon alınmaması"], "correctIndex": 1, "explanation": "Yatay piyasada ortalamalar sık sık kesişir. Bu sinyallerin çoğu harekete dönüşmez ve her işlem maliyet yaratır." },
+        { "question": "Yüzlerce kombinasyon içinden geçmişte en iyi sonucu vereni seçmenin riski nedir?", "options": ["Aşırı uyum", "Gecikme", "Sulanma"], "correctIndex": 0, "explanation": "Çok sayıda deneme arasından seçilen en iyi sonuç, şans eseri ortaya çıkmış olabilir. Bu, aşırı uyumun tipik bir kaynağıdır." }
+      ]
+    }
+  ]
+}

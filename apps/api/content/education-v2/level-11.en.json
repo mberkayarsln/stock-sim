@@ -1,0 +1,223 @@
+{
+  "level": 11,
+  "title": "Starter strategies",
+  "sub": "Buy and hold, DCA, index, dividends",
+  "lessons": [
+    {
+      "code": "11.1",
+      "version": 1,
+      "title": "Why you need a strategy",
+      "durationMin": 3,
+      "objective": "Understand the advantage of a rule-based approach over unplanned trading.",
+      "cards": [
+        { "title": "What is a strategy", "body": "An investment strategy is a set of rules that defines which assets to buy and sell, when, how much and for what reason. A strategy ties individual decisions to a common goal." },
+        { "title": "Risks of unplanned trading", "body": "An investor without a strategy decides based on news, rumours and momentary emotions. This leads to frequent trading, inconsistent decisions and often to buying high and selling low." },
+        { "title": "The benefit of rules", "body": "Pre-set rules make clear what to do when the market gets rough. A rule-based investor can evaluate results and improve their method, because they can see what works and what does not.", "visualBrief": "Two paths: left, Unplanned, scattered arrows and an Emotional decision label; right, Rule-based, a straight arrow and a Consistent decision label." },
+        { "title": "A strategy that fits you", "body": "The best strategy is the one that fits a person's goal, time horizon, risk tolerance and available time. For someone who cannot follow the market every day, a strategy that needs frequent trading cannot be applied, however good it looks on paper." },
+        { "title": "In this level", "body": "This level covers long-term, low-cost strategies suitable for beginners: buy and hold, dollar-cost averaging, index investing, dividend investing and the core-satellite approach. More active strategies are explained in a later level." }
+      ],
+      "quiz": [
+        { "question": "What is a typical result of investing without a strategy?", "options": ["Consistent, calm decisions", "Inconsistent decisions driven by emotion", "Low trading costs"], "correctIndex": 1, "explanation": "An investor without a strategy acts on news and emotions, leading to inconsistent decisions and frequent trading." },
+        { "question": "Which is the best strategy?", "options": ["The one that fits a person's goal and situation", "The one that needs the most trading", "The one with the highest past return"], "correctIndex": 0, "explanation": "A strategy that cannot be applied does not work, however good it looks. The best one fits a person's goal, horizon and risk tolerance." },
+        { "question": "Which is a benefit of rules?", "options": ["Removing losses entirely", "Predicting the market", "Making it easier to evaluate and improve a method"], "correctIndex": 2, "explanation": "With a rule-based approach, you can see what works and what does not, which lets you improve the method over time." }
+      ]
+    },
+    {
+      "code": "11.2",
+      "version": 1,
+      "title": "Buy and hold",
+      "durationMin": 3,
+      "objective": "Learn the logic, advantages and risks of holding for the long term.",
+      "cards": [
+        { "title": "Buy and hold", "body": "Buy and hold is a strategy of buying quality assets and holding them for many years despite short-term swings. The core assumption is that good companies create value over the long term and that markets tend to rise." },
+        { "title": "Advantages", "body": "Buy and hold needs few trades, so costs such as commission and the spread are low. It lets compounding work for a long time. And because it does not require constant market watching, it saves time and emotional energy.", "visualBrief": "A price line rising over the long term but with swings; Buy at the start, Hold at the end, the dips in between shown in grey." },
+        { "title": "Risks", "body": "Buy and hold relies on the assumption that the chosen asset will gain value over the long term. Applied to a single company, a lasting decline in that company can cause large losses. The strategy therefore makes most sense with broad, diversified assets." },
+        { "title": "It takes patience", "body": "Buy and hold can require keeping a position through declines of 30% or more. An investor who cannot stand these declines and sells at the bottom loses the strategy's advantage. So before choosing it, consider whether you can withstand such declines." },
+        { "title": "When to sell", "body": "Buy and hold does not mean never selling. A lasting breakdown of the company's business model, needing the money or a serious imbalance in the portfolio are valid reasons to sell. Short-term price swings alone are not a reason to sell." }
+      ],
+      "quiz": [
+        { "question": "What is the main advantage of buy and hold?", "options": ["Low trading costs and compounding", "Never losing value", "High short-term gains"], "correctIndex": 0, "explanation": "Because few trades are made, costs are low and compounding works for a long time. The strategy does not prevent losses in value, however." },
+        { "question": "With which assets does buy and hold make the most sense?", "options": ["A single stock", "Stocks traded short term", "Broad, diversified assets"], "correctIndex": 2, "explanation": "A single company can decline permanently. Broad, diversified assets raise the chance of benefiting from long-term market growth." },
+        { "question": "Which is a valid reason to sell under buy and hold?", "options": ["The price falling for a week", "A lasting breakdown of the business model", "A friend's tip"], "correctIndex": 1, "explanation": "Short-term swings are not a reason to sell. A lasting breakdown of the business model removes the reason for the investment." }
+      ]
+    },
+    {
+      "code": "11.3",
+      "version": 1,
+      "title": "Market timing",
+      "durationMin": 3,
+      "objective": "See the effect of missing the best days on long-term returns.",
+      "cards": [
+        { "title": "Market timing", "body": "Market timing is trying to sell before declines and buy back before rises. It looks attractive on paper, but doing it right consistently is extremely hard. Both the exit and the re-entry have to be predicted correctly." },
+        { "title": "The best days", "body": "A significant part of the stock market's long-term return comes from a small number of very good days. Long-term studies show that an investor who missed only the 10 best days over a 20-year period saw their return roughly halved.", "visualBrief": "Two bars, 20-year period: Fully invested, a long bar; Missed the 10 best days, a bar about half as long." },
+        { "title": "Good and bad days side by side", "body": "Most of the best days come right after the worst days, when the market is at its most pessimistic. An investor who leaves the market out of fear often misses these recovery days too." },
+        { "title": "Time in the market", "body": "In long-term investing, what usually decides the result is not perfect timing but time spent in the market. Because it is hard to know when rises will start, staying invested is the most reliable way to benefit from those days." },
+        { "title": "The timing urge", "body": "The urge to sell in sharp declines and buy in euphoric rises is very strong. Acting on these urges can lead an investor to buy high and sell low. A pre-set plan protects against these urges." }
+      ],
+      "quiz": [
+        { "question": "What makes market timing so hard?", "options": ["High commissions", "Having to predict both the exit and the re-entry", "Delayed prices"], "correctIndex": 1, "explanation": "For timing to work, two decisions must be right: when to get out and when to get back in." },
+        { "question": "When do most of the best days usually happen?", "options": ["Right after the worst days", "In the middle of long, calm rises", "Only in the first days of the year"], "correctIndex": 0, "explanation": "The sharpest rises often come right after the sharpest falls. Investors who leave out of fear miss these days." },
+        { "question": "What usually decides long-term investment results?", "options": ["Buying on the right day", "Selling on every dip", "Time spent in the market"], "correctIndex": 2, "explanation": "Because it is impossible to know when rises will come, staying invested is the most reliable way to benefit from long-term returns." }
+      ]
+    },
+    {
+      "code": "11.4",
+      "version": 1,
+      "title": "Dollar-cost averaging (DCA)",
+      "durationMin": 4,
+      "objective": "Understand how buying a fixed amount at intervals affects cost and behaviour.",
+      "cards": [
+        { "title": "Dollar-cost averaging", "body": "Dollar-cost averaging (DCA) means buying a fixed amount at regular intervals, regardless of price. For example, investing $500 in the same stock or fund on the same day every month is a DCA plan." },
+        { "title": "How it works", "body": "Buying with a fixed amount gets more shares when the price is low and fewer when it is high. With $500 a month at prices of $50, $25 and $50, you buy 10, 20 and 10 shares in turn. $1,500 buys 40 shares in total.", "visualBrief": "Three-month table: Month 1 $50 for 10 shares, Month 2 $25 for 20 shares, Month 3 $50 for 10 shares; below, Total $1,500, 40 shares, Average cost $37.50." },
+        { "title": "Average cost", "body": "In this example, the average cost is $1,500 / 40 = $37.50. The simple average of the prices over the same period is ($50 + $25 + $50) / 3 = about $41.67. Because more shares were bought at low prices, the average cost stays below the average price." },
+        { "title": "The behavioural benefit", "body": "The main benefit of DCA is behavioural. It removes the pressure to predict when the market will rise and makes it easier to keep investing during declines. The buying decision is not made again every month; it is tied to the plan." },
+        { "title": "Compared with lump sum", "body": "For an investor with a large sum ready, investing it all at once has given higher returns in most periods, because markets tend to rise over the long term. DCA suits investors who build savings from monthly income and worry about timing." },
+        { "title": "In this app", "body": "This app has no automatic recurring purchases. You can apply a DCA plan yourself by placing buy orders for the same amount at the intervals you choose." }
+      ],
+      "quiz": [
+        { "question": "Investing $300 a month at prices of $30, $20 and $30, how many shares do you buy in total?", "options": ["30", "45", "35"], "correctIndex": 2, "explanation": "Shares bought each month are $300 divided by the price: 10 + 15 + 10 = 35 shares." },
+        { "question": "Why can the average cost in DCA stay below the average price?", "options": ["No commission is charged", "More shares are bought when the price is low", "Prices always rise"], "correctIndex": 1, "explanation": "Buying with a fixed amount gets more shares at low prices, which pulls the average cost down." },
+        { "question": "What is the main benefit of DCA?", "options": ["Behavioural discipline that reduces timing pressure", "Always delivering the highest return", "Never causing losses"], "correctIndex": 0, "explanation": "DCA ties the buying decision to a plan and reduces the pressure to predict the market. It does not prevent losses or always give the highest return." }
+      ],
+      "task": { "type": "BUY_MORE", "text": "Try dollar-cost averaging by buying 1 more share of a stock in your portfolio with a market order.", "target": "home", "params": { "side": "BUY" } }
+    },
+    {
+      "code": "11.5",
+      "version": 1,
+      "title": "Index investing",
+      "durationMin": 3,
+      "objective": "Learn the logic and limits of tracking a broad index at low cost.",
+      "cards": [
+        { "title": "Getting the market's return", "body": "Index investing aims for the market's overall return by investing in a fund that tracks a broad index, instead of picking individual stocks. The investor does not try to beat the index; they try to get its return at low cost." },
+        { "title": "Why it works", "body": "Most actively managed funds lag their index after costs over long periods. A low-cost index fund can therefore do better than many professional managers. The investor is also protected from stock-picking mistakes." },
+        { "title": "Advantages", "body": "Index investing offers broad diversification in a single trade, low cost and a simple structure that takes little time. Combined with dollar-cost averaging and buy and hold, it forms a strong foundation for many investors.", "visualBrief": "An Index investing box in the centre; three boxes around it: Broad diversification, Low cost, Little time." },
+        { "title": "Limits", "body": "Index investing does not aim to beat the market, and when the market falls the portfolio falls too. In market-cap weighted indices, a few large companies can carry a very high weight. Which index you choose also affects the result significantly." },
+        { "title": "In this app", "body": "In this app, ETFs that track broad indices can be bought and sold just like stocks. Checking what an ETF tracks and its expense ratio is the foundation of this strategy." }
+      ],
+      "quiz": [
+        { "question": "What is the aim of index investing?", "options": ["Beating the index by a wide margin", "Getting the market's overall return at low cost", "Finding the fastest-rising stock"], "correctIndex": 1, "explanation": "Index investing does not try to beat the market. It aims to get a broad index's return at low cost." },
+        { "question": "Which is a limit of index investing?", "options": ["The portfolio falls when the market falls", "It needs very high costs", "It gives no diversification"], "correctIndex": 0, "explanation": "An index fund tracks the market, so it falls when the market falls. Costs are low and diversification is broad." },
+        { "question": "How do most active funds perform after costs over long periods?", "options": ["They always beat the index", "They match the index exactly", "They lag the index"], "correctIndex": 2, "explanation": "Because of high costs and the difficulty of picking stocks, most active funds lag their index over long periods." }
+      ]
+    },
+    {
+      "code": "11.6",
+      "version": 1,
+      "title": "Dividend investing",
+      "durationMin": 3,
+      "objective": "Learn the pros, risks and traps of a dividend-focused approach.",
+      "cards": [
+        { "title": "Dividend investing", "body": "Dividend investing is a strategy that focuses on companies paying regular and growing dividends. The aim is both to earn regular cash income and to benefit from the generally mature and stable nature of these companies." },
+        { "title": "Pros", "body": "Companies that have raised their dividend regularly for many years usually have strong cash flow and disciplined management. Dividend income provides a return even when the price falls, and when reinvested it strengthens compounding." },
+        { "title": "Risks", "body": "Focusing only on a high dividend yield is dangerous; the yield may have risen because the price fell. Companies with very high payout ratios can cut their dividend. Dividend-focused portfolios also tend to concentrate in certain sectors.", "visualBrief": "Three warning boxes: High-yield trap, High payout ratio, Sector concentration." },
+        { "title": "Dividends do not create value", "body": "When a dividend is paid, the share price falls by roughly the dividend; the dividend transfers part of the company's value to investors as cash. What matters for total return is the dividend plus the change in price." },
+        { "title": "In this app", "body": "This app does not pay dividends, but the price drop on the ex-dividend date is reflected in the portfolio. A dividend-focused portfolio's simulation result therefore looks slightly lower than the total return in a real account." }
+      ],
+      "quiz": [
+        { "question": "What is the risk of focusing only on a high yield in dividend investing?", "options": ["The yield may have risen because the price fell", "Commission rises", "The dividend always grows"], "correctIndex": 0, "explanation": "As the price falls, the dividend yield rises. A high yield can show the market fears a dividend cut." },
+        { "question": "What happens to the share price when a dividend is paid?", "options": ["It rises by the dividend", "It does not change", "It falls by roughly the dividend"], "correctIndex": 2, "explanation": "A dividend transfers part of the company's value as cash, so on the ex-date the price falls by roughly the dividend." },
+        { "question": "Which is a typical risk of dividend-focused portfolios?", "options": ["Providing no income", "Concentrating in certain sectors", "Being over-diversified"], "correctIndex": 1, "explanation": "High-dividend companies usually cluster in certain sectors, which can make the portfolio overly dependent on them." }
+      ]
+    },
+    {
+      "code": "11.7",
+      "version": 1,
+      "title": "Core-satellite portfolio",
+      "durationMin": 3,
+      "objective": "Learn to combine a broad core with limited satellite positions.",
+      "cards": [
+        { "title": "The core-satellite approach", "body": "In the core-satellite approach, most of the portfolio is kept in a core of broad, low-cost investments. A smaller part is set aside for satellites, individual stocks or particular themes the investor has researched." },
+        { "title": "An example allocation", "body": "In a $100,000 portfolio, $80,000 can go to a core of broad index funds and $20,000 to satellites of individual stocks. Each satellite stock's weight can also be capped at 5% of the portfolio.", "visualBrief": "Ring chart: Core 80% ($80,000) broad index funds; Satellites 20% ($20,000) individual stocks, the satellite part split into several small slices." },
+        { "title": "Combining two needs", "body": "The core keeps the portfolio's overall result close to the market and stable. The satellites give the investor room to apply what they have learned and seek results different from the market. Mistakes in the satellites do not threaten the whole portfolio, thanks to the size of the core." },
+        { "title": "Limiting the satellites", "body": "The size of the satellite part should be set in advance and kept. A successful satellite stock's weight can grow over time; it may then need to be rebalanced back to the limit. Uncontrolled growth of the satellite part defeats the purpose of the approach." },
+        { "title": "Tracking the results", "body": "Tracking the satellite part's result separately and comparing it with the core is instructive. If the satellites lag the core for years, shrinking that part or moving it into the core can be considered." }
+      ],
+      "quiz": [
+        { "question": "What does the core usually consist of in the core-satellite approach?", "options": ["High-risk individual stocks", "Broad, low-cost investments", "Only cash"], "correctIndex": 1, "explanation": "The core makes up most of the portfolio and consists of broad, low-cost investments such as index funds." },
+        { "question": "In a $50,000 portfolio with an 80% core, how much goes to satellites?", "options": ["$10,000", "$40,000", "$8,000"], "correctIndex": 0, "explanation": "The share left for satellites is 20%: $50,000 x 20% = $10,000. The core gets $40,000." },
+        { "question": "Why is uncontrolled growth of the satellite part a problem?", "options": ["It lowers commission", "It increases diversification", "It defeats the purpose of the approach"], "correctIndex": 2, "explanation": "As the satellites grow, portfolio risk rises and the stability the core provides weakens, which goes against the approach's purpose." }
+      ],
+      "task": { "type": "DIVERSIFY", "text": "Buy from the Discover tab to bring the number of different stocks in your portfolio to at least 5.", "target": "discover", "params": { "side": "BUY", "count": 5 } }
+    },
+    {
+      "code": "11.8",
+      "version": 1,
+      "title": "Rebalancing",
+      "durationMin": 4,
+      "objective": "Learn how to rebalance a portfolio that has drifted from its target allocation.",
+      "cards": [
+        { "title": "Allocations drift", "body": "Because assets in a portfolio gain and lose value at different speeds, the starting allocation changes over time. In a portfolio with a target of 50% stock A and 50% stock B, as A rises its weight goes above target." },
+        { "title": "An example", "body": "In a portfolio started with $5,000 in A and $5,000 in B, if A rises to $7,000 and B stays the same, the portfolio is $12,000 and A's weight rises to about 58.3%. To return to target, $1,000 of A is sold and $1,000 of B bought; each becomes $6,000.", "visualBrief": "Before and after: A $7,000 and B $5,000, A weight 58.3%; after rebalancing, A $6,000 and B $6,000, each 50%." },
+        { "title": "Why do it", "body": "Rebalancing keeps the portfolio's risk at the level set at the start. It also makes you sell part of the asset that has risen and add to the one that lagged, in a disciplined way, meaning you sell relatively high and buy relatively low." },
+        { "title": "When to do it", "body": "Rebalancing can be done on a schedule, for example once a year, or when weights drift a set amount from target. A common rule is to rebalance when an asset's weight drifts more than 5 percentage points from its target." },
+        { "title": "Watching costs", "body": "Every rebalance creates trading costs, and in real accounts sales can be taxable. Rebalancing too often can therefore create needless costs. Directing new investments to the asset whose weight has fallen is a way to rebalance without selling." }
+      ],
+      "quiz": [
+        { "question": "In a 50-50 target portfolio, if A is $9,000 and B $6,000, what is A's weight?", "options": ["50%", "66.7%", "60%"], "correctIndex": 2, "explanation": "The portfolio is $15,000. A's weight is $9,000 / $15,000 = 60%." },
+        { "question": "What is the main aim of rebalancing?", "options": ["Eliminating commission", "Keeping portfolio risk at the target level", "Always getting the highest return"], "correctIndex": 1, "explanation": "As the allocation drifts, the portfolio's risk changes. Rebalancing brings risk back to the level set at the start." },
+        { "question": "Which is a way to rebalance without selling?", "options": ["Directing new investments to the asset whose weight fell", "Making no new investments", "Buying more of the rising asset"], "correctIndex": 0, "explanation": "If new money goes to the asset whose weight fell, the allocation moves toward target without sales or their costs." }
+      ],
+      "task": { "type": "PARTIAL_SELL", "text": "Try rebalancing by selling 1 share of the stock whose weight grew most, with a market order.", "target": "home", "params": { "side": "SELL" } }
+    },
+    {
+      "code": "11.9",
+      "version": 1,
+      "title": "Benchmarking against an index",
+      "durationMin": 3,
+      "objective": "Evaluate portfolio returns against a suitable benchmark index.",
+      "cards": [
+        { "title": "A benchmark", "body": "To understand a portfolio's success, you need a suitable benchmark. If your portfolio returned 8% in a year, that may look good, but if the broad index rose 12% in the same period, the portfolio lagged the market by 4 percentage points.", "visualBrief": "Two bars: Portfolio 8% and Index 12%; the gap highlighted as 4 percentage points." },
+        { "title": "Choosing the right benchmark", "body": "The benchmark should fit the portfolio's makeup. For a portfolio mostly of large US companies, the S&P 500 is a suitable benchmark, while for a technology-heavy portfolio the Nasdaq Composite may be more meaningful." },
+        { "title": "Accounting for risk too", "body": "Two portfolios may have achieved the same return, but one may have had much larger swings and maximum drawdown. Getting the same return as the index with much higher risk is actually a weaker result." },
+        { "title": "A long enough period", "body": "Outperformance or underperformance over short periods can largely be down to luck. To evaluate a strategy, it is sounder to look at results that cover several years and different market conditions." },
+        { "title": "The value of benchmarking", "body": "Regular benchmarking shows whether your chosen method is really adding value. For an investor who lags the index for years, switching to a broad index fund may be a simpler and more effective option." },
+        { "title": "In this app", "body": "In this app, your portfolio started at $100,000, so you can easily calculate your total return. You can compare your result with the price change of an ETF that tracks a broad index over the same period." }
+      ],
+      "quiz": [
+        { "question": "If the portfolio returned 10% and its benchmark 14%, which is correct?", "options": ["The portfolio is ahead of the index", "The portfolio lags the index by 4 percentage points", "The results are the same"], "correctIndex": 1, "explanation": "The gap is 14% - 10% = 4 percentage points. The portfolio made a positive return but lagged the market." },
+        { "question": "Which benchmark may be more meaningful for a technology-heavy portfolio?", "options": ["The Nasdaq Composite", "A bond index", "The inflation rate"], "correctIndex": 0, "explanation": "The benchmark should resemble the portfolio. Technology companies carry a large weight in the Nasdaq Composite." },
+        { "question": "How should getting the index's return with much higher risk be judged?", "options": ["As a better result", "Risk does not matter", "As actually a weaker result"], "correctIndex": 2, "explanation": "More swings and declines were endured for the same return. Adjusted for risk, the result is weaker." }
+      ]
+    },
+    {
+      "code": "11.10",
+      "version": 1,
+      "title": "Your investment policy",
+      "durationMin": 4,
+      "objective": "Write a personal investment policy based on goal, horizon and risk tolerance.",
+      "cards": [
+        { "title": "Investment policy", "body": "An investment policy is a written document that guides your investment decisions. Professional institutions prepare it as an investment policy statement; for individual investors, a simple one-page text is enough." },
+        { "title": "Goal and horizon", "body": "The policy starts with the purpose of investing, such as retirement savings, a home deposit or regular extra income. Next comes when the money will be needed, the time horizon. Goal and horizon are the basis of every other decision.", "visualBrief": "A one-page document outline with headings: Goal, Time horizon, Risk tolerance, Asset allocation, Rules, Review." },
+        { "title": "Risk and allocation", "body": "The largest acceptable drawdown and the target asset allocation are at the heart of the policy. Clear statements such as 80% broad index funds, 20% individual stocks and a maximum portfolio drawdown of 25% reduce uncertainty." },
+        { "title": "Rules", "body": "The policy includes rules such as position sizing, the stop-loss approach, the regular investment amount and how often to rebalance. These rules set in advance what to do when the market gets rough." },
+        { "title": "Review", "body": "The policy should be reviewed once a year or when there is an important change in your life. Changing it because of short-term market moves, however, defeats its purpose. Changes should be made in a calm period and with reasons." }
+      ],
+      "quiz": [
+        { "question": "What does an investment policy start with?", "options": ["The investment's purpose and time horizon", "The stocks that rose the most", "The commission rate"], "correctIndex": 0, "explanation": "Goal and horizon are the basis of all other decisions. Allocation, risk level and rules are set according to them." },
+        { "question": "Which is not a suitable reason to change your investment policy?", "options": ["An important change in your life", "A planned annual review", "A sharp short-term market decline"], "correctIndex": 2, "explanation": "A policy is written to prevent emotional decisions in rough markets. Changing it on short-term moves defeats that purpose." },
+        { "question": "What is the main benefit of the rules in a policy?", "options": ["They prevent losses entirely", "They set in advance what to do in rough markets", "They lock in returns"], "correctIndex": 1, "explanation": "Rules do not prevent losses, but by clarifying decisions in advance for hard moments, they reduce emotional mistakes." }
+      ]
+    },
+    {
+      "code": "11.11",
+      "version": 1,
+      "title": "Level review",
+      "durationMin": 5,
+      "objective": "Reinforce starter strategies with a summary and scenario questions.",
+      "cards": [
+        { "title": "Summary: core strategies", "body": "Buy and hold offers low cost and compounding but takes patience. Market timing is hard; the best days often sit next to the worst. Dollar-cost averaging reduces timing pressure and can keep average cost below the average price." },
+        { "title": "Summary: building a portfolio", "body": "Index investing offers the market's return at low cost. The core-satellite approach combines a broad core with limited satellites. Rebalancing keeps risk on target, while benchmarking against a suitable index and a written policy make results meaningful." }
+      ],
+      "quiz": [
+        { "question": "Investing $400 a month at prices of $40, $20 and $40, what is the average cost?", "options": ["$33.33", "$30", "$40"], "correctIndex": 1, "explanation": "The shares bought are 10, 20 and 10; $1,200 was paid for 40 shares. The average cost is $1,200 / 40 = $30." },
+        { "question": "What is the advantage of staying in the market over market timing?", "options": ["Not missing the best days", "Never having declines", "Not paying commission"], "correctIndex": 0, "explanation": "The best days often come right after the worst. An investor who stays invested benefits from them." },
+        { "question": "In a $20,000 portfolio with an 80% core, how much goes to satellites?", "options": ["$16,000", "$2,000", "$4,000"], "correctIndex": 2, "explanation": "The share left for satellites is 20%: $20,000 x 20% = $4,000." },
+        { "question": "With A at $8,000 and B at $4,000 and a 50-50 target, what does rebalancing involve?", "options": ["Selling $4,000 of A", "Selling $2,000 of A and buying $2,000 of B", "Selling $2,000 of B"], "correctIndex": 1, "explanation": "The portfolio is $12,000, so the target is $6,000 each. $2,000 of A is sold and $2,000 of B bought." },
+        { "question": "If the portfolio returned 15% and the suitable index 10%, which is correct?", "options": ["The portfolio is 5 percentage points ahead of the index", "The portfolio lags the index", "The results are the same"], "correctIndex": 0, "explanation": "The gap is 15% - 10% = 5 percentage points. But the risk taken should also be considered when judging the result." },
+        { "question": "Why can dividend yield be misleading?", "options": ["It never changes", "It is only calculated for banks", "It rises as the price falls"], "correctIndex": 2, "explanation": "If the price falls while the dividend stays the same, the yield rises. A high yield can signal a problem with the company." },
+        { "question": "Why has investing a large sum at once often beaten DCA?", "options": ["Commission is lower", "Markets tend to rise over the long term", "DCA is not allowed"], "correctIndex": 1, "explanation": "Because markets tend to rise over the long term, investing money earlier has delivered higher returns in most periods." },
+        { "question": "When is a suitable time to review your investment policy?", "options": ["Once a year or after an important life change", "In every sharp decline", "Every day"], "correctIndex": 0, "explanation": "A policy is reviewed at planned intervals or when personal circumstances change. Changing it often on market moves defeats its purpose." }
+      ]
+    }
+  ]
+}

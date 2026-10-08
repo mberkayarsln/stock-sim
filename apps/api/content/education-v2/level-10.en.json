@@ -1,0 +1,243 @@
+{
+  "level": 10,
+  "title": "Calculated risk",
+  "sub": "Stop-loss, position size, risk/reward",
+  "lessons": [
+    {
+      "code": "10.1",
+      "version": 1,
+      "title": "Defining risk",
+      "durationMin": 3,
+      "objective": "Understand that risk is not only volatility but permanent loss of capital.",
+      "cards": [
+        { "title": "Two faces of risk", "body": "In investing, risk is often measured by volatility, meaning how much prices fluctuate. What really matters to an investor, however, is the chance of losing capital permanently. A temporary decline can recover; a permanent loss does not come back." },
+        { "title": "Volatility and permanent loss", "body": "A sound company's stock can lose 30% in a market decline and then recover. The stock of a company that goes bankrupt may never recover. The first is volatility, the second permanent loss; the real aim of risk management is to prevent the second.", "visualBrief": "Two price lines: one falls 30% and returns to its earlier level, labelled Volatility; the other falls and approaches zero, labelled Permanent loss." },
+        { "title": "Sources of permanent loss", "body": "Permanent losses usually come from excessive concentration, buying at too high a price, using too much debt and panic selling at the bottom. Most of these causes can be controlled by the investor's own decisions." },
+        { "title": "Managing, not avoiding", "body": "Earning a return requires taking risk; removing risk entirely also removes the return. Risk management is choosing, measuring and limiting the risk you take, deliberately." },
+        { "title": "Possible loss first", "body": "Experienced investors ask how much they could lose before asking how much they could make. Keeping losses limited protects capital and lets you keep investing for a long time. The lessons in this level put numbers on the answer to that question." }
+      ],
+      "quiz": [
+        { "question": "What does risk management mainly aim to prevent?", "options": ["Every kind of price fluctuation", "Permanent loss of capital", "Paying commission"], "correctIndex": 1, "explanation": "Price swings are a natural part of investing and are often temporary. Risk management mainly aims to prevent permanent losses that do not come back." },
+        { "question": "Which is a common cause of permanent loss?", "options": ["Excessive concentration", "Diversification", "Holding a cash reserve"], "correctIndex": 0, "explanation": "Concentrating the portfolio in one investment lets a lasting problem in that investment affect the whole portfolio." },
+        { "question": "What does risk management refer to?", "options": ["Removing risk entirely", "Only making high-risk trades", "Choosing, measuring and limiting risk deliberately"], "correctIndex": 2, "explanation": "Removing risk entirely also removes the return. Risk management means deliberately choosing, measuring and limiting the risk taken." }
+      ]
+    },
+    {
+      "code": "10.2",
+      "version": 1,
+      "title": "Drawdown and recovery",
+      "durationMin": 4,
+      "objective": "Calculate why a 50% loss needs a 100% gain to recover.",
+      "cards": [
+        { "title": "Loss asymmetry", "body": "Losses and gains are not symmetrical. A portfolio that loses 50% must gain 100% to get back to where it started. $10,000 falls to $5,000 after a 50% loss, and $5,000 has to double to become $10,000 again." },
+        { "title": "Recovery table", "body": "The gain needed rises quickly as the loss grows. A 10% loss needs an 11.1% gain, a 20% loss 25%, a 30% loss about 42.9%, a 50% loss 100% and a 75% loss 300%.", "visualBrief": "Bar chart of loss and required gain pairs: 10% with 11.1%; 20% with 25%; 30% with 42.9%; 50% with 100%; 75% with 300%." },
+        { "title": "How to calculate it", "body": "The gain needed is found with the formula 1 / (1 - loss rate) - 1. For a 20% loss, 1 / 0.80 - 1 = 0.25, so a 25% gain is needed. This formula shows why avoiding large losses matters so much." },
+        { "title": "Maximum drawdown", "body": "Maximum drawdown is the largest percentage loss an investment suffers from a peak to its subsequent lowest point. If a $100,000 portfolio rises to $120,000 and then falls to $90,000, the maximum drawdown is $30,000 / $120,000 = 25%." },
+        { "title": "Why it matters", "body": "Maximum drawdown shows how much hardship an investor may really have to endure. A method with a high return but a very large maximum drawdown can push an investor into panic selling. That is why drawdown is evaluated alongside return." }
+      ],
+      "quiz": [
+        { "question": "Roughly how much must an investment that lost 40% gain to get back to where it started?", "options": ["66.7%", "40%", "60%"], "correctIndex": 0, "explanation": "The gain needed is 1 / (1 - 0.40) - 1 = 1 / 0.60 - 1 = about 66.7%." },
+        { "question": "If a $50,000 portfolio rises to $80,000 and falls to $60,000, what is the maximum drawdown?", "options": ["20%", "33.3%", "25%"], "correctIndex": 2, "explanation": "Maximum drawdown is measured from the peak: ($80,000 - $60,000) / $80,000 = 25%." },
+        { "question": "What does loss asymmetry refer to?", "options": ["Gains and losses always being equal", "Needing a bigger percentage gain to recover a loss", "Losses never being recovered"], "correctIndex": 1, "explanation": "A loss leaves a smaller base, so the percentage gain needed to recover is always larger than the loss." }
+      ],
+      "task": { "type": "CHANGE_TIMEFRAME", "text": "Open a stock from the Discover tab, select 1Y as the chart's time range and find the largest decline.", "target": "discover" }
+    },
+    {
+      "code": "10.3",
+      "version": 1,
+      "title": "Stop-loss plan",
+      "durationMin": 4,
+      "objective": "Learn why to set the stop-loss level before entering a trade.",
+      "cards": [
+        { "title": "Stop-loss", "body": "A stop-loss is the decision to exit a position when the price falls to a pre-set level. The aim is to limit the loss on a trade to an acceptable amount. This decision should be made with a calm mind, before entering the trade." },
+        { "title": "Why in advance", "body": "Deciding while the price is falling is hard; loss aversion pushes the investor to wait a little longer. A pre-set level reduces the chance of an emotional decision. Accepting a small loss is better than drifting into a large one." },
+        { "title": "Setting the level", "body": "A stop-loss level should be based on the reason for the trade, not on a random percentage. If key support for a stock bought at $50 is at $46, the stop-loss can go just below it, at $45. If the support breaks, the reason for buying has also weakened.", "visualBrief": "Price axis: Entry $50, Support $46, Stop-loss $45; the area between entry and stop-loss shaded as the Risk zone." },
+        { "title": "Stop orders and gap risk", "body": "Many brokers offer a stop order that sells automatically when the price reaches a set level. But if the price gaps at the open, the sale can happen well below that level. A stock with a $45 stop-loss that opens at $40 sells at about $40." },
+        { "title": "In this app", "body": "This app has no stop orders. You can set your stop-loss level in advance and create a price alert, then sell with a market order according to your plan when the alert arrives. This keeps the discipline of deciding in advance." }
+      ],
+      "quiz": [
+        { "question": "When should the stop-loss level be set?", "options": ["When the price starts falling", "Before entering the trade", "When the loss passes 50%"], "correctIndex": 1, "explanation": "Emotions make decisions harder while the price is falling. Setting the level before entering the trade means it is decided with a calm mind." },
+        { "question": "Which is a sounder way to set a stop-loss level?", "options": ["Based on the trade's reason and key levels", "Picking a random percentage", "Not setting one at all"], "correctIndex": 0, "explanation": "A stop-loss belongs where the reason for buying stops being valid, for example below a key support." },
+        { "question": "If the price opens well below the stop-loss level, what happens to a stop order?", "options": ["It fills at the set level", "It is cancelled", "It can fill below the level"], "correctIndex": 2, "explanation": "A stop order turns into a sale at the market price once the level is reached. If the price gaps, it fills at the lower opening price." }
+      ]
+    },
+    {
+      "code": "10.4",
+      "version": 1,
+      "title": "Position sizing",
+      "durationMin": 5,
+      "objective": "Calculate the number of shares that risks a set percentage of capital.",
+      "cards": [
+        { "title": "Position size", "body": "Position size is how much capital goes into one stock. The right size determines how much the portfolio is affected if the trade goes wrong. The same stock pick can lead to very different results with different position sizes." },
+        { "title": "Risk per trade", "body": "A common approach is to risk a small, fixed percentage of total capital on each trade, often between 1% and 2%. In a $100,000 portfolio, 1% risk means accepting a loss of at most $1,000 on a single trade." },
+        { "title": "Calculating shares", "body": "Risk per share is the difference between the entry price and the stop-loss level. For a stock entered at $50 with a stop-loss at $45, the risk is $5 per share. With a $1,000 risk budget, you can buy $1,000 / $5 = 200 shares, a $10,000 position.", "visualBrief": "Calculation: Risk budget $1,000, Risk per share $50 - $45 = $5, Shares 200, Position value $10,000." },
+        { "title": "Wider stop, fewer shares", "body": "The further the stop-loss is from the entry, the fewer shares the same risk budget buys. In the same example, with the stop-loss at $40, the risk per share is $10 and only 100 shares can be bought. That way, the amount at risk on each trade stays the same." },
+        { "title": "Losing streaks", "body": "An investor who risks 1% per trade loses about 10% of capital even after 10 losses in a row. Someone who risks 10% per trade can lose about two-thirds of their capital in the same streak. Small risk lets you survive bad streaks." }
+      ],
+      "quiz": [
+        { "question": "In a $60,000 portfolio, what is the maximum loss with 2% risk per trade?", "options": ["$600", "$12,000", "$1,200"], "correctIndex": 2, "explanation": "Risk per trade is capital multiplied by the risk rate: $60,000 x 2% = $1,200." },
+        { "question": "With a $600 risk budget, entry at $30 and a stop-loss at $27, how many shares can you buy?", "options": ["20", "200", "100"], "correctIndex": 1, "explanation": "Risk per share is $30 - $27 = $3. Shares are $600 / $3 = 200." },
+        { "question": "As the stop-loss moves further from entry, what happens to the shares bought with the same budget?", "options": ["They decrease", "They increase", "They stay the same"], "correctIndex": 0, "explanation": "As risk per share grows, fewer shares fit into the same risk budget. The total possible loss stays fixed." }
+      ],
+      "task": { "type": "ORDER_FILLED", "text": "Buy a stock in your watchlist with a market order, in the number of shares your position sizing gives.", "target": "watchlist", "params": { "side": "BUY", "orderType": "MARKET" } }
+    },
+    {
+      "code": "10.5",
+      "version": 1,
+      "title": "Take-profit plan",
+      "durationMin": 3,
+      "objective": "Learn to set a take-profit level in advance and apply it with a limit order.",
+      "cards": [
+        { "title": "Taking profit", "body": "Taking profit means selling all or part of a position when the price reaches a pre-set target. Like a stop-loss, the take-profit level should be set before entering the trade." },
+        { "title": "Why a plan is needed", "body": "While the price is rising, greed pushes you to wait for more, and a small pullback pushes you to sell early for fear of losing the gain. A pre-set target stops these two emotions from running your decisions." },
+        { "title": "Setting the target", "body": "A profit target should rest on reasons such as key resistance levels or a valuation estimate. For a stock bought at $50 with key resistance around $65, the take-profit target can go just below it, at $64.", "visualBrief": "Price axis: Entry $50, Profit target $64, Resistance $65; the area between entry and target shaded as the Gain zone." },
+        { "title": "Applying it with a limit order", "body": "A take-profit target can be applied directly with a limit sell order; when the price reaches the target, the sale is made. Placing the order for only part of the position, for example 1 share, lets you keep taking part in the rise with the remaining shares." },
+        { "title": "Flexibility", "body": "A plan is a roadmap, not a rigid rule. If new and important information changes the reason for the trade, the target can be reassessed. But that change should rest on real information, not on momentary price moves." }
+      ],
+      "quiz": [
+        { "question": "When should the take-profit level be set?", "options": ["While the price is rising", "Before entering the trade", "When the position turns to a loss"], "correctIndex": 1, "explanation": "If the target is set in advance, greed and fear cannot drive the decision. It should therefore be set before entering the trade." },
+        { "question": "If key resistance is around $80, which is more suitable for a profit target?", "options": ["Just below the resistance", "Far above the resistance", "Below the entry price"], "correctIndex": 0, "explanation": "The price may struggle in the resistance zone. Placing the target just below it raises the chance the sale happens." },
+        { "question": "What is the advantage of placing a take-profit order for only part of the position?", "options": ["Eliminating commission", "Removing the loss entirely", "Keeping part of the rise with the remaining shares"], "correctIndex": 2, "explanation": "A partial sale locks in part of the gain. The remaining shares keep earning if the price continues to rise." }
+      ],
+      "task": { "type": "ORDER_PLACED", "text": "For 1 share of a stock you hold, place a Day limit sell order at your profit target above the current price.", "target": "home", "params": { "side": "SELL", "orderType": "LIMIT" } }
+    },
+    {
+      "code": "10.6",
+      "version": 1,
+      "title": "Risk/reward ratio",
+      "durationMin": 3,
+      "objective": "Evaluate trades by comparing the possible gain with the possible loss.",
+      "cards": [
+        { "title": "Risk/reward ratio", "body": "The risk/reward ratio compares the possible loss you accept on a trade with the possible gain you expect. With an entry of $50, a stop-loss of $45 and a profit target of $65, the risk is $5 per share and the reward $15. The trade's risk/reward ratio is 1 to 3.", "visualBrief": "Vertical price axis: Profit target $65, Entry $50, Stop-loss $45; green Reward $15 above, red Risk $5 below; a 1 to 3 label beside it." },
+        { "title": "Why it matters", "body": "With trades that have a high risk/reward ratio, an investor can make money overall even while being wrong on most trades. In trades with a 1 to 3 ratio, one winning trade makes up for three losing ones." },
+        { "title": "Realistic targets", "body": "Placing a target unrealistically far away to get a high ratio on paper is misleading. The target should be based on levels the price can actually reach. A target that is very hard to reach makes the trade worse, even if the ratio looks good." },
+        { "title": "Comparing ratios", "body": "Suppose one trade option has $4 of risk and $6 of reward, and another $5 of risk and $15 of reward. The first has a ratio of 1 to 1.5, the second 1 to 3. If other conditions are similar, the second offers more gain for the risk taken." },
+        { "title": "Not enough on its own", "body": "The risk/reward ratio does not account for the chance of winning. A trade with a very high ratio but a very low chance of reaching its target may not be profitable. The ratio is therefore evaluated together with the win rate, covered in the next lesson." }
+      ],
+      "quiz": [
+        { "question": "With an entry of $40, a stop-loss of $38 and a target of $46, what is the risk/reward ratio?", "options": ["1 to 3", "1 to 2", "1 to 6"], "correctIndex": 0, "explanation": "Risk is $40 - $38 = $2 and reward $46 - $40 = $6. The ratio is $2 to $6, or 1 to 3." },
+        { "question": "In trades with a 1 to 3 ratio, how many losses does one win make up for?", "options": ["One", "Six", "Three"], "correctIndex": 2, "explanation": "The gain is three times the risk, so one win makes up for three losses of the same size." },
+        { "question": "Why is the risk/reward ratio not enough on its own?", "options": ["It includes commission", "It ignores the chance of winning", "It depends on the share price"], "correctIndex": 1, "explanation": "The ratio only compares the size of gain and loss. If the chance of reaching the target is low, a high ratio may not be profitable." }
+      ]
+    },
+    {
+      "code": "10.7",
+      "version": 1,
+      "title": "Win rate and expected value",
+      "durationMin": 5,
+      "objective": "Combine win rate with risk/reward to calculate expected value.",
+      "cards": [
+        { "title": "Win rate", "body": "Win rate is the percentage of trades that close with a profit. If 4 out of 10 trades closed in profit, the win rate is 40%. A high win rate alone does not show profitability; the size of gains and losses also matters." },
+        { "title": "Expected value", "body": "Expected value shows the average result per trade over many trades of the same kind. It is the win rate times the average gain, minus the loss rate times the average loss." },
+        { "title": "An example", "body": "Suppose the win rate is 40%, the average gain $300 and the average loss $100. Expected value is 0.40 x $300 - 0.60 x $100 = $120 - $60 = $60. Even though most trades lose, an average gain of $60 per trade is expected.", "visualBrief": "Calculation: Win 40% x $300 = $120, Loss 60% x $100 = $60, Expected value $120 - $60 = $60." },
+        { "title": "Break-even win rate", "body": "At a given risk/reward ratio, the minimum win rate needed to avoid losing money, excluding costs, is 1 / (1 + reward/risk). For trades with a 1 to 2 ratio, it is 1 / 3 = about 33.3%. If the win rate is above this, expected value is positive." },
+        { "title": "The high win rate trap", "body": "An investor who closes 90% of trades with small profits and takes large losses on a few can lose money despite the high win rate. Taking profits early and letting losses grow is the most common cause of this." },
+        { "title": "Sample size", "body": "Expected value is the average that emerges over many trades. Over a few trades, results depend largely on luck. Judging a method on only a handful of trades can be misleading." }
+      ],
+      "quiz": [
+        { "question": "With a 50% win rate, an average gain of $200 and an average loss of $100, what is the expected value?", "options": ["$100", "$50", "$150"], "correctIndex": 1, "explanation": "Expected value is 0.50 x $200 - 0.50 x $100 = $100 - $50 = $50." },
+        { "question": "What is the break-even win rate for trades with a 1 to 3 ratio?", "options": ["25%", "33.3%", "75%"], "correctIndex": 0, "explanation": "The break-even rate is 1 / (1 + 3) = 1 / 4 = 25%. If the win rate is above it, expected value is positive." },
+        { "question": "What is a common reason for losing money despite a high win rate?", "options": ["Low commissions", "Too much diversification", "Taking profits early and letting losses grow"], "correctIndex": 2, "explanation": "When gains are small and losses large, many small gains can be wiped out by a few big losses." }
+      ]
+    },
+    {
+      "code": "10.8",
+      "version": 1,
+      "title": "Scaling in and out",
+      "durationMin": 3,
+      "objective": "Understand how entering and exiting in stages spreads risk.",
+      "cards": [
+        { "title": "Scaling in", "body": "Scaling in means building a position in several parts rather than all at once. For example, a 300-share position can be built by buying 100 shares at three different times. This reduces the effect of a single badly timed entry.", "visualBrief": "Three buy points on a price line: 1st buy 100 shares, 2nd buy 100 shares, 3rd buy 100 shares; Total 300 shares below." },
+        { "title": "Scaling out", "body": "Scaling out means selling a position in parts. For example, when the target is reached, half the position can be sold and a new target set for the rest. This locks in part of the gain while keeping the chance to benefit if the rise continues." },
+        { "title": "Risk and cost", "body": "Scaling in and out spreads risk over time, but because each part is a separate trade, it can raise total commission. Where commission is a percentage, the difference is small; with fixed-fee brokers, it can be noticeable." },
+        { "title": "Following rules", "body": "Staged trades should also be planned in advance. If you decide before the trade how many parts and at which prices or times to buy or sell, you are less likely to act on momentary emotions." },
+        { "title": "Effect on average cost", "body": "When scaling in, each purchase changes the average cost. Additional buys while the price falls lower the average but also increase total risk. Additional buys must fit the total position size and the stop-loss plan." }
+      ],
+      "quiz": [
+        { "question": "What is the main aim of scaling in?", "options": ["Eliminating commission", "Growing the position immediately", "Reducing the effect of bad timing"], "correctIndex": 2, "explanation": "Building a position in several parts limits the effect of choosing a single bad moment to buy." },
+        { "question": "Which approach is selling half the position when the target is reached?", "options": ["Scaling in", "Scaling out", "Stop-loss"], "correctIndex": 1, "explanation": "Selling a position in parts is scaling out. Part of the gain is locked in while the remaining shares stay in the position." },
+        { "question": "What is a possible drawback of staged trades?", "options": ["Total commission can rise", "Risk increases", "No profit can be made"], "correctIndex": 0, "explanation": "Each part is a separate trade, so total commission can rise, especially with fixed-fee brokers." }
+      ],
+      "task": { "type": "PARTIAL_SELL", "text": "Try scaling out by selling 1 share of a stock in your portfolio with a market order.", "target": "home", "params": { "side": "SELL" } }
+    },
+    {
+      "code": "10.9",
+      "version": 1,
+      "title": "Correlation",
+      "durationMin": 3,
+      "objective": "Understand how assets that move together weaken diversification.",
+      "cards": [
+        { "title": "What is correlation", "body": "Correlation measures how much two assets' prices tend to move together and takes values between -1 and +1. +1 means always in the same direction, -1 always in opposite directions, and 0 no clear relationship.", "visualBrief": "Three small charts: +1 two lines moving together, 0 unrelated lines, -1 lines moving in opposite directions; each labelled with its value." },
+        { "title": "Effect on diversification", "body": "Highly correlated assets fall together, so they do not reduce each other's risk. Owning two stocks with a correlation of 0.9 is, in risk terms, almost like owning one. The benefit of diversification comes from combining assets with low correlation." },
+        { "title": "Typical correlations", "body": "Stocks of companies in the same sector usually show high correlation. Stocks in different sectors have lower correlation. The correlation between stocks and bonds changes from period to period and is sometimes negative." },
+        { "title": "Correlation rises in crises", "body": "Assets that look weakly correlated in calm periods can fall together in a crisis. In panics, investors rush to sell everything, so correlations rise. Diversification can weaken exactly when it is needed most." },
+        { "title": "A practical approach", "body": "Calculating correlation is not always necessary. Making sure the companies in a portfolio operate in different sectors, are affected by different economic conditions and serve different customers is a practical start." }
+      ],
+      "quiz": [
+        { "question": "How do two assets with a correlation of -1 move?", "options": ["Always in the same direction", "Always in opposite directions", "Independently of each other"], "correctIndex": 1, "explanation": "A correlation of -1 means the two assets always move in opposite directions. +1 means the same direction and 0 no relationship." },
+        { "question": "Which is correct for two stocks with a correlation of 0.9?", "options": ["They reduce each other's risk very little", "They give very good diversification", "They always move in opposite directions"], "correctIndex": 0, "explanation": "Highly correlated stocks often move together. When one falls the other falls too, so risk is not well spread." },
+        { "question": "What usually happens to correlations during crises?", "options": ["They fall", "They reset to zero", "They rise"], "correctIndex": 2, "explanation": "In panics, investors rush to sell everything, which makes assets fall together and correlations rise." }
+      ],
+      "task": { "type": "DIVERSIFY", "text": "Pick companies from different sectors in the Discover tab to bring the number of stocks in your portfolio to at least 4.", "target": "discover", "params": { "side": "BUY", "count": 4 } }
+    },
+    {
+      "code": "10.10",
+      "version": 1,
+      "title": "Tail risk and black swans",
+      "durationMin": 3,
+      "objective": "Understand why rare but devastating events are underestimated in models.",
+      "cards": [
+        { "title": "Ordinary and extraordinary", "body": "Most price moves are small and ordinary. But rare, very large moves affect the overall result disproportionately. The risk of these extreme events is called tail risk." },
+        { "title": "Why models get it wrong", "body": "Many risk models assume that most price moves cluster around the average and that extreme moves are very rare. In real markets, extreme moves happen much more often than these models predict.", "visualBrief": "Two overlaid distribution curves: thin-tailed Model assumption and fatter-tailed Real market; the fat tail areas highlighted." },
+        { "title": "An example", "body": "On 19 October 1987, the S&P 500 lost about 20% in a single day. According to common risk models, such a move should have been almost impossible. This event is an important example of how models can underestimate extreme risks." },
+        { "title": "Black swan", "body": "A black swan is a term for events that are very hard to foresee, have a very large impact and look explainable in hindsight. It was popularised by Nassim Nicholas Taleb. Pandemics and sudden financial crises are given as examples of such events." },
+        { "title": "Against tail risk", "body": "Tail risks cannot be predicted, but their effects can be limited. Avoiding too much debt, not over-concentrating in one position or sector and holding enough cash help stop unexpected events from destroying a portfolio." }
+      ],
+      "quiz": [
+        { "question": "What does tail risk refer to?", "options": ["The risk of rare but very large moves", "Small daily price moves", "Commission costs"], "correctIndex": 0, "explanation": "Tail risk is the risk of rare but high-impact events at the extremes of the probability distribution." },
+        { "question": "Roughly how much did the S&P 500 fall on 19 October 1987?", "options": ["5%", "50%", "20%"], "correctIndex": 2, "explanation": "The S&P 500 lost about 20% in a single day on 19 October 1987, a move common models saw as almost impossible." },
+        { "question": "Which is an effective measure against tail risk?", "options": ["Concentrating in one stock", "Avoiding over-concentration and debt", "Investing with high debt"], "correctIndex": 1, "explanation": "Tail events cannot be predicted. Avoiding concentration and debt limits the damage they can do to a portfolio." }
+      ]
+    },
+    {
+      "code": "10.11",
+      "version": 1,
+      "title": "Portfolio risk limits",
+      "durationMin": 3,
+      "objective": "Set the largest acceptable drawdown and concentration limits.",
+      "cards": [
+        { "title": "Why limits", "body": "Controlling risk on individual trades matters, but limits for the portfolio as a whole are also needed. Pre-set limits make clear in advance what to do when the market moves sharply." },
+        { "title": "Position and sector limits", "body": "A common approach is not to give a single stock more than 5% to 10% of the portfolio, or a single sector more than about 25%. These figures can vary by person; what matters is that the limit is set in advance and followed.", "visualBrief": "Rule card: Single stock at most 10%, Single sector at most 25%, Maximum drawdown limit 20%." },
+        { "title": "Maximum drawdown limit", "body": "It is useful to set the largest acceptable fall for the portfolio in advance. For example, a rule can be to stop new trades and review the strategy when the portfolio falls 20% from its peak. This rule stops losses from growing uncontrolled in a bad period." },
+        { "title": "Concentration creeps up", "body": "In a portfolio built balanced at the start, a stock that rises a lot can drift above its limit over time. A stock starting at 10% that doubles, with the others unchanged, ends up at about 18%. Limits should be checked regularly." },
+        { "title": "Writing the rules", "body": "Putting risk limits in writing makes them easier to follow. Rules set while the market is calm are usually sounder than decisions made when the market gets rough. This approach is revisited in a later level." }
+      ],
+      "quiz": [
+        { "question": "A stock starting at 10% weight doubles and the others stay the same. Roughly what is its weight?", "options": ["20%", "18%", "10%"], "correctIndex": 1, "explanation": "With the portfolio at $100, the stock rises from $10 to $20 and the portfolio to $110. The weight is $20 / $110 = about 18%." },
+        { "question": "When should risk limits be set?", "options": ["In advance, while the market is calm", "In the middle of a sharp decline", "They never need setting"], "correctIndex": 0, "explanation": "Rules set in a calm period are usually sounder than decisions made in rough markets when emotions run high." },
+        { "question": "What is the purpose of a maximum drawdown limit?", "options": ["Lowering commission", "Increasing returns", "Stopping losses from growing uncontrolled"], "correctIndex": 2, "explanation": "A pre-set drawdown limit makes you pause and review the strategy in a bad period, which limits how far losses grow." }
+      ]
+    },
+    {
+      "code": "10.12",
+      "version": 1,
+      "title": "Level review",
+      "durationMin": 5,
+      "objective": "Reinforce risk management with calculation and scenario questions.",
+      "cards": [
+        { "title": "Summary: loss and position", "body": "A 50% loss needs a 100% gain to recover, so avoiding large losses comes first. The stop-loss level is set before entering a trade. Position size is the risk budget divided by the risk per share." },
+        { "title": "Summary: ratios and limits", "body": "The risk/reward ratio and the win rate together determine expected value. Highly correlated assets do not reduce risk, and correlations rise in crises. Position, sector and drawdown limits protect a portfolio against tail risks." }
+      ],
+      "quiz": [
+        { "question": "Roughly what gain is needed to recover from a 25% loss?", "options": ["25%", "33.3%", "50%"], "correctIndex": 1, "explanation": "The gain needed is 1 / (1 - 0.25) - 1 = 1 / 0.75 - 1 = about 33.3%." },
+        { "question": "$80,000 portfolio, 1% risk, entry at $40 and stop-loss at $36: how many shares can you buy?", "options": ["200", "20", "800"], "correctIndex": 0, "explanation": "The risk budget is $80,000 x 1% = $800 and the risk per share $4. Shares are $800 / $4 = 200." },
+        { "question": "With an entry of $20, a stop-loss of $18 and a target of $26, what is the risk/reward ratio?", "options": ["1 to 2", "1 to 4", "1 to 3"], "correctIndex": 2, "explanation": "Risk is $2 and reward $6. The ratio is $2 to $6, or 1 to 3." },
+        { "question": "With a 30% win rate, an average gain of $500 and an average loss of $150, what is the expected value?", "options": ["$105", "$45", "$150"], "correctIndex": 1, "explanation": "Expected value is 0.30 x $500 - 0.70 x $150 = $150 - $105 = $45." },
+        { "question": "If a $200,000 portfolio rises to $250,000 and falls to $175,000, what is the maximum drawdown?", "options": ["30%", "12.5%", "25%"], "correctIndex": 0, "explanation": "Maximum drawdown is measured from the peak: ($250,000 - $175,000) / $250,000 = 30%." },
+        { "question": "What is the break-even win rate for trades with a 1 to 1 ratio?", "options": ["33.3%", "25%", "50%"], "correctIndex": 2, "explanation": "The break-even rate is 1 / (1 + 1) = 50%. When gain and loss are equal, you need to win more than half of trades." },
+        { "question": "What is the benefit of combining assets with low correlation?", "options": ["It lowers commission", "It spreads risk better", "It locks in the return"], "correctIndex": 1, "explanation": "Assets with low correlation do not tend to fall at the same time, which spreads portfolio risk better." },
+        { "question": "This app has no stop orders. How can a stop-loss plan be applied?", "options": ["Set a price alert and sell when it arrives", "It cannot be applied", "Place a limit buy order"], "correctIndex": 0, "explanation": "You can set a price alert at the stop-loss level. When the alert arrives, sell with a market order according to your plan." }
+      ]
+    }
+  ]
+}

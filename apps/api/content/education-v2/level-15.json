@@ -1,0 +1,237 @@
+{
+  "level": 15,
+  "title": "Kaldıraç ve türevler",
+  "sub": "Açığa satış, marjin, opsiyon, vadeli",
+  "lessons": [
+    {
+      "code": "15.1",
+      "version": 1,
+      "title": "Açığa satış",
+      "durationMin": 3,
+      "objective": "Ödünç alınan hissenin satılması mekanizmasını öğrenmek.",
+      "cards": [
+        { "title": "Açığa satış nedir", "body": "Açığa satış (short selling), sahip olunmayan bir hissenin ödünç alınarak satılmasıdır. Yatırımcı fiyatın düşeceğini bekler; hisseyi daha sonra daha düşük fiyattan geri alıp ödünç verene iade etmeyi ve aradaki farkı kazanmayı hedefler." },
+        { "title": "Adım adım", "body": "Yatırımcı aracı kurumdan bir hisse ödünç alır ve piyasada satar. Bir süre sonra aynı hisseyi piyasadan geri satın alır ve ödünç verene iade eder. Satış fiyatı geri alış fiyatından yüksekse kâr, düşükse zarar oluşur." },
+        { "title": "Bir örnek", "body": "$100'dan açığa satılan bir hisse $80'e düşer ve geri alınırsa, hisse başına $20 kâr elde edilir. Aynı hisse $130'a yükselir ve geri alınmak zorunda kalınırsa, hisse başına $30 zarar oluşur. Açığa satışta kazanç ve kayıp, normal alımın tersine işler.", "visualBrief": "Fiyat ekseni: Açığa satış $100; aşağıda $80 geri alış, Kâr $20 (yeşil); yukarıda $130 geri alış, Zarar $30 (kırmızı)." },
+        { "title": "Ek maliyetler", "body": "Ödünç alınan hisse için ödünç ücreti ödenir; bulunması zor hisselerde bu ücret çok yüksek olabilir. Ayrıca pozisyon açıkken şirket temettü dağıtırsa, temettü tutarını açığa satış yapan yatırımcı ödünç verene öder." },
+        { "title": "Bu uygulamada", "body": "Bu uygulamada açığa satış yoktur; yalnızca sahip olduğunuz hisseleri satabilirsiniz. Bu seviyedeki konular, başka platformlarda karşılaşabileceğiniz ürünleri ve risklerini kavramsal düzeyde tanımanız için anlatılmaktadır." }
+      ],
+      "quiz": [
+        { "question": "Açığa satış yapan yatırımcı neyi bekler?", "options": ["Fiyatın yükselmesini", "Fiyatın düşmesini", "Fiyatın sabit kalmasını"], "correctIndex": 1, "explanation": "Açığa satışta hisse önce satılıp sonra geri alınır. Kâr, geri alış fiyatı satış fiyatından düşük olduğunda oluşur." },
+        { "question": "$60'tan açığa satılan hisse $45'ten geri alınırsa hisse başına sonuç nedir?", "options": ["$15 kâr", "$15 zarar", "$45 kâr"], "correctIndex": 0, "explanation": "Satış fiyatı ile geri alış fiyatı arasındaki fark kârdır: $60 - $45 = $15." },
+        { "question": "Açığa satış pozisyonu açıkken şirket temettü dağıtırsa ne olur?", "options": ["Temettü açığa satış yapana ödenir", "Temettü iptal edilir", "Açığa satış yapan temettüyü ödünç verene öder"], "correctIndex": 2, "explanation": "Ödünç verenin temettü hakkı korunur. Bu nedenle temettü tutarını açığa satış yapan yatırımcı öder." }
+      ]
+    },
+    {
+      "code": "15.2",
+      "version": 1,
+      "title": "Açığa satışın riskleri",
+      "durationMin": 3,
+      "objective": "Sınırsız kayıp riskini, sıkışmayı ve açığa satışın piyasadaki rolünü anlamak.",
+      "cards": [
+        { "title": "Sınırsız kayıp riski", "body": "Normal bir alımda en fazla yatırılan tutar kaybedilebilir, çünkü fiyat sıfırın altına inemez. Açığa satışta ise fiyatın ne kadar yükselebileceğinin bir sınırı yoktur. $100'dan açığa satılan hisse $300'e çıkarsa kayıp, başlangıç tutarının iki katına ulaşır.", "visualBrief": "İki çubuk: Normal alım, en fazla kayıp %100 ile sınırlı; Açığa satış, kayıp yukarı doğru sınırsız uzayan ok." },
+        { "title": "Açığa satış sıkışması", "body": "Çok sayıda yatırımcının açığa sattığı bir hissenin fiyatı yükselmeye başlarsa, kayıplarını sınırlamak isteyenler hisseyi geri almak zorunda kalır. Bu alımlar fiyatı daha da yükseltir ve zincirleme bir yükselişe yol açabilir. Bu duruma açığa satış sıkışması (short squeeze) denir." },
+        { "title": "Bir örnek", "body": "Ocak 2021'de açığa satış oranı çok yüksek olan GameStop hissesi, bireysel yatırımcıların yoğun alımlarıyla birkaç hafta içinde defalarca katlandı. Açığa satış yapan bazı fonlar milyarlarca dolar kaybetti. Bu olay sıkışmanın ne kadar sert olabileceğini gösterdi." },
+        { "title": "Piyasadaki rolü", "body": "Açığa satış yalnızca bir kazanç aracı değildir. Aşırı değerlenmiş hisselerin fiyatının düzelmesine yardımcı olur ve bazı muhasebe hilelerinin ortaya çıkarılmasında rol oynamıştır. Bu nedenle birçok düzenleyici, açığa satışı belirli kurallarla sınırlasa da tamamen yasaklamaz." },
+        { "title": "Zamanlama sorunu", "body": "Bir hissenin aşırı değerli olduğu doğru tespit edilse bile fiyat uzun süre yükselmeye devam edebilir. Açığa satış yapan yatırımcı bu süre boyunca ödünç ücreti öder ve artan kayıplarla karşı karşıya kalır. Haklı çıkmak için çoğu zaman yeterince dayanabilmek gerekir." }
+      ],
+      "quiz": [
+        { "question": "Açığa satışta kayıp neden sınırsız olabilir?", "options": ["Fiyat sıfırın altına inebildiği için", "Fiyatın yükselebileceği bir üst sınır olmadığı için", "Komisyon sınırsız olduğu için"], "correctIndex": 1, "explanation": "Açığa satışta kayıp fiyat yükseldikçe artar. Fiyatın yükselebileceği bir üst sınır olmadığı için kayıp da teorik olarak sınırsızdır." },
+        { "question": "$50'dan açığa satılan hisse $90'a yükselirse hisse başına zarar nedir?", "options": ["$40", "$90", "$50"], "correctIndex": 0, "explanation": "Zarar, geri alış fiyatı ile satış fiyatı arasındaki farktır: $90 - $50 = $40." },
+        { "question": "Açığa satış sıkışması nasıl oluşur?", "options": ["Fiyat düşerken açığa satanların satış yapmasıyla", "Hisse borsadan çıkarıldığında", "Fiyat yükselirken açığa satanların zorunlu geri alımlarıyla"], "correctIndex": 2, "explanation": "Fiyat yükselince açığa satanlar kayıplarını sınırlamak için hisseyi geri alır. Bu alımlar fiyatı daha da yükseltir." }
+      ]
+    },
+    {
+      "code": "15.3",
+      "version": 1,
+      "title": "Marjin ve kaldıraç",
+      "durationMin": 4,
+      "objective": "Borçla işlemin kazancı ve kaybı nasıl büyüttüğünü hesaplamak.",
+      "cards": [
+        { "title": "Marjin hesabı", "body": "Marjin hesabı, yatırımcının aracı kurumdan borç alarak kendi sermayesinden daha büyük pozisyon açmasını sağlayan hesaptır. Alınan hisseler bu borcun teminatı olarak kullanılır ve borç için faiz ödenir." },
+        { "title": "Kaldıraç", "body": "Kaldıraç, pozisyon büyüklüğünün yatırımcının kendi sermayesine oranıdır. $10.000 kendi parası ve $10.000 borçla $20.000'lık pozisyon açan yatırımcı 2 kat kaldıraç kullanmaktadır. ABD'de hisse alımlarında başlangıçta genellikle en fazla 2 kat kaldıraç kullanılabilir." },
+        { "title": "Kazanç ve kayıp büyür", "body": "Bu pozisyon %20 yükselirse $24.000 olur; $10.000 borç ödendiğinde $14.000 kalır ve kendi sermayenin getirisi %40'tır. Pozisyon %20 düşerse $16.000 olur; borç sonrası $6.000 kalır ve kayıp %40'tır. Kaldıraç sonucu her iki yönde de büyütür.", "visualBrief": "İki senaryo: Hisse +%20, pozisyon $24.000, borç sonrası $14.000, getiri +%40; Hisse -%20, pozisyon $16.000, borç sonrası $6.000, getiri -%40." },
+        { "title": "Faiz maliyeti", "body": "Marjin borcu için ödenen faiz, kaldıraçlı pozisyonun getirisini her yıl azaltır. Pozisyon yerinde saysa bile faiz birikir. Borçlanma maliyeti yüksekken kaldıraçlı yatırımın başa baş noktası da yükselir." },
+        { "title": "Bu uygulamada", "body": "Bu uygulamada marjin hesabı ve kaldıraç yoktur; işlemler yalnızca nakit bakiyenizle yapılır. Bu nedenle uygulamadaki hiçbir işlemde yatırdığınız tutardan fazlasını kaybetmeniz mümkün değildir." }
+      ],
+      "quiz": [
+        { "question": "$5.000 kendi parası ve $15.000 borçla açılan $20.000'lık pozisyonda kaldıraç kaç kattır?", "options": ["2 kat", "3 kat", "4 kat"], "correctIndex": 2, "explanation": "Kaldıraç, pozisyon büyüklüğünün kendi sermayeye oranıdır: $20.000 / $5.000 = 4 kat." },
+        { "question": "2 kat kaldıraçlı pozisyonda hisse %10 düşerse kendi sermayedeki kayıp yaklaşık nedir?", "options": ["%10", "%20", "%5"], "correctIndex": 1, "explanation": "Kaldıraç sonucu sermayeye göre büyütür: %10 x 2 = %20. Faiz maliyeti bu kaybı biraz daha artırır." },
+        { "question": "Pozisyon yerinde sayarken marjin borcunun etkisi nedir?", "options": ["Faiz birikerek getiriyi azaltır", "Hiçbir etkisi yoktur", "Borç kendiliğinden azalır"], "correctIndex": 0, "explanation": "Borç için faiz ödenmeye devam eder. Fiyat değişmese bile bu maliyet sermayeyi azaltır." }
+      ]
+    },
+    {
+      "code": "15.4",
+      "version": 1,
+      "title": "Teminat tamamlama çağrısı",
+      "durationMin": 4,
+      "objective": "Teminat yetersiz kaldığında pozisyonların zorla kapatılmasını anlamak.",
+      "cards": [
+        { "title": "Sürdürme teminatı", "body": "Marjin hesabında yatırımcının kendi payının pozisyon değerine oranı belirli bir seviyenin üzerinde tutulmalıdır. Bu asgari orana sürdürme teminatı denir. ABD'de bu oran genellikle en az %25'tir ve birçok aracı kurum daha yüksek oran uygular." },
+        { "title": "Teminat tamamlama çağrısı", "body": "Fiyatlar düşüp kendi payın oranı sürdürme teminatının altına inerse, aracı kurum yatırımcıdan ek para yatırmasını ister. Buna teminat tamamlama çağrısı (margin call) denir. Yatırımcı kısa sürede ek teminat yatırmazsa aracı kurum pozisyonları satabilir." },
+        { "title": "Bir örnek", "body": "$10.000 borçla kurulan $20.000'lık pozisyonda sürdürme teminatı %25 olsun. Pozisyon değeri yaklaşık $13.333'ün altına inerse kendi pay %25'in altına düşer ve çağrı gelir. Bu, pozisyonun yaklaşık %33 değer kaybetmesi demektir.", "visualBrief": "Azalan pozisyon değeri çubuğu: $20.000 başlangıç, yaklaşık $13.333 eşik çizgisi Teminat tamamlama çağrısı etiketli; altta Borç $10.000 sabit." },
+        { "title": "Zorla kapatma", "body": "Aracı kurum, teminatı korumak için pozisyonları yatırımcıya danışmadan ve çoğu zaman en kötü anda satabilir. Bu satış fiyat dibe yakınken gerçekleşirse kayıp kesinleşir ve sonraki toparlanmadan yararlanılamaz. Sert düşüşlerde kayıp, yatırılan tutarı bile aşabilir." },
+        { "title": "Zincirleme etki", "body": "Piyasa genelinde sert düşüşlerde çok sayıda kaldıraçlı yatırımcı aynı anda teminat çağrısı alır. Zorunlu satışlar fiyatları daha da düşürür ve yeni çağrılara yol açar. Bu zincirleme etki, krizlerde düşüşlerin derinleşmesine katkıda bulunur." }
+      ],
+      "quiz": [
+        { "question": "Teminat tamamlama çağrısı ne zaman gelir?", "options": ["Fiyat yükseldiğinde", "Kendi pay oranı sürdürme teminatının altına indiğinde", "Temettü ödendiğinde"], "correctIndex": 1, "explanation": "Fiyat düştükçe yatırımcının kendi payı küçülür. Bu oran sürdürme teminatının altına inince aracı kurum ek teminat ister." },
+        { "question": "Yatırımcı ek teminat yatırmazsa ne olabilir?", "options": ["Borç silinir", "Faiz sıfırlanır", "Aracı kurum pozisyonları satabilir"], "correctIndex": 2, "explanation": "Aracı kurum kendi alacağını korumak için pozisyonları yatırımcıya danışmadan ve çoğu zaman kötü fiyatlardan satabilir." },
+        { "question": "Teminat çağrılarının krizlerde düşüşleri derinleştirmesinin nedeni nedir?", "options": ["Zorunlu satışların fiyatları daha da düşürmesi", "Faizlerin sıfırlanması", "Borsaların kapanması"], "correctIndex": 0, "explanation": "Çok sayıda yatırımcının aynı anda zorunlu satış yapması fiyatları düşürür ve yeni teminat çağrılarına yol açar." }
+      ]
+    },
+    {
+      "code": "15.5",
+      "version": 1,
+      "title": "Türev ürün nedir",
+      "durationMin": 3,
+      "objective": "Değerini başka bir varlıktan alan sözleşmelerin mantığını öğrenmek.",
+      "cards": [
+        { "title": "Türev ürün", "body": "Türev ürün, değerini hisse, endeks, emtia veya döviz gibi başka bir varlıktan alan finansal sözleşmedir. Bu varlığa dayanak varlık denir. Türevin değeri, dayanak varlığın fiyatı değiştikçe değişir." },
+        { "title": "Başlıca türler", "body": "En yaygın türev ürünler vadeli işlem sözleşmeleri ve opsiyonlardır. Vadeli işlemler gelecekte belirli bir fiyattan alım veya satım yükümlülüğü, opsiyonlar ise bu yönde bir hak sağlar. Bu farkın ayrıntıları sonraki derslerde ele alınacaktır.", "visualBrief": "Ortada Dayanak varlık kutusu (hisse, endeks, emtia, döviz); iki ok: Vadeli işlem (yükümlülük) ve Opsiyon (hak)." },
+        { "title": "Neden kullanılır", "body": "Türevler iki temel amaçla kullanılır. Korunma (hedging), mevcut bir varlığın fiyat riskini azaltmak içindir; örneğin buğday üreticisi hasat fiyatını önceden sabitleyebilir. Spekülasyon ise fiyat hareketinden kâr elde etmeyi amaçlar." },
+        { "title": "Türkiye'de türevler", "body": "Türkiye'de türev ürünler Borsa İstanbul bünyesindeki Vadeli İşlem ve Opsiyon Piyasası'nda (VİOP) işlem görür. VİOP'ta endeks, hisse, döviz ve altın gibi dayanak varlıklara dayalı sözleşmeler bulunur." },
+        { "title": "Bu uygulamada", "body": "Bu uygulamada opsiyon ve vadeli işlem yoktur. Türev ürünler, karmaşık yapıları ve kaldıraç içermeleri nedeniyle bu derslerde yalnızca kavramsal olarak tanıtılmaktadır." }
+      ],
+      "quiz": [
+        { "question": "Türev ürünün değeri neye bağlıdır?", "options": ["Dayanak varlığın fiyatına", "Yalnızca komisyona", "Şirketin çalışan sayısına"], "correctIndex": 0, "explanation": "Türev ürün değerini dayanak varlıktan alır. Dayanak varlığın fiyatı değiştikçe türevin değeri de değişir." },
+        { "question": "Buğday üreticisinin hasat fiyatını önceden sabitlemesi hangi amaca örnektir?", "options": ["Spekülasyon", "Kaldıraç", "Korunma"], "correctIndex": 2, "explanation": "Üretici, gelecekteki fiyat düşüşü riskini azaltmak için türev kullanır. Bu, korunma amaçlı kullanımdır." },
+        { "question": "Türkiye'de türev ürünler hangi piyasada işlem görür?", "options": ["KAP", "VİOP", "TEFAS"], "correctIndex": 1, "explanation": "Türkiye'de türev ürünler Borsa İstanbul bünyesindeki Vadeli İşlem ve Opsiyon Piyasası'nda (VİOP) işlem görür." }
+      ]
+    },
+    {
+      "code": "15.6",
+      "version": 1,
+      "title": "Opsiyon temel kavramları",
+      "durationMin": 4,
+      "objective": "Prim, kullanım fiyatı ve vade kavramlarını öğrenmek.",
+      "cards": [
+        { "title": "Opsiyon nedir", "body": "Opsiyon, sahibine belirli bir varlığı belirli bir fiyattan belirli bir tarihe kadar alma veya satma hakkı veren sözleşmedir. Opsiyon sahibi bu hakkı kullanmak zorunda değildir. Alma hakkı veren opsiyona alım opsiyonu (call), satma hakkı verene satım opsiyonu (put) denir." },
+        { "title": "Temel kavramlar", "body": "Kullanım fiyatı (strike), hakkın kullanılabileceği fiyattır. Vade, opsiyonun geçerli olduğu son tarihtir. Prim ise opsiyonu satın almak için ödenen bedeldir ve opsiyon alıcısının en fazla kaybı bu primle sınırlıdır.", "visualBrief": "Opsiyon kartı alanları: Tür (Alım veya Satım), Kullanım fiyatı, Vade, Prim; altta Alıcı hak sahibi, Satıcı yükümlü etiketi." },
+        { "title": "Alıcı ve satıcı", "body": "Opsiyon alıcısı prim öder ve hak sahibi olur. Opsiyon satıcısı ise primi alır, karşılığında alıcı hakkını kullanırsa varlığı satmak veya almak zorundadır. Alıcının kaybı primle sınırlıyken, satıcının kaybı çok büyük olabilir." },
+        { "title": "Sözleşme büyüklüğü", "body": "ABD'de bir hisse opsiyonu sözleşmesi genellikle 100 hisseyi kapsar. Primi hisse başına $3 olan bir opsiyon sözleşmesinin maliyeti $3 x 100 = $300'dür. Kote edilen prim hisse başına olduğu için toplam tutarı hesaplarken bu çarpanı unutmamak gerekir." },
+        { "title": "Opsiyon ve kaldıraç", "body": "Opsiyonlar, dayanak varlığın tamamını almaya göre çok daha küçük bir tutarla büyük bir pozisyonun fiyat hareketine katılmayı sağlar. Bu, opsiyonlara kaldıraç etkisi kazandırır. Fiyat beklenen yönde hareket etmezse ödenen primin tamamı kaybedilebilir." }
+      ],
+      "quiz": [
+        { "question": "Opsiyon alıcısının en fazla kaybı nedir?", "options": ["Ödediği prim", "Sınırsız", "Kullanım fiyatı kadar"], "correctIndex": 0, "explanation": "Opsiyon alıcısı hakkını kullanmak zorunda değildir. En kötü durumda opsiyon değersiz kalır ve yalnızca ödenen prim kaybedilir." },
+        { "question": "Primi hisse başına $2,50 olan bir ABD hisse opsiyonu sözleşmesinin maliyeti nedir?", "options": ["$2,50", "$25", "$250"], "correctIndex": 2, "explanation": "Bir sözleşme genellikle 100 hisseyi kapsar: $2,50 x 100 = $250." },
+        { "question": "Satma hakkı veren opsiyona ne denir?", "options": ["Alım opsiyonu", "Satım opsiyonu", "Vadeli işlem"], "correctIndex": 1, "explanation": "Satma hakkı veren opsiyona satım opsiyonu (put), alma hakkı verene alım opsiyonu (call) denir." }
+      ]
+    },
+    {
+      "code": "15.7",
+      "version": 1,
+      "title": "Alım opsiyonu (call)",
+      "durationMin": 4,
+      "objective": "Alım opsiyonunun kazanç ve kayıp yapısını öğrenmek.",
+      "cards": [
+        { "title": "Alım opsiyonu", "body": "Alım opsiyonu, sahibine dayanak hisseyi kullanım fiyatından satın alma hakkı verir. Yatırımcı hisse fiyatının vadeye kadar kullanım fiyatının belirgin biçimde üzerine çıkmasını bekler." },
+        { "title": "Bir örnek", "body": "Kullanım fiyatı $100 olan bir alım opsiyonu için hisse başına $5 prim ödendiğini düşünün. Vadede hisse $120 ise opsiyonun değeri hisse başına $20, net kâr $15'tir. Bu, 100 hisselik bir sözleşmede $1.500 kâr demektir.", "visualBrief": "Kazanç-kayıp grafiği: $100'e kadar yatay -$5 çizgisi, $105'te sıfırı kesiyor, ardından yükseliyor; $120'de +$15 noktası işaretli." },
+        { "title": "Kayıp senaryosu", "body": "Vadede hisse $100'ün altındaysa opsiyonu kullanmanın anlamı yoktur ve opsiyon değersiz sona erer. Bu durumda kayıp ödenen primle sınırlıdır: hisse başına $5, sözleşme başına $500. Hisse ister $99'a ister $50'ye düşsün, kayıp aynıdır." },
+        { "title": "Başa baş noktası", "body": "Alım opsiyonunda başa baş noktası, kullanım fiyatı ile ödenen primin toplamıdır. Örnekte bu nokta $100 + $5 = $105'tir. Hisse vadede $105'in üzerinde değilse, opsiyon alıcısı toplamda kâr edemez." },
+        { "title": "Kaldıraç etkisi", "body": "Aynı $500 ile hisseden yalnızca 5 adet alınabilirdi ve $120'de kâr $100 olurdu. Opsiyonla kâr $1.500'dür. Ancak hisse $100'de kalırsa hisse alan hiç kaybetmezken opsiyon alan $500'ün tamamını kaybeder." }
+      ],
+      "quiz": [
+        { "question": "Kullanım fiyatı $50, primi $3 olan alım opsiyonunun başa baş noktası nedir?", "options": ["$47", "$50", "$53"], "correctIndex": 2, "explanation": "Alım opsiyonunda başa baş noktası kullanım fiyatı ile primin toplamıdır: $50 + $3 = $53." },
+        { "question": "Aynı opsiyonda vadede hisse $60 ise hisse başına net kâr nedir?", "options": ["$7", "$10", "$3"], "correctIndex": 0, "explanation": "Opsiyonun değeri $60 - $50 = $10'dur. Ödenen $3 prim düşülünce net kâr $7 olur." },
+        { "question": "Vadede hisse kullanım fiyatının altındaysa alım opsiyonu alıcısının kaybı nedir?", "options": ["Sınırsız", "Ödenen prim kadar", "Kullanım fiyatı kadar"], "correctIndex": 1, "explanation": "Opsiyon değersiz sona erer ve alıcı hakkını kullanmaz. Kayıp yalnızca ödenen primle sınırlıdır." }
+      ]
+    },
+    {
+      "code": "15.8",
+      "version": 1,
+      "title": "Satım opsiyonu (put)",
+      "durationMin": 4,
+      "objective": "Satım opsiyonunun kazanç-kayıp yapısını ve korunma amaçlı kullanımını öğrenmek.",
+      "cards": [
+        { "title": "Satım opsiyonu", "body": "Satım opsiyonu, sahibine dayanak hisseyi kullanım fiyatından satma hakkı verir. Hisse fiyatı kullanım fiyatının altına düştükçe opsiyonun değeri artar. Bu nedenle satım opsiyonu, fiyat düşüşünden kazanç sağlamanın veya düşüşe karşı korunmanın bir yoludur." },
+        { "title": "Bir örnek", "body": "Kullanım fiyatı $100 olan bir satım opsiyonu için hisse başına $4 prim ödensin. Vadede hisse $80 ise opsiyonun değeri hisse başına $20, net kâr $16'dır. 100 hisselik bir sözleşmede bu $1.600 kâr demektir.", "visualBrief": "Kazanç-kayıp grafiği: $80'de +$16 noktası, $96'da sıfırı kesen çizgi, $100'den sonra yatay -$4 çizgisi." },
+        { "title": "Kayıp ve başa baş", "body": "Vadede hisse $100'ün üzerindeyse opsiyon değersiz sona erer ve kayıp primle sınırlıdır: sözleşme başına $400. Başa baş noktası kullanım fiyatından primin çıkarılmasıyla bulunur: $100 - $4 = $96." },
+        { "title": "Koruyucu satım opsiyonu", "body": "Hisseye sahip bir yatırımcı, sert düşüşlere karşı korunmak için satım opsiyonu alabilir. $100'dan alınmış hisse için $95 kullanım fiyatlı satım opsiyonu alan yatırımcı, hisse ne kadar düşerse düşsün $95'ten satabilir. Bu koruma, bir sigorta poliçesi gibi prim karşılığında sağlanır." },
+        { "title": "Korumanın maliyeti", "body": "Koruma her dönem yeniden prim ödemeyi gerektirir. Piyasa düşmezse primler kayıp olarak kalır ve uzun vadede getiriyi belirgin biçimde azaltabilir. Bu nedenle sürekli koruma yerine çeşitlendirme ve uygun pozisyon büyüklüğü çoğu yatırımcı için daha ekonomik bir yoldur." }
+      ],
+      "quiz": [
+        { "question": "Satım opsiyonunun değeri hangi durumda artar?", "options": ["Hisse fiyatı yükseldikçe", "Hisse fiyatı düştükçe", "Hisse fiyatı sabitken"], "correctIndex": 1, "explanation": "Satım opsiyonu kullanım fiyatından satma hakkı verir. Hisse fiyatı düştükçe bu hak daha değerli hale gelir." },
+        { "question": "Kullanım fiyatı $40, primi $2 olan satım opsiyonunun başa baş noktası nedir?", "options": ["$42", "$40", "$38"], "correctIndex": 2, "explanation": "Satım opsiyonunda başa baş noktası kullanım fiyatından primin çıkarılmasıyla bulunur: $40 - $2 = $38." },
+        { "question": "Koruyucu satım opsiyonunun amacı nedir?", "options": ["Sahip olunan hissedeki sert düşüşe karşı korunmak", "Komisyonu sıfırlamak", "Temettüyü artırmak"], "correctIndex": 0, "explanation": "Koruyucu satım opsiyonu, hisse ne kadar düşerse düşsün kullanım fiyatından satma hakkı vererek kaybı sınırlar." }
+      ]
+    },
+    {
+      "code": "15.9",
+      "version": 1,
+      "title": "Opsiyon primini etkileyenler",
+      "durationMin": 4,
+      "objective": "Zaman değerinin ve oynaklığın opsiyon primine etkisini kavramak.",
+      "cards": [
+        { "title": "Primin iki parçası", "body": "Opsiyon primi içsel değer ve zaman değerinden oluşur. İçsel değer, opsiyonun hemen kullanılsaydı sağlayacağı kazançtır. Zaman değeri ise vadeye kadar fiyatın lehte hareket etme ihtimali için ödenen ek bedeldir." },
+        { "title": "Bir örnek", "body": "Hisse $108 iken kullanım fiyatı $100 olan bir alım opsiyonunun primi $12 olsun. İçsel değer $108 - $100 = $8'dir. Primin kalan $4'ü zaman değeridir.", "visualBrief": "Yığılmış çubuk: altta İçsel değer $8, üstte Zaman değeri $4; toplam Prim $12; yanında Hisse $108, Kullanım fiyatı $100." },
+        { "title": "Zaman aşınması", "body": "Vade yaklaştıkça zaman değeri azalır ve vade gününde sıfıra iner. Bu erimeye zaman aşınması denir ve son haftalarda hızlanır. Fiyat hiç değişmese bile opsiyon alıcısı her gün zaman değerinin bir kısmını kaybeder." },
+        { "title": "Oynaklık", "body": "Dayanak varlığın beklenen oynaklığı arttıkça opsiyon primleri de artar. Çünkü büyük fiyat hareketleri, opsiyonun değerli hale gelme ihtimalini yükseltir. Bilanço açıklamaları gibi belirsiz olaylar öncesinde primler bu nedenle genellikle yükselir." },
+        { "title": "Diğer etkenler", "body": "Hisse fiyatının kullanım fiyatına göre konumu, vadeye kalan süre, faiz oranları ve beklenen temettüler de primi etkiler. Bu etkenlerin birlikte hesaplandığı modeller vardır; en bilineni 1973'te yayımlanan Black-Scholes modelidir." }
+      ],
+      "quiz": [
+        { "question": "Hisse $55 iken kullanım fiyatı $50 olan alım opsiyonunun primi $8 ise zaman değeri nedir?", "options": ["$5", "$8", "$3"], "correctIndex": 2, "explanation": "İçsel değer $55 - $50 = $5'tir. Primin kalan kısmı zaman değeridir: $8 - $5 = $3." },
+        { "question": "Vade yaklaştıkça opsiyonun zaman değeri ne olur?", "options": ["Azalır", "Artar", "Değişmez"], "correctIndex": 0, "explanation": "Fiyatın lehte hareket etmesi için kalan süre kısaldıkça zaman değeri azalır ve vade gününde sıfıra iner." },
+        { "question": "Beklenen oynaklık arttığında opsiyon primleri genellikle ne olur?", "options": ["Düşer", "Artar", "Sıfırlanır"], "correctIndex": 1, "explanation": "Büyük fiyat hareketleri opsiyonun değerli hale gelme ihtimalini artırır. Bu nedenle oynaklık arttıkça primler de artar." }
+      ]
+    },
+    {
+      "code": "15.10",
+      "version": 1,
+      "title": "Vadeli işlemler",
+      "durationMin": 4,
+      "objective": "Vadeli sözleşmelerin işleyişini ve günlük teminat mekanizmasını öğrenmek.",
+      "cards": [
+        { "title": "Vadeli işlem sözleşmesi", "body": "Vadeli işlem sözleşmesi (futures), bir varlığın belirli bir tarihte belirli bir fiyattan alınıp satılmasını öngören standart bir sözleşmedir. Opsiyondan farklı olarak her iki taraf da yükümlüdür. Sözleşmeler borsada işlem görür ve miktar, vade gibi koşulları standarttır." },
+        { "title": "Teminat ve kaldıraç", "body": "Vadeli işlemde sözleşme değerinin tamamı ödenmez; yalnızca küçük bir başlangıç teminatı yatırılır. Değeri $5.000 olan bir sözleşme için $500 teminat yatırılıyorsa kaldıraç 10 kattır. Fiyattaki %4'lük bir artış $200 kazanç, yani teminata göre %40 getiri sağlar.", "visualBrief": "Hesap şeması: Sözleşme değeri $5.000, Teminat $500, Kaldıraç 10 kat; fiyat +%4 ise kazanç $200, teminata göre +%40." },
+        { "title": "Günlük uzlaşma", "body": "Vadeli işlemlerde kazanç ve kayıplar her gün hesaplanır ve teminat hesabına yansıtılır; buna günlük uzlaşma denir. Kayıplar nedeniyle teminat belirli bir seviyenin altına inerse yatırımcıdan ek teminat istenir. Yatırılmazsa pozisyon kapatılır." },
+        { "title": "Kullanım alanları", "body": "Vadeli işlemler, üreticilerin ve şirketlerin emtia ve döviz fiyatlarını önceden sabitleyerek korunmasını sağlar. Endeks vadeli sözleşmeleri ise kurumsal yatırımcıların portföylerini hızlı ve düşük maliyetle ayarlamasına yardımcı olur." },
+        { "title": "Kayıp teminatı aşabilir", "body": "Kaldıraç nedeniyle fiyattaki görece küçük bir ters hareket teminatın tamamını eritebilir. Aynı örnekte fiyat %10 düşerse kayıp $500 olur ve teminatın tamamı kaybedilir. Daha sert hareketlerde kayıp yatırılan teminatı da aşabilir." }
+      ],
+      "quiz": [
+        { "question": "Vadeli işlemi opsiyondan ayıran temel fark nedir?", "options": ["Her iki tarafın da yükümlü olması", "Prim ödenmesi", "Yalnızca hisselere dayanması"], "correctIndex": 0, "explanation": "Opsiyon alıcısına hak verir, vadeli işlem ise her iki tarafa da alım veya satım yükümlülüğü getirir." },
+        { "question": "Değeri $8.000 olan sözleşme için $800 teminat yatırılıyorsa kaldıraç kaç kattır?", "options": ["8 kat", "100 kat", "10 kat"], "correctIndex": 2, "explanation": "Kaldıraç, sözleşme değerinin teminata oranıdır: $8.000 / $800 = 10 kat." },
+        { "question": "Günlük uzlaşma neyi ifade eder?", "options": ["Sözleşmenin her gün yenilenmesini", "Kazanç ve kayıpların her gün teminat hesabına yansıtılmasını", "Fiyatın her gün sabitlenmesini"], "correctIndex": 1, "explanation": "Vadeli işlemlerde kazanç ve kayıplar her gün hesaplanır ve teminat hesabına aktarılır." }
+      ]
+    },
+    {
+      "code": "15.11",
+      "version": 1,
+      "title": "Türevlerin riskleri",
+      "durationMin": 3,
+      "objective": "Türevlerin kimler için uygun olabileceğini ve başlıca risklerini değerlendirmek.",
+      "cards": [
+        { "title": "Kaldıraç riski", "body": "Türevlerin çoğu kaldıraç içerir; küçük fiyat hareketleri büyük kazanç veya kayıplara dönüşür. Kaldıraçlı bir pozisyonda doğru tahmin bile yanlış zamanlamayla birleşince teminatın tamamının kaybedilmesine yol açabilir." },
+        { "title": "Zaman ve karmaşıklık", "body": "Opsiyon alıcıları zaman aşınmasıyla sürekli değer kaybeder; fiyat beklenen yönde ama yeterince hızlı hareket etmezse yine zarar edilir. Türevlerin fiyatlanması birçok etkene bağlıdır ve bu karmaşıklık, riskin yanlış değerlendirilmesine yol açabilir." },
+        { "title": "Sınırsız kayıp yapıları", "body": "Elinde dayanak hisse olmadan alım opsiyonu satan yatırımcı, açığa satışta olduğu gibi teorik olarak sınırsız kayıp riskine girer. Küçük ve düzenli prim gelirleri, nadir ama çok büyük kayıplarla silinebilir. Bu yapı, 10. seviyedeki kuyruk riskinin tipik bir örneğidir.", "visualBrief": "Kazanç-kayıp grafiği: Çıplak alım opsiyonu satıcısı; solda küçük sabit Prim geliri, kullanım fiyatından sonra aşağı doğru sınırsız inen kayıp çizgisi." },
+        { "title": "Kimler için uygun", "body": "Türevler, korunma ihtiyacı olan şirketler ve üreticiler ile riskleri iyi anlayan deneyimli yatırımcılar için yararlı araçlar olabilir. Türkiye'de aracı kurumlar, türev ve kaldıraçlı ürünlere erişimden önce yatırımcıya genellikle bir uygunluk değerlendirmesi uygular." },
+        { "title": "Önce temeller", "body": "Bu eğitimin önceki seviyelerindeki risk yönetimi, pozisyon büyüklüğü ve psikoloji ilkeleri kaldıraçlı ürünlerde çok daha kritik hale gelir. Bu ilkeler oturmadan türev ürünlere geçmek, küçük hataların büyük kayıplara dönüşmesine yol açabilir." }
+      ],
+      "quiz": [
+        { "question": "Elinde hisse olmadan alım opsiyonu satan yatırımcının riski nedir?", "options": ["Kaybı primle sınırlıdır", "Hiç risk taşımaz", "Teorik olarak sınırsız kayıp"], "correctIndex": 2, "explanation": "Hisse fiyatı yükseldikçe opsiyon satıcısının yükümlülüğü büyür. Fiyatın üst sınırı olmadığı için kayıp da teorik olarak sınırsızdır." },
+        { "question": "Opsiyon alıcısı fiyat doğru yönde ama yavaş hareket ederse ne olabilir?", "options": ["Kesin kâr eder", "Zaman aşınması nedeniyle yine zarar edebilir", "Primi geri alır"], "correctIndex": 1, "explanation": "Zaman değeri her gün azalır. Fiyat yeterince hızlı hareket etmezse opsiyon alıcısı doğru tahmine rağmen zarar edebilir." },
+        { "question": "Türev ürünlere geçmeden önce oturması gereken ilkeler hangileridir?", "options": ["Risk yönetimi, pozisyon büyüklüğü ve psikoloji", "Yalnızca grafik formasyonları", "Yalnızca temettü yatırımı"], "correctIndex": 0, "explanation": "Kaldıraç küçük hataları büyüttüğü için risk yönetimi, pozisyon büyüklüğü ve duygusal disiplin türevlerde çok daha kritiktir." }
+      ]
+    },
+    {
+      "code": "15.12",
+      "version": 1,
+      "title": "Seviye değerlendirmesi",
+      "durationMin": 5,
+      "objective": "Kaldıraç ve türev kavramlarını hesap sorularıyla pekiştirmek.",
+      "cards": [
+        { "title": "Özet: açığa satış ve kaldıraç", "body": "Açığa satış düşüşten kazanç hedefler, ancak kayıp teorik olarak sınırsızdır ve sıkışma riski taşır. Kaldıraç kazancı ve kaybı aynı oranda büyütür; teminat yetersiz kaldığında pozisyonlar zorla ve çoğu zaman en kötü anda kapatılabilir." },
+        { "title": "Özet: opsiyon ve vadeli", "body": "Opsiyon alıcısı prim karşılığında hak sahibi olur ve en fazla primi kaybeder; prim içsel değer ile zaman değerinden oluşur. Vadeli işlemlerde iki taraf da yükümlüdür, kayıplar her gün teminata yansır ve kaldıraç nedeniyle teminat hızla eriyebilir." }
+      ],
+      "quiz": [
+        { "question": "$80'den açığa satılan hisse $95'e yükselir ve geri alınırsa hisse başına sonuç nedir?", "options": ["$15 kâr", "$15 zarar", "$95 zarar"], "correctIndex": 1, "explanation": "Geri alış fiyatı satış fiyatından yüksek olduğu için zarar oluşur: $95 - $80 = $15." },
+        { "question": "3 kat kaldıraçlı pozisyonda hisse %10 yükselirse kendi sermayedeki getiri yaklaşık nedir?", "options": ["%10", "%13", "%30"], "correctIndex": 2, "explanation": "Kaldıraç getiriyi sermayeye göre büyütür: %10 x 3 = %30. Faiz maliyeti bunu biraz azaltır." },
+        { "question": "Kullanım fiyatı $70, primi $4 olan alım opsiyonunda vadede hisse $80 ise sözleşme başına net kâr nedir?", "options": ["$600", "$1.000", "$400"], "correctIndex": 0, "explanation": "Hisse başına değer $10, net kâr $10 - $4 = $6'dır. 100 hisselik sözleşmede $600 olur." },
+        { "question": "Kullanım fiyatı $60, primi $5 olan satım opsiyonunun başa baş noktası nedir?", "options": ["$65", "$55", "$60"], "correctIndex": 1, "explanation": "Satım opsiyonunda başa baş noktası kullanım fiyatından primin çıkarılmasıyla bulunur: $60 - $5 = $55." },
+        { "question": "Hisse $46 iken kullanım fiyatı $40 olan alım opsiyonunun primi $9 ise zaman değeri nedir?", "options": ["$6", "$9", "$3"], "correctIndex": 2, "explanation": "İçsel değer $46 - $40 = $6'dır. Zaman değeri $9 - $6 = $3 olur." },
+        { "question": "Değeri $10.000 olan vadeli sözleşmede $1.000 teminatla fiyat %5 düşerse teminata göre kayıp nedir?", "options": ["%50", "%5", "%10"], "correctIndex": 0, "explanation": "Kayıp $10.000 x %5 = $500'dür. Bu, $1.000 teminatın %50'sidir." },
+        { "question": "Marjin hesabında teminat tamamlama çağrısına yanıt verilmezse ne olabilir?", "options": ["Borç silinir", "Pozisyonlar aracı kurum tarafından satılabilir", "Faiz iade edilir"], "correctIndex": 1, "explanation": "Aracı kurum alacağını korumak için pozisyonları yatırımcıya danışmadan ve çoğu zaman kötü fiyatlardan satabilir." },
+        { "question": "Opsiyon alıcısının en fazla kaybı nedir?", "options": ["Ödenen prim", "Sınırsız", "Dayanak hissenin değeri"], "correctIndex": 0, "explanation": "Opsiyon alıcısı hakkını kullanmak zorunda değildir. En kötü durumda yalnızca ödediği primi kaybeder." }
+      ]
+    }
+  ]
+}

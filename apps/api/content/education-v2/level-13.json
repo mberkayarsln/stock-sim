@@ -1,0 +1,257 @@
+{
+  "level": 13,
+  "title": "İleri stratejiler",
+  "sub": "Trend, momentum, swing, test, plan",
+  "lessons": [
+    {
+      "code": "13.1",
+      "version": 1,
+      "title": "Aktif yönetimin gerçekleri",
+      "durationMin": 3,
+      "objective": "Aktif stratejilerin maliyetini ve endeksi geçmenin zorluğunu kavramak.",
+      "cards": [
+        { "title": "Aktif ve pasif", "body": "Aktif strateji, piyasayı geçmek amacıyla hangi varlıkların ne zaman alınıp satılacağına yatırımcının kendisinin karar vermesidir. Pasif strateji ise piyasanın getirisini düşük maliyetle almayı hedefler. Bu seviyedeki stratejilerin tümü aktif yaklaşımlardır." },
+        { "title": "Aktif yatırımın aritmetiği", "body": "Maliyetler düşülmeden önce tüm aktif yatırımcıların ortalama getirisi piyasanın getirisine eşittir, çünkü hepsi birlikte piyasayı oluşturur. Maliyetler düşüldükten sonra ise aktif yatırımcıların ortalaması piyasanın gerisinde kalır. Bu ilke William Sharpe tarafından ortaya konmuştur." },
+        { "title": "Maliyet engeli", "body": "Aktif bir yaklaşım komisyon, makas ve kayma nedeniyle yılda %1 maliyet doğuruyorsa, endeksle aynı net sonucu almak için endeksi her yıl 1 yüzde puan geçmesi gerekir. Endeks %8 kazandırdığında aktif yatırımcının maliyet öncesi getirisinin %9 olması gerekir.", "visualBrief": "İki çubuk: Endeks %8; Aktif strateji maliyet öncesi %9, maliyet -%1, net %8; başa baş için gereken 1 yüzde puanlık fark vurgulu." },
+        { "title": "Karşı taraf kim", "body": "Bireysel yatırımcının karşısında profesyonel fonlar, algoritmalar ve tam zamanlı analistler vardır. Bir hisseyi aldığınızda satan taraf çoğu zaman bu kurumlardan biridir. Aktif bir stratejinin dayandığı üstünlüğün ne olduğu açıkça yanıtlanabilmelidir." },
+        { "title": "Neden öğrenmeli", "body": "Aktif stratejileri anlamak, fiyat hareketlerini ve diğer katılımcıların davranışlarını yorumlamaya yardımcı olur. Ayrıca çekirdek-uydu yaklaşımında uydu bölümünde sınırlı bir sermayeyle denenebilirler. Bu seviyede her stratejinin işe yaradığı ve yaramadığı koşullar birlikte ele alınacaktır." }
+      ],
+      "quiz": [
+        { "question": "Maliyetler düşüldükten sonra aktif yatırımcıların ortalama getirisi piyasaya göre nasıldır?", "options": ["Piyasanın üzerindedir", "Piyasanın gerisindedir", "Piyasayla tam aynıdır"], "correctIndex": 1, "explanation": "Maliyet öncesinde aktif yatırımcılar toplamda piyasayı oluşturur ve ortalamaları piyasaya eşittir. Maliyetler düşülünce ortalama piyasanın gerisine düşer." },
+        { "question": "Yıllık maliyeti %1,5 olan bir strateji, endeks %10 kazandırdığında maliyet öncesi en az ne kazanmalıdır?", "options": ["%11,5", "%10", "%8,5"], "correctIndex": 0, "explanation": "Net getirinin endekse eşit olması için maliyetin de karşılanması gerekir: %10 + %1,5 = %11,5." },
+        { "question": "Aktif bir strateji için sorulması gereken temel soru hangisidir?", "options": ["Kaç işlem yapılacağı", "Hangi renk grafik kullanılacağı", "Dayandığı üstünlüğün ne olduğu"], "correctIndex": 2, "explanation": "Karşı tarafta profesyonel kurumlar vardır. Bir üstünlüğe dayanmayan aktif strateji, uzun vadede maliyetler nedeniyle endeksin gerisinde kalma eğilimindedir." }
+      ]
+    },
+    {
+      "code": "13.2",
+      "version": 1,
+      "title": "Trend takibi",
+      "durationMin": 4,
+      "objective": "Trend takibinin kurallarını ve yatay piyasalardaki zayıflığını öğrenmek.",
+      "cards": [
+        { "title": "Trend takibi nedir", "body": "Trend takibi, yükselen bir trendde alım yapıp trend bozulana kadar pozisyonu korumayı amaçlayan bir stratejidir. Yöntem trendin nereye kadar süreceğini tahmin etmez; trend sürdükçe onu izler, bozulduğunda çıkar." },
+        { "title": "Örnek kurallar", "body": "Yaygın bir kural, fiyat 200 günlük hareketli ortalamanın üzerindeyken pozisyonda kalmak, altına indiğinde çıkmaktır. Bir başka kural, son 50 günün en yüksek fiyatı aşıldığında almak ve son 20 günün en düşük fiyatının altına inildiğinde satmaktır.", "visualBrief": "Fiyat çizgisi ve 200 günlük ortalama: fiyatın ortalamanın üzerine çıktığı noktada Gir, altına indiği noktada Çık işareti." },
+        { "title": "Kazanç yapısı", "body": "Trend takibinde işlemlerin çoğu küçük kayıplarla kapanır, az sayıdaki büyük trend ise kazancın büyük bölümünü sağlar. Kazanma oranı çoğu zaman %40'ın altındadır, ancak ortalama kazanç ortalama kayıptan çok daha büyüktür." },
+        { "title": "Yatay piyasa sorunu", "body": "Fiyat belirgin bir yöne gitmeden dalgalandığında trend takibi art arda giriş ve çıkış sinyali üretir. Her sinyal küçük bir kayıp ve işlem maliyeti doğurur. Uzun süren yatay dönemler bu stratejinin en zorlu dönemleridir." },
+        { "title": "Psikolojik zorluk", "body": "Art arda kayıplar yaşarken kurallara bağlı kalmak zordur ve birçok yatırımcı büyük trend başlamadan stratejiyi bırakır. Ayrıca trend bozulana kadar beklemek, kazancın bir kısmını geri vermeyi gerektirir. Stratejinin sonucu büyük ölçüde disipline bağlıdır." }
+      ],
+      "quiz": [
+        { "question": "Trend takibinde tipik kazanç yapısı nasıldır?", "options": ["Çok sayıda büyük kazanç, az sayıda küçük kayıp", "Çok sayıda küçük kayıp, az sayıda büyük kazanç", "Her işlemde eşit kazanç"], "correctIndex": 1, "explanation": "Trend takibinde işlemlerin çoğu küçük kayıplarla kapanır. Kazancın büyük bölümü az sayıdaki güçlü trendden gelir." },
+        { "question": "Trend takibi için en zorlu piyasa koşulu hangisidir?", "options": ["Uzun süren yatay piyasa", "Güçlü yükselen trend", "Güçlü düşen trend"], "correctIndex": 0, "explanation": "Yatay piyasada art arda yanıltıcı giriş ve çıkış sinyalleri oluşur. Her biri küçük bir kayıp ve maliyet doğurur." },
+        { "question": "Trend takibinde trend bozulana kadar beklemenin bedeli nedir?", "options": ["Hiç işlem yapılamaması", "Komisyonun sıfırlanması", "Kazancın bir kısmının geri verilmesi"], "correctIndex": 2, "explanation": "Çıkış sinyali ancak trend bozulduktan sonra oluşur. Bu nedenle zirveden çıkış noktasına kadar olan kazanç geri verilir." }
+      ]
+    },
+    {
+      "code": "13.3",
+      "version": 1,
+      "title": "Momentum",
+      "durationMin": 4,
+      "objective": "Güçlü performansın sürme eğilimini ve ani dönüş riskini anlamak.",
+      "cards": [
+        { "title": "Momentum etkisi", "body": "Momentum, son 3 ila 12 ayda en iyi performansı gösteren hisselerin sonraki aylarda da görece iyi performans gösterme eğilimidir. Bu etki akademik çalışmalarda birçok ülke ve dönemde gözlenmiştir." },
+        { "title": "Olası nedenler", "body": "Yatırımcıların yeni bilgilere yavaş tepki vermesi ve yükselen hisselere sonradan katılan alıcılar momentumun olası açıklamaları arasında sayılır. Fiyat, değerdeki bir değişimi bir anda değil zamanla yansıtabilir." },
+        { "title": "Göreli ve mutlak momentum", "body": "Göreli momentum, hisseleri birbirleriyle karşılaştırıp en güçlü olanları seçer. Mutlak momentum ise bir varlığın kendi geçmiş getirisine bakar; örneğin son 12 aylık getiri pozitifse pozisyonda kalınır. İkisi farklı sorulara yanıt verir.", "visualBrief": "İki kutu: Göreli momentum (hisseleri birbiriyle karşılaştır, en güçlüyü seç); Mutlak momentum (kendi 12 aylık getirisine bak, pozitifse kal)." },
+        { "title": "Ani dönüş riski", "body": "Momentum stratejileri zaman zaman çok sert kayıplar yaşar. Uzun bir düşüşün ardından piyasa hızla toparlandığında, önceki dönemin en zayıf hisseleri sert yükselirken güçlü hisseler geride kalabilir. 2009 baharındaki toparlanma bu tür bir dönüşün bilinen bir örneğidir." },
+        { "title": "Maliyet", "body": "Momentum stratejileri portföyü sık sık yeniler; bu da yüksek işlem maliyeti ve gerçek hesaplarda vergi anlamına gelir. Akademik çalışmalardaki getirilerin bir kısmı, bu maliyetler hesaba katıldığında azalır." }
+      ],
+      "quiz": [
+        { "question": "Momentum etkisi neyi ifade eder?", "options": ["Düşen hisselerin hemen toparlanmasını", "Fiyatların hiç değişmemesini", "Güçlü performansın bir süre devam etme eğilimini"], "correctIndex": 2, "explanation": "Momentum, son aylarda en iyi performansı gösteren hisselerin sonraki aylarda da görece iyi performans gösterme eğilimidir." },
+        { "question": "Son 12 aylık getirisi pozitif olduğu sürece pozisyonda kalmak hangi yaklaşımdır?", "options": ["Göreli momentum", "Mutlak momentum", "Ortalamaya dönüş"], "correctIndex": 1, "explanation": "Mutlak momentum varlığın kendi geçmiş getirisine bakar. Göreli momentum ise varlıkları birbiriyle karşılaştırır." },
+        { "question": "Momentum stratejilerinin en büyük riski hangisidir?", "options": ["Sert piyasa dönüşlerinde ani kayıplar", "Hiç işlem yapılmaması", "Komisyon alınmaması"], "correctIndex": 0, "explanation": "Piyasa hızla döndüğünde önceki dönemin zayıf hisseleri öne geçebilir. Bu, momentum stratejilerinde çok sert kayıplara yol açabilir." }
+      ]
+    },
+    {
+      "code": "13.4",
+      "version": 1,
+      "title": "Ortalamaya dönüş",
+      "durationMin": 3,
+      "objective": "Fiyatın ortalamaya dönme eğilimine dayalı yaklaşımı ve risklerini öğrenmek.",
+      "cards": [
+        { "title": "Ortalamaya dönüş", "body": "Ortalamaya dönüş, fiyatın ortalamadan çok uzaklaştıktan sonra yeniden ortalamaya yaklaşma eğilimidir. Bu yaklaşım, momentumun tersine, kısa sürede aşırı düşen varlığı alıp aşırı yükseleni satmayı önerir." },
+        { "title": "Bir örnek", "body": "20 günlük ortalaması $100 olan bir hisse belirgin bir haber olmadan kısa sürede $88'e düşsün. Ortalamaya dönüş yaklaşımı $88 civarında alım yapıp $100 civarında satmayı hedefleyebilir. Bollinger alt bandı ve 30'un altındaki RSI bu yaklaşımda sık kullanılır.", "visualBrief": "Fiyat çizgisi 20 günlük ortalama $100'den $88'e iniyor, ardından $100'e dönüyor; $88'de Alım, $100'de Satış işareti." },
+        { "title": "Hangi koşullarda", "body": "Ortalamaya dönüş en çok belirgin bir trendin olmadığı yatay piyasalarda işe yarar. Kısa vadeli ve haber kaynaklı olmayan aşırı tepkiler bu yaklaşımın hedefidir. Güçlü trendlerde ise sık sık yanıltır." },
+        { "title": "Düşen bıçak", "body": "Aşırı düşen bir hisse, şirketteki kalıcı bir sorun nedeniyle düşmeye devam edebilir. Güçlü bir düşen trendde ortalamaya dönüş umuduyla yapılan alımlar art arda kayıplara yol açabilir. Bu durum düşen bıçağı tutmak olarak adlandırılır." },
+        { "title": "Zarar kesme gereği", "body": "Ortalamaya dönüş stratejilerinde kazançlar genellikle küçük, nadir kayıplar ise büyük olabilir. Bu yapı, önceden belirlenmiş bir zarar kesme seviyesini zorunlu kılar. Yanılma noktası işleme girmeden tanımlanmalıdır." }
+      ],
+      "quiz": [
+        { "question": "Ortalamaya dönüş yaklaşımı en çok hangi piyasa koşulunda işe yarar?", "options": ["Güçlü düşen trendde", "Yatay piyasada", "Güçlü yükselen trendde"], "correctIndex": 1, "explanation": "Belirgin bir trend olmadığında fiyat ortalama etrafında dalgalanır. Güçlü trendlerde ise fiyat ortalamaya dönmeden uzun süre uzaklaşabilir." },
+        { "question": "Düşen bıçağı tutmak neyi ifade eder?", "options": ["Kalıcı biçimde düşen bir hisseyi dönüş umuduyla almayı", "Yükselen hisseyi erken satmayı", "Limit emir vermeyi"], "correctIndex": 0, "explanation": "Kalıcı bir sorun nedeniyle düşen hisse ortalamaya dönmeyebilir. Bu hisseyi dönüş umuduyla almak art arda kayıplara yol açabilir." },
+        { "question": "Ortalamaya dönüş stratejilerinde zarar kesme neden özellikle önemlidir?", "options": ["Kazançlar hep büyük olduğu için", "Komisyon alınmadığı için", "Kazançlar küçük, nadir kayıplar büyük olabildiği için"], "correctIndex": 2, "explanation": "Tek bir büyük kayıp çok sayıda küçük kazancı silebilir. Önceden belirlenmiş zarar kesme bu kayıpları sınırlar." }
+      ]
+    },
+    {
+      "code": "13.5",
+      "version": 1,
+      "title": "Kırılım işlemleri",
+      "durationMin": 3,
+      "objective": "Kırılımlara dayalı işlemleri ve sahte kırılım riskini öğrenmek.",
+      "cards": [
+        { "title": "Kırılım stratejisi", "body": "Kırılım stratejisi, fiyat önemli bir direncin üzerine çıktığında almayı veya önemli bir desteğin altına indiğinde çıkmayı amaçlar. Uzun süre dar bir aralıkta kalan fiyatın bu aralığı kırması, yeni bir hareketin başladığına işaret edebilir." },
+        { "title": "Giriş ve zarar kesme", "body": "$60 direncini yüksek hacimle kıran bir hissede alım $61 civarında yapılabilir. Zarar kesme kırılan seviyenin biraz altına, örneğin $58'e konulur. Fiyat bu seviyenin altına dönerse kırılım başarısız olmuş sayılır.", "visualBrief": "Fiyat $60 Direnç çizgisini yukarı kırıyor; Giriş $61, Zarar kesme $58; kırılım gününde uzun hacim çubuğu." },
+        { "title": "Sahte kırılım riski", "body": "Kırılımların önemli bir kısmı başarısız olur ve fiyat kısa sürede eski aralığa döner. Herkesin izlediği seviyelerde bu durum daha sık görülebilir. Bu nedenle kırılım stratejilerinde küçük kayıplar olağandır." },
+        { "title": "Teyit ve bedeli", "body": "Kapanışın seviyenin üzerinde olmasını veya yüksek hacmi beklemek sahte kırılım riskini azaltır. Ancak teyit beklemek, girişin daha yüksek bir fiyattan yapılması demektir. Hız ile güvenilirlik arasında bir denge kurmak gerekir." },
+        { "title": "Hangi koşullarda", "body": "Kırılımlar en çok, uzun süren sakin ve dar bir fiyat aralığının ardından anlam kazanır. Zaten çok yükselmiş bir hissede görülen kırılım ise geç kalmış bir giriş olabilir ve risk/ödül oranını zayıflatır." }
+      ],
+      "quiz": [
+        { "question": "Giriş $41, zarar kesme $38 ve hedef $50 olan kırılım işleminin risk/ödül oranı nedir?", "options": ["1'e 2", "1'e 4", "1'e 3"], "correctIndex": 2, "explanation": "Risk $41 - $38 = $3, ödül $50 - $41 = $9'dur. Oran $3'e $9, yani 1'e 3'tür." },
+        { "question": "Kırılımda teyit beklemenin bedeli nedir?", "options": ["Girişin daha yüksek fiyattan yapılması", "Sahte kırılım riskinin artması", "Zarar kesmenin kaldırılması"], "correctIndex": 0, "explanation": "Kapanışı veya hacmi beklemek sahte kırılım riskini azaltır, ancak fiyat bu sürede yükseldiği için giriş daha pahalı olur." },
+        { "question": "Kırılımlar en çok hangi durumda anlam kazanır?", "options": ["Fiyat zaten çok yükselmişken", "Uzun ve dar bir fiyat aralığının ardından", "Hacmin çok düşük olduğu günlerde"], "correctIndex": 1, "explanation": "Uzun süre sıkışan fiyatın aralığı kırması yeni bir hareketin başlangıcı olabilir. Çok yükselmiş hissedeki kırılım ise geç bir giriştir." }
+      ]
+    },
+    {
+      "code": "13.6",
+      "version": 1,
+      "title": "Swing işlem",
+      "durationMin": 4,
+      "objective": "Birkaç gün ile birkaç hafta süren dalgalardan yararlanmayı ve risklerini öğrenmek.",
+      "cards": [
+        { "title": "Swing işlem nedir", "body": "Swing işlem, fiyatın birkaç gün ile birkaç hafta süren dalgalarından yararlanmayı amaçlar. Gün içi işlemden daha yavaş, al ve tut stratejisinden çok daha hızlı bir yaklaşımdır." },
+        { "title": "Tipik yapı", "body": "Yükselen trend içindeki bir hissede fiyatın desteğe veya kısa vadeli ortalamaya geri çekilmesi beklenir. Geri çekilmenin durduğu görülünce alım yapılır ve önceki tepe civarında kâr alınır. Zarar kesme son dibin altına konur.", "visualBrief": "Yükselen trend içinde dalgalar: geri çekilmenin dibinde Giriş, önceki tepe civarında Kâr al, son dibin altında Zarar kesme." },
+        { "title": "Risk/ödül hesabı", "body": "Giriş $50, zarar kesme $47 ve hedef $56 ise risk $3, ödül $6'dır ve oran 1'e 2'dir. Swing işlemde bu hesap her işlemden önce yapılır. Oranı yetersiz olan işlemler, grafik ne kadar çekici görünürse görünsün atlanır." },
+        { "title": "Gece ve hafta sonu riski", "body": "Pozisyonlar gece ve hafta sonu boyunca açık kaldığı için fiyat boşlukları zarar kesme seviyesinin aşılmasına yol açabilir. Bilanço açıklamalarından hemen önce pozisyon açmak bu riski belirgin biçimde artırır." },
+        { "title": "Zaman ve maliyet", "body": "Swing işlem düzenli takip gerektirir ve yılda onlarca işlem yapılabilir. Her işlemde komisyon ve makas ödenir. Sonuçlar, aynı dönemde geniş bir endeks fonunda kalmanın getirisiyle karşılaştırılmalıdır." }
+      ],
+      "quiz": [
+        { "question": "Swing işlemin tipik süresi nedir?", "options": ["Birkaç gün ile birkaç hafta", "Birkaç dakika", "Birkaç yıl"], "correctIndex": 0, "explanation": "Swing işlem, fiyatın birkaç gün ile birkaç hafta süren dalgalarını hedefler. Dakikalar gün içi işlemin, yıllar al ve tutun konusudur." },
+        { "question": "Giriş $30, zarar kesme $28 ve hedef $36 ise risk/ödül oranı nedir?", "options": ["1'e 2", "1'e 3", "1'e 6"], "correctIndex": 1, "explanation": "Risk $30 - $28 = $2, ödül $36 - $30 = $6'dır. Oran $2'ye $6, yani 1'e 3'tür." },
+        { "question": "Swing işlemde gece ve hafta sonu riskinin kaynağı nedir?", "options": ["Komisyonun artması", "Emirlerin iptal edilmesi", "Fiyat boşluklarının zarar kesmeyi aşabilmesi"], "correctIndex": 2, "explanation": "Pozisyon seanslar arasında açık kalır. Bu sürede gelen haberler fiyatın zarar kesme seviyesinin altında açılmasına yol açabilir." }
+      ]
+    },
+    {
+      "code": "13.7",
+      "version": 1,
+      "title": "Gün içi işlemin gerçekleri",
+      "durationMin": 4,
+      "objective": "Gün içi işlemin maliyetlerini ve bireysel yatırımcı için zorluklarını öğrenmek.",
+      "cards": [
+        { "title": "Gün içi işlem", "body": "Gün içi işlem (day trading), pozisyonların aynı gün içinde açılıp kapatıldığı ve gece taşınmadığı işlem biçimidir. Hedef, gün içindeki küçük fiyat hareketlerinden kazanç elde etmektir." },
+        { "title": "Maliyetlerin ağırlığı", "body": "Gün içi işlemde hedeflenen hareketler küçük olduğu için maliyetlerin payı büyüktür. $50'lık bir hissede %0,5'lik bir harekette makas %0,04 ve alış ile satış komisyonu toplam %0,08 ise maliyet %0,12 olur. Bu, kazancın yaklaşık dörtte biridir.", "visualBrief": "Hesap şeması: Hedef hareket %0,5, Makas %0,04, Komisyon %0,08, Toplam maliyet %0,12, kazancın yaklaşık dörtte biri." },
+        { "title": "Araştırma bulguları", "body": "Farklı ülkelerde yapılan geniş kapsamlı araştırmalar, gün içi işlem yapan bireysel yatırımcıların büyük çoğunluğunun uzun vadede zarar ettiğini göstermiştir. Brezilya'da yapılan bir çalışmada, 300 günden fazla gün içi işlem yapanların yaklaşık %97'sinin zarar ettiği bulunmuştur." },
+        { "title": "Rekabet", "body": "Gün içi işlemde hız ve bilgi belirleyicidir. Bireysel yatırımcı, milisaniyeler içinde işlem yapan algoritmalarla ve büyük kurumlarla aynı piyasada rekabet eder. Bu durum gün içi işlemi bireysel yatırımcı için özellikle zorlaştırır." },
+        { "title": "Bu uygulamada", "body": "Bu uygulamada seans içinde aynı gün alıp satmak mümkündür, ancak her alış ve satışta %0,04 komisyon uygulanır. Simülasyonda sık işlemin sonucunu, aynı dönemde pozisyonu tutmanın sonucuyla karşılaştırmak öğretici olabilir." }
+      ],
+      "quiz": [
+        { "question": "Gün içi işlemi diğer işlem biçimlerinden ayıran nedir?", "options": ["Pozisyonların gece taşınmaması", "Yalnızca limit emir kullanılması", "Komisyon alınmaması"], "correctIndex": 0, "explanation": "Gün içi işlemde pozisyonlar aynı gün açılıp kapatılır ve gece boyunca taşınmaz." },
+        { "question": "%0,4'lük bir harekette toplam maliyet %0,1 ise kazancın yaklaşık ne kadarı maliyete gider?", "options": ["%10", "%40", "%25"], "correctIndex": 2, "explanation": "Maliyetin harekete oranı %0,1 / %0,4 = %25'tir. Kazancın dörtte biri maliyete gider." },
+        { "question": "Araştırmalar gün içi işlem yapan bireysel yatırımcılar hakkında ne göstermiştir?", "options": ["Çoğunluğun endeksi geçtiğini", "Büyük çoğunluğun uzun vadede zarar ettiğini", "Maliyetlerin önemsiz olduğunu"], "correctIndex": 1, "explanation": "Geniş kapsamlı çalışmalar, uzun süre gün içi işlem yapan bireysel yatırımcıların büyük çoğunluğunun zarar ettiğini göstermiştir." }
+      ]
+    },
+    {
+      "code": "13.8",
+      "version": 1,
+      "title": "Sektör rotasyonu",
+      "durationMin": 3,
+      "objective": "Ekonomik döngüye göre sektör tercihinin mantığını ve sınırlarını öğrenmek.",
+      "cards": [
+        { "title": "Sektör rotasyonu", "body": "Sektör rotasyonu, portföyü ekonomik döngünün evresine göre farklı sektörlere kaydırmaktır. Fikir, her evrede bazı sektörlerin diğerlerinden daha iyi performans gösterme eğiliminde olmasına dayanır." },
+        { "title": "Klasik model", "body": "Klasik modelde erken genişlemede finans ve isteğe bağlı tüketim, geç genişlemede enerji ve malzeme, daralmada ise temel tüketim, sağlık ve kamu hizmetleri öne çıkar. Bu model genel bir eğilimi tarif eder, kesin bir kural değildir.", "visualBrief": "Döngü şeması: Erken genişleme (Finans, İsteğe bağlı tüketim), Geç genişleme (Enerji, Malzeme), Daralma (Temel tüketim, Sağlık, Kamu hizmetleri)." },
+        { "title": "Zamanlama sorunu", "body": "Rotasyonun işe yaraması için döngünün hangi evresinde olunduğunu doğru belirlemek gerekir. Ancak evreler çoğu zaman sonradan netleşir ve borsa ekonomiden önce döner. Bu nedenle sektör rotasyonu, piyasa zamanlamasının zorluklarını taşır." },
+        { "title": "Uygulama", "body": "Sektör rotasyonu genellikle sektör ETF'leriyle uygulanır. Tek tek hisseler yerine sektörün tamamına yatırım yapmak şirkete özgü riski azaltır, ancak sektöre özgü riski ortadan kaldırmaz." },
+        { "title": "Sınırlı kullanım", "body": "Tüm portföyü tek bir sektöre kaydırmak yoğunlaşma riskini artırır. Rotasyon yapılacaksa, sınırlı bir uydu bölümünde ve önceden belirlenmiş sektör limitleri içinde uygulamak daha temkinli bir yaklaşımdır." }
+      ],
+      "quiz": [
+        { "question": "Klasik modelde daralma döneminde hangi sektörler öne çıkar?", "options": ["Enerji ve malzeme", "Finans ve isteğe bağlı tüketim", "Temel tüketim, sağlık ve kamu hizmetleri"], "correctIndex": 2, "explanation": "Daralma döneminde talebi ekonomik koşullardan daha az etkilenen defansif sektörler görece daha dayanıklı olma eğilimindedir." },
+        { "question": "Sektör rotasyonunun temel zorluğu nedir?", "options": ["Döngünün evresini zamanında belirlemek", "Sektörlerin sayısının çok olması", "ETF'lerin hiç işlem görmemesi"], "correctIndex": 0, "explanation": "Evreler çoğu zaman sonradan netleşir ve borsa ekonomiden önce döner. Bu, doğru zamanlamayı çok zorlaştırır." },
+        { "question": "Sektör rotasyonunu uygulamanın daha temkinli yolu hangisidir?", "options": ["Tüm portföyü tek sektöre kaydırmak", "Sınırlı bir uydu bölümünde ve limitler içinde uygulamak", "Her hafta sektör değiştirmek"], "correctIndex": 1, "explanation": "Rotasyonu sınırlı bir bölümde ve sektör limitleri içinde uygulamak, yanılma durumunda portföyün tamamının etkilenmesini önler." }
+      ]
+    },
+    {
+      "code": "13.9",
+      "version": 1,
+      "title": "Bilanço dönemi işlemleri",
+      "durationMin": 4,
+      "objective": "Bilanço açıklamaları çevresindeki fiyat hareketlerini ve riskleri anlamak.",
+      "cards": [
+        { "title": "Açıklama öncesi pozisyon", "body": "Bilanço açıklamasından önce pozisyon açmak, sonucun beklentiyi karşılayıp karşılamayacağına dair bir tahmindir. Fiyat açıklamanın ardından tek günde %10 veya daha fazla hareket edebilir ve bu hareketin yönünü önceden bilmek çok zordur." },
+        { "title": "Beklenti zaten fiyatta", "body": "İyi sonuç beklenen bir hissede bu beklenti genellikle fiyata önceden yansır. Bu nedenle beklentiyi hafifçe aşan sonuçlar bile fiyat düşüşüyle karşılanabilir. Önemli olan sonucun iyi olması değil, beklentiden ne kadar saptığıdır." },
+        { "title": "Boşluk ve zarar kesme", "body": "Sonuçlar çoğunlukla seans dışında açıklandığı için fiyat ertesi gün boşlukla açılabilir. $50'lık bir hissede $47'de zarar kesme planı olan yatırımcı, hisse $42'den açılırsa planladığından çok daha büyük kayıp yaşar.", "visualBrief": "İki günlük mum: birinci gün $50 kapanış, ikinci gün $42 açılış; $47 Zarar kesme çizgisi aradaki boşluğun içinde kalıyor." },
+        { "title": "Açıklama sonrası eğilim", "body": "Akademik çalışmalar, beklentiden belirgin biçimde sapan sonuçların ardından fiyatın bazı durumlarda haftalarca aynı yönde ilerleyebildiğini göstermiştir. Bu eğilime bilanço sonrası fiyat sapması denir. Ancak etkinin zamanla zayıfladığına işaret eden çalışmalar da vardır." },
+        { "title": "Pozisyon büyüklüğü", "body": "Bilanço dönemine pozisyonla girilecekse, boşluk riskini hesaba katan daha küçük bir pozisyon düşünülebilir. Olası kaybı zarar kesme seviyesine göre değil, olası bir boşluğa göre hesaplamak daha gerçekçidir." }
+      ],
+      "quiz": [
+        { "question": "Beklentiyi hafifçe aşan sonuçlara rağmen hisse neden düşebilir?", "options": ["Komisyon arttığı için", "İyi sonuç zaten fiyata yansımış olduğu için", "Hisse sayısı azaldığı için"], "correctIndex": 1, "explanation": "Beklentiler önceden fiyatlanır. Sonuç beklentiyi yalnızca hafifçe aşarsa fiyatın daha da yükselmesi için yeterli olmayabilir." },
+        { "question": "$40'tan kapanan hissede zarar kesme $37 iken hisse $33'ten açılırsa satış yaklaşık kaçtan yapılır?", "options": ["$37", "$40", "$33"], "correctIndex": 2, "explanation": "Fiyat zarar kesme seviyesinin altında açıldığı için satış ancak açılış fiyatı civarından yapılabilir: yaklaşık $33." },
+        { "question": "Bilanço dönemi öncesinde pozisyon büyüklüğü nasıl hesaplanmalıdır?", "options": ["Olası bir boşluğun yaratacağı kayba göre", "Yalnızca zarar kesme seviyesine göre", "Önceki bilançonun sonucuna göre"], "correctIndex": 0, "explanation": "Boşluk zarar kesme seviyesini atlayabilir. Bu nedenle olası kayıp, gerçekleşebilecek bir boşluğa göre hesaplanmalıdır." }
+      ]
+    },
+    {
+      "code": "13.10",
+      "version": 1,
+      "title": "Geriye dönük test",
+      "durationMin": 4,
+      "objective": "Bir stratejiyi geçmiş veride test etmenin yöntemini öğrenmek.",
+      "cards": [
+        { "title": "Geriye dönük test nedir", "body": "Geriye dönük test (backtest), bir stratejinin kurallarını geçmiş fiyat verilerine uygulayarak o dönemde nasıl sonuç vereceğini hesaplamaktır. Gerçek para riske edilmeden bir fikrin işe yarayıp yaramadığına dair ilk değerlendirmeyi sağlar." },
+        { "title": "Açık kurallar", "body": "Test yapabilmek için kuralların yoruma yer bırakmayacak kadar açık olması gerekir. Hangi koşulda alım yapılacağı, ne kadar alınacağı, ne zaman satılacağı ve maliyetlerin nasıl hesaplanacağı önceden yazılmalıdır." },
+        { "title": "Ne ölçülür", "body": "Test sonucunda toplam getiri, maksimum düşüş, kazanma oranı, ortalama kazanç ve kayıp, işlem sayısı ve maliyetler değerlendirilir. Sonuçlar aynı dönemde endeksi tutmanın sonucuyla karşılaştırılır.", "visualBrief": "Sonuç tablosu satırları: Toplam getiri, Maksimum düşüş, Kazanma oranı, Ortalama kazanç ve kayıp, İşlem sayısı, Maliyetler, Endeksle fark." },
+        { "title": "Örneklem dışı test", "body": "Veri ikiye ayrılır: kurallar ilk bölümde geliştirilir, ikinci bölüm ise hiç kullanılmadan son teste saklanır. Strateji yalnızca ilk bölümde başarılıysa, büyük olasılıkla geçmişe fazla uydurulmuştur.", "visualBrief": "Zaman ekseni ikiye bölünmüş: sol bölüm Geliştirme verisi, sağ bölüm Test verisi; aralarında kesikli çizgi." },
+        { "title": "Simülasyonda deneme", "body": "Geçmiş testten sonra stratejiyi bir süre gerçek zamanlı olarak simülasyonda uygulamak, kuralların gerçek koşullarda nasıl çalıştığını gösterir. Bu uygulama, gerçek para riske edilmeden böyle bir deneme yapmak için uygun bir ortam sunar." }
+      ],
+      "quiz": [
+        { "question": "Geriye dönük testin amacı nedir?", "options": ["Geleceği kesin olarak tahmin etmek", "Komisyonu azaltmak", "Kuralların geçmişte nasıl sonuç verdiğini görmek"], "correctIndex": 2, "explanation": "Geriye dönük test, stratejinin geçmiş verilerde nasıl sonuç vereceğini hesaplar. Geleceği kesin olarak tahmin etmez." },
+        { "question": "Örneklem dışı testte verinin ikinci bölümü nasıl kullanılır?", "options": ["Kuralları geliştirmek için", "Hiç kullanılmadan son teste saklanır", "Test edilmeden silinir"], "correctIndex": 1, "explanation": "İkinci bölüm, kurallar geliştirilirken hiç kullanılmaz. Böylece stratejinin daha önce görmediği verideki başarısı ölçülür." },
+        { "question": "Test sonuçları neyle karşılaştırılmalıdır?", "options": ["Aynı dönemde endeksi tutmanın sonucuyla", "Başka bir kullanıcının portföyüyle", "Hiçbir şeyle"], "correctIndex": 0, "explanation": "Bir strateji ancak aynı dönemde endeksi tutmaktan daha iyi bir risk ve getiri sunuyorsa ek çabaya değer." }
+      ]
+    },
+    {
+      "code": "13.11",
+      "version": 1,
+      "title": "Test yanılgıları",
+      "durationMin": 4,
+      "objective": "Hayatta kalma ve ileriye bakma yanlılığı gibi test hatalarını tanımak.",
+      "cards": [
+        { "title": "Hayatta kalma yanlılığı", "body": "Hayatta kalma yanlılığı (survivorship bias), testte yalnızca bugün hâlâ işlem gören şirketlerin kullanılmasıdır. İflas eden veya endeksten çıkarılan şirketler veride yer almadığı için test sonuçları olduğundan iyi görünür." },
+        { "title": "İleriye bakma yanlılığı", "body": "İleriye bakma yanlılığı (look-ahead bias), testte o tarihte henüz bilinmeyen bir bilginin kullanılmasıdır. Örneğin bir çeyreğin kâr rakamını açıklanma tarihinden önceki işlemlerde kullanmak sonuçları gerçek dışı biçimde iyileştirir.", "visualBrief": "Zaman çizelgesi: Çeyrek sonu, Hatalı işlem, Bilanço açıklaması; işlemden açıklamaya uzanan ok ve Henüz bilinmiyordu etiketi." },
+        { "title": "Maliyetleri yok saymak", "body": "Komisyon, makas ve kaymayı hesaba katmayan testler, özellikle sık işlem yapan stratejilerde sonuçları büyük ölçüde abartır. Kâğıt üzerindeki kârın tamamı gerçekte maliyetlere gidebilir." },
+        { "title": "Veri madenciliği", "body": "Çok sayıda kural ve ayar denendiğinde bazıları yalnızca şans eseri iyi sonuç verir. Yüz farklı strateji test edilip en iyisi seçildiğinde, o stratejinin başarısı büyük ölçüde rastlantısal olabilir. Bu, aşırı uyumun bir biçimidir." },
+        { "title": "Değişen piyasa", "body": "Geçmişte işe yarayan bir örüntü, yaygın biçimde bilinip kullanıldıkça zayıflayabilir. Piyasa yapısı, katılımcılar ve maliyetler zamanla değişir. Bu nedenle iyi bir test sonucu bile gelecekteki başarının güvencesi değildir." }
+      ],
+      "quiz": [
+        { "question": "Yalnızca bugün işlem gören şirketlerle test yapmak hangi hatadır?", "options": ["İleriye bakma yanlılığı", "Hayatta kalma yanlılığı", "Çapa etkisi"], "correctIndex": 1, "explanation": "İflas eden veya endeksten çıkan şirketler veriden düştüğü için sonuçlar olduğundan iyi görünür. Bu, hayatta kalma yanlılığıdır." },
+        { "question": "Henüz açıklanmamış kâr rakamını testte kullanmak hangi hatadır?", "options": ["İleriye bakma yanlılığı", "Maliyetleri yok saymak", "Hayatta kalma yanlılığı"], "correctIndex": 0, "explanation": "Test, o tarihte bilinmeyen bir bilgiyi kullanmaktadır. Gerçekte bu bilgiyle işlem yapmak mümkün olmazdı." },
+        { "question": "Yüz strateji arasından geçmişte en iyisini seçmenin riski nedir?", "options": ["Komisyonun artması", "Verinin silinmesi", "Başarının büyük ölçüde şanstan kaynaklanabilmesi"], "correctIndex": 2, "explanation": "Çok sayıda deneme arasından seçilen en iyi sonuç rastlantısal olabilir. Bu, veri madenciliği ve aşırı uyumun bir biçimidir." }
+      ]
+    },
+    {
+      "code": "13.12",
+      "version": 1,
+      "title": "İşlem planı yazmak",
+      "durationMin": 5,
+      "objective": "Giriş, çıkış, pozisyon büyüklüğü ve kuralları içeren bir plan yazmak.",
+      "cards": [
+        { "title": "İşlem planı", "body": "İşlem planı, belirli bir stratejinin nasıl uygulanacağını adım adım tanımlayan yazılı bir belgedir. Yatırım politikası genel çerçeveyi çizer, işlem planı ise tek tek işlemlerin kurallarını belirler." },
+        { "title": "Planın bölümleri", "body": "İyi bir plan giriş koşullarını, zarar kesme ve kâr alma kurallarını, pozisyon büyüklüğünü ve işlem başına riski içerir. Ayrıca haftalık en büyük kayıp sınırı ve planın ne zaman gözden geçirileceği yazılır.", "visualBrief": "Plan şablonu başlıkları: Strateji, Giriş koşulu, Zarar kesme, Kâr alma, Pozisyon büyüklüğü, Risk sınırları, Gözden geçirme." },
+        { "title": "Bir örnek", "body": "Örnek bir plan şöyle olabilir: fiyat 200 günlük ortalamanın üzerindeyken desteğe geri çekilen hisselerde limit emirle alım yapılır. Zarar kesme desteğin altına konur, işlem başına risk portföyün %1'idir ve risk/ödül oranı en az 1'e 2 olmalıdır." },
+        { "title": "Önceki dersleri birleştirmek", "body": "İşlem planı önceki seviyeleri bir araya getirir. Grafik okuma giriş koşulunu, risk yönetimi çıkışı ve pozisyon büyüklüğünü, psikoloji ise kuralların neden yazılı olması gerektiğini belirler. İşlem günlüğü de planın uygulanıp uygulanmadığını gösterir." },
+        { "title": "Planı uygulamak", "body": "Her işlem, sonucuna değil plana uygun olup olmadığına göre değerlendirilir. Planı izleyen ama zarar eden bir işlem başarısızlık değildir; planı çiğneyen ama kazandıran bir işlem ise disiplin açısından bir hatadır." }
+      ],
+      "quiz": [
+        { "question": "İşlem planı ile yatırım politikası arasındaki fark nedir?", "options": ["İkisi aynı belgedir", "Plan genel çerçeveyi, politika tek işlemleri belirler", "Politika çerçeveyi, plan tek işlemlerin kurallarını belirler"], "correctIndex": 2, "explanation": "Yatırım politikası hedef, süre ve dağılım gibi genel çerçeveyi çizer. İşlem planı ise tek tek işlemlerin nasıl yapılacağını tanımlar." },
+        { "question": "$50.000 portföy, %1 risk, giriş $25 ve zarar kesme $23 ise plana göre kaç adet alınır?", "options": ["500", "250", "2.000"], "correctIndex": 1, "explanation": "Risk bütçesi $50.000 x %1 = $500, hisse başına risk $2'dir. Adet $500 / $2 = 250 olur." },
+        { "question": "Planı çiğneyip kazandıran bir işlem nasıl değerlendirilmelidir?", "options": ["Disiplin açısından bir hata olarak", "Başarılı bir karar olarak", "Planı değiştirme gerekçesi olarak"], "correctIndex": 0, "explanation": "Sonuç şanstan etkilenebilir. Kuralı çiğneyen bir işlem kazandırsa da uzun vadede disiplini zayıflatır." }
+      ],
+      "task": { "type": "ORDER_PLACED", "text": "Planınıza uygun bir hisse için takip listenizden, güncel fiyatın altındaki giriş seviyenize limit alış emri verin.", "target": "watchlist", "params": { "side": "BUY", "orderType": "LIMIT" } }
+    },
+    {
+      "code": "13.13",
+      "version": 1,
+      "title": "Seviye değerlendirmesi",
+      "durationMin": 5,
+      "objective": "İleri stratejileri senaryo ve hesap sorularıyla pekiştirmek.",
+      "cards": [
+        { "title": "Özet: stratejiler", "body": "Trend takibi ve momentum güçlü hareketlerin sürmesine, ortalamaya dönüş aşırı hareketlerin düzelmesine dayanır. Kırılım ve swing işlemleri belirli seviyeleri ve dalgaları hedefler. Her strateji bazı piyasa koşullarında işe yarar, bazılarında art arda kayıp üretir." },
+        { "title": "Özet: test ve plan", "body": "Aktif stratejiler maliyetler nedeniyle endeksi geçmekte zorlanır. Geriye dönük testler hayatta kalma, ileriye bakma ve aşırı uyum hatalarına açıktır. Yazılı bir işlem planı, öğrenilen her şeyi kurallı bir uygulamaya dönüştürür." }
+      ],
+      "quiz": [
+        { "question": "Yatay piyasada en çok zorlanan strateji hangisidir?", "options": ["Ortalamaya dönüş", "Trend takibi", "Endeks yatırımı"], "correctIndex": 1, "explanation": "Yatay piyasada trend takibi art arda yanıltıcı sinyaller üretir. Ortalamaya dönüş ise bu koşulda daha iyi işleyebilir." },
+        { "question": "Güçlü bir düşen trendde ortalamaya dönüş umuduyla alım yapmanın riski nedir?", "options": ["Düşen bıçağı tutmak", "Sahte kırılım", "İleriye bakma yanlılığı"], "correctIndex": 0, "explanation": "Kalıcı bir sorun nedeniyle düşen hisse ortalamaya dönmeyebilir. Bu durum düşen bıçağı tutmak olarak adlandırılır." },
+        { "question": "Giriş $80, zarar kesme $76 ve hedef $92 ise risk/ödül oranı nedir?", "options": ["1'e 2", "1'e 4", "1'e 3"], "correctIndex": 2, "explanation": "Risk $4, ödül $12'dir. Oran $4'e $12, yani 1'e 3'tür." },
+        { "question": "Yıllık maliyeti %2 olan bir strateji, endeks %7 kazandırdığında maliyet öncesi en az ne kazanmalıdır?", "options": ["%7", "%9", "%5"], "correctIndex": 1, "explanation": "Net sonucun endekse eşit olması için maliyetin de karşılanması gerekir: %7 + %2 = %9." },
+        { "question": "Momentum stratejilerinin sert kayıp yaşadığı tipik durum hangisidir?", "options": ["Uzun bir düşüşün ardından hızlı piyasa toparlanması", "Sakin ve yükselen bir piyasa", "Hacmin düşük olduğu günler"], "correctIndex": 0, "explanation": "Hızlı toparlanmalarda önceki dönemin zayıf hisseleri sert yükselir, güçlü hisseler ise geride kalabilir." },
+        { "question": "Testte iflas eden şirketlerin veride yer almaması hangi hatadır?", "options": ["Aşırı uyum", "İleriye bakma yanlılığı", "Hayatta kalma yanlılığı"], "correctIndex": 2, "explanation": "Yalnızca hayatta kalan şirketler kullanıldığında kayıplar veriden düşer ve sonuçlar olduğundan iyi görünür." },
+        { "question": "Bilanço öncesi pozisyonda zarar kesmenin yetersiz kalabilmesinin nedeni nedir?", "options": ["Komisyonun artması", "Fiyatın boşlukla zarar kesmenin altında açılabilmesi", "Emirlerin iptal edilmesi"], "correctIndex": 1, "explanation": "Sonuçlar seans dışında açıklanır. Fiyat ertesi gün zarar kesme seviyesinin çok altında açılabilir." },
+        { "question": "Bir stratejinin geçmiş başarısının şans olup olmadığını anlamaya hangisi yardımcı olur?", "options": ["Örneklem dışı veride test etmek", "Daha fazla ayar denemek", "Maliyetleri yok saymak"], "correctIndex": 0, "explanation": "Kuralların geliştirilmesinde kullanılmayan veride de başarılı olan bir strateji, şansa daha az bağlıdır." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "level": 1,
+  "title": "Introduction to investing",
+  "sub": "Money, inflation, stocks, indices",
+  "lessons": [
+    {
+      "code": "1.1",
+      "version": 1,
+      "title": "The value of money and inflation",
+      "durationMin": 3,
+      "objective": "Understand how inflation reduces the purchasing power of cash over time.",
+      "cards": [
+        { "title": "Purchasing power", "body": "The value of money is measured by the amount of goods and services it can buy. This is called purchasing power. Even if the amount you hold stays the same, you can buy less with it as prices rise." },
+        { "title": "What is inflation", "body": "Inflation is the continuous rise in the general level of prices for goods and services over time. In Türkiye, the consumer price index (TÜFE) published by the Turkish Statistical Institute (TÜİK) is the most widely used measure of inflation." },
+        { "title": "The effect of inflation on cash", "body": "With annual inflation of 10%, a basket that costs 1,000 TL today will cost 1,100 TL a year from now. The 1,000 TL you kept aside will then buy only about 91% of that basket.", "visualBrief": "Left: a basket fully filled with 1,000 TL. Right: a year later, the same 1,000 TL fills about 91% of it. Below: 10% inflation label." },
+        { "title": "Nominal and real return", "body": "Nominal return is the increase in the amount of your money. Real return is the increase after adjusting for inflation. For example, if you earn 8% interest a year while inflation is 10%, your purchasing power falls by about 2% even though the amount grows." },
+        { "title": "Waiting has a cost too", "body": "Inflation shows that leaving savings idle also has a cost. One of the main goals of investing is to protect purchasing power by earning at least as much as inflation." }
+      ],
+      "quiz": [
+        { "question": "What does inflation refer to?", "options": ["A fall in the price of a single product", "A continuous rise in the general price level", "A rise in interest rates"], "correctIndex": 1, "explanation": "Inflation does not refer to a single product but to the continuous rise in the general level of prices for goods and services." },
+        { "question": "What happens to purchasing power if you earn 12% a year while inflation is 15%?", "options": ["It increases", "It stays the same", "It decreases"], "correctIndex": 2, "explanation": "Because the return is below inflation, the real return is negative. The amount grows, but it buys fewer goods and services." },
+        { "question": "How is real return defined?", "options": ["Return adjusted for inflation", "Total return before tax", "The interest rate announced by the bank"], "correctIndex": 0, "explanation": "Real return is the actual change in purchasing power that remains after removing the effect of inflation from the nominal return." }
+      ]
+    },
+    {
+      "code": "1.2",
+      "version": 1,
+      "title": "Why invest",
+      "durationMin": 3,
+      "objective": "Understand the difference between saving and investing, and the purpose of investing.",
+      "cards": [
+        { "title": "Saving", "body": "Saving is the part of income that is not spent, and it is the first step to building wealth. On its own, however, it does not preserve the value of money. Cash kept at home or in a current account loses purchasing power over time because of inflation." },
+        { "title": "Investing", "body": "Investing means directing savings into assets that are expected to generate a return in the future. Deposits, bonds, stocks and real estate are examples of investments. Each carries a different expected return and a different level of risk." },
+        { "title": "Goals of investing", "body": "The purpose of investing varies from person to person. Preserving purchasing power, saving for a long-term goal such as retirement, or earning regular extra income are the main goals. A clear goal makes it easier to choose the right investment." },
+        { "title": "Time horizon", "body": "The time horizon is when you will need the money. Money needed in a few months is treated differently from money that will be used in ten years. In general, the longer the horizon, the greater the capacity to tolerate short-term swings." },
+        { "title": "A solid foundation first", "body": "Before you start investing, it is generally recommended to have a cash reserve for emergencies and to reduce high-interest debt. This topic is covered in detail in the final level of this course." }
+      ],
+      "quiz": [
+        { "question": "What is the key difference between saving and investing?", "options": ["Saving is always more profitable", "Investing puts savings into assets expected to earn", "Only banks can invest"], "correctIndex": 1, "explanation": "Saving is the unspent part of income. Investing directs those savings into assets that are expected to generate a return." },
+        { "question": "What does time horizon refer to?", "options": ["When the money will be needed", "How long the stock exchange is open", "A stock's price history"], "correctIndex": 0, "explanation": "The time horizon is when you will need the invested money. The longer it is, the greater the capacity to tolerate short-term swings." },
+        { "question": "What is the main risk of keeping cash at home?", "options": ["Its price changes every day", "A commission is charged every month", "It loses value to inflation"], "correctIndex": 2, "explanation": "The amount of cash at home does not change, but its purchasing power falls as prices rise. This loss comes from inflation." }
+      ]
+    },
+    {
+      "code": "1.3",
+      "version": 1,
+      "title": "Compound return",
+      "durationMin": 4,
+      "objective": "See the long-term difference made when returns generate further returns.",
+      "cards": [
+        { "title": "Simple return", "body": "With simple return, gains are calculated only on the principal. With a 7% simple annual return, savings of $1,000 earn $70 each year and reach $1,700 after 10 years." },
+        { "title": "Compound return", "body": "With compound return, each period's gain is added to the principal and also earns a return in later periods. With a 7% compound annual return, the same $1,000 grows to about $1,967 after 10 years.", "visualBrief": "Two bars side by side, starting amount $1,000 and 7% a year: Simple return $1,700 after 10 years, Compound return $1,967 after 10 years." },
+        { "title": "The effect of time", "body": "The effect of compounding becomes clearer the longer the period. At the same 7%, $1,000 grows to about $3,870 in 20 years and about $7,612 in 30 years. Starting early can therefore matter more than the amount contributed.", "visualBrief": "An increasingly steep rising curve starting at $1,000; labels at years 10, 20 and 30 showing $1,967, $3,870 and $7,612." },
+        { "title": "The rule of 72", "body": "The rule of 72 is a practical way to estimate how many years it takes for savings to double. Divide 72 by the annual rate of return. At a 7% annual return, the result is about 10 years." },
+        { "title": "Compounding works both ways", "body": "Compounding builds up not only in gains but also in costs and losses. High commissions and annual fees can significantly erode the result over the long term. Real returns are also not the same every year; the examples only illustrate the calculation." }
+      ],
+      "quiz": [
+        { "question": "What distinguishes compound return from simple return?", "options": ["Gains also generate further returns", "It only applies to stocks", "The rate of return rises every year"], "correctIndex": 0, "explanation": "With compound return, each period's gain is added to the principal and also earns a return in later periods." },
+        { "question": "Using the rule of 72, roughly how many years does it take savings to double at a 9% annual return?", "options": ["4 years", "8 years", "12 years"], "correctIndex": 1, "explanation": "Divide 72 by the annual rate of return: 72 / 9 = 8. The savings double in about 8 years." },
+        { "question": "Why do high annual fees matter over the long term?", "options": ["They only affect the first year", "They increase compound return", "Compounding makes them erode the result more and more"], "correctIndex": 2, "explanation": "Costs also compound. A fee taken each year also removes the return that amount would have earned in the future." }
+      ]
+    },
+    {
+      "code": "1.4",
+      "version": 1,
+      "title": "Risk, return and volatility",
+      "durationMin": 3,
+      "objective": "Understand that a higher expected return carries higher risk.",
+      "cards": [
+        { "title": "What is risk", "body": "In investing, risk is the possibility that the actual outcome differs from what was expected. The difference can take the form of a lower return than expected or the loss of part of the principal." },
+        { "title": "The risk-return balance", "body": "Investors generally demand a higher expected return for taking on more risk. As a result, investments with a high expected return usually carry high risk. However, taking high risk does not guarantee a high return." },
+        { "title": "Volatility", "body": "Volatility shows how much an asset's price fluctuates over a given period. An asset whose price moves 8% a day is far more uncertain in the short term than one that moves 1% a day.", "visualBrief": "Two price lines with the same start and end points: one gently wavy and labelled Low volatility, the other sharply wavy and labelled High volatility." },
+        { "title": "Comparing investments", "body": "Deposits generally carry low risk and a low expected return. Stocks may offer higher return potential over the long term, but their prices can fall sharply in the short term. The right choice depends on a person's goal and time horizon." },
+        { "title": "Risk tolerance", "body": "Risk tolerance is how much loss in value a person can bear, both financially and emotionally. The same decline may be acceptable to one investor but a serious problem for someone who will need the money soon." }
+      ],
+      "quiz": [
+        { "question": "What does volatility measure?", "options": ["A company's profitability", "How much the price fluctuates", "The trading commission"], "correctIndex": 1, "explanation": "Volatility shows how much an asset's price fluctuates over a period. Higher volatility means greater short-term uncertainty." },
+        { "question": "Which statement about taking high risk is correct?", "options": ["It always delivers a high return", "It removes risk entirely", "It raises both expected return and the chance of loss"], "correctIndex": 2, "explanation": "High risk comes with a higher expected return, but it also increases the chance of a worse outcome and of losses." },
+        { "question": "What is risk tolerance?", "options": ["How much loss in value one can bear", "A stock's highest price", "An interest rate limit set by banks"], "correctIndex": 0, "explanation": "Risk tolerance is how much loss in value a person can bear, both financially and emotionally." }
+      ]
+    },
+    {
+      "code": "1.5",
+      "version": 1,
+      "title": "Companies and ownership",
+      "durationMin": 3,
+      "objective": "Learn the concepts of capital, ownership stake and limited liability.",
+      "cards": [
+        { "title": "What is a company", "body": "A company is a business set up with pooled resources to make a profit, and it has a legal identity separate from its owners. A company can sign contracts, borrow money and own property in its own name." },
+        { "title": "Capital", "body": "Capital is the money the owners put into the company. The funds needed to start and grow a company are often more than one person can provide. That is why capital is raised from several owners." },
+        { "title": "Ownership stake", "body": "Each owner's stake in the company is proportional to the capital they contributed. For example, an owner who puts $25,000 into a company with $100,000 of capital owns 25% of it and is entitled to the same share of the profit.", "visualBrief": "A pie chart with four equal slices; one slice highlighted and labelled $25,000 / 25%, with Total capital $100,000 in the centre." },
+        { "title": "Limited liability", "body": "In joint-stock companies, the owners' liability is limited to the capital they contributed. If the company makes losses or goes bankrupt, the owners are not liable for its debts with their personal assets. At most, they can lose what they invested." },
+        { "title": "Capital divided into shares", "body": "The capital of a joint-stock company is divided into shares that can be transferred, which means ownership can be sold to someone else. The next lesson covers the stock, the form of these shares that trades on an exchange." }
+      ],
+      "quiz": [
+        { "question": "What stake does an owner have after putting $50,000 into a company with $200,000 of capital?", "options": ["20%", "25%", "40%"], "correctIndex": 1, "explanation": "The ownership stake is the contributed capital divided by total capital: $50,000 / $200,000 = 25%." },
+        { "question": "What does limited liability mean?", "options": ["An owner can lose at most the capital they contributed", "An owner pays all of the company's debts", "An owner cannot share in profits"], "correctIndex": 0, "explanation": "An owner of a joint-stock company is not liable for its debts with personal assets. The maximum loss is the capital they contributed." },
+        { "question": "What is the main reason capital is raised from several owners?", "options": ["To be exempt from tax", "To avoid having to distribute profits", "The funds needed exceed what one person can provide"], "correctIndex": 2, "explanation": "The money needed to start and grow a company is often more than one person can provide." }
+      ]
+    },
+    {
+      "code": "1.6",
+      "version": 1,
+      "title": "What is a stock",
+      "durationMin": 3,
+      "objective": "Learn that a stock is an ownership stake in a company and what rights shareholders have.",
+      "cards": [
+        { "title": "Stock", "body": "A stock is a security that represents a share of a joint-stock company's capital. When you buy a share, you become a part-owner of a small portion of that company. People who own a company's shares are called shareholders." },
+        { "title": "Size of the stake", "body": "A shareholder's stake in the company is the number of shares they own divided by the total number of shares. An investor holding 1,000 shares in a company with 1,000,000 shares in total owns 0.1% of the company." },
+        { "title": "Shareholder rights", "body": "Shareholders generally have the right to a share of any profit the company decides to distribute, the right to vote at the general meeting and the right to access information the company discloses. The scope of these rights can vary by share class and country." },
+        { "title": "Earning from stocks", "body": "A stock investor can earn in two ways. The first is a capital gain from selling when the price is above the purchase price. The second is the profit the company distributes, called a dividend. If the price falls, a sale can result in a loss." },
+        { "title": "The shareholder's risk", "body": "If the company goes bankrupt, shareholders come after creditors. So when a company performs poorly, its share price can fall sharply and, in rare cases, approach zero. In an ordinary stock purchase, the loss cannot exceed the amount invested." }
+      ],
+      "quiz": [
+        { "question": "What relationship does a person enter into with a company by buying its stock?", "options": ["They become a part-owner", "They lend money to the company", "They become an employee"], "correctIndex": 0, "explanation": "A stock represents a share of the company's capital. The buyer becomes a part-owner in proportion to the shares they hold." },
+        { "question": "What stake does someone holding 5,000 of a company's 500,000 shares have?", "options": ["5%", "0.1%", "1%"], "correctIndex": 2, "explanation": "The stake is the shares held divided by total shares: 5,000 / 500,000 = 1%." },
+        { "question": "Where do shareholders rank when a company goes bankrupt?", "options": ["Before creditors", "After creditors", "Before everyone"], "correctIndex": 1, "explanation": "In a bankruptcy, creditors are paid first. Shareholders come after them and often lose most of their investment." }
+      ]
+    },
+    {
+      "code": "1.7",
+      "version": 1,
+      "title": "What is a stock exchange",
+      "durationMin": 4,
+      "objective": "Understand that an exchange brings buyers and sellers together in a regulated market.",
+      "cards": [
+        { "title": "Stock exchange", "body": "A stock exchange is an organised market where securities such as stocks are bought and sold under set rules. It brings buyers and sellers together and ensures that trades take place in a transparent, recorded and supervised environment." },
+        { "title": "Initial public offering", "body": "The first sale of a company's shares to a wide group of investors is called an initial public offering. After the offering, the shares start trading on the exchange. The details of the offering process are covered in a later level." },
+        { "title": "Primary and secondary market", "body": "In an initial public offering, investors buy shares from the company; this is the primary market. Afterwards, shares change hands between investors; this is the secondary market. When you buy a share on the exchange, your money goes to the investor selling it, not to the company.", "visualBrief": "Left, Primary market: arrow from company to investor. Right, Secondary market: arrow from investor to investor via an exchange symbol." },
+        { "title": "What an exchange provides", "body": "An exchange lets investors sell their shares whenever they want. Continuously updated prices show how the market values a company. Companies listed on an exchange also take on an obligation to disclose information regularly." },
+        { "title": "Major exchanges", "body": "The largest exchanges in the US are the New York Stock Exchange (NYSE) and Nasdaq. In Türkiye, stocks trade on Borsa Istanbul. The same company's shares can sometimes trade on more than one exchange." },
+        { "title": "In this app", "body": "Prices in this app come in real time from IEX, a US stock exchange. IEX is one of the exchanges where US stocks trade. As a result, you may see small differences from prices shown by other sources." }
+      ],
+      "quiz": [
+        { "question": "When you buy a share on the exchange, who receives your money?", "options": ["The company that issued the share", "The investor selling the share", "The regulator"], "correctIndex": 1, "explanation": "Exchange trades take place in the secondary market. The share changes hands between investors and the money goes to the seller." },
+        { "question": "In which market are shares sold to investors for the first time?", "options": ["Primary market", "Secondary market", "Currency market"], "correctIndex": 0, "explanation": "In an initial public offering, investors buy shares directly from the company. This takes place in the primary market." },
+        { "question": "Which is the main benefit an exchange gives investors?", "options": ["Returns are fixed in advance", "Stocks never lose value", "Being able to sell shares whenever they want"], "correctIndex": 2, "explanation": "Because an exchange continuously matches buyers and sellers, investors can sell their shares when they choose. Prices and returns, however, are not known in advance." }
+      ]
+    },
+    {
+      "code": "1.8",
+      "version": 1,
+      "title": "What is an index",
+      "durationMin": 3,
+      "objective": "Learn that an index summarises the overall direction of a group of stocks.",
+      "cards": [
+        { "title": "Index", "body": "An index is a measure that summarises the overall performance of a group of stocks selected by set rules in a single number. It shows whether the market is generally rising or falling without looking at each stock." },
+        { "title": "Index points", "body": "Indices are expressed in points, and what matters is not the number itself but its change. An index that rises from 5,000 to 5,100 points has gained 2%. This means the stocks in the index gained 2% on a weighted average basis.", "visualBrief": "A rising index line starting at 5,000 points and ending at 5,100 points; start and end values labelled, with a 2% gain label at the top right." },
+        { "title": "Major indices", "body": "In the US, the S&P 500 covers about 500 large companies and is the most widely used gauge of the overall market. Technology companies carry a large weight in the Nasdaq Composite. In Türkiye, the BIST 100 covers 100 stocks on Borsa Istanbul." },
+        { "title": "How indices are used", "body": "Indices are used to follow the overall direction of the market and to compare the result of an investment. For example, if your portfolio returned 6% in a year while the index rose 10%, your portfolio lagged the market." },
+        { "title": "Index and single stocks", "body": "A rising index does not mean every stock in it has risen; some stocks can fall while the index goes up. How indices are calculated and the funds that track them are covered in a later level." }
+      ],
+      "quiz": [
+        { "question": "What does an index show?", "options": ["One company's profit", "The overall performance of a group of stocks", "A country's interest rate"], "correctIndex": 1, "explanation": "An index summarises the overall performance of a group of stocks selected by set rules in a single number." },
+        { "question": "By what percentage has an index risen if it goes from 4,000 to 4,200 points?", "options": ["5%", "2%", "20%"], "correctIndex": 0, "explanation": "Divide the change by the starting value: (4,200 - 4,000) / 4,000 = 200 / 4,000 = 5%." },
+        { "question": "Which statement is correct when an index rises?", "options": ["Every stock in it has risen", "No stock has fallen", "Some stocks may have fallen"], "correctIndex": 2, "explanation": "An index reflects a weighted average. Even if the overall direction is up, some stocks in the index may have lost value." }
+      ]
+    },
+    {
+      "code": "1.9",
+      "version": 1,
+      "title": "The role of the broker",
+      "durationMin": 3,
+      "objective": "Learn that individual investors access the exchange through a broker.",
+      "cards": [
+        { "title": "Broker", "body": "Individual investors cannot trade directly on the exchange. They send their orders through an authorised broker that is a member of the exchange. The broker routes the order to the exchange and records the result in your account once the trade is executed." },
+        { "title": "What a broker does", "body": "A broker opens investment accounts, routes orders, holds the securities bought on the investor's behalf and reports account activity. In Türkiye, these services are provided by authorised investment firms and some banks." },
+        { "title": "Segregation of assets", "body": "Assets in an investor's account are kept separate from the broker's own assets. In Türkiye, shares are recorded in the investor's name at the Central Registry Agency (MKK). This separation aims to protect investors if the firm runs into financial trouble." },
+        { "title": "Brokerage costs", "body": "Brokers charge commissions and various fees for their services. A commission is the fee paid on each trade; there may also be custody, currency conversion or data fees. These costs directly affect the total return." },
+        { "title": "In this app", "body": "There is no real broker in this app; your orders are processed virtually. To create a cost structure similar to real trading, a 0.04% virtual commission is applied to every buy and sell." }
+      ],
+      "quiz": [
+        { "question": "How does an individual investor trade on the exchange?", "options": ["By connecting directly to the exchange", "By requesting shares from the company", "Through an authorised broker"], "correctIndex": 2, "explanation": "Individual investors cannot access the exchange directly. Orders are routed through an authorised broker that is a member of the exchange." },
+        { "question": "Where are shares recorded in the investor's name in Türkiye?", "options": ["The Central Registry Agency (MKK)", "The company's accounting department", "The investor's bank"], "correctIndex": 0, "explanation": "In Türkiye, shares are recorded in the investor's name at the MKK and are kept separate from the broker's own assets." },
+        { "question": "Which of the following is a brokerage cost?", "options": ["Index points", "A per-trade commission", "Ownership stake"], "correctIndex": 1, "explanation": "A commission is the fee a broker charges on each trade. Custody and currency conversion fees are also brokerage costs." }
+      ]
+    },
+    {
+      "code": "1.10",
+      "version": 1,
+      "title": "Regulators: SPK and SEC",
+      "durationMin": 4,
+      "objective": "Learn how market regulators protect investors.",
+      "cards": [
+        { "title": "Regulator", "body": "Public bodies that set the rules in capital markets and check that they are followed are called regulators. Their aim is to ensure that markets operate in a reliable, transparent and fair way." },
+        { "title": "SPK in Türkiye", "body": "In Türkiye, the capital market is regulated and supervised by the Capital Markets Board of Türkiye (SPK). The SPK licenses brokers, approves public offerings and oversees companies' disclosure obligations and market fraud." },
+        { "title": "SEC in the US", "body": "In the US, this role is carried out by the Securities and Exchange Commission (SEC). The SEC requires public companies to publish financial reports regularly and investigates violations such as insider trading." },
+        { "title": "Public disclosure", "body": "Public companies must announce important developments that could affect the share price. In Türkiye, these announcements are published on the Public Disclosure Platform (KAP). The aim is for all investors to access the same information at the same time." },
+        { "title": "The limits of regulation", "body": "Regulators protect rules and transparency, but they do not guarantee that an investment will make a profit. Losses from falling prices belong to the investor. Regulatory protection covers situations such as fraud and rule violations." },
+        { "title": "Checking authorisation", "body": "In Türkiye, providing investment services requires SPK authorisation, and the list of authorised firms is published on the SPK's official website. Depositing money with unauthorised platforms carries a serious risk of loss. This topic is covered in detail in the final level." }
+      ],
+      "quiz": [
+        { "question": "Which body regulates the capital market in Türkiye?", "options": ["SPK", "SEC", "TÜİK"], "correctIndex": 0, "explanation": "The capital market in Türkiye is regulated by the Capital Markets Board of Türkiye (SPK). The SEC is its US counterpart." },
+        { "question": "Where are public companies' important announcements published in Türkiye?", "options": ["The Central Registry Agency", "The Public Disclosure Platform (KAP)", "Broker newsletters"], "correctIndex": 1, "explanation": "Important developments that could affect the price are published on KAP, so all investors access the same information at the same time." },
+        { "question": "In which case do regulators not provide protection?", "options": ["Against fraud", "In enforcing disclosure rules", "Losses from falling prices"], "correctIndex": 2, "explanation": "Regulators protect rules and transparency. Losses from price declines caused by market conditions belong to the investor." }
+      ]
+    },
+    {
+      "code": "1.11",
+      "version": 1,
+      "title": "US market hours",
+      "durationMin": 3,
+      "objective": "Read the New York session in Türkiye time for the summer and winter periods.",
+      "cards": [
+        { "title": "Regular session", "body": "The regular trading session on US exchanges runs on weekdays from 09:30 to 16:00 New York time. Exchanges are closed at weekends and on US public holidays." },
+        { "title": "Summer period in Türkiye time", "body": "US daylight saving time runs from the second Sunday of March to the first Sunday of November. During this period, the regular session runs from 16:30 to 23:00 Türkiye time.", "visualBrief": "A 24-hour horizontal bar; the section from 16:30 to 23:00 is filled and labelled Summer period, Türkiye time." },
+        { "title": "Winter period in Türkiye time", "body": "From the first Sunday of November to the second Sunday of March, the US uses standard time. Because Türkiye does not change its clocks, the regular session runs from 17:30 to 00:00 Türkiye time during this period.", "visualBrief": "A 24-hour horizontal bar; the section from 17:30 to 00:00 is filled and labelled Winter period, Türkiye time." },
+        { "title": "Pre-market and after-hours", "body": "Outside the regular session, there are pre-market and after-hours periods with limited trading. Because few investors take part in these periods, price moves can be sharper. The details are covered in a later level." },
+        { "title": "In this app", "body": "In this app, trades are executed during regular session hours. An order you place while the market is closed is held and executed when the session opens. Pre-market and after-hours trading are not available in this app." }
+      ],
+      "quiz": [
+        { "question": "What are the regular session hours in New York time?", "options": ["09:30–16:00", "08:00–17:00", "10:00–18:00"], "correctIndex": 0, "explanation": "The regular session on US exchanges runs on weekdays from 09:30 to 16:00 New York time." },
+        { "question": "During US daylight saving time, when does the session open in Türkiye time?", "options": ["17:30", "16:30", "15:30"], "correctIndex": 1, "explanation": "In the summer period, New York is 7 hours behind Türkiye. The 09:30 open corresponds to 16:30 Türkiye time." },
+        { "question": "What happens to an order placed in this app while the market is closed?", "options": ["It is cancelled", "It fills immediately at the last price", "It is executed when the session opens"], "correctIndex": 2, "explanation": "An order placed while the market is closed is held and executed when the session opens." }
+      ]
+    },
+    {
+      "code": "1.12",
+      "version": 1,
+      "title": "Getting to know the simulator",
+      "durationMin": 4,
+      "objective": "Learn about the virtual balance, real-time prices and the limits of the app.",
+      "cards": [
+        { "title": "What is a simulation", "body": "A simulation is a practice environment that imitates real conditions. In this app, you trade at real market prices without using real money. This lets you apply what you learn without taking risk." },
+        { "title": "Virtual balance", "body": "Every user starts with a virtual balance of $100,000. Your account and all results are shown in US dollars. This amount is not real; it cannot be withdrawn or converted into real money." },
+        { "title": "Real-time prices", "body": "Stock and ETF prices come in real time from IEX, a US stock exchange. This lets you trade while following real price moves in the market. The ETF concept is explained in a later level." },
+        { "title": "What the app offers", "body": "In the app, you can buy and sell US stocks and ETFs. You can follow your portfolio, your watchlist and price charts, and set price alerts. A 0.04% virtual commission is applied to every buy and sell." },
+        { "title": "What the app does not offer", "body": "This app does not offer short selling, leverage, options, futures, cryptocurrencies or trading with real money. Dividends are not paid either. Some of these topics are explained conceptually in later levels of the course." },
+        { "title": "The limit of a simulation", "body": "Emotional pressure in a simulation is lower than when trading with real money. A virtual loss may not feel as hard as a real one. It is useful to keep this difference in mind when evaluating simulation results." },
+        { "title": "Watchlist", "body": "A watchlist is a list where you see the stocks you want to follow without buying them. You can add a stock to your list by tapping the ★ icon on its detail screen or by swiping its row to the left in the Discover tab." }
+      ],
+      "quiz": [
+        { "question": "What is the starting virtual balance in the app?", "options": ["$10,000", "$50,000", "$100,000"], "correctIndex": 2, "explanation": "Every user starts with a virtual balance of $100,000. This amount is not real and cannot be converted into real money." },
+        { "question": "Which of the following is not available in this app?", "options": ["Price alerts", "Short selling", "Watchlist"], "correctIndex": 1, "explanation": "Price alerts and the watchlist are available in the app. Short selling is not available in this app." },
+        { "question": "What is a watchlist used for?", "options": ["Following stocks without buying them", "Reducing commissions", "Increasing the virtual balance"], "correctIndex": 0, "explanation": "A watchlist lets you see the stocks you want to follow in one place without buying them." }
+      ],
+      "task": { "type": "WATCH_ADD", "text": "Pick a stock from the Discover tab and add it to your watchlist with the ★ icon.", "target": "discover" }
+    },
+    {
+      "code": "1.13",
+      "version": 1,
+      "title": "Level review",
+      "durationMin": 5,
+      "objective": "Reinforce the introductory concepts with a summary and questions.",
+      "cards": [
+        { "title": "Summary: money and investing", "body": "Inflation reduces the purchasing power of cash. Investing aims to offset this loss by directing savings into assets expected to earn a return. The effect of compounding grows over time; however, a higher expected return means higher risk." },
+        { "title": "Summary: exchanges and institutions", "body": "A stock is an ownership stake in a company and is bought and sold on an exchange through a broker. An index summarises the overall direction of the market. The SPK and SEC enforce the rules but do not cover market losses. The US session runs 16:30–23:00 Türkiye time in summer and 17:30–00:00 in winter." }
+      ],
+      "quiz": [
+        { "question": "What is the real return if you earn 20% a year while inflation is 25%?", "options": ["Positive", "Zero", "Negative"], "correctIndex": 2, "explanation": "When the return is below inflation, the real return is negative. The amount grows, but purchasing power falls." },
+        { "question": "How much does $1,000 grow to after 2 years at a 10% compound annual return?", "options": ["$1,200", "$1,210", "$1,100"], "correctIndex": 1, "explanation": "After the first year, $1,000 x 1.10 = $1,100. After the second, $1,100 x 1.10 = $1,210. The difference comes from the first year's gain also earning a return." },
+        { "question": "Which characteristic is high for a stock whose price swings sharply in a short time?", "options": ["Volatility", "Capital", "Ownership stake"], "correctIndex": 0, "explanation": "Volatility shows how much the price fluctuates over a period. Sharp swings mean high volatility." },
+        { "question": "What stake does someone holding 20,000 of a company's 2,000,000 shares have?", "options": ["0.1%", "10%", "1%"], "correctIndex": 2, "explanation": "The stake is the shares held divided by total shares: 20,000 / 2,000,000 = 1%." },
+        { "question": "In which market does a trade take place when you buy shares from another investor on the exchange?", "options": ["Secondary market", "Primary market", "Currency market"], "correctIndex": 0, "explanation": "The market where shares change hands between investors is the secondary market. In this trade, the money goes to the seller, not the company." },
+        { "question": "What percentage decline is a fall in an index from 8,000 to 7,600 points?", "options": ["4%", "5%", "40%"], "correctIndex": 1, "explanation": "Divide the decline by the starting value: (8,000 - 7,600) / 8,000 = 400 / 8,000 = 5%." },
+        { "question": "During US standard time in winter, what are the session hours in Türkiye time?", "options": ["16:30–23:00", "15:30–22:00", "17:30–00:00"], "correctIndex": 2, "explanation": "In the winter period, New York is 8 hours behind Türkiye. The session runs from 17:30 to 00:00 Türkiye time." },
+        { "question": "Which statement about a platform without SPK authorisation is correct?", "options": ["The SPK covers any losses", "Depositing money carries a serious risk of loss", "It is automatically supervised by the SEC"], "correctIndex": 1, "explanation": "Investment services in Türkiye require SPK authorisation. Unauthorised platforms are not supervised, and depositing money with them carries a serious risk of loss." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "level": 11,
+  "title": "Başlangıç stratejileri",
+  "sub": "Al-tut, düzenli alım, endeks, temettü",
+  "lessons": [
+    {
+      "code": "11.1",
+      "version": 1,
+      "title": "Strateji neden gerekir",
+      "durationMin": 3,
+      "objective": "Kurallı bir yaklaşımın plansız işlemlere göre avantajını kavramak.",
+      "cards": [
+        { "title": "Strateji nedir", "body": "Yatırım stratejisi, hangi varlıkların ne zaman, ne kadar ve hangi gerekçeyle alınıp satılacağını belirleyen kurallar bütünüdür. Strateji, tek tek kararları ortak bir amaç etrafında birleştirir." },
+        { "title": "Plansız işlemin riskleri", "body": "Stratejisi olmayan bir yatırımcı kararlarını haberlere, söylentilere ve anlık duygulara göre verir. Bu durum sık işleme, tutarsız kararlara ve çoğu zaman yüksek fiyattan alıp düşük fiyattan satmaya yol açar." },
+        { "title": "Kuralların faydası", "body": "Önceden belirlenmiş kurallar, piyasa sertleştiğinde ne yapılacağını netleştirir. Kurallı bir yatırımcı sonuçları değerlendirip yöntemini geliştirebilir; çünkü neyin işe yarayıp neyin yaramadığını görebilir.", "visualBrief": "İki yol: solda Plansız, dağınık oklar ve Duygusal karar etiketi; sağda Kurallı, düz bir ok ve Tutarlı karar etiketi." },
+        { "title": "Kişiye uygun strateji", "body": "En iyi strateji, kişinin hedefine, zaman ufkuna, risk toleransına ve ayırabileceği zamana uygun olandır. Her gün piyasayı izleyemeyecek biri için sık işlem gerektiren bir strateji, kâğıt üzerinde ne kadar iyi görünürse görünsün uygulanamaz." },
+        { "title": "Bu seviyede", "body": "Bu seviyede başlangıç için uygun, uzun vadeli ve düşük maliyetli stratejiler ele alınacaktır: al ve tut, düzenli alım, endeks yatırımı, temettü yatırımı ve çekirdek-uydu yaklaşımı. Daha aktif stratejiler ileriki bir seviyede anlatılacaktır." }
+      ],
+      "quiz": [
+        { "question": "Stratejisiz yatırımın tipik sonucu hangisidir?", "options": ["Tutarlı ve sakin kararlar", "Duygulara göre verilen tutarsız kararlar", "Düşük işlem maliyeti"], "correctIndex": 1, "explanation": "Stratejisi olmayan yatırımcı haberlere ve duygulara göre hareket eder. Bu da tutarsız kararlara ve sık işleme yol açar." },
+        { "question": "En iyi strateji hangisidir?", "options": ["Kişinin hedefine ve koşullarına uygun olan", "En çok işlem gerektiren", "En yüksek geçmiş getiriyi gösteren"], "correctIndex": 0, "explanation": "Uygulanamayan bir strateji ne kadar iyi görünürse görünsün işe yaramaz. En iyi strateji kişinin hedefine, süresine ve risk toleransına uygun olandır." },
+        { "question": "Kuralların sağladığı faydalardan biri hangisidir?", "options": ["Kayıpları tamamen ortadan kaldırması", "Piyasayı tahmin etmeyi sağlaması", "Sonuçları değerlendirip yöntemi geliştirmeyi kolaylaştırması"], "correctIndex": 2, "explanation": "Kurallı bir yaklaşımda neyin işe yarayıp neyin yaramadığı görülebilir. Bu da yöntemi zamanla geliştirmeyi sağlar." }
+      ]
+    },
+    {
+      "code": "11.2",
+      "version": 1,
+      "title": "Al ve tut",
+      "durationMin": 3,
+      "objective": "Uzun vadeli elde tutmanın mantığını, artılarını ve risklerini öğrenmek.",
+      "cards": [
+        { "title": "Al ve tut", "body": "Al ve tut, kaliteli varlıkları satın alıp kısa vadeli dalgalanmalara rağmen uzun yıllar elde tutmayı amaçlayan bir stratejidir. Temel varsayım, iyi şirketlerin uzun vadede değer yaratacağı ve piyasaların yükselme eğiliminde olacağıdır." },
+        { "title": "Avantajları", "body": "Al ve tut stratejisi az işlem gerektirir, bu nedenle komisyon ve makas gibi maliyetler düşüktür. Bileşik getirinin uzun süre çalışmasına izin verir. Ayrıca sürekli piyasa izleme gerektirmediği için zaman ve duygusal enerji tasarrufu sağlar.", "visualBrief": "Uzun vadede yükselen ama dalgalı bir fiyat çizgisi; başta Al, sonda Tut etiketi, aradaki düşüşler gri tonla gösterilmiş." },
+        { "title": "Riskleri", "body": "Al ve tut, seçilen varlığın uzun vadede değer kazanacağı varsayımına dayanır. Tek bir şirkete uygulandığında, o şirketin kalıcı olarak gerilemesi büyük kayıplara yol açabilir. Bu nedenle strateji en çok geniş ve çeşitlendirilmiş varlıklarla birlikte anlamlıdır." },
+        { "title": "Sabır gerektirir", "body": "Al ve tut, %30 veya daha büyük düşüşlerde bile pozisyonu korumayı gerektirebilir. Bu düşüşlere dayanamayıp en dipte satan yatırımcı stratejinin avantajını kaybeder. Bu nedenle stratejiyi seçmeden önce bu tür düşüşlere dayanıp dayanamayacağınızı düşünmek gerekir." },
+        { "title": "Ne zaman satılır", "body": "Al ve tut, hiçbir zaman satmamak anlamına gelmez. Şirketin iş modelinin kalıcı olarak bozulması, paraya ihtiyaç duyulması veya portföy dengesinin ciddi biçimde bozulması satış için geçerli nedenlerdir. Kısa vadeli fiyat dalgalanmaları ise tek başına satış nedeni değildir." }
+      ],
+      "quiz": [
+        { "question": "Al ve tut stratejisinin temel avantajı hangisidir?", "options": ["Düşük işlem maliyeti ve bileşik getiri", "Hiç değer kaybetmemesi", "Kısa vadede yüksek kazanç sağlaması"], "correctIndex": 0, "explanation": "Az işlem yapıldığı için maliyetler düşüktür ve bileşik getiri uzun süre çalışır. Ancak strateji değer kaybını önlemez." },
+        { "question": "Al ve tut stratejisi en çok hangi varlıklarla anlamlıdır?", "options": ["Tek bir hisseyle", "Kısa vadeli işlem yapılan hisselerle", "Geniş ve çeşitlendirilmiş varlıklarla"], "correctIndex": 2, "explanation": "Tek bir şirket kalıcı olarak gerileyebilir. Geniş ve çeşitlendirilmiş varlıklar, uzun vadeli piyasa büyümesinden yararlanma ihtimalini artırır." },
+        { "question": "Al ve tut stratejisinde satış için geçerli bir neden hangisidir?", "options": ["Fiyatın bir hafta düşmesi", "Şirketin iş modelinin kalıcı olarak bozulması", "Bir arkadaşın tavsiyesi"], "correctIndex": 1, "explanation": "Kısa vadeli dalgalanmalar satış nedeni değildir. İş modelinin kalıcı olarak bozulması ise yatırım gerekçesini ortadan kaldırır." }
+      ]
+    },
+    {
+      "code": "11.3",
+      "version": 1,
+      "title": "Piyasa zamanlaması",
+      "durationMin": 3,
+      "objective": "En iyi günleri kaçırmanın uzun vadeli getiriye etkisini görmek.",
+      "cards": [
+        { "title": "Piyasa zamanlaması", "body": "Piyasa zamanlaması, düşüşlerden önce satıp yükselişlerden önce yeniden almaya çalışmaktır. Kâğıt üzerinde çekici görünse de bunu sürekli olarak doğru yapmak son derece zordur. Hem çıkış hem de yeniden giriş zamanının doğru tahmin edilmesi gerekir." },
+        { "title": "En iyi günler", "body": "Hisse piyasalarının uzun vadeli getirisinin önemli bir kısmı, az sayıdaki çok iyi günde elde edilir. Uzun dönemli çalışmalar, 20 yıllık bir dönemde yalnızca en iyi 10 günü kaçıran bir yatırımcının getirisinin kabaca yarıya indiğini göstermektedir.", "visualBrief": "İki çubuk, 20 yıllık dönem: Tüm günler yatırımda uzun çubuk; En iyi 10 gün kaçırıldı yaklaşık yarı uzunlukta çubuk." },
+        { "title": "İyi ve kötü günler yan yana", "body": "En iyi günlerin çoğu, en kötü günlerin hemen ardından, piyasanın en karamsar olduğu dönemlerde yaşanır. Korkuyla piyasadan çıkan yatırımcı çoğu zaman bu toparlanma günlerini de kaçırır." },
+        { "title": "Piyasada kalma süresi", "body": "Uzun vadeli yatırımda belirleyici olan genellikle doğru zamanlama değil, piyasada kalınan süredir. Yükselişlerin ne zaman başlayacağını bilmek zor olduğu için yatırımda kalmak, bu günlerden yararlanmanın en güvenilir yoludur." },
+        { "title": "Zamanlama dürtüsü", "body": "Sert düşüşlerde satma, coşkulu yükselişlerde ise alma dürtüsü çok güçlüdür. Bu dürtülere göre hareket etmek, yatırımcının yüksekten alıp düşükten satmasına yol açabilir. Önceden belirlenmiş bir plan bu dürtülere karşı koruma sağlar." }
+      ],
+      "quiz": [
+        { "question": "Piyasa zamanlamasını zorlaştıran temel neden nedir?", "options": ["Komisyonların yüksek olması", "Çıkış ve yeniden giriş zamanını doğru tahmin etme gereği", "Fiyatların gecikmeli gelmesi"], "correctIndex": 1, "explanation": "Zamanlamanın başarılı olması için iki kararın da doğru olması gerekir: ne zaman çıkılacağı ve ne zaman yeniden girileceği." },
+        { "question": "En iyi günlerin çoğu genellikle ne zaman yaşanır?", "options": ["En kötü günlerin hemen ardından", "Uzun ve sakin yükselişlerin ortasında", "Yalnızca yılın ilk günlerinde"], "correctIndex": 0, "explanation": "En sert yükselişler çoğu zaman en sert düşüşlerin hemen ardından gelir. Korkuyla çıkan yatırımcı bu günleri kaçırır." },
+        { "question": "Uzun vadeli yatırımda genellikle belirleyici olan hangisidir?", "options": ["Doğru günde alım yapmak", "Her düşüşte satmak", "Piyasada kalınan süre"], "correctIndex": 2, "explanation": "Yükselişlerin ne zaman geleceği bilinemediği için yatırımda kalmak, uzun vadeli getiriden yararlanmanın en güvenilir yoludur." }
+      ]
+    },
+    {
+      "code": "11.4",
+      "version": 1,
+      "title": "Düzenli alım (DCA)",
+      "durationMin": 4,
+      "objective": "Belirli aralıklarla sabit tutarla almanın maliyete ve davranışa etkisini anlamak.",
+      "cards": [
+        { "title": "Düzenli alım", "body": "Düzenli alım (DCA, dollar-cost averaging), belirli aralıklarla, fiyattan bağımsız olarak sabit bir tutarla alım yapmaktır. Örneğin her ay aynı gün aynı hisseye veya fona $500 yatırmak bir düzenli alım planıdır." },
+        { "title": "Nasıl çalışır", "body": "Sabit tutarla alım yapıldığında fiyat düşükken daha çok, yüksekken daha az adet alınır. Her ay $500 ile fiyat $50, $25 ve $50 iken alım yapılırsa sırasıyla 10, 20 ve 10 adet alınır. $1.500 ile toplam 40 adet alınmış olur.", "visualBrief": "Üç aylık tablo: Ay 1 $50 ile 10 adet, Ay 2 $25 ile 20 adet, Ay 3 $50 ile 10 adet; altta Toplam $1.500, 40 adet, Ortalama maliyet $37,50." },
+        { "title": "Ortalama maliyet", "body": "Bu örnekte ortalama maliyet $1.500 / 40 = $37,50'dir. Aynı dönemde fiyatların basit ortalaması ise ($50 + $25 + $50) / 3 = yaklaşık $41,67'dir. Düşük fiyatlardan daha çok adet alındığı için ortalama maliyet ortalama fiyatın altında kalır." },
+        { "title": "Davranışsal fayda", "body": "Düzenli alımın en önemli faydası davranışsaldır. Piyasanın ne zaman yükseleceğini tahmin etme baskısını ortadan kaldırır ve düşüş dönemlerinde de yatırıma devam etmeyi kolaylaştırır. Alım kararı her ay yeniden verilmez, plana bağlanır." },
+        { "title": "Toplu yatırımla karşılaştırma", "body": "Elinde hazır büyük bir tutar olan yatırımcı için, piyasalar uzun vadede yükselme eğiliminde olduğundan, tutarı hemen yatırmak çoğu dönemde daha yüksek getiri sağlamıştır. Düzenli alım ise birikimini aylık gelirinden yapan ve zamanlama kaygısı taşıyan yatırımcılar için uygun bir yöntemdir." },
+        { "title": "Bu uygulamada", "body": "Bu uygulamada otomatik düzenli alım özelliği yoktur. Düzenli alım planını, belirlediğiniz aralıklarla aynı tutarda alım emri vererek kendiniz uygulayabilirsiniz." }
+      ],
+      "quiz": [
+        { "question": "Her ay $300 yatırılır ve fiyatlar $30, $20 ve $30 ise toplam kaç adet alınır?", "options": ["30", "45", "35"], "correctIndex": 2, "explanation": "Her ay alınan adet $300'ün fiyata bölünmesiyle bulunur: 10 + 15 + 10 = 35 adet." },
+        { "question": "Düzenli alımda ortalama maliyet neden ortalama fiyatın altında kalabilir?", "options": ["Komisyon alınmadığı için", "Fiyat düşükken daha çok adet alındığı için", "Fiyatlar her zaman yükseldiği için"], "correctIndex": 1, "explanation": "Sabit tutarla alım yapıldığında düşük fiyatlardan daha çok adet alınır. Bu da ortalama maliyeti aşağı çeker." },
+        { "question": "Düzenli alımın en önemli faydası nedir?", "options": ["Zamanlama baskısını azaltan davranışsal disiplin", "Her zaman en yüksek getiriyi sağlaması", "Hiç kayıp yaşatmaması"], "correctIndex": 0, "explanation": "Düzenli alım, alım kararını plana bağlar ve piyasayı tahmin etme baskısını azaltır. Kayıpları önlemez ve her zaman en yüksek getiriyi sağlamaz." }
+      ],
+      "task": { "type": "BUY_MORE", "text": "Portföyünüzdeki bir hisseden market emirle 1 adet daha alarak düzenli alımı deneyin.", "target": "home", "params": { "side": "BUY" } }
+    },
+    {
+      "code": "11.5",
+      "version": 1,
+      "title": "Endeks yatırımı",
+      "durationMin": 3,
+      "objective": "Geniş bir endeksi düşük maliyetle izlemenin mantığını ve sınırlarını öğrenmek.",
+      "cards": [
+        { "title": "Piyasanın getirisini almak", "body": "Endeks yatırımı, tek tek hisse seçmek yerine geniş bir endeksi izleyen bir fona yatırım yaparak piyasanın genel getirisini hedefler. Yatırımcı endeksi geçmeye çalışmaz; endeksin getirisini düşük maliyetle elde etmeye çalışır." },
+        { "title": "Neden etkili", "body": "Aktif yönetilen fonların çoğu, uzun dönemlerde masraflar sonrasında endekslerinin gerisinde kalır. Bu nedenle düşük gider oranlı bir endeks fonu, birçok profesyonel yöneticiden daha iyi sonuç verebilir. Yatırımcı ayrıca hisse seçme hatalarından korunmuş olur." },
+        { "title": "Avantajları", "body": "Endeks yatırımı tek bir işlemle geniş çeşitlendirme, düşük maliyet ve az zaman gerektiren sade bir yapı sunar. Düzenli alım ve al ve tut stratejileriyle birlikte uygulandığında birçok yatırımcı için güçlü bir temel oluşturur.", "visualBrief": "Ortada Endeks yatırımı kutusu; çevresinde üç kutu: Geniş çeşitlendirme, Düşük maliyet, Az zaman." },
+        { "title": "Sınırları", "body": "Endeks yatırımı piyasadan daha iyi bir sonuç hedeflemez ve piyasa düştüğünde portföy de düşer. Piyasa değeri ağırlıklı endekslerde birkaç büyük şirketin ağırlığı çok yükselebilir. Ayrıca hangi endeksin seçildiği sonucu önemli ölçüde etkiler." },
+        { "title": "Bu uygulamada", "body": "Bu uygulamada geniş endeksleri izleyen ETF'ler de hisseler gibi alınıp satılabilir. Bir ETF seçerken neyi izlediğine ve gider oranına dikkat etmek, bu stratejinin temelidir." }
+      ],
+      "quiz": [
+        { "question": "Endeks yatırımının amacı nedir?", "options": ["Endeksi büyük farkla geçmek", "Piyasanın genel getirisini düşük maliyetle elde etmek", "En hızlı yükselen hisseyi bulmak"], "correctIndex": 1, "explanation": "Endeks yatırımı piyasayı geçmeye çalışmaz. Amacı, geniş bir endeksin getirisini düşük maliyetle elde etmektir." },
+        { "question": "Endeks yatırımının bir sınırı hangisidir?", "options": ["Piyasa düştüğünde portföyün de düşmesi", "Çok yüksek maliyet gerektirmesi", "Çeşitlendirme sağlamaması"], "correctIndex": 0, "explanation": "Endeks fonu piyasayı izlediği için piyasa düştüğünde o da düşer. Maliyet düşük ve çeşitlendirme geniştir." },
+        { "question": "Aktif fonların çoğu uzun dönemde masraflar sonrası nasıl bir sonuç gösterir?", "options": ["Endeksi her zaman geçer", "Endeksle tam aynı sonucu verir", "Endeksin gerisinde kalır"], "correctIndex": 2, "explanation": "Yüksek maliyetler ve hisse seçimindeki zorluk nedeniyle aktif fonların çoğu uzun dönemde endeksin gerisinde kalır." }
+      ]
+    },
+    {
+      "code": "11.6",
+      "version": 1,
+      "title": "Temettü yatırımı",
+      "durationMin": 3,
+      "objective": "Temettü odaklı yaklaşımın artılarını, risklerini ve tuzaklarını öğrenmek.",
+      "cards": [
+        { "title": "Temettü yatırımı", "body": "Temettü yatırımı, düzenli ve büyüyen temettü ödeyen şirketlere odaklanan bir stratejidir. Amaç, hem düzenli nakit gelir elde etmek hem de bu şirketlerin genellikle olgun ve istikrarlı yapısından yararlanmaktır." },
+        { "title": "Artıları", "body": "Uzun yıllardır temettüsünü düzenli olarak artıran şirketler genellikle güçlü nakit akışına ve disiplinli yönetime sahiptir. Temettü geliri, fiyat düştüğünde bile yatırımcıya bir getiri sağlar ve yeniden yatırıldığında bileşik etkiyi güçlendirir." },
+        { "title": "Riskleri", "body": "Yalnızca yüksek temettü verimine odaklanmak tehlikelidir; verim fiyat düştüğü için yükselmiş olabilir. Dağıtım oranı çok yüksek şirketler temettüyü kesebilir. Ayrıca temettü odaklı portföyler belirli sektörlerde yoğunlaşma eğilimindedir.", "visualBrief": "Üç uyarı kutusu: Yüksek verim tuzağı, Yüksek dağıtım oranı, Sektör yoğunlaşması." },
+        { "title": "Temettü değer yaratmaz", "body": "Temettü ödendiğinde hisse fiyatı yaklaşık temettü kadar düşer; yani temettü, şirketin değerinin bir kısmının nakit olarak yatırımcıya aktarılmasıdır. Toplam getiri açısından önemli olan, temettü ile fiyat değişiminin toplamıdır." },
+        { "title": "Bu uygulamada", "body": "Bu uygulamada temettü ödemesi yapılmaz, ancak hak kesim günündeki fiyat düşüşü portföye yansır. Bu nedenle temettü odaklı bir portföyün simülasyon sonucu, gerçek bir hesaptaki toplam getiriden biraz düşük görünür." }
+      ],
+      "quiz": [
+        { "question": "Temettü yatırımında yalnızca yüksek verime odaklanmanın riski nedir?", "options": ["Verimin fiyat düşüşü nedeniyle yükselmiş olabilmesi", "Komisyonun artması", "Temettünün her zaman artması"], "correctIndex": 0, "explanation": "Fiyat düştükçe temettü verimi yükselir. Yüksek verim, piyasanın temettü kesintisinden kaygılandığını gösteriyor olabilir." },
+        { "question": "Temettü ödendiğinde hisse fiyatına ne olur?", "options": ["Temettü kadar yükselir", "Değişmez", "Yaklaşık temettü kadar düşer"], "correctIndex": 2, "explanation": "Temettü, şirket değerinin bir kısmının nakit olarak aktarılmasıdır. Bu nedenle hak kesim günü fiyat yaklaşık temettü kadar düşer." },
+        { "question": "Temettü odaklı portföylerin tipik bir riski hangisidir?", "options": ["Hiç gelir sağlamaması", "Belirli sektörlerde yoğunlaşması", "Fazla çeşitlendirilmiş olması"], "correctIndex": 1, "explanation": "Yüksek temettü ödeyen şirketler genellikle belirli sektörlerde toplanır. Bu da portföyün o sektörlere fazla bağımlı olmasına yol açabilir." }
+      ]
+    },
+    {
+      "code": "11.7",
+      "version": 1,
+      "title": "Çekirdek-uydu portföy",
+      "durationMin": 3,
+      "objective": "Geniş bir çekirdeği sınırlı uydu pozisyonlarla birleştirmeyi öğrenmek.",
+      "cards": [
+        { "title": "Çekirdek-uydu yaklaşımı", "body": "Çekirdek-uydu yaklaşımında portföyün büyük bölümü geniş ve düşük maliyetli yatırımlardan oluşan bir çekirdekte tutulur. Daha küçük bir bölüm ise yatırımcının incelediği tek hisselere veya belirli temalara, yani uydulara ayrılır." },
+        { "title": "Bir örnek dağılım", "body": "$100.000'lık bir portföyde $80.000 geniş endeks fonlarından oluşan çekirdeğe, $20.000 ise tek hisselerden oluşan uydulara ayrılabilir. Her uydu hissenin ağırlığı da portföyün %5'ini aşmayacak şekilde sınırlanabilir.", "visualBrief": "Halka grafik: Çekirdek %80 ($80.000) geniş endeks fonları; Uydular %20 ($20.000) tek hisseler, uydu bölümü birkaç küçük dilime ayrılmış." },
+        { "title": "İki ihtiyacı birleştirmek", "body": "Çekirdek, portföyün genel sonucunu piyasaya yakın ve istikrarlı tutar. Uydular ise yatırımcıya öğrendiklerini uygulama ve piyasadan farklı sonuç arama alanı tanır. Uydulardaki hatalar, çekirdeğin büyüklüğü sayesinde portföyün tamamını tehdit etmez." },
+        { "title": "Uyduları sınırlamak", "body": "Uydu bölümünün büyüklüğü önceden belirlenmeli ve korunmalıdır. Başarılı bir uydu hissenin ağırlığı zamanla büyüyebilir; bu durumda yeniden dengelemeyle sınıra çekilmesi gerekebilir. Uydu bölümünün kontrolsüz büyümesi yaklaşımın amacını ortadan kaldırır." },
+        { "title": "Sonuçları izlemek", "body": "Uydu bölümünün sonucunu ayrıca izlemek ve çekirdekle karşılaştırmak öğreticidir. Uydular yıllar boyunca çekirdeğin gerisinde kalıyorsa, bu bölümü küçültmek veya çekirdeğe aktarmak düşünülebilir." }
+      ],
+      "quiz": [
+        { "question": "Çekirdek-uydu yaklaşımında çekirdek genellikle nelerden oluşur?", "options": ["Yüksek riskli tek hisselerden", "Geniş ve düşük maliyetli yatırımlardan", "Yalnızca nakitten"], "correctIndex": 1, "explanation": "Çekirdek, portföyün büyük bölümünü oluşturur ve geniş, düşük maliyetli yatırımlardan, örneğin endeks fonlarından oluşur." },
+        { "question": "$50.000'lık portföyde çekirdek %80 ise uydulara ayrılan tutar nedir?", "options": ["$10.000", "$40.000", "$8.000"], "correctIndex": 0, "explanation": "Uydulara kalan pay %20'dir: $50.000 x %20 = $10.000. Çekirdeğe $40.000 ayrılır." },
+        { "question": "Uydu bölümünün kontrolsüz büyümesi neden sorundur?", "options": ["Komisyonu düşürdüğü için", "Çeşitlendirmeyi artırdığı için", "Yaklaşımın amacını ortadan kaldırdığı için"], "correctIndex": 2, "explanation": "Uydular büyüdükçe portföyün riski artar ve çekirdeğin sağladığı istikrar zayıflar. Bu, yaklaşımın amacına aykırıdır." }
+      ],
+      "task": { "type": "DIVERSIFY", "text": "Keşfet sekmesinden alım yaparak portföyünüzdeki farklı hisse sayısını en az 5'e çıkarın.", "target": "discover", "params": { "side": "BUY", "count": 5 } }
+    },
+    {
+      "code": "11.8",
+      "version": 1,
+      "title": "Yeniden dengeleme",
+      "durationMin": 4,
+      "objective": "Hedef dağılımdan sapan portföyü yeniden dengelemenin yöntemini öğrenmek.",
+      "cards": [
+        { "title": "Dağılım zamanla kayar", "body": "Portföydeki varlıklar farklı hızlarda değer kazanıp kaybettiği için başlangıçtaki dağılım zamanla değişir. Hedef dağılımı %50 A hissesi ve %50 B hissesi olan bir portföyde, A yükseldikçe ağırlığı hedefin üzerine çıkar." },
+        { "title": "Bir örnek", "body": "$5.000 A ve $5.000 B ile kurulan portföyde A $7.000'a çıkar, B değişmezse portföy $12.000 olur ve A'nın ağırlığı yaklaşık %58,3'e yükselir. Hedefe dönmek için A'dan $1.000 satılıp B'den $1.000 alınır; her biri $6.000 olur.", "visualBrief": "Önce ve sonra: A $7.000 ve B $5.000, A ağırlığı %58,3; yeniden dengeleme sonrası A $6.000 ve B $6.000, her biri %50." },
+        { "title": "Neden yapılır", "body": "Yeniden dengeleme, portföyün risk düzeyini başlangıçta belirlenen seviyede tutar. Ayrıca disiplinli bir biçimde değeri artan varlıktan bir kısım satıp geride kalan varlığa ekleme yapmayı, yani görece yüksekten satıp düşükten almayı sağlar." },
+        { "title": "Ne zaman yapılır", "body": "Yeniden dengeleme takvime göre, örneğin yılda bir kez, ya da ağırlıklar hedeften belirli bir oranda saptığında yapılabilir. Bir varlığın ağırlığı hedefinden 5 yüzde puandan fazla saptığında dengeleme yapmak yaygın bir kuraldır." },
+        { "title": "Maliyetleri gözetmek", "body": "Her yeniden dengeleme işlem maliyeti doğurur ve gerçek hesaplarda satışlar vergiye konu olabilir. Bu nedenle çok sık dengeleme gereksiz maliyet yaratabilir. Yeni yatırımları ağırlığı düşen varlığa yönlendirmek, satış yapmadan dengelemenin bir yoludur." }
+      ],
+      "quiz": [
+        { "question": "Hedefi %50-%50 olan portföyde A $9.000, B $6.000 ise A'nın ağırlığı nedir?", "options": ["%50", "%66,7", "%60"], "correctIndex": 2, "explanation": "Portföy $15.000'dır. A'nın ağırlığı $9.000 / $15.000 = %60'tır." },
+        { "question": "Yeniden dengelemenin temel amacı nedir?", "options": ["Komisyonu sıfırlamak", "Portföy riskini hedeflenen seviyede tutmak", "Her zaman en yüksek getiriyi elde etmek"], "correctIndex": 1, "explanation": "Dağılım kaydıkça portföyün riski değişir. Yeniden dengeleme, riski başlangıçta belirlenen seviyeye geri getirir." },
+        { "question": "Satış yapmadan dengelemenin bir yolu hangisidir?", "options": ["Yeni yatırımları ağırlığı düşen varlığa yönlendirmek", "Hiç yeni yatırım yapmamak", "Yükselen varlıktan daha fazla almak"], "correctIndex": 0, "explanation": "Yeni yatırımlar ağırlığı düşen varlığa yapılırsa, satış ve buna bağlı maliyet olmadan dağılım hedefe yaklaşır." }
+      ],
+      "task": { "type": "PARTIAL_SELL", "text": "Ağırlığı en çok artan hissenizden market emirle 1 adet satarak yeniden dengelemeyi deneyin.", "target": "home", "params": { "side": "SELL" } }
+    },
+    {
+      "code": "11.9",
+      "version": 1,
+      "title": "Endeksle kıyaslama",
+      "durationMin": 3,
+      "objective": "Portföy getirisini uygun bir karşılaştırma endeksiyle değerlendirmek.",
+      "cards": [
+        { "title": "Karşılaştırma ölçütü", "body": "Bir portföyün başarısını anlamak için uygun bir karşılaştırma ölçütü (benchmark) gerekir. Portföyünüz bir yılda %8 kazandırdıysa bu iyi görünebilir, ancak aynı dönemde geniş endeks %12 yükseldiyse portföy piyasanın 4 yüzde puan gerisinde kalmıştır.", "visualBrief": "İki çubuk: Portföy %8 ve Endeks %12; aradaki fark 4 yüzde puan olarak vurgulu." },
+        { "title": "Doğru ölçütü seçmek", "body": "Karşılaştırma ölçütü portföyün yapısına uygun olmalıdır. Ağırlıklı olarak ABD'nin büyük şirketlerinden oluşan bir portföy için S&P 500 uygun bir ölçütken, teknoloji ağırlıklı bir portföy için Nasdaq Bileşik endeksi daha anlamlı olabilir." },
+        { "title": "Riski de hesaba katmak", "body": "İki portföy aynı getiriyi sağlamış olabilir, ancak birinin dalgalanması ve maksimum düşüşü çok daha büyük olabilir. Endeksle aynı getiriyi çok daha yüksek riskle elde etmek aslında daha zayıf bir sonuçtur." },
+        { "title": "Yeterince uzun bir dönem", "body": "Kısa dönemlerdeki üstün veya zayıf performans büyük ölçüde şansa bağlı olabilir. Bir stratejiyi değerlendirmek için birkaç yıllık bir dönemi ve farklı piyasa koşullarını kapsayan sonuçlara bakmak daha sağlıklıdır." },
+        { "title": "Kıyaslamanın değeri", "body": "Düzenli kıyaslama, seçtiğiniz yöntemin size gerçekten değer katıp katmadığını gösterir. Yıllarca endeksin gerisinde kalan bir yatırımcı için geniş bir endeks fonuna yönelmek daha sade ve etkili bir seçenek olabilir." },
+        { "title": "Bu uygulamada", "body": "Bu uygulamada portföyünüz $100.000 ile başladığı için toplam getirinizi kolayca hesaplayabilirsiniz. Aynı dönemde geniş bir endeksi izleyen bir ETF'nin fiyat değişimine bakarak sonucunuzu kıyaslayabilirsiniz." }
+      ],
+      "quiz": [
+        { "question": "Portföy %10, karşılaştırma endeksi %14 kazandırdıysa hangisi doğrudur?", "options": ["Portföy endeksin önündedir", "Portföy endeksin 4 yüzde puan gerisindedir", "İkisi aynı sonuçtur"], "correctIndex": 1, "explanation": "Fark %14 - %10 = 4 yüzde puandır. Portföy pozitif getiri sağlasa da piyasanın gerisinde kalmıştır." },
+        { "question": "Teknoloji ağırlıklı bir portföy için hangi ölçüt daha anlamlı olabilir?", "options": ["Nasdaq Bileşik endeksi", "Bir tahvil endeksi", "Enflasyon oranı"], "correctIndex": 0, "explanation": "Karşılaştırma ölçütü portföyün yapısına benzemelidir. Nasdaq Bileşik endeksinde teknoloji şirketlerinin ağırlığı yüksektir." },
+        { "question": "Endeksle aynı getiriyi çok daha yüksek riskle elde etmek nasıl değerlendirilir?", "options": ["Daha başarılı bir sonuç", "Riskin önemi yoktur", "Aslında daha zayıf bir sonuç"], "correctIndex": 2, "explanation": "Aynı getiri için daha fazla dalgalanma ve düşüş göze alınmıştır. Riske göre değerlendirildiğinde sonuç daha zayıftır." }
+      ]
+    },
+    {
+      "code": "11.10",
+      "version": 1,
+      "title": "Yatırım politikanız",
+      "durationMin": 4,
+      "objective": "Hedef, süre ve risk toleransına göre kişisel bir yatırım politikası yazmak.",
+      "cards": [
+        { "title": "Yatırım politikası", "body": "Yatırım politikası, yatırım kararlarınızı yönlendiren yazılı bir belgedir. Profesyonel kurumlar bunu yatırım politikası beyanı olarak hazırlar; bireysel yatırımcılar için ise bir sayfalık sade bir metin yeterlidir." },
+        { "title": "Hedef ve süre", "body": "Politika, yatırımın amacıyla başlar: emeklilik birikimi, bir ev peşinatı veya düzenli ek gelir gibi. Ardından paraya ne zaman ihtiyaç duyulacağı, yani zaman ufku yazılır. Hedef ve süre, diğer tüm kararların temelidir.", "visualBrief": "Bir sayfalık belge taslağı, başlıklar: Hedef, Zaman ufku, Risk toleransı, Varlık dağılımı, Kurallar, Gözden geçirme." },
+        { "title": "Risk ve dağılım", "body": "Kabul edilebilir en büyük düşüş ve hedef varlık dağılımı politikanın merkezindedir. Örneğin %80 geniş endeks fonları, %20 tek hisseler ve en fazla %25 portföy düşüşü gibi açık ifadeler kullanmak belirsizliği azaltır." },
+        { "title": "Kurallar", "body": "Politikada pozisyon büyüklüğü, zarar kesme yaklaşımı, düzenli alım tutarı ve yeniden dengeleme sıklığı gibi kurallar yer alır. Bu kurallar, piyasa sertleştiğinde ne yapılacağını önceden belirler." },
+        { "title": "Gözden geçirme", "body": "Politika yılda bir kez veya hayatınızda önemli bir değişiklik olduğunda gözden geçirilmelidir. Ancak kısa vadeli piyasa hareketleri nedeniyle politikayı değiştirmek onun amacını boşa çıkarır. Değişiklikler sakin bir dönemde ve gerekçeleriyle yapılmalıdır." }
+      ],
+      "quiz": [
+        { "question": "Yatırım politikası hangi unsurla başlar?", "options": ["Yatırımın amacı ve zaman ufkuyla", "En çok yükselen hisselerle", "Komisyon oranıyla"], "correctIndex": 0, "explanation": "Hedef ve süre diğer tüm kararların temelidir. Dağılım, risk düzeyi ve kurallar bu ikisine göre belirlenir." },
+        { "question": "Yatırım politikasını değiştirmek için uygun olmayan neden hangisidir?", "options": ["Hayatta önemli bir değişiklik", "Yıllık planlı gözden geçirme", "Kısa vadeli sert bir piyasa düşüşü"], "correctIndex": 2, "explanation": "Politika, sert piyasalarda duygusal kararları önlemek için yazılır. Kısa vadeli hareketlere göre değiştirmek bu amacı boşa çıkarır." },
+        { "question": "Politikadaki kuralların temel faydası nedir?", "options": ["Kayıpları tamamen önlemesi", "Sert piyasalarda ne yapılacağını önceden belirlemesi", "Getiriyi kesinleştirmesi"], "correctIndex": 1, "explanation": "Kurallar kayıpları önlemez, ancak zor anlarda verilecek kararları önceden netleştirerek duygusal hataları azaltır." }
+      ]
+    },
+    {
+      "code": "11.11",
+      "version": 1,
+      "title": "Seviye değerlendirmesi",
+      "durationMin": 5,
+      "objective": "Temel stratejileri özet ve senaryo sorularıyla pekiştirmek.",
+      "cards": [
+        { "title": "Özet: temel stratejiler", "body": "Al ve tut düşük maliyet ve bileşik getiri sağlar, ancak sabır gerektirir. Piyasa zamanlaması zordur; en iyi günler çoğu zaman en kötü günlerin yanındadır. Düzenli alım zamanlama baskısını azaltır ve ortalama maliyeti ortalama fiyatın altında tutabilir." },
+        { "title": "Özet: portföy kurmak", "body": "Endeks yatırımı piyasanın getirisini düşük maliyetle sunar. Çekirdek-uydu yaklaşımı geniş bir çekirdekle sınırlı uyduları birleştirir. Yeniden dengeleme riski hedefte tutar; uygun bir endeksle kıyaslama ve yazılı bir politika ise sonuçları anlamlı kılar." }
+      ],
+      "quiz": [
+        { "question": "Her ay $400 yatırılır ve fiyatlar $40, $20 ve $40 ise ortalama maliyet nedir?", "options": ["$33,33", "$30", "$40"], "correctIndex": 1, "explanation": "Alınan adetler 10, 20 ve 10'dur; toplam 40 adet için $1.200 ödenmiştir. Ortalama maliyet $1.200 / 40 = $30 olur." },
+        { "question": "Piyasada kalmanın piyasa zamanlamasına göre avantajı nedir?", "options": ["En iyi günleri kaçırmamak", "Hiç düşüş yaşamamak", "Komisyon ödememek"], "correctIndex": 0, "explanation": "En iyi günler çoğu zaman en kötü günlerin hemen ardından gelir. Yatırımda kalan yatırımcı bu günlerden yararlanır." },
+        { "question": "$20.000'lık portföyde çekirdek %80 ise uydulara kaç dolar ayrılır?", "options": ["$16.000", "$2.000", "$4.000"], "correctIndex": 2, "explanation": "Uydulara kalan pay %20'dir: $20.000 x %20 = $4.000." },
+        { "question": "A $8.000 ve B $4.000 olan portföyde hedef %50-%50 ise yeniden dengelemede ne yapılır?", "options": ["A'dan $4.000 satılır", "A'dan $2.000 satılıp B'den $2.000 alınır", "B'den $2.000 satılır"], "correctIndex": 1, "explanation": "Portföy $12.000 olduğu için hedef her biri için $6.000'dır. A'dan $2.000 satılıp B'den $2.000 alınır." },
+        { "question": "Portföy %15, uygun endeks %10 kazandırdıysa hangisi doğrudur?", "options": ["Portföy endeksin 5 yüzde puan önündedir", "Portföy endeksin gerisindedir", "İkisi aynı sonuçtur"], "correctIndex": 0, "explanation": "Fark %15 - %10 = 5 yüzde puandır. Ancak sonucu değerlendirirken alınan riski de hesaba katmak gerekir." },
+        { "question": "Temettü verimi neden yanıltıcı olabilir?", "options": ["Hiç değişmediği için", "Yalnızca bankalarda hesaplandığı için", "Fiyat düştükçe yükseldiği için"], "correctIndex": 2, "explanation": "Temettü aynı kalırken fiyat düşerse verim yükselir. Yüksek verim, şirketle ilgili bir sorunun işareti olabilir." },
+        { "question": "Hazır büyük tutar için toplu yatırım çoğu dönemde neden daha yüksek getiri sağlamıştır?", "options": ["Komisyon daha düşük olduğu için", "Piyasalar uzun vadede yükselme eğiliminde olduğu için", "Düzenli alım yasak olduğu için"], "correctIndex": 1, "explanation": "Piyasalar uzun vadede yükselme eğiliminde olduğundan, paranın daha erken yatırılması çoğu dönemde daha yüksek getiri sağlamıştır." },
+        { "question": "Yatırım politikasının gözden geçirilmesi için uygun zaman hangisidir?", "options": ["Yılda bir kez veya hayatta önemli bir değişiklikte", "Her sert düşüşte", "Her gün"], "correctIndex": 0, "explanation": "Politika planlı aralıklarla veya kişisel koşullar değiştiğinde gözden geçirilir. Piyasa hareketlerine göre sık değiştirmek amacını boşa çıkarır." }
+      ]
+    }
+  ]
+}

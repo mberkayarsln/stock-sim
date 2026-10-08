@@ -1,0 +1,259 @@
+{
+  "level": 8,
+  "title": "Değerleme",
+  "sub": "Çarpanlar, DCF, içsel değer",
+  "lessons": [
+    {
+      "code": "8.1",
+      "version": 1,
+      "title": "Fiyat ve değer",
+      "durationMin": 3,
+      "objective": "Piyasa fiyatı ile bir şirketin değeri arasındaki farkı kavramak.",
+      "cards": [
+        { "title": "Fiyat ve değer farklıdır", "body": "Fiyat, bir hisse için piyasada ödenen tutardır. Değer ise o hissenin temsil ettiği şirket payının gerçekte ne kadar ettiğine dair bir tahmindir. Fiyat her an ekranda görünür, değer ise ancak analizle tahmin edilebilir." },
+        { "title": "Değer neye dayanır", "body": "Bir şirketin değeri, gelecekte hissedarlarına sağlayacağı nakit akışlarına dayanır. Bu nakit akışlarının büyüklüğü, ne zaman geleceği ve ne kadar belirsiz olduğu değeri belirler. Bu nedenle değer, geleceğe dair varsayımlara bağlıdır." },
+        { "title": "Piyasa neden yanılabilir", "body": "Kısa vadede fiyatlar korku, coşku ve haberlere aşırı tepki gibi etkenlerle değerden uzaklaşabilir. Benjamin Graham piyasayı, her gün farklı bir ruh hâliyle fiyat teklif eden bir ortağa benzetmiştir. Bu teklifleri kabul etmek zorunlu değildir." },
+        { "title": "Uzun vadede yakınsama", "body": "Uzun vadede fiyatlar genellikle şirketin kârları ve nakit akışlarıyla uyumlu hareket etme eğilimindedir. Ancak bu yakınsamanın ne zaman gerçekleşeceği belirsizdir ve yıllar alabilir. Değer analizine dayalı yatırım bu nedenle sabır gerektirir.", "visualBrief": "Uzun bir dönemde çok dalgalanan Fiyat çizgisi ile daha düzgün yükselen Değer çizgisi; fiyat değerin etrafında bazen üstünde, bazen altında seyrediyor." },
+        { "title": "Değerleme yöntemleri", "body": "Değeri tahmin etmenin iki ana yolu vardır. Göreli değerleme şirketi benzerleriyle çarpanlar üzerinden karşılaştırır. Mutlak değerleme ise şirketin gelecekteki nakit akışlarından doğrudan bir değer hesaplar. Bu seviyede her ikisi de ele alınacaktır." }
+      ],
+      "quiz": [
+        { "question": "Bir şirketin değeri temelde neye dayanır?", "options": ["Hisse fiyatının geçmiş hareketine", "Gelecekte sağlayacağı nakit akışlarına", "İşlem hacmine"], "correctIndex": 1, "explanation": "Şirketin değeri, gelecekte hissedarlarına sağlayacağı nakit akışlarının büyüklüğüne, zamanlamasına ve belirsizliğine dayanır." },
+        { "question": "Fiyat ile değer arasındaki fark hangisidir?", "options": ["Fiyat ödenen tutardır, değer ise bir tahmindir", "İkisi her zaman aynıdır", "Değer ekranda görünür, fiyat hesaplanır"], "correctIndex": 0, "explanation": "Fiyat piyasada ödenen tutardır ve her an görünür. Değer ise analizle yapılan, belirsizlik içeren bir tahmindir." },
+        { "question": "Şirketi benzerleriyle çarpanlar üzerinden karşılaştırmaya ne denir?", "options": ["Mutlak değerleme", "Teknik analiz", "Göreli değerleme"], "correctIndex": 2, "explanation": "Göreli değerleme, şirketin çarpanlarını benzer şirketlerle karşılaştırır. Mutlak değerleme ise nakit akışlarından doğrudan değer hesaplar." }
+      ]
+    },
+    {
+      "code": "8.2",
+      "version": 1,
+      "title": "F/K ve PEG",
+      "durationMin": 4,
+      "objective": "F/K oranını hesaplamak ve büyümeyi hesaba katan PEG ile yorumlamak.",
+      "cards": [
+        { "title": "F/K oranı", "body": "Fiyat/kazanç oranı (F/K, İngilizcede P/E), hisse fiyatının hisse başına kâra bölünmesiyle bulunur. Yatırımcının şirketin $1'lık yıllık kârı için kaç dolar ödediğini gösterir. Örnek şirketin hissesi $30 ve HBK'si $2 ise F/K 15'tir.", "visualBrief": "Kesir gösterimi: üstte Fiyat $30, altta HBK $2, sonuç F/K 15." },
+        { "title": "F/K'yı yorumlamak", "body": "Yüksek F/K, piyasanın şirketten güçlü büyüme beklediğini veya hissenin pahalı olduğunu gösterebilir. Düşük F/K ise hissenin ucuz olduğuna ya da piyasanın şirketin geleceğinden kaygı duyduğuna işaret edebilir. F/K tek başına ucuzluk veya pahalılık kararı vermez." },
+        { "title": "Geçmiş ve ileriye dönük F/K", "body": "F/K, son 12 ayın gerçekleşmiş kârıyla veya önümüzdeki 12 ay için beklenen kârla hesaplanabilir. Karşılaştırma yaparken hangisinin kullanıldığına dikkat etmek gerekir. Şirket zarar ediyorsa F/K anlamlı bir değer vermez." },
+        { "title": "Kâr getirisi", "body": "F/K'nın tersi olan kâr getirisi (earnings yield), hisse başına kârın fiyata oranıdır. F/K'sı 15 olan örnek şirketin kâr getirisi $2 / $30 = yaklaşık %6,7'dir. Bu oran, hisseyi faiz oranları gibi diğer getirilerle karşılaştırmayı kolaylaştırır." },
+        { "title": "PEG oranı", "body": "PEG oranı, F/K'nın yıllık kâr büyümesine (yüzde olarak) bölünmesiyle bulunur ve büyümeyi hesaba katar. Örnek şirketin F/K'sı 15 ve beklenen kâr büyümesi yılda %10 ise PEG 1,5'tir. 1'in altındaki PEG değerleri büyümeye göre görece ucuzluk olarak yorumlanabilir." },
+        { "title": "PEG'in sınırı", "body": "PEG, geleceğe dair büyüme tahminine dayanır ve bu tahminler sıklıkla yanılır. Ayrıca büyümesi çok düşük veya negatif şirketlerde anlamlı sonuç vermez. Bu nedenle PEG de diğer ölçülerle birlikte kullanılmalıdır." }
+      ],
+      "quiz": [
+        { "question": "Fiyatı $45, HBK'si $3 olan hissenin F/K'sı nedir?", "options": ["15", "135", "0,07"], "correctIndex": 0, "explanation": "F/K, fiyatın HBK'ye bölünmesiyle bulunur: $45 / $3 = 15." },
+        { "question": "F/K'sı 20 olan bir hissenin kâr getirisi nedir?", "options": ["%20", "%2", "%5"], "correctIndex": 2, "explanation": "Kâr getirisi F/K'nın tersidir: 1 / 20 = %5." },
+        { "question": "F/K'sı 24 ve yıllık kâr büyümesi %12 olan hissenin PEG oranı nedir?", "options": ["0,5", "2", "12"], "correctIndex": 1, "explanation": "PEG, F/K'nın büyüme oranına bölünmesiyle bulunur: 24 / 12 = 2." }
+      ]
+    },
+    {
+      "code": "8.3",
+      "version": 1,
+      "title": "PD/DD",
+      "durationMin": 3,
+      "objective": "Piyasa değerini defter değeriyle kıyaslayan oranı ve sınırlarını öğrenmek.",
+      "cards": [
+        { "title": "Defter değeri", "body": "Defter değeri, bilançodaki özkaynak tutarıdır. Hisse başına defter değeri ise özkaynağın hisse sayısına bölünmesiyle bulunur. Örnek şirketin $300 milyon özkaynağı ve 35 milyon hissesi varsa hisse başına defter değeri yaklaşık $8,57'dir." },
+        { "title": "PD/DD oranı", "body": "Piyasa değeri/defter değeri oranı (PD/DD, İngilizcede P/B), piyasa değerinin özkaynağa oranıdır. Örnek şirketin hissesi $30 iken piyasa değeri 35 milyon x $30 = $1.050 milyondur. PD/DD $1.050 milyon / $300 milyon = 3,5 olur.", "visualBrief": "İki çubuk: Piyasa değeri $1.050 milyon ve Defter değeri $300 milyon; üstte PD/DD 3,5 etiketi." },
+        { "title": "Nerede işe yarar", "body": "PD/DD, varlıkları bilançoda gerçeğe yakın değerlerle izlenen bankalar ve sigorta şirketleri gibi kuruluşlarda daha anlamlıdır. Bu şirketlerde 1'in altındaki PD/DD, piyasanın varlıkları defter değerinin altında fiyatladığını gösterebilir." },
+        { "title": "Sınırları", "body": "Yazılım veya marka ağırlıklı şirketlerin en önemli varlıkları bilançoda görünmez. Bu nedenle bu şirketlerin PD/DD oranı yüksek çıkar ve tek başına pahalılık göstermez. Yüksek hisse geri alımları da özkaynağı küçülterek PD/DD'yi yapay biçimde artırabilir." },
+        { "title": "ROE ile birlikte", "body": "Yüksek özkaynak kârlılığı (ROE) sağlayan şirketler genellikle defter değerinin çok üzerinde fiyatlanır. Düşük ROE'li bir şirketin düşük PD/DD'si ise ucuzluk değil, zayıf kârlılık işareti olabilir. Bu nedenle PD/DD, ROE ile birlikte yorumlanır." }
+      ],
+      "quiz": [
+        { "question": "Piyasa değeri $600 milyon, özkaynağı $200 milyon olan şirketin PD/DD'si nedir?", "options": ["0,33", "400", "3"], "correctIndex": 2, "explanation": "PD/DD, piyasa değerinin özkaynağa bölünmesiyle bulunur: $600 milyon / $200 milyon = 3." },
+        { "question": "PD/DD hangi tür şirketlerde daha anlamlıdır?", "options": ["Yazılım şirketleri", "Bankalar ve sigorta şirketleri", "Marka ağırlıklı tüketim şirketleri"], "correctIndex": 1, "explanation": "Bankalar ve sigorta şirketlerinin varlıkları bilançoda gerçeğe yakın değerlerle izlenir. Bu nedenle PD/DD bu şirketlerde daha anlamlıdır." },
+        { "question": "Düşük ROE'li bir şirketin düşük PD/DD'si neyi gösterebilir?", "options": ["Zayıf kârlılığı", "Kesin ucuzluğu", "Yüksek büyümeyi"], "correctIndex": 0, "explanation": "Sermayesinden az kâr üreten bir şirketin defter değerine yakın fiyatlanması olağandır. Bu durum ucuzluktan çok zayıf kârlılığı yansıtabilir." }
+      ]
+    },
+    {
+      "code": "8.4",
+      "version": 1,
+      "title": "Firma değeri ve FD/FAVÖK",
+      "durationMin": 4,
+      "objective": "Borç ve nakdi hesaba katan firma değerini ve FD/FAVÖK oranını öğrenmek.",
+      "cards": [
+        { "title": "Firma değeri", "body": "Firma değeri (FD, İngilizcede EV), şirketin tamamını satın almanın maliyetini yaklaşık olarak gösterir ve piyasa değerine net borç eklenerek bulunur. Şirketi satın alan kişi hisselerle birlikte borçları da üstlenir, şirketteki nakit ise ona kalır." },
+        { "title": "Örnek hesap", "body": "Örnek şirketin piyasa değeri $1.050 milyon, net borcu $200 milyondur. Firma değeri $1.050 milyon + $200 milyon = $1.250 milyon olur. Borcu olmayan ve çok nakdi bulunan bir şirketin firma değeri ise piyasa değerinin altında kalabilir.", "visualBrief": "Yığılmış çubuk: altta Piyasa değeri $1.050 milyon, üstte Net borç $200 milyon; toplam Firma değeri $1.250 milyon." },
+        { "title": "FD/FAVÖK oranı", "body": "FD/FAVÖK, firma değerinin FAVÖK'e oranıdır. Örnek şirkette bu oran $1.250 milyon / $120 milyon = yaklaşık 10,4'tür. Oran, şirketin tamamının yıllık faaliyet kazancının kaç katına fiyatlandığını kabaca gösterir." },
+        { "title": "Neden kullanılır", "body": "F/K borç yapısından etkilenir; borcu yüksek bir şirketin faiz gideri net kârı düşürür. FD/FAVÖK ise borcu firma değerine, faiz öncesi kârı da FAVÖK'e dahil ettiği için borç düzeyleri farklı şirketleri karşılaştırmaya daha uygundur." },
+        { "title": "Sınırları", "body": "FAVÖK, makine ve ekipman yenileme gibi gerçek yatırım ihtiyaçlarını göstermez. Yatırım harcaması yüksek sektörlerde düşük FD/FAVÖK yanıltıcı olabilir. Bu nedenle oran, serbest nakit akışıyla birlikte değerlendirilir." }
+      ],
+      "quiz": [
+        { "question": "Firma değeri nasıl hesaplanır?", "options": ["Piyasa değeri - net borç", "Piyasa değeri + net borç", "Özkaynak + FAVÖK"], "correctIndex": 1, "explanation": "Firma değeri, piyasa değerine net borcun eklenmesiyle bulunur. Şirketi satın alan kişi borçları da üstlenir." },
+        { "question": "Firma değeri $900 milyon, FAVÖK'ü $100 milyon olan şirketin FD/FAVÖK'ü nedir?", "options": ["9", "0,11", "800"], "correctIndex": 0, "explanation": "FD/FAVÖK, firma değerinin FAVÖK'e bölünmesiyle bulunur: $900 milyon / $100 milyon = 9." },
+        { "question": "FD/FAVÖK'ün F/K'ya göre avantajı nedir?", "options": ["Hiç gecikmemesi", "Yalnızca bankalarda kullanılabilmesi", "Borç yapısı farklı şirketleri karşılaştırmaya uygun olması"], "correctIndex": 2, "explanation": "FD/FAVÖK borcu ve faiz öncesi kârı birlikte hesaba katar. Bu nedenle borç düzeyleri farklı şirketleri karşılaştırmaya daha uygundur." }
+      ]
+    },
+    {
+      "code": "8.5",
+      "version": 1,
+      "title": "Temettü verimi",
+      "durationMin": 3,
+      "objective": "Temettü verimi ve dağıtım oranıyla temettünün sürdürülebilirliğini ölçmek.",
+      "cards": [
+        { "title": "Temettü verimi", "body": "Temettü verimi, yıllık hisse başına temettünün hisse fiyatına oranıdır. Örnek şirket hisse başına yılda $0,60 temettü ödüyor ve hissesi $30 ise temettü verimi $0,60 / $30 = %2'dir.", "visualBrief": "Kesir gösterimi: üstte Yıllık temettü $0,60, altta Hisse fiyatı $30, sonuç Temettü verimi %2." },
+        { "title": "Dağıtım oranı", "body": "Dağıtım oranı, temettünün hisse başına kâra oranıdır ve kârın ne kadarının dağıtıldığını gösterir. Örnek şirkette bu oran $0,60 / $2 = %30'dur. Kalan %70, şirkette yeniden yatırım veya borç ödeme için tutulur." },
+        { "title": "Sürdürülebilirlik", "body": "Dağıtım oranının %100'ü aşması, şirketin kazandığından fazlasını dağıttığını gösterir. Bu durum uzun süre devam edemez ve temettü kesintisine yol açabilir. Temettünün serbest nakit akışıyla da karşılanıp karşılanmadığına bakmak gerekir." },
+        { "title": "Yüksek verim tuzağı", "body": "Temettü verimi fiyat düştükçe yükselir. Hissesi $30'dan $15'e düşen ve $0,60 temettüsü değişmeyen bir şirketin verimi %2'den %4'e çıkar. Ancak bu düşüş, temettünün kesileceğine dair piyasa kaygısını yansıtıyor olabilir." },
+        { "title": "Toplam getiri", "body": "Temettü, toplam getirinin yalnızca bir parçasıdır. Yatırımcının toplam getirisi, temettü ile hisse fiyatındaki değişimin toplamıdır. Yüksek temettü veren ama fiyatı sürekli düşen bir hisse toplamda zarar ettirebilir." }
+      ],
+      "quiz": [
+        { "question": "Hisse fiyatı $40 ve yıllık temettüsü $1,20 olan şirketin temettü verimi nedir?", "options": ["%3", "%33", "%1,2"], "correctIndex": 0, "explanation": "Temettü verimi, yıllık temettünün fiyata oranıdır: $1,20 / $40 = %3." },
+        { "question": "HBK'si $4, hisse başına temettüsü $5 olan şirket için hangisi doğrudur?", "options": ["Dağıtım oranı %80'dir", "Temettüsü artmaya devam edecektir", "Kazandığından fazlasını dağıtmaktadır"], "correctIndex": 2, "explanation": "Dağıtım oranı $5 / $4 = %125'tir. Şirket kârından fazlasını dağıtmaktadır ve bu durum uzun süre sürdürülemez." },
+        { "question": "Fiyatı sert düşen bir hissenin temettü veriminin yükselmesi neyi gösterebilir?", "options": ["Hissenin kesin olarak ucuz olduğunu", "Piyasanın temettü kesintisinden kaygılandığını", "Temettünün artırıldığını"], "correctIndex": 1, "explanation": "Temettü aynı kalırken fiyat düştüğü için verim yükselir. Fiyattaki düşüş, piyasanın temettünün sürdürülemeyeceğinden kaygı duyduğunu gösterebilir." }
+      ]
+    },
+    {
+      "code": "8.6",
+      "version": 1,
+      "title": "Çarpanlarla karşılaştırma",
+      "durationMin": 3,
+      "objective": "Çarpanları benzer şirketler ve geçmiş değerlerle doğru kıyaslamak.",
+      "cards": [
+        { "title": "Çarpan tek başına anlamsızdır", "body": "Bir hissenin F/K'sının 15 olması tek başına ucuz ya da pahalı olduğunu göstermez. Çarpanlar ancak bir karşılaştırma noktasıyla birlikte anlam kazanır. En yaygın karşılaştırmalar benzer şirketler, şirketin kendi geçmişi ve genel piyasadır." },
+        { "title": "Benzer şirketlerle", "body": "Karşılaştırma yapılacak şirketler aynı sektörde, benzer büyüklükte ve benzer iş modeline sahip olmalıdır. Sektör ortalaması F/K 18 iken örnek şirketin F/K'sı 15 ise, şirket benzerlerine göre daha düşük fiyatlanmaktadır.", "visualBrief": "İki yatay çubuk: Sektör ortalaması F/K 18 ve Örnek şirket F/K 15; örnek şirket çubuğu vurgulu." },
+        { "title": "Farkın nedenini sorgulamak", "body": "Düşük çarpan her zaman ucuzluk anlamına gelmez. Şirket benzerlerinden daha yavaş büyüyor, daha borçlu veya daha riskli olabilir. Önemli olan, farkın haklı bir nedeni olup olmadığını anlamaktır." },
+        { "title": "Şirketin kendi geçmişiyle", "body": "Bir şirketin bugünkü çarpanını son on yıldaki ortalamasıyla karşılaştırmak da yararlıdır. Geçmiş ortalamanın belirgin biçimde altındaki bir çarpan, ya bir ucuzluğa ya da şirketin koşullarının kötüleştiğine işaret eder." },
+        { "title": "Doğru çarpanı seçmek", "body": "Her sektör için en uygun çarpan farklıdır. Bankalarda PD/DD, borç yapıları farklı sanayi şirketlerinde FD/FAVÖK, olgun ve kârlı şirketlerde F/K daha yaygın kullanılır. Henüz kâr etmeyen şirketlerde ise satışlara dayalı çarpanlara başvurulur." }
+      ],
+      "quiz": [
+        { "question": "Çarpanlar en anlamlı biçimde nasıl kullanılır?", "options": ["Tek başına değerlendirilerek", "Bir karşılaştırma noktasıyla birlikte", "Yalnızca hisse fiyatıyla"], "correctIndex": 1, "explanation": "Bir çarpan tek başına ucuzluk veya pahalılık göstermez. Benzer şirketler, şirketin geçmişi veya piyasa ile karşılaştırıldığında anlam kazanır." },
+        { "question": "Sektör ortalamasının altında F/K'ya sahip bir şirket için ilk sorulması gereken nedir?", "options": ["Farkın haklı bir nedeni var mı", "Komisyon ne kadar", "Hisse kaç dolar"], "correctIndex": 0, "explanation": "Düşük çarpan yavaş büyüme, yüksek borç veya yüksek risk gibi haklı nedenlerden kaynaklanabilir. Önce bu sorulmalıdır." },
+        { "question": "Bankaları değerlemede hangi çarpan daha yaygın kullanılır?", "options": ["FD/FAVÖK", "PEG", "PD/DD"], "correctIndex": 2, "explanation": "Bankaların varlıkları bilançoda gerçeğe yakın değerlerle izlenir. Bu nedenle PD/DD bankalarda yaygın olarak kullanılır." }
+      ]
+    },
+    {
+      "code": "8.7",
+      "version": 1,
+      "title": "İskonto ve bugünkü değer",
+      "durationMin": 4,
+      "objective": "Gelecekteki nakdin bugünkü değerini iskonto ederek hesaplamak.",
+      "cards": [
+        { "title": "Bugünkü para daha değerlidir", "body": "Bugün elinizdeki para yatırılarak getiri kazanabilir. Bu nedenle bir yıl sonra alınacak $100, bugün alınacak $100'dan daha az değerlidir. Gelecekteki paranın bugünkü karşılığını bulmaya iskonto denir." },
+        { "title": "Bugünkü değer hesabı", "body": "Gelecekteki tutar, her yıl için (1 + iskonto oranı) ile bölünerek bugüne taşınır. Yıllık %10 iskonto oranıyla bir yıl sonraki $110'ın bugünkü değeri $110 / 1,10 = $100'dır. İki yıl sonraki $121'in bugünkü değeri de $121 / 1,10 / 1,10 = $100'dır.", "visualBrief": "Zaman çizelgesi: Bugün $100, 1. yıl $110, 2. yıl $121; bugüne doğru geri oklar ve %10 iskonto etiketi." },
+        { "title": "İskonto oranı nedir", "body": "İskonto oranı, yatırımcının o yatırımdan beklediği asgari getiridir. Risksiz faiz oranı ve yatırımın taşıdığı risk bu oranı belirler. Riskli bir şirketin nakit akışları daha yüksek oranla iskonto edilir ve bugünkü değeri daha düşük çıkar." },
+        { "title": "Uzak gelecek daha az değerlidir", "body": "Nakit akışı ne kadar uzaktaysa bugünkü değeri o kadar düşüktür. %10 iskonto oranıyla 10 yıl sonraki $100'ın bugünkü değeri yaklaşık $38,55'tir. Bu nedenle uzak gelecekteki kârlara dayanan değerlemeler daha belirsizdir." },
+        { "title": "Faiz ve değer ilişkisi", "body": "Faiz oranları yükseldiğinde iskonto oranları da yükselir ve gelecekteki nakit akışlarının bugünkü değeri düşer. Bu nedenle faiz artışları genellikle hisse değerlemelerini baskılar. Bu ilişki makroekonomi seviyesinde yeniden ele alınacaktır." }
+      ],
+      "quiz": [
+        { "question": "%5 iskonto oranıyla bir yıl sonraki $105'in bugünkü değeri nedir?", "options": ["$100", "$110,25", "$105"], "correctIndex": 0, "explanation": "Bugünkü değer, gelecekteki tutarın (1 + iskonto oranı) ile bölünmesiyle bulunur: $105 / 1,05 = $100." },
+        { "question": "Riskli bir şirketin nakit akışları için iskonto oranı nasıl olur?", "options": ["Daha düşük", "Sıfır", "Daha yüksek"], "correctIndex": 2, "explanation": "Yatırımcı daha fazla risk için daha yüksek getiri bekler. Bu nedenle riskli nakit akışları daha yüksek oranla iskonto edilir." },
+        { "question": "Faiz oranları yükselince gelecekteki nakit akışlarının bugünkü değeri ne olur?", "options": ["Artar", "Düşer", "Değişmez"], "correctIndex": 1, "explanation": "Faizler yükselince iskonto oranı da yükselir. Daha yüksek oranla bölünen gelecekteki nakit akışlarının bugünkü değeri düşer." }
+      ]
+    },
+    {
+      "code": "8.8",
+      "version": 1,
+      "title": "İndirgenmiş nakit akışı",
+      "durationMin": 5,
+      "objective": "DCF yönteminin mantığını ve varsayımlara duyarlılığını anlamak.",
+      "cards": [
+        { "title": "DCF yöntemi", "body": "İndirgenmiş nakit akışı (DCF, Discounted Cash Flow) yöntemi, şirketin gelecekte üreteceği nakit akışlarını tahmin eder ve her birini bugüne iskonto eder. Bu bugünkü değerlerin toplamı şirketin tahmini değerini verir." },
+        { "title": "Adımlar", "body": "DCF'de önce gelecek yıllar için serbest nakit akışı tahmin edilir. Ardından uygun bir iskonto oranı belirlenir. Son olarak tahmin döneminden sonrası için bir devam değeri hesaplanır ve tüm değerler bugüne indirgenir." },
+        { "title": "Basitleştirilmiş örnek", "body": "Örnek şirketin serbest nakit akışının gelecek yıl $61,8 milyon olacağını ve sonra her yıl %3 büyüyeceğini varsayalım. %9 iskonto oranıyla değer $61,8 milyon / (%9 - %3) = $1.030 milyon olur. Bu, 35 milyon hisse için hisse başına yaklaşık $29,43 eder.", "visualBrief": "Hesap şeması: Gelecek yılın nakit akışı $61,8 milyon, bölü (%9 - %3), Değer $1.030 milyon, bölü 35 milyon hisse, Hisse başına $29,43." },
+        { "title": "Varsayımlara duyarlılık", "body": "Aynı örnekte iskonto oranı %9 yerine %8 alınırsa değer $1.236 milyona, hisse başına yaklaşık $35,31'e çıkar. Tek bir varsayımdaki küçük değişiklik sonucu yaklaşık %20 değiştirmiştir. DCF sonucu, varsayımların kalitesi kadar güvenilirdir." },
+        { "title": "Doğru kullanım", "body": "DCF kesin bir fiyat değil, varsayımlara bağlı bir tahmin üretir. Bu nedenle tek bir sonuç yerine farklı varsayımlarla bir değer aralığı hesaplamak daha sağlıklıdır. Buradaki örnekler borç gibi ayrıntıları dışarıda bırakan basitleştirilmiş hesaplardır." }
+      ],
+      "quiz": [
+        { "question": "DCF yöntemi neyi temel alır?", "options": ["Hisse fiyatının geçmiş hareketini", "Gelecekteki nakit akışlarının bugünkü değerini", "Benzer şirketlerin F/K oranlarını"], "correctIndex": 1, "explanation": "DCF, şirketin gelecekteki nakit akışlarını tahmin edip bugüne iskonto ederek değer hesaplar. Benzer şirketlerle karşılaştırma göreli değerlemedir." },
+        { "question": "Gelecek yıl nakit akışı $50 milyon, büyüme %2 ve iskonto oranı %7 ise basit modelle değer nedir?", "options": ["$1.000 milyon", "$714 milyon", "$2.500 milyon"], "correctIndex": 0, "explanation": "Değer, gelecek yılın nakit akışının (iskonto oranı - büyüme) farkına bölünmesiyle bulunur: $50 milyon / (%7 - %2) = $1.000 milyon." },
+        { "question": "DCF sonucunu en çok ne etkiler?", "options": ["İşlem hacmi", "Hisse fiyatı", "İskonto oranı ve büyüme varsayımları"], "correctIndex": 2, "explanation": "DCF sonucu varsayımlara çok duyarlıdır. İskonto oranı veya büyüme tahminindeki küçük bir değişiklik değeri belirgin biçimde değiştirebilir." }
+      ]
+    },
+    {
+      "code": "8.9",
+      "version": 1,
+      "title": "İçsel değer",
+      "durationMin": 3,
+      "objective": "Farklı yöntemlerle bir içsel değer aralığı tahmin etmeyi öğrenmek.",
+      "cards": [
+        { "title": "İçsel değer", "body": "İçsel değer (intrinsic value), bir şirketin işinin ve gelecekteki nakit akışlarının gerektirdiği tahmini değerdir. Piyasa fiyatından bağımsız olarak hesaplanmaya çalışılır, ancak kesin bir rakam değil, belirsizlik içeren bir tahmindir." },
+        { "title": "Birden fazla yöntem", "body": "İçsel değeri tahmin ederken farklı yöntemleri birlikte kullanmak yanılgı riskini azaltır. Çarpanlar piyasanın benzer şirketlere biçtiği değeri, DCF ise şirketin kendi nakit akışlarına dayalı değeri gösterir. Sonuçlar birbirine yakınsa tahmine güven artar." },
+        { "title": "Bir aralık tahmini", "body": "Örnek şirket için F/K yöntemi $26 ile $34 arasında, DCF ise $29 ile $35 arasında bir değer veriyor olsun. İki aralığın çakıştığı $29 ile $34 arası, makul bir içsel değer bölgesi olarak değerlendirilebilir.", "visualBrief": "İki yatay aralık çubuğu: F/K yöntemi $26–$34, DCF $29–$35; çakışan $29–$34 bölgesi vurgulu ve İçsel değer bölgesi etiketli." },
+        { "title": "Belirsizliği kabul etmek", "body": "Geleceği bilen bir yöntem olmadığı için içsel değer her zaman bir aralıktır. Öngörülebilir işlerde bu aralık dar, hızlı değişen veya döngüsel işlerde geniştir. Aralığın genişliği, yatırımın ne kadar belirsiz olduğunu da gösterir." },
+        { "title": "Fiyatla karşılaştırma", "body": "İçsel değer tahmini, piyasa fiyatıyla karşılaştırıldığında anlam kazanır. Fiyat aralığın belirgin biçimde altındaysa hisse değerinin altında fiyatlanıyor olabilir. Fiyat aralığın içindeyse makul, üzerindeyse pahalı fiyatlanıyor olabilir." }
+      ],
+      "quiz": [
+        { "question": "İçsel değer için hangisi doğrudur?", "options": ["Ekranda görülen fiyattır", "Her yatırımcı için aynıdır", "Belirsizlik içeren bir tahmindir"], "correctIndex": 2, "explanation": "İçsel değer gelecekteki nakit akışlarına dayanan bir tahmindir. Farklı varsayımlar farklı sonuçlar verir ve kesin bir rakam değildir." },
+        { "question": "Bir yöntem $40–$50, diğeri $45–$55 aralığını veriyorsa çakışan bölge hangisidir?", "options": ["$40–$55", "$45–$50", "$50–$55"], "correctIndex": 1, "explanation": "İki aralığın ortak bölümü $45 ile $50 arasıdır. Bu bölge her iki yöntemle de desteklenen değer aralığıdır." },
+        { "question": "İçsel değer aralığı hangi işlerde daha geniştir?", "options": ["Hızlı değişen ve döngüsel işlerde", "Çok öngörülebilir işlerde", "Tüm işlerde aynıdır"], "correctIndex": 0, "explanation": "Geleceği tahmin etmek ne kadar zorsa değer aralığı o kadar geniştir. Hızlı değişen ve döngüsel işlerde belirsizlik daha yüksektir." }
+      ]
+    },
+    {
+      "code": "8.10",
+      "version": 1,
+      "title": "Güvenlik marjı",
+      "durationMin": 4,
+      "objective": "Graham'ın güvenlik marjı ilkesini ve tahmin hatasına karşı rolünü kavramak.",
+      "cards": [
+        { "title": "Güvenlik marjı", "body": "Güvenlik marjı (margin of safety), bir hisseyi tahmini içsel değerinin belirgin biçimde altında bir fiyattan almak anlamına gelir. Benjamin Graham tarafından yaygınlaştırılan bu ilke, değer tahminindeki hatalara karşı bir tampon oluşturur." },
+        { "title": "Neden gerekir", "body": "İçsel değer tahminleri yanılabilir; büyüme beklenenden düşük, riskler beklenenden yüksek çıkabilir. Güvenlik marjı, tahmin hatalı olsa bile ciddi bir kayıp yaşama ihtimalini azaltır. Mühendislerin bir köprüyü taşıyacağı yükten çok daha sağlam yapmasına benzer." },
+        { "title": "Bir hesap", "body": "İçsel değerini $35 olarak tahmin ettiğiniz bir hisse için %25 güvenlik marjı istiyorsanız, en fazla $35 x 0,75 = $26,25 ödemeye razı olursunuz. Fiyat bu seviyenin üzerindeyse beklemeyi tercih edebilirsiniz.", "visualBrief": "Dikey fiyat ekseni: İçsel değer $35, altında gölgeli %25 güvenlik marjı aralığı, aralığın alt sınırında Alım fiyatı üst sınırı $26,25." },
+        { "title": "Marjın büyüklüğü", "body": "Güvenlik marjının ne kadar olacağı, tahmine ne kadar güvenildiğine bağlıdır. Öngörülebilir ve istikrarlı işlerde daha küçük bir marj yeterli görülebilirken, belirsiz işlerde daha geniş bir marj istenir." },
+        { "title": "Limit emirle uygulama", "body": "Güvenlik marjı ilkesi limit emirle doğal biçimde uygulanabilir. Hesapladığınız alım fiyatı üst sınırına limit alış emri vermek, o fiyatın üzerinde alım yapmamanızı sağlar. Bedeli ise fiyat o seviyeye inmezse alım yapılmamasıdır." },
+        { "title": "Sabrın bedeli", "body": "Güvenlik marjı beklemeyi gerektirir. Bazı iyi şirketler yıllarca istenen fiyata inmeyebilir ve bu sürede yükselmeye devam edebilir. Disiplinli yatırımcı bu durumu, yüksek fiyattan yapılan hatalı alımların bedeline tercih eder." }
+      ],
+      "quiz": [
+        { "question": "İçsel değeri $80 olan hisse için %20 güvenlik marjıyla en yüksek alım fiyatı nedir?", "options": ["$96", "$64", "$60"], "correctIndex": 1, "explanation": "En yüksek alım fiyatı, içsel değerin (1 - güvenlik marjı) ile çarpılmasıyla bulunur: $80 x 0,80 = $64." },
+        { "question": "Güvenlik marjının temel amacı nedir?", "options": ["Tahmin hatalarına karşı tampon oluşturmak", "Komisyonu düşürmek", "Hissenin hemen yükselmesini sağlamak"], "correctIndex": 0, "explanation": "İçsel değer tahmini yanılabilir. Değerin belirgin biçimde altında almak, tahmin hatalı olsa bile kaybı sınırlamaya yardımcı olur." },
+        { "question": "Belirsiz bir işte güvenlik marjı nasıl olmalıdır?", "options": ["Sıfır", "Daha küçük", "Daha geniş"], "correctIndex": 2, "explanation": "Tahmine ne kadar az güvenilirse hata payı o kadar büyük olabilir. Bu nedenle belirsiz işlerde daha geniş bir güvenlik marjı istenir." }
+      ],
+      "task": { "type": "ORDER_PLACED", "text": "Takip listenizdeki bir hisse için güncel fiyatın belirgin biçimde altında bir limit alış emri verin.", "target": "watchlist", "params": { "side": "BUY", "orderType": "LIMIT" } }
+    },
+    {
+      "code": "8.11",
+      "version": 1,
+      "title": "Değer ve büyüme yatırımı",
+      "durationMin": 3,
+      "objective": "Değer ve büyüme yaklaşımlarının mantığını ve risklerini karşılaştırmak.",
+      "cards": [
+        { "title": "Değer yatırımı", "body": "Değer yatırımı, içsel değerinin altında fiyatlandığı düşünülen hisseleri seçmeye odaklanır. Bu hisseler genellikle düşük F/K ve PD/DD oranlarına sahiptir. Yaklaşım, piyasanın bazı şirketleri geçici sorunlar nedeniyle gereğinden fazla cezalandırdığı varsayımına dayanır." },
+        { "title": "Büyüme yatırımı", "body": "Büyüme yatırımı, hasılatı ve kârı ortalamanın çok üzerinde artan şirketlere odaklanır. Bu hisseler genellikle yüksek çarpanlarla işlem görür. Yatırımcı, bugünkü yüksek fiyatın gelecekteki güçlü büyümeyle haklı çıkacağını bekler.", "visualBrief": "İki sütun: Değer başlığı altında Düşük F/K, Düşük PD/DD, Olgun iş; Büyüme başlığı altında Yüksek F/K, Hızlı büyüme, Yeniden yatırım." },
+        { "title": "Riskleri farklıdır", "body": "Değer yatırımında risk, ucuz görünen şirketin sorunlarının kalıcı olmasıdır. Büyüme yatırımında risk ise büyümenin beklentinin altında kalmasıdır. Yüksek çarpanlı bir hisse, büyümedeki küçük bir yavaşlamada bile sert düşebilir." },
+        { "title": "Dönemler değişir", "body": "Tarihsel verilerde değer hisselerinin öne geçtiği uzun dönemler olduğu gibi, 2010'larda olduğu gibi büyüme hisselerinin uzun süre öne geçtiği dönemler de olmuştur. Hangi yaklaşımın hangi dönemde başarılı olacağını önceden bilmek zordur." },
+        { "title": "Ayrım keskin değildir", "body": "Değer ve büyüme birbirinin karşıtı değildir. Büyüme, bir şirketin değerinin en önemli bileşenlerinden biridir; iyi bir büyüme şirketi makul bir fiyattan alındığında değer yatırımı da sayılabilir. Asıl soru, ödenen fiyatın şirketin geleceğine göre makul olup olmadığıdır." }
+      ],
+      "quiz": [
+        { "question": "Değer yatırımının odak noktası nedir?", "options": ["İçsel değerinin altında fiyatlanan hisseler", "En hızlı büyüyen şirketler", "En yüksek işlem hacmine sahip hisseler"], "correctIndex": 0, "explanation": "Değer yatırımı, piyasanın gereğinden düşük fiyatladığı düşünülen hisseleri seçmeye odaklanır." },
+        { "question": "Yüksek çarpanlı büyüme hisselerinin temel riski nedir?", "options": ["Hiç temettü ödememeleri", "Komisyonlarının yüksek olması", "Büyümedeki yavaşlamada sert düşebilmeleri"], "correctIndex": 2, "explanation": "Yüksek çarpan, güçlü büyüme beklentisini yansıtır. Büyüme beklentinin altında kalırsa çarpan daralır ve fiyat sert düşebilir." },
+        { "question": "Değer ve büyüme yaklaşımlarıyla ilgili hangisi doğrudur?", "options": ["Biri her zaman diğerinden üstündür", "Başarılı oldukları dönemler değişebilir", "Birbirinin tamamen karşıtıdır"], "correctIndex": 1, "explanation": "Tarihsel olarak her iki yaklaşımın da uzun süre öne geçtiği dönemler olmuştur. Hangisinin başarılı olacağını önceden bilmek zordur." }
+      ]
+    },
+    {
+      "code": "8.12",
+      "version": 1,
+      "title": "Değer tuzakları",
+      "durationMin": 3,
+      "objective": "Ucuz görünen hisselerin neden ucuz kalabileceğini anlamak.",
+      "cards": [
+        { "title": "Değer tuzağı nedir", "body": "Değer tuzağı (value trap), düşük çarpanlarla ucuz görünen ama ucuz kalmasının haklı nedenleri olan hissedir. Fiyat düşük olduğu için alınır, ancak şirketin sorunları devam ettiği için fiyat yükselmez ya da daha da düşer." },
+        { "title": "Gerileyen işler", "body": "Teknolojik değişim nedeniyle ürünlerine talep kalıcı olarak azalan şirketler düşük F/K ile işlem görebilir. Ancak kârlar her yıl düşüyorsa bugünkü düşük F/K yanıltıcıdır. Gelecek yılın kârı düştüğünde aynı fiyat daha yüksek bir F/K'ya karşılık gelir.", "visualBrief": "Aşağı inen Kâr çizgisi ve buna paralel inen Fiyat çizgisi; F/K sürekli düşük görünüyor ama fiyat yükselmiyor." },
+        { "title": "Döngüsel zirve kârları", "body": "Döngüsel şirketlerin kârları ekonomik genişlemenin zirvesinde en yüksek seviyededir. Bu dönemde F/K çok düşük görünür, ancak kârlar daralma döneminde hızla eriyebilir. Döngüsel şirketlerde düşük F/K bazen pahalılığın, yüksek F/K ise ucuzluğun işareti olabilir." },
+        { "title": "Yüksek borç", "body": "Yüksek borçlu şirketlerin hisseleri düşük çarpanlarla işlem görebilir. Ancak faiz ödemeleri ve borç vadeleri, işler kötüye gittiğinde hissedarlara çok az değer bırakabilir. Bu nedenle F/K'ya bakarken borç durumunu da incelemek gerekir." },
+        { "title": "Tuzaktan korunmak", "body": "Bir hissenin neden ucuz göründüğü sorusuna net bir yanıt bulmadan alım yapmamak gerekir. Kârların ve nakit akışının yönü, borç düzeyi ve rekabet konumu incelenmelidir. Ucuzluğun geçici bir sorundan mı yoksa kalıcı bir gerilemeden mi kaynaklandığı belirleyicidir." }
+      ],
+      "quiz": [
+        { "question": "Değer tuzağı nedir?", "options": ["Hızla yükselen bir büyüme hissesi", "Ucuz görünen ama ucuz kalmasının haklı nedenleri olan hisse", "Temettü ödemeyen her hisse"], "correctIndex": 1, "explanation": "Değer tuzağı, düşük çarpanlarla ucuz görünen ama sorunları kalıcı olduğu için fiyatı yükselmeyen hissedir." },
+        { "question": "Kârları her yıl düşen bir şirketin düşük F/K'sı neden yanıltıcıdır?", "options": ["Kâr düştükçe aynı fiyat daha yüksek F/K'ya karşılık gelir", "F/K hiçbir zaman değişmez", "Düşük F/K her zaman yükseliş getirir"], "correctIndex": 0, "explanation": "F/K'nın paydası kârdır. Kâr düştükçe aynı fiyat daha yüksek bir F/K'ya denk gelir ve hisse aslında ucuz değildir." },
+        { "question": "Döngüsel bir şirketin ekonomik zirvede düşük F/K'sı neyi gösterebilir?", "options": ["Kesin bir ucuzluğu", "Borcunun olmadığını", "Kârların ileride düşebileceğini"], "correctIndex": 2, "explanation": "Zirvedeki yüksek kârlar F/K'yı düşük gösterir. Daralma döneminde kârlar eriyince hisse aslında pahalı çıkabilir." }
+      ]
+    },
+    {
+      "code": "8.13",
+      "version": 1,
+      "title": "Seviye değerlendirmesi",
+      "durationMin": 5,
+      "objective": "Değerleme yöntemlerini hesap sorularıyla pekiştirmek.",
+      "cards": [
+        { "title": "Özet: çarpanlar", "body": "F/K, PD/DD, FD/FAVÖK ve temettü verimi, şirketin farklı ölçülere göre nasıl fiyatlandığını gösterir. Çarpanlar ancak benzer şirketlerle, şirketin geçmişiyle ve doğru sektör bağlamında karşılaştırıldığında anlam kazanır." },
+        { "title": "Özet: içsel değer ve marj", "body": "DCF, gelecekteki nakit akışlarını bugüne indirgeyerek değer tahmin eder ve varsayımlara çok duyarlıdır. İçsel değer bir aralıktır. Güvenlik marjı tahmin hatalarına karşı korur; değer tuzakları ise ucuzluğun nedenini sorgulamayı gerektirir." }
+      ],
+      "quiz": [
+        { "question": "Fiyatı $60, HBK'si $4 olan hissenin F/K'sı nedir?", "options": ["240", "15", "0,07"], "correctIndex": 1, "explanation": "F/K, fiyatın HBK'ye bölünmesiyle bulunur: $60 / $4 = 15." },
+        { "question": "F/K'sı 18 ve yıllık kâr büyümesi %9 olan hissenin PEG oranı nedir?", "options": ["2", "0,5", "27"], "correctIndex": 0, "explanation": "PEG, F/K'nın büyüme oranına bölünmesiyle bulunur: 18 / 9 = 2." },
+        { "question": "Piyasa değeri $500 milyon, net borcu $100 milyon ve FAVÖK'ü $60 milyon olan şirketin FD/FAVÖK'ü nedir?", "options": ["6,7", "8,3", "10"], "correctIndex": 2, "explanation": "Firma değeri $500 milyon + $100 milyon = $600 milyondur. FD/FAVÖK $600 milyon / $60 milyon = 10 olur." },
+        { "question": "Hisse fiyatı $25, yıllık temettüsü $1 olan şirketin temettü verimi nedir?", "options": ["%25", "%4", "%1"], "correctIndex": 1, "explanation": "Temettü verimi, yıllık temettünün fiyata oranıdır: $1 / $25 = %4." },
+        { "question": "%10 iskonto oranıyla bir yıl sonraki $220'nin bugünkü değeri nedir?", "options": ["$200", "$242", "$198"], "correctIndex": 0, "explanation": "Bugünkü değer, gelecekteki tutarın 1,10'a bölünmesiyle bulunur: $220 / 1,10 = $200." },
+        { "question": "İçsel değeri $50 olan hisse için %30 güvenlik marjıyla en yüksek alım fiyatı nedir?", "options": ["$65", "$45", "$35"], "correctIndex": 2, "explanation": "En yüksek alım fiyatı, içsel değerin %70'idir: $50 x 0,70 = $35." },
+        { "question": "Gelecek yıl nakit akışı $30 milyon, büyüme %4 ve iskonto oranı %10 ise basit modelle değer nedir?", "options": ["$300 milyon", "$500 milyon", "$750 milyon"], "correctIndex": 1, "explanation": "Değer, nakit akışının (iskonto oranı - büyüme) farkına bölünmesiyle bulunur: $30 milyon / (%10 - %4) = $500 milyon." },
+        { "question": "Düşük F/K'lı bir hissenin değer tuzağı olabileceğine dair işaret hangisidir?", "options": ["Kârlarının her yıl düşmesi", "Borcunun çok düşük olması", "Nakit akışının artması"], "correctIndex": 0, "explanation": "Kârları sürekli düşen şirketlerde düşük F/K yanıltıcıdır. Kâr düştükçe hisse aslında ucuz olmaktan çıkar." }
+      ]
+    }
+  ]
+}

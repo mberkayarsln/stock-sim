@@ -1,0 +1,237 @@
+{
+  "level": 16,
+  "title": "Gerçek paraya geçiş",
+  "sub": "Aracı kurum, vergi, güvenlik, plan",
+  "lessons": [
+    {
+      "code": "16.1",
+      "version": 1,
+      "title": "Önce kişisel finans",
+      "durationMin": 3,
+      "objective": "Acil durum fonunun ve yüksek faizli borç kapatmanın yatırımdan önce geldiğini anlamak.",
+      "cards": [
+        { "title": "Sağlam bir temel", "body": "Gerçek parayla yatırıma başlamadan önce kişisel finansın temel taşlarının yerinde olması gerekir. Gelir ve giderlerin dengede olması, acil durumlar için bir nakit yedeği ve yönetilebilir bir borç düzeyi bu temeli oluşturur." },
+        { "title": "Acil durum fonu", "body": "Acil durum fonu, iş kaybı veya beklenmedik bir harcama gibi durumlarda kullanılacak, kolayca erişilebilen nakit birikimidir. Yaygın öneri, birkaç aylık temel harcamayı karşılayacak bir tutardır; örneğin üç ile altı aylık gider. Bu fon, yatırımları kötü bir anda satmak zorunda kalmayı önler.", "visualBrief": "Basamak şeması, alttan üste: 1 Acil durum fonu, 2 Yüksek faizli borçların kapatılması, 3 Yatırım; en üst basamak ancak alttakiler tamamlanınca erişilebilir." },
+        { "title": "Yüksek faizli borçlar", "body": "Kredi kartı gibi yüksek faizli borçları kapatmak, risksiz bir getiri elde etmeye benzer. Yıllık faizi %50 olan bir borcu ödemek, o borcun faizinden kurtulmak demektir. Hisse piyasasında bu düzeyde bir getiriyi düzenli ve risksiz olarak elde etmek mümkün değildir." },
+        { "title": "Yakın ihtiyaçlar", "body": "Bir veya iki yıl içinde kullanılacak para, örneğin bir ev peşinatı veya eğitim gideri, hisse piyasasında tutulmamalıdır. Hisseler kısa vadede sert düşebilir ve paraya ihtiyaç duyulduğu anda zararına satış gerekebilir. Bu tür birikimler daha düşük oynaklıklı araçlarda değerlendirilir." },
+        { "title": "Sigorta ve koruma", "body": "Sağlık ve hayat sigortası gibi korumalar, büyük bir beklenmedik olayın tüm birikimi tüketmesini önler. Yatırım riskini yönetmek kadar kişisel riskleri yönetmek de finansal planın bir parçasıdır." }
+      ],
+      "quiz": [
+        { "question": "Acil durum fonunun temel amacı nedir?", "options": ["Hisse getirisini artırmak", "Yatırımları kötü bir anda satmak zorunda kalmayı önlemek", "Vergi ödemesini azaltmak"], "correctIndex": 1, "explanation": "Beklenmedik bir harcamada acil durum fonu kullanılır. Böylece yatırımlar en kötü anda zararına satılmak zorunda kalmaz." },
+        { "question": "Yıllık %60 faizli kredi kartı borcunu kapatmak neye benzer?", "options": ["Risksiz bir getiri elde etmeye", "Kaldıraçlı yatırım yapmaya", "Açığa satış yapmaya"], "correctIndex": 0, "explanation": "Borcu ödemek, o borcun yüksek faizinden kurtulmak demektir. Bu getiri risksizdir ve hisselerde düzenli olarak elde edilemez." },
+        { "question": "Bir yıl içinde ev peşinatı için kullanılacak para nerede tutulmalıdır?", "options": ["Tek bir hissede", "Kaldıraçlı ürünlerde", "Düşük oynaklıklı araçlarda"], "correctIndex": 2, "explanation": "Kısa vadede ihtiyaç duyulan para, hisselerin sert düşüş riskine açık bırakılmamalıdır." }
+      ]
+    },
+    {
+      "code": "16.2",
+      "version": 1,
+      "title": "Başlangıç tutarı",
+      "durationMin": 3,
+      "objective": "Kaybı göze alınabilecek bir tutarla başlamanın mantığını kavramak.",
+      "cards": [
+        { "title": "Küçük başlamak", "body": "Gerçek paraya geçişte ilk tutar, kaybedilmesi yaşamınızı etkilemeyecek bir büyüklükte olmalıdır. İlk aylar bir öğrenme dönemidir; hatalar kaçınılmazdır ve bu hataların bedeli küçük tutulmalıdır." },
+        { "title": "Simülasyon ve gerçek tutar", "body": "Bu uygulamada $100.000 sanal bakiyeyle işlem yaptınız. Gerçek hesabınızdaki tutar bundan çok farklı olabilir. Simülasyondaki yüzdeleri ve kuralları gerçek tutarınıza uyarlamak gerekir; işlem başına %1 risk, $5.000'lık bir hesapta yalnızca $50 demektir.", "visualBrief": "İki kutu: Simülasyon $100.000, işlem başına %1 risk = $1.000; Gerçek hesap $5.000, işlem başına %1 risk = $50." },
+        { "title": "Minimum maliyetler", "body": "Bazı aracı kurumlar işlem başına asgari bir komisyon uygular. Asgari komisyonu $5 olan bir kurumda $200'lık bir işlem %2,5 maliyet demektir. Çok küçük işlemlerde sabit ücretler getiriyi belirgin biçimde azaltabilir; bu nedenle işlem büyüklüğü ve sıklığı maliyetlere göre planlanmalıdır." },
+        { "title": "Kademeli artırma", "body": "Başlangıç tutarı, birkaç ay boyunca kurallara uyulduğu ve sonuçlar değerlendirildiği sürece kademeli olarak artırılabilir. Artırma kararı kısa vadeli bir kazanca değil, sürecin ne kadar disiplinli yürütüldüğüne dayanmalıdır." },
+        { "title": "Borçla başlamamak", "body": "Yatırıma borç alınan parayla başlamak, kayıp durumunda hem yatırımı hem de borcu yönetmek zorunda kalmak demektir. Kredi veya kredi kartıyla yatırım yapmak, 15. seviyedeki kaldıraç risklerini kişisel finansa taşır." }
+      ],
+      "quiz": [
+        { "question": "Gerçek paraya geçişte ilk tutar nasıl olmalıdır?", "options": ["Tüm birikimin tamamı", "Kaybı yaşamı etkilemeyecek büyüklükte", "Simülasyondaki bakiyeyle aynı"], "correctIndex": 1, "explanation": "İlk dönem öğrenme dönemidir ve hatalar kaçınılmazdır. Başlangıç tutarı, kaybedilse bile yaşamı etkilemeyecek düzeyde olmalıdır." },
+        { "question": "$8.000'lık hesapta işlem başına %1 risk kaç dolardır?", "options": ["$8", "$800", "$80"], "correctIndex": 2, "explanation": "İşlem başına risk, sermaye ile risk oranının çarpımıdır: $8.000 x %1 = $80." },
+        { "question": "Asgari komisyonu $4 olan kurumda $100'lık işlemin maliyet oranı nedir?", "options": ["%4", "%0,4", "%40"], "correctIndex": 0, "explanation": "Maliyet oranı, komisyonun işlem tutarına oranıdır: $4 / $100 = %4. Küçük işlemlerde sabit ücretler oransal olarak büyür." }
+      ]
+    },
+    {
+      "code": "16.3",
+      "version": 1,
+      "title": "Aracı kurum seçimi",
+      "durationMin": 3,
+      "objective": "Aracı kurumları maliyet, güvenilirlik ve hizmet açısından karşılaştırmak.",
+      "cards": [
+        { "title": "Önce güvenilirlik", "body": "Aracı kurum seçerken ilk ölçüt güvenilirliktir. Kurumun ilgili ülkenin düzenleyicisinden izinli olması, müşteri varlıklarını ayrı tutması ve uzun bir geçmişe sahip olması önemlidir. Düşük maliyet, güvenilir olmayan bir kurumun riskini telafi etmez." },
+        { "title": "Maliyetler", "body": "Karşılaştırılması gereken maliyetler komisyon, asgari işlem ücreti, saklama ücreti, döviz çevirme makası, veri ve platform ücretleri ile para çekme ücretleridir. Bir kurumun komisyonu düşük olsa da diğer ücretleri toplam maliyeti yükseltebilir.", "visualBrief": "Kontrol listesi: Komisyon, Asgari işlem ücreti, Saklama ücreti, Döviz çevirme makası, Veri ücreti, Para çekme ücreti." },
+        { "title": "Hizmet ve araçlar", "body": "Erişilebilen piyasalar, sunulan emir türleri, platformun kullanımı, müşteri hizmetlerinin kalitesi ve Türkçe destek de değerlendirilmelidir. Bu eğitimde kullandığınız limit emir ve fiyat uyarısı gibi araçların bulunması önemlidir." },
+        { "title": "Yatırımcı koruması", "body": "Türkiye'de aracı kurumların mali sorunları nedeniyle yatırımcı varlıklarının iade edilememesi durumunda, Yatırımcı Tazmin Merkezi belirli bir tutara kadar koruma sağlar. Bu koruma piyasa kayıplarını değil, kurumla ilgili sorunları kapsar. Koruma sınırı her yıl güncellenir." },
+        { "title": "Karşılaştırma yapmak", "body": "Birkaç kurumun ücret tarifesini, hesap açma koşullarını ve kullanıcı deneyimlerini karşılaştırmak yararlıdır. Kurumların ücret tarifeleri genellikle internet sitelerinde yayımlanır. Belirsiz kalan ücretleri hesap açmadan önce yazılı olarak sormak gerekir." }
+      ],
+      "quiz": [
+        { "question": "Aracı kurum seçerken ilk ölçüt hangisi olmalıdır?", "options": ["En düşük komisyon", "Uygulamanın rengi", "Güvenilirlik ve yetki"], "correctIndex": 2, "explanation": "Düşük maliyet, güvenilir olmayan bir kurumun riskini telafi etmez. İzinli ve denetlenen bir kurumla çalışmak önceliklidir." },
+        { "question": "Yatırımcı Tazmin Merkezi hangi durumda koruma sağlar?", "options": ["Hisse fiyatı düştüğünde", "Kurumun mali sorunuyla varlıklar iade edilemediğinde", "Temettü kesildiğinde"], "correctIndex": 1, "explanation": "Koruma, aracı kurumla ilgili sorunları kapsar ve belirli bir tutarla sınırlıdır. Piyasa kayıpları korunmaz." },
+        { "question": "Komisyonu düşük bir kurumun toplam maliyeti neden yine de yüksek olabilir?", "options": ["Diğer ücretler nedeniyle", "Komisyon her zaman tek maliyet olduğu için", "Vergi alınmadığı için"], "correctIndex": 0, "explanation": "Saklama, döviz çevirme, veri ve para çekme ücretleri toplam maliyeti belirgin biçimde artırabilir." }
+      ]
+    },
+    {
+      "code": "16.4",
+      "version": 1,
+      "title": "SPK lisansı kontrolü",
+      "durationMin": 3,
+      "objective": "Bir kurumun yetkili olup olmadığını resmi kaynaklardan doğrulamayı öğrenmek.",
+      "cards": [
+        { "title": "Neden kontrol edilmeli", "body": "Türkiye'de yerleşik kişilere yatırım hizmeti sunmak için SPK'dan izin almak gerekir. İzinsiz platformlar denetlenmez; para yatırıldıktan sonra platformun kapanması veya para çekme taleplerinin reddedilmesi gibi durumlarda yatırımcının başvurabileceği bir koruma bulunmayabilir." },
+        { "title": "Nasıl kontrol edilir", "body": "SPK'nın resmi internet sitesinde yetkili yatırım kuruluşlarının listesi yayımlanır. Kurumun tam ticaret unvanını bu listede aramak ilk adımdır. Bilgiye bir reklamdaki bağlantıdan değil, SPK'nın adresini kendiniz yazarak ulaşmak gerekir.", "visualBrief": "Üç adımlı akış: Kurumun tam unvanını öğren, SPK resmi sitesinde yetkili kuruluşlar listesinde ara, unvan ve internet adresini karşılaştır." },
+        { "title": "Benzer isimlere dikkat", "body": "Dolandırıcılar bilinen kurumların adlarına çok benzeyen isimler ve internet adresleri kullanabilir. Listede kurum adı bulunsa bile, işlem yapılacak internet adresinin ve uygulamanın o kuruma ait olduğunu doğrulamak gerekir." },
+        { "title": "Erişim engelleri", "body": "SPK, izinsiz faaliyet gösteren internet sitelerine erişim engeli getirilmesini sağlar ve bu sitelerin listesini duyurur. Bir platform erişim engeli nedeniyle farklı adresler değiştirerek hizmet veriyorsa bu durum ciddi bir uyarı işaretidir." },
+        { "title": "Yurt dışı kurumlar", "body": "Yurt dışında yerleşik bir kurum kendi ülkesinde izinli olsa bile Türkiye'de yerleşik kişilere doğrudan hizmet sunma yetkisi bulunmayabilir. Yurt dışı bir kurumla çalışmayı düşünüyorsanız hem kendi ülkesindeki iznini hem de Türkiye'deki durumunu araştırmak gerekir." }
+      ],
+      "quiz": [
+        { "question": "Bir kurumun yetkili olup olmadığını kontrol etmenin doğru yolu hangisidir?", "options": ["Reklamdaki bağlantıya tıklamak", "SPK'nın resmi sitesindeki listeyi kontrol etmek", "Sosyal medya yorumlarına bakmak"], "correctIndex": 1, "explanation": "SPK yetkili kuruluşların listesini resmi sitesinde yayımlar. Bu siteye adresi kendiniz yazarak ulaşmak gerekir." },
+        { "question": "Sürekli internet adresi değiştiren bir platform neye işaret edebilir?", "options": ["Erişim engeli almış izinsiz bir faaliyete", "Teknik bir yeniliğe", "Daha düşük komisyona"], "correctIndex": 0, "explanation": "İzinsiz faaliyet gösteren sitelere erişim engeli getirilir. Engelden kaçmak için adres değiştirmek ciddi bir uyarı işaretidir." },
+        { "question": "Kurum adı SPK listesinde bulunsa bile ne doğrulanmalıdır?", "options": ["Kurumun reklam bütçesi", "Hisselerin fiyatı", "İnternet adresinin ve uygulamanın o kuruma ait olduğu"], "correctIndex": 2, "explanation": "Dolandırıcılar bilinen kurumların adlarını taklit edebilir. Kullanılan adresin gerçekten o kuruma ait olduğu kontrol edilmelidir." }
+      ]
+    },
+    {
+      "code": "16.5",
+      "version": 1,
+      "title": "Yurt dışı hisse hesabı",
+      "durationMin": 3,
+      "objective": "Yurt dışı hisse işlemlerinde saklama, kur çevrimi ve ücretleri tanımak.",
+      "cards": [
+        { "title": "Erişim yolları", "body": "Türkiye'den ABD hisselerine genellikle yurt dışı piyasalara erişim sunan Türk aracı kurumları üzerinden yatırım yapılır. Hisseler kurumun yurt dışındaki iş ortakları aracılığıyla saklanır. Her kurumun erişim sunduğu piyasalar ve ücretleri farklıdır." },
+        { "title": "Kur çevrimi", "body": "ABD hisseleri dolar cinsindendir; TL ile yatırım yapılıyorsa önce döviz alınır. Döviz alış ve satışındaki makas da bir maliyettir. %0,5'lik kur makası $10.000'lık bir yatırımda hem girişte hem çıkışta yaklaşık $50 maliyet yaratır.", "visualBrief": "Akış: TL hesap, Döviz çevrimi (makas %0,5, yaklaşık $50), Dolar hesap, ABD hissesi; dönüşte aynı çevrim tersine." },
+        { "title": "Saklama ve diğer ücretler", "body": "Yurt dışı hisseler için bazı kurumlar aylık veya yıllık saklama ücreti, gerçek zamanlı veri ücreti ve asgari işlem ücreti alır. Küçük hesaplarda bu sabit ücretler, getiriye göre büyük bir yer tutabilir." },
+        { "title": "ABD temettü stopajı", "body": "ABD şirketlerinin yabancı yatırımcılara ödediği temettülerden kaynakta vergi kesintisi yapılır. Türkiye ile ABD arasındaki çifte vergilendirmeyi önleme anlaşması kapsamında, W-8BEN formu doldurulduğunda genellikle anlaşmadaki indirimli oran uygulanır. Aracı kurumlar bu formu hesap açılışında ister." },
+        { "title": "Bu uygulamadan farkı", "body": "Bu uygulamada kur çevrimi, saklama ücreti ve temettü stopajı yoktur; yalnızca %0,04 komisyon uygulanmıştır. Gerçek hesapta bu ek maliyetler toplam sonucu belirgin biçimde değiştirebilir." }
+      ],
+      "quiz": [
+        { "question": "%0,4 kur makasıyla $20.000'lık TL yatırımı dolara çevirmenin maliyeti yaklaşık nedir?", "options": ["$8", "$800", "$80"], "correctIndex": 2, "explanation": "Maliyet, tutar ile makas oranının çarpımıdır: $20.000 x %0,4 = $80. Dönüşte benzer bir maliyet daha oluşur." },
+        { "question": "W-8BEN formu ne işe yarar?", "options": ["ABD temettülerinde anlaşma oranının uygulanmasını sağlar", "Komisyonu sıfırlar", "Hisse alımını hızlandırır"], "correctIndex": 0, "explanation": "W-8BEN formu, yabancı yatırımcının çifte vergilendirmeyi önleme anlaşmasından yararlanmasını sağlar." },
+        { "question": "Küçük hesaplarda sabit saklama ücretlerinin etkisi nedir?", "options": ["Hiç etkisi yoktur", "Getiriye göre büyük yer tutabilir", "Getiriyi artırır"], "correctIndex": 1, "explanation": "Sabit ücretler hesap büyüklüğünden bağımsızdır. Küçük hesaplarda oransal olarak büyük bir maliyete dönüşür." }
+      ]
+    },
+    {
+      "code": "16.6",
+      "version": 1,
+      "title": "Vergilendirmenin çerçevesi",
+      "durationMin": 4,
+      "objective": "Türkiye'de yurt dışı hisse kazançlarının vergilendirilmesini genel hatlarıyla öğrenmek.",
+      "cards": [
+        { "title": "Genel ilke", "body": "Türkiye'de yerleşik bireylerin yurt dışı hisse satışından elde ettiği kazançlar ve yurt dışından aldığı temettüler gelir vergisine tabidir. Bu gelirler genellikle izleyen yılın mart ayında verilen yıllık gelir vergisi beyannamesiyle beyan edilir ve artan oranlı tarifeye göre vergilendirilir." },
+        { "title": "TL cinsinden hesap", "body": "Kazanç genellikle TL cinsinden hesaplanır: satış tutarı satış tarihindeki kurla, alış maliyeti ise alış tarihindeki kurla TL'ye çevrilir. Bu nedenle hisse dolar bazında kâr etmese bile kur artışı nedeniyle TL bazında vergilendirilebilir bir kazanç oluşabilir.", "visualBrief": "İki satırlı hesap: Alış $1.000 x 30 TL = 30.000 TL; Satış $1.000 x 36 TL = 36.000 TL; Dolar kazancı $0, TL kazancı 6.000 TL." },
+        { "title": "Enflasyon düzeltmesi", "body": "Mevzuatta, belirli koşullar sağlandığında alış maliyetinin enflasyon endeksiyle güncellenmesine izin veren düzenlemeler bulunur. Bu düzeltme vergilendirilecek kazancı azaltabilir. Koşullar ve hesaplama yöntemi ayrıntılı olduğu için uygulamada uzman desteği yararlıdır." },
+        { "title": "Farklı kurallar", "body": "Borsa İstanbul'daki hisse kazançları, yatırım fonları ve yurt dışı hisseler farklı vergi kurallarına tabidir. Kayıplar, istisnalar ve yurt dışında ödenen vergilerin mahsubu gibi konular da ayrı kurallara bağlıdır. Bu nedenle bir yatırım aracının vergisi diğerine göre tahmin edilmemelidir." },
+        { "title": "Güncel kalmak", "body": "Vergi mevzuatı sık değişir ve buradaki bilgiler yalnızca genel bir çerçevedir. Kesin hesaplama ve beyan için bir mali müşavire danışmak ya da Gelir İdaresi Başkanlığı'nın güncel rehberlerini incelemek gerekir. İşlem kayıtlarını ve aracı kurum ekstrelerini düzenli saklamak beyanı kolaylaştırır." }
+      ],
+      "quiz": [
+        { "question": "Yurt dışı hisse kazançları Türkiye'de genellikle nasıl beyan edilir?", "options": ["Beyan edilmez", "Yıllık gelir vergisi beyannamesiyle", "Yalnızca aracı kurum tarafından"], "correctIndex": 1, "explanation": "Türkiye'de yerleşik bireylerin yurt dışı hisse kazançları genellikle izleyen yılın mart ayında yıllık beyannameyle beyan edilir." },
+        { "question": "Hisse dolar bazında kâr etmezken TL bazında vergilendirilebilir kazanç nasıl oluşabilir?", "options": ["Kur artışı nedeniyle", "Komisyon nedeniyle", "Temettü nedeniyle"], "correctIndex": 0, "explanation": "Alış ve satış farklı kurlarla TL'ye çevrildiği için kur artışı, dolar bazında değişmeyen pozisyonda TL kazancı yaratabilir." },
+        { "question": "Vergi hesaplaması için en güvenilir yaklaşım hangisidir?", "options": ["Sosyal medyadaki yorumlara uymak", "Başka bir yatırım aracının vergisine göre tahmin etmek", "Mali müşavire veya güncel resmi rehberlere başvurmak"], "correctIndex": 2, "explanation": "Vergi mevzuatı sık değişir ve araçlara göre farklıdır. Kesin hesap için uzman desteği veya güncel resmi kaynaklar gerekir." }
+      ]
+    },
+    {
+      "code": "16.7",
+      "version": 1,
+      "title": "Dolandırıcılık türleri",
+      "durationMin": 4,
+      "objective": "Sahte platform, yüksek getiri vaadi ve kimlik avı yöntemlerini tanımak.",
+      "cards": [
+        { "title": "Sahte platformlar", "body": "Sahte yatırım platformları gerçek bir aracı kurum gibi görünen internet siteleri veya uygulamalardır. Ekranda hızla artan kazançlar gösterilir, ancak para çekmek istendiğinde ek ücret, vergi veya teminat talep edilir. Gösterilen kazançlar gerçek değildir ve yatırılan para çoğu zaman geri alınamaz." },
+        { "title": "Yüksek getiri vaadi", "body": "Aylık sabit ve yüksek getiri vaat eden, risk olmadığını söyleyen teklifler dolandırıcılığın en yaygın işaretidir. Gerçek yatırımlarda yüksek getiri beklentisi her zaman yüksek risk taşır. Eski yatırımcılara yeni yatırımcıların parasıyla ödeme yapan saadet zinciri (Ponzi) düzenleri bu vaatlerle büyür.", "visualBrief": "Uyarı işaretleri listesi: Sabit yüksek getiri vaadi, Risk yok iddiası, Acele karar baskısı, Para çekmede ek ücret talebi, İzinsiz platform." },
+        { "title": "Kimlik avı", "body": "Kimlik avı (phishing), gerçek kurumları taklit eden e-posta, SMS veya internet siteleriyle şifre ve kart bilgilerini ele geçirme girişimidir. Aracı kurumlar şifrenizi veya doğrulama kodunuzu telefonla ya da mesajla istemez. Bağlantılara tıklamak yerine kurumun adresini kendiniz yazmak güvenlidir." },
+        { "title": "Sosyal medya ve telefon", "body": "Dolandırıcılar sosyal medyada başarılı yatırımcı veya ünlü kişi gibi davranabilir, yatırım danışmanı olarak telefonla arayabilir. Uzaktan erişim uygulaması yükletmek ve hesap bilgilerini istemek sık kullanılan yöntemlerdir. Tanımadığınız birine hesabınıza erişim vermemek gerekir." },
+        { "title": "Acele baskısı", "body": "Dolandırıcılık tekliflerinde çoğu zaman hemen karar verme baskısı yapılır: teklifin bugün sona ereceği veya yer kalmadığı söylenir. Meşru yatırımlar düşünmek ve araştırmak için zaman tanır. Acele ettirilmek başlı başına bir uyarı işaretidir." }
+      ],
+      "quiz": [
+        { "question": "Para çekmek isteyen kullanıcıdan ek ücret talep eden bir platform neye işaret eder?", "options": ["Normal bir işlem sürecine", "Yüksek kaliteli hizmete", "Sahte platform dolandırıcılığına"], "correctIndex": 2, "explanation": "Sahte platformlar para çekme taleplerinde ek ücret, vergi veya teminat ister. Bu, dolandırıcılığın tipik bir işaretidir." },
+        { "question": "Aracı kurumunuzdan geldiğini söyleyen biri telefonda doğrulama kodunuzu isterse ne yapılmalıdır?", "options": ["Kodu hemen vermek", "Kodu vermemek ve kurumu kendi bildiğiniz kanaldan aramak", "Kodu e-postayla göndermek"], "correctIndex": 1, "explanation": "Meşru kurumlar şifre veya doğrulama kodu istemez. Arayanın kimliği kurumun resmi iletişim kanalından doğrulanmalıdır." },
+        { "question": "Aylık sabit ve yüksek getiri vaat eden, risk olmadığını söyleyen teklif için hangisi doğrudur?", "options": ["Dolandırıcılığın yaygın bir işaretidir", "Güvenli bir yatırımdır", "SPK tarafından onaylanmıştır"], "correctIndex": 0, "explanation": "Yüksek getiri her zaman yüksek risk taşır. Risksiz yüksek getiri vaadi, dolandırıcılığın en yaygın işaretlerindendir." }
+      ]
+    },
+    {
+      "code": "16.8",
+      "version": 1,
+      "title": "Pump and dump",
+      "durationMin": 3,
+      "objective": "Pompala-boşalt düzenlerini ve sinyal gruplarının işleyişini tanımak.",
+      "cards": [
+        { "title": "Pompala ve boşalt", "body": "Pompala ve boşalt (pump and dump), bir grup kişinin önce düşük fiyattan topladığı bir varlığın fiyatını yanıltıcı tanıtımlarla yükseltip ardından satmasıdır. Geç gelen alıcılar yüksek fiyattan alım yapar ve fiyat çöktüğünde büyük kayıplar yaşar." },
+        { "title": "Nasıl işler", "body": "Genellikle işlem hacmi düşük, küçük hisseler veya kripto varlıklar seçilir; çünkü bunların fiyatını az parayla hareket ettirmek kolaydır. Sosyal medya, mesajlaşma grupları ve forumlarda abartılı haberler yayılır. Fiyat yükseldiğinde düzeni kuranlar hızla satar.", "visualBrief": "Fiyat çizgisi üç bölüm: Toplama (yatay, düşük), Pompalama (sert yükseliş, Tanıtım etiketi), Boşaltma (sert çöküş, Geç alıcılar zararda etiketi)." },
+        { "title": "Sinyal grupları", "body": "Bazı mesajlaşma grupları üyelerine belirli bir saatte belirli bir varlığı alma çağrısı yapar. Grubu yönetenler genellikle önceden pozisyon almıştır ve üyelerin alımı sırasında satış yapar. Grubun üyeleri, çoğu zaman düzenin asıl kaybedenleridir." },
+        { "title": "Yasal boyut", "body": "Fiyatı yanıltıcı bilgilerle veya işlemlerle etkilemek, Türkiye'de ve ABD'de piyasa dolandırıcılığı olarak suç sayılır. Bu tür düzenlere katılmak, kayıp riskinin yanında hukuki risk de doğurur." },
+        { "title": "Kendinizi korumak", "body": "Sosyal medyada aniden çok konuşulan, hacmi düşük ve hızla yükselen hisselere karşı temkinli olmak gerekir. Bir tavsiyenin kaynağını, tavsiyeyi verenin çıkarını ve şirketin resmi açıklamalarını sorgulamak, bu düzenlere yakalanma riskini azaltır." }
+      ],
+      "quiz": [
+        { "question": "Pompala ve boşalt düzenlerinde en çok kim kaybeder?", "options": ["Düzeni kuranlar", "Yüksek fiyattan alım yapan geç alıcılar", "Düzenleyici kurumlar"], "correctIndex": 1, "explanation": "Düzeni kuranlar yükselişte satar. Tanıtımlara inanıp yüksek fiyattan alanlar, fiyat çöktüğünde büyük kayıp yaşar." },
+        { "question": "Bu düzenlerde neden genellikle hacmi düşük varlıklar seçilir?", "options": ["Fiyatlarını az parayla hareket ettirmek kolay olduğu için", "Daha güvenli oldukları için", "Hiç oynaklık taşımadıkları için"], "correctIndex": 0, "explanation": "Düşük likiditeli varlıklarda küçük alımlar fiyatı sert biçimde yükseltebilir. Bu da manipülasyonu kolaylaştırır." },
+        { "question": "Fiyatı yanıltıcı bilgilerle etkilemek hukuken nasıl değerlendirilir?", "options": ["Serbest bir yatırım yöntemi", "Yalnızca etik dışı bir davranış", "Piyasa dolandırıcılığı suçu"], "correctIndex": 2, "explanation": "Türkiye'de ve ABD'de fiyatı yanıltıcı bilgi veya işlemlerle etkilemek piyasa dolandırıcılığı olarak suç sayılır." }
+      ]
+    },
+    {
+      "code": "16.9",
+      "version": 1,
+      "title": "Bilgi kaynaklarını sınamak",
+      "durationMin": 3,
+      "objective": "Sosyal medya, haber ve yapay zekâ özetlerini eleştirel biçimde değerlendirmek.",
+      "cards": [
+        { "title": "Birincil kaynaklar", "body": "Bir şirketle ilgili en güvenilir bilgiler şirketin kendi resmi açıklamalarıdır. ABD şirketleri raporlarını SEC'in EDGAR sisteminde, Türk şirketleri ise KAP'ta yayımlar. Haber ve yorumları bu birincil kaynaklarla karşılaştırmak, yanlış bilgiyi ayıklamaya yardımcı olur.", "visualBrief": "Güvenilirlik piramidi, tepeden tabana: Resmi açıklamalar (KAP, SEC EDGAR), Bağımsız haber kaynakları, Analist yorumları, Sosyal medya ve forumlar." },
+        { "title": "Çıkar çatışması", "body": "Bir hisseyi öneren kişinin o hissede pozisyonu olabilir veya önerisi karşılığında ücret alıyor olabilir. Bilgiyi değerlendirirken kimin söylediğini ve bundan ne kazanacağını sormak gerekir. Çıkarını açıkça belirtmeyen kaynaklara daha temkinli yaklaşılmalıdır." },
+        { "title": "Sosyal medya", "body": "Sosyal medyada kazançlar öne çıkar, kayıplar görünmez ve yanlış bilgiler hızla yayılır. Kesin tahminler, abartılı hedef fiyatlar ve acele çağrıları güvenilirliği düşük içeriklerin tipik işaretleridir. Takipçi sayısı bir kaynağın doğruluğunu göstermez." },
+        { "title": "Yapay zekâ araçları", "body": "Yapay zekâ araçları bilgiyi hızlı özetleyebilir, ancak eksik, eski veya tamamen hatalı bilgi de üretebilir. Bu uygulamadaki yapay zekâ özeti yalnızca son dönemdeki fiyat hareketini özetler; şirket haberlerini ve finansal sonuçları içermez. Önemli kararlar öncesinde bilgiyi birincil kaynaklardan doğrulamak gerekir." },
+        { "title": "Sınama alışkanlığı", "body": "Önemli bir bilgiyi en az bir bağımsız kaynaktan doğrulamak, bilginin tarihini kontrol etmek ve karşı görüşü aramak sağlıklı bir alışkanlıktır. Bu yaklaşım, 12. seviyedeki doğrulama yanlılığına karşı da koruma sağlar." }
+      ],
+      "quiz": [
+        { "question": "ABD şirketlerinin resmi raporları nerede yayımlanır?", "options": ["Sosyal medya hesaplarında", "SEC'in EDGAR sisteminde", "TEFAS'ta"], "correctIndex": 1, "explanation": "ABD şirketleri resmi raporlarını SEC'in EDGAR sisteminde yayımlar. Türk şirketlerinin açıklamaları ise KAP'tadır." },
+        { "question": "Bu uygulamadaki yapay zekâ özeti neyi içerir?", "options": ["Son dönemdeki fiyat hareketini", "Bilanço sonuçlarını", "Analist beklentilerini"], "correctIndex": 0, "explanation": "Uygulamadaki yapay zekâ özeti yalnızca son dönemdeki fiyat hareketini özetler. Şirket haberleri ve finansal sonuçlar için resmi kaynaklara bakmak gerekir." },
+        { "question": "Bir hisseyi öneren kaynağı değerlendirirken sorulması gereken soru hangisidir?", "options": ["Kaç takipçisi olduğu", "Ne kadar kesin konuştuğu", "Öneriden ne kazanacağı"], "correctIndex": 2, "explanation": "Öneriyi yapanın pozisyonu veya ücret beklentisi olabilir. Çıkar çatışmasını sorgulamak bilginin güvenilirliğini değerlendirmeye yardımcı olur." }
+      ]
+    },
+    {
+      "code": "16.10",
+      "version": 1,
+      "title": "Simülasyon ile gerçek farkı",
+      "durationMin": 3,
+      "objective": "Gerçek parada duyguların, maliyetlerin ve vergilerin sonucu değiştirmesini anlamak.",
+      "cards": [
+        { "title": "Duygular güçlenir", "body": "Gerçek parayla yapılan işlemlerde kayıptan kaçınma, korku ve açgözlülük çok daha güçlü hissedilir. Simülasyonda kolayca uygulanan bir zarar kesme kuralı, gerçek bir kayıpta uygulanması çok daha zor bir karara dönüşebilir." },
+        { "title": "Ek maliyetler", "body": "Gerçek hesapta komisyonun yanında kur makası, saklama ücreti, asgari işlem ücretleri ve vergiler de ödenir. Simülasyonda %10 getiri sağlayan bir yaklaşım, bu maliyetler sonrasında belirgin biçimde daha düşük bir net getiri verebilir.", "visualBrief": "Şelale grafiği: Simülasyon getirisi %10, eksi Kur makası, eksi Saklama ve diğer ücretler, eksi Vergi; sonda daha kısa Net getiri çubuğu." },
+        { "title": "Gerçekte olup burada olmayanlar", "body": "Gerçek hesapta temettü ödemesi yapılır, ancak temettüden stopaj kesilir. Ayrıca para yatırma ve çekme süreleri, takas süreleri ve platformun teknik aksaklıkları gibi simülasyonda yaşanmayan durumlar ortaya çıkabilir." },
+        { "title": "Simülasyon sonuçlarını yorumlamak", "body": "Simülasyondaki iyi bir sonuç, kısa bir dönemde şans eseri ortaya çıkmış olabilir. Sonuçları değerlendirirken getiriden çok kurallara ne ölçüde uyulduğuna, işlem günlüğündeki kalıplara ve endeksle kıyaslamaya bakmak daha anlamlıdır." },
+        { "title": "Geçişi kolaylaştırmak", "body": "Gerçek paraya küçük tutarlarla başlamak, duyguların etkisini görmek için güvenli bir yoldur. İlk aylarda simülasyonda kullandığınız kuralları aynen uygulamak ve işlem günlüğünü sürdürmek, iki ortam arasındaki farkı görünür kılar." }
+      ],
+      "quiz": [
+        { "question": "Gerçek parayla işlemde simülasyona göre en belirgin fark hangisidir?", "options": ["Fiyatların farklı olması", "Duyguların çok daha güçlü hissedilmesi", "Emir türlerinin olmaması"], "correctIndex": 1, "explanation": "Gerçek kayıp, sanal kayıptan çok daha güçlü hissedilir. Bu da kurallara uymayı zorlaştırabilir." },
+        { "question": "Hangisi gerçek hesapta olup bu uygulamada olmayan bir unsurdur?", "options": ["Limit emir", "Gerçek zamanlı fiyat", "Temettü ödemesi ve stopaj"], "correctIndex": 2, "explanation": "Bu uygulamada temettü ödenmez. Gerçek hesapta temettü alınır ve kaynakta vergi kesintisi yapılır." },
+        { "question": "Simülasyon sonuçlarını değerlendirirken en anlamlı ölçü hangisidir?", "options": ["Kurallara ne ölçüde uyulduğu", "Yalnızca en kârlı işlem", "İşlem sayısının çokluğu"], "correctIndex": 0, "explanation": "Kısa dönemli getiri şansa bağlı olabilir. Kurallara bağlılık ve işlem günlüğündeki kalıplar, gerçek paraya taşınacak alışkanlıkları gösterir." }
+      ]
+    },
+    {
+      "code": "16.11",
+      "version": 1,
+      "title": "Geçiş planınız",
+      "durationMin": 4,
+      "objective": "Simülasyon deneyimine dayanarak kademeli bir geçiş planı yazmak.",
+      "cards": [
+        { "title": "Planın amacı", "body": "Geçiş planı, simülasyondan gerçek paraya geçişin adımlarını, zamanlamasını ve sınırlarını önceden belirleyen yazılı bir belgedir. Plan, ilk gerçek kayıplar yaşandığında ne yapılacağını önceden netleştirir." },
+        { "title": "Hazırlık adımları", "body": "Planın ilk bölümü hazırlıktır: acil durum fonunun ve borç durumunun kontrolü, yazılı yatırım politikasının gözden geçirilmesi, yetkili bir aracı kurumun seçilmesi ve maliyetlerinin karşılaştırılması. Bu adımlar tamamlanmadan hesaba para yatırılmaz.", "visualBrief": "Zaman çizelgesi: Hazırlık (acil fon, politika, aracı kurum), 1–3. ay planlanan tutarın %25'i, 4–6. ay %50'si, 7. aydan sonra gözden geçirmeyle tamamı." },
+        { "title": "Kademeli başlangıç", "body": "Planlanan toplam tutarın tamamı yerine bir kısmıyla başlamak yararlıdır. Örneğin ilk üç ay tutarın %25'i, sonraki üç ay %50'si kullanılabilir. Bir sonraki aşamaya geçiş, getiriye değil kurallara uyulup uyulmadığına bağlanır." },
+        { "title": "Sınırlar ve durma kuralı", "body": "Plana işlem başına risk, tek hisse ve sektör limitleri ile hesap için en büyük kabul edilebilir düşüş yazılır. Hesap bu düşüşe ulaşırsa yeni işlem yapmayı durdurup durumu değerlendirmek, kontrolsüz kayıpları önler." },
+        { "title": "Gözden geçirme", "body": "Her ayın sonunda işlem günlüğü incelenir, kurallara uyum ve sonuçlar endeksle karşılaştırılır. Altı ay sonra planın tamamı yeniden değerlendirilir. Aktif yaklaşım endeksin gerisinde kalıyorsa, portföyün büyük bölümünü geniş endeks fonlarına yönlendirmek de geçerli bir sonuçtur." }
+      ],
+      "quiz": [
+        { "question": "Geçiş planında bir sonraki aşamaya geçiş neye bağlanmalıdır?", "options": ["Bir ayın getirisine", "Sosyal medyadaki yorumlara", "Kurallara uyulup uyulmadığına"], "correctIndex": 2, "explanation": "Kısa dönemli getiri şansa bağlı olabilir. Disiplinli bir süreç, tutarı artırmak için daha sağlam bir ölçüttür." },
+        { "question": "Planlanan toplam tutar $12.000 ise ilk aşamada %25 ile kaç dolar kullanılır?", "options": ["$3.000", "$1.200", "$6.000"], "correctIndex": 0, "explanation": "İlk aşama tutarı, toplam tutar ile oranın çarpımıdır: $12.000 x %25 = $3.000." },
+        { "question": "Hesap önceden belirlenen en büyük düşüşe ulaşırsa ne yapılmalıdır?", "options": ["Pozisyonları büyütmek", "Yeni işlemleri durdurup durumu değerlendirmek", "Kaldıraç kullanmak"], "correctIndex": 1, "explanation": "Durma kuralı, kötü bir dönemde kayıpların kontrolsüz büyümesini önler ve sakin bir değerlendirme için zaman tanır." }
+      ]
+    },
+    {
+      "code": "16.12",
+      "version": 1,
+      "title": "Final değerlendirmesi",
+      "durationMin": 6,
+      "objective": "Tüm eğitimin ana kavramlarını kapsamlı sorularla pekiştirmek.",
+      "cards": [
+        { "title": "Özet: temeller ve analiz", "body": "Yatırım enflasyona karşı satın alma gücünü korumayı ve bileşik getiriden yararlanmayı amaçlar; daha yüksek getiri beklentisi daha yüksek risk demektir. Çeşitlendirme şirkete özgü riski azaltır. Grafikler ve göstergeler olasılık, temel analiz ve değerleme ise fiyat ile değer arasındaki farkı sorgulama imkânı sunar." },
+        { "title": "Özet: risk, davranış ve geçiş", "body": "Büyük kayıplardan kaçınmak, pozisyon büyüklüğünü riske göre belirlemek ve kuralları önceden yazmak uzun vadeli başarının temelidir. Duygusal yanlılıklar her yatırımcıyı etkiler. Gerçek paraya küçük tutarlarla, yetkili bir kurumla ve yazılı bir planla geçmek kalıcı hataları önler." }
+      ],
+      "quiz": [
+        { "question": "$1.000, yıllık %10 bileşik getiriyle 3 yıl sonra yaklaşık kaç dolar olur?", "options": ["$1.300", "$1.331", "$1.210"], "correctIndex": 1, "explanation": "Her yıl bir önceki tutarın %10'u eklenir: $1.000 x 1,10 x 1,10 x 1,10 = $1.331." },
+        { "question": "%50 değer kaybeden bir portföyün başlangıca dönmesi için ne kadar kazanması gerekir?", "options": ["%50", "%75", "%100"], "correctIndex": 2, "explanation": "Kayıp daha küçük bir tabana uygulandığı için telafi edilmesi gereken oran daha büyüktür: 1 / 0,50 - 1 = %100." },
+        { "question": "Fiyatı $36, HBK'si $3 olan hissenin F/K'sı nedir?", "options": ["12", "108", "0,08"], "correctIndex": 0, "explanation": "F/K, fiyatın hisse başına kâra bölünmesiyle bulunur: $36 / $3 = 12." },
+        { "question": "$40.000 hesap, %1 risk, giriş $20 ve zarar kesme $18 ise kaç adet alınır?", "options": ["400", "200", "2.000"], "correctIndex": 1, "explanation": "Risk bütçesi $40.000 x %1 = $400, hisse başına risk $2'dir. Adet $400 / $2 = 200 olur." },
+        { "question": "Çeşitlendirme hangi riski ortadan kaldıramaz?", "options": ["Şirkete özgü riski", "Tek hisse riskini", "Piyasa riskini"], "correctIndex": 2, "explanation": "Genel piyasa düşüşlerinde hisselerin çoğu birlikte değer kaybeder. Bu nedenle piyasa riski çeşitlendirmeyle ortadan kalkmaz." },
+        { "question": "Kârdaki hisseyi erken satıp zarardakini uzun tutma eğilimi hangisidir?", "options": ["Elden çıkarma etkisi", "FOMO", "Sürü davranışı"], "correctIndex": 0, "explanation": "Gurur ve pişmanlık duyguları, kazananları erken satıp kaybedenleri uzun tutmaya yol açar. Buna elden çıkarma etkisi denir." },
+        { "question": "Dolar getirisi %10 ve kur artışı %20 ise TL bazında getiri nedir?", "options": ["%30", "%32", "%22"], "correctIndex": 1, "explanation": "TL getirisi çarpımsal hesaplanır: 1,10 x 1,20 - 1 = 0,32, yani %32." },
+        { "question": "Gerçek paraya geçmeden önce yapılması gereken ilk adım hangisidir?", "options": ["Kişisel finans temelini kontrol etmek", "Kaldıraçlı hesap açmak", "Sosyal medyadaki sinyalleri izlemek"], "correctIndex": 0, "explanation": "Acil durum fonu ve yönetilebilir borç olmadan yapılan yatırım, kötü bir anda zorunlu satışa yol açabilir." }
+      ]
+    }
+  ]
+}

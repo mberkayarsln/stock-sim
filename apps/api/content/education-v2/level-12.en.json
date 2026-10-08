@@ -1,0 +1,258 @@
+{
+  "level": 12,
+  "title": "Investor psychology",
+  "sub": "Emotions, biases, discipline",
+  "lessons": [
+    {
+      "code": "12.1",
+      "version": 1,
+      "title": "Emotions in decisions",
+      "durationMin": 3,
+      "objective": "Understand the role of emotions and mental shortcuts in investment decisions.",
+      "cards": [
+        { "title": "The rational investor assumption", "body": "Classical finance theory assumes that investors weigh all available information and make logical decisions. Behavioural finance shows that people systematically depart from this assumption. These departures are not random; they follow predictable patterns." },
+        { "title": "Two ways of thinking", "body": "Psychologist Daniel Kahneman describes thinking in two modes: fast, intuitive and emotional thinking, and slow, careful and logical thinking. Fast thinking works for most everyday decisions, but it often misleads in uncertain, complex decisions such as investing.", "visualBrief": "Two boxes: Fast thinking (intuitive, automatic, emotional) and Slow thinking (careful, deliberate, logical); a Decision arrow between them." },
+        { "title": "Mental shortcuts", "body": "The brain uses mental shortcuts to make decisions easier in complex situations. These shortcuts save time but can lead to systematic errors called cognitive biases. This level covers the biases most often seen in investing." },
+        { "title": "Money and emotion", "body": "Money triggers strong emotions such as fear, greed, regret and pride. Watching prices change constantly makes these emotions even stronger. The more emotions get into decisions, the higher the chance of trading off-plan." },
+        { "title": "Awareness is the first step", "body": "It is not possible to get rid of biases entirely; experienced professionals are affected by them too. But recognising them lets you notice when they kick in and take precautions. Rules and record-keeping are among the first precautions." }
+      ],
+      "quiz": [
+        { "question": "What does behavioural finance study?", "options": ["Only company balance sheets", "Investors' systematic decision errors", "Central bank decisions"], "correctIndex": 1, "explanation": "Behavioural finance studies how and why investors systematically depart from the assumption of logical decisions." },
+        { "question": "Why do cognitive biases arise?", "options": ["Because of the mental shortcuts the brain uses", "Only because of missing information", "Because of commissions"], "correctIndex": 0, "explanation": "The brain uses shortcuts to speed up decisions. In uncertain situations, these shortcuts can lead to systematic errors." },
+        { "question": "Which statement about biases is correct?", "options": ["Experienced investors are not affected", "They can be removed entirely", "Recognising them makes precautions easier"], "correctIndex": 2, "explanation": "Biases affect everyone and cannot be removed entirely. But once recognised, their damage can be limited with rules and records." }
+      ]
+    },
+    {
+      "code": "12.2",
+      "version": 1,
+      "title": "Loss aversion",
+      "durationMin": 3,
+      "objective": "Understand the effect of losses feeling stronger than equal gains.",
+      "cards": [
+        { "title": "Losses hurt more", "body": "Loss aversion is the tendency for the pain of a loss to feel stronger than the pleasure of a gain of the same size. Research shows that people feel losses about twice as strongly as equal gains.", "visualBrief": "A scale: a $100 gain in one pan, a $100 loss in the other; the loss pan looks about twice as heavy." },
+        { "title": "Effect on investing", "body": "Loss aversion makes it hard to sell a losing position, because selling means locking in the loss and accepting the pain. The investor may therefore hold a losing stock longer than they should in the hope it recovers." },
+        { "title": "Excessive caution", "body": "Loss aversion also works the other way. An investor who is upset by even small swings may stay in investments that are too low-risk for their long-term goal. This can lead to a loss of purchasing power to inflation." },
+        { "title": "The effect of checking often", "body": "Checking a portfolio very often makes short-term swings register more as losses. Even a portfolio that rises over the long term can show a decline on almost every other day when checked daily. This increases the feeling of loss and the urge to trade unnecessarily." },
+        { "title": "Precaution", "body": "Setting the stop-loss level before entering a trade moves the decision to accept a loss to a moment when emotions are not running high. Checking the portfolio less often and at pre-set intervals also reduces how much the feeling of loss drives decisions." }
+      ],
+      "quiz": [
+        { "question": "What does loss aversion refer to?", "options": ["A loss feeling stronger than an equal gain", "Not investing at all", "Cutting losses immediately"], "correctIndex": 0, "explanation": "Loss aversion is losses feeling about twice as strong as gains of the same size." },
+        { "question": "What does loss aversion usually push an investor to do?", "options": ["Hold winning stocks for long", "Diversify more", "Hold losing stocks too long"], "correctIndex": 2, "explanation": "Because selling locks in the loss, an investor may hold a losing stock too long hoping it will recover." },
+        { "question": "What is the effect of checking a portfolio very often?", "options": ["It raises returns", "It increases the feeling of loss and the urge to trade", "It reduces risk"], "correctIndex": 1, "explanation": "Down days are frequent in the short term, so checking often feeds the feeling of loss and the urge to trade off-plan." }
+      ]
+    },
+    {
+      "code": "12.3",
+      "version": 1,
+      "title": "The disposition effect",
+      "durationMin": 3,
+      "objective": "Recognise the tendency to sell winners early and hold losers long.",
+      "cards": [
+        { "title": "The disposition effect", "body": "The disposition effect is investors' tendency to sell winning stocks early and hold losing stocks for a long time. Because realising a profit feels like pride and realising a loss feels like regret, this behaviour seems natural.", "visualBrief": "Two stock boxes: a Sell now arrow next to the Winning stock, a Wait arrow next to the Losing stock; a Disposition effect label below." },
+        { "title": "Why it is harmful", "body": "This tendency means well-performing stocks shrink in the portfolio while poor performers accumulate. Research has found that the winning stocks individual investors sell go on to perform better than the losing stocks they keep." },
+        { "title": "Selling winners early", "body": "Selling a winning stock early for fear of losing the gain stops you from benefiting if the rise continues. If the decision to sell rests only on the feeling of profit rather than the stock's value, you can give up quality investments too soon." },
+        { "title": "The right question", "body": "When deciding whether to keep a stock, the question is not what you paid for it but whether you would buy it again today with what you know now. Holding a stock you would not buy today only because it is at a loss is a result of loss aversion." },
+        { "title": "Precaution", "body": "Setting a stop-loss and take-profit plan for every position before entering makes selling decisions independent of the feeling of profit or loss. Reviewing positions at regular intervals by the same criteria also reduces this tendency." }
+      ],
+      "quiz": [
+        { "question": "Which tendency is the disposition effect?", "options": ["Selling losing stocks immediately", "Selling winners early and holding losers long", "Never selling"], "correctIndex": 1, "explanation": "The disposition effect is the tendency, driven by pride and regret, to sell winners early and hold losers long." },
+        { "question": "Which is the right question when deciding whether to keep a stock?", "options": ["Would I buy this stock again today with what I know now", "How much did I pay for it", "When will it get back to break-even"], "correctIndex": 0, "explanation": "A stock's future does not depend on your purchase price. The decision should rest on whether it is still worth holding given what you know today." },
+        { "question": "What is the long-term effect of the disposition effect on a portfolio?", "options": ["Winners accumulate", "Risk falls", "Poor performers accumulate"], "correctIndex": 2, "explanation": "Winners are sold early and losers are kept, so poor performers accumulate in the portfolio over time." }
+      ]
+    },
+    {
+      "code": "12.4",
+      "version": 1,
+      "title": "FOMO",
+      "durationMin": 3,
+      "objective": "Recognise how the fear of missing out leads to late, unplanned purchases.",
+      "cards": [
+        { "title": "What is FOMO", "body": "FOMO (fear of missing out) is the fear of being left out of gains others are making. When everyone is talking about a fast-rising stock, an investor feels pressure to buy in a hurry and without a plan." },
+        { "title": "The late purchase", "body": "FOMO usually appears in the late stages of a rise, because a stock only catches wide attention after it has risen a lot. An investor who buys at that point often enters near the highest prices and is hit hardest by the decline that follows.", "visualBrief": "A price line that rises sharply and then falls; a FOMO buy mark near the peak, followed by the decline." },
+        { "title": "The effect of social media", "body": "On social media, gains are usually shared while losses are rarely seen. This creates the impression that everyone is winning and only you are left behind. The picture you see is a selected part of what is really happening." },
+        { "title": "Questioning the reason", "body": "In decisions made under FOMO, the reason is often just that the price has risen. If you cannot explain the company's business, its valuation and your stop-loss level before buying, the decision most likely comes from emotion." },
+        { "title": "Precaution", "body": "When you feel the urge to make an unplanned purchase, postponing the decision for 24 hours gives the emotion time to settle. Not making purchases that are not in your investment policy, and remembering that not every missed rise is a loss, also help." }
+      ],
+      "quiz": [
+        { "question": "In which stage of a rise does FOMO usually appear?", "options": ["At the start", "Never", "In the late stages"], "correctIndex": 2, "explanation": "A stock catches wide attention only after it has risen a lot, so FOMO usually appears in the late stages of a rise." },
+        { "question": "Why can gain posts on social media be misleading?", "options": ["They are all false", "Losses are rarely shared", "Prices are delayed"], "correctIndex": 1, "explanation": "People tend to share gains and hide losses, which creates a selected picture of what is really happening." },
+        { "question": "Which is an effective precaution against the urge to buy off-plan?", "options": ["Postponing the decision for 24 hours", "Buying right away with a market order", "Increasing the amount"], "correctIndex": 0, "explanation": "Postponing the decision gives the emotion time to settle. If there is still a valid reason the next day, the decision can be made more calmly." }
+      ]
+    },
+    {
+      "code": "12.5",
+      "version": 1,
+      "title": "Panic selling",
+      "durationMin": 3,
+      "objective": "Understand how unplanned selling in sharp declines turns into permanent loss.",
+      "cards": [
+        { "title": "Panic selling", "body": "Panic selling is selling during a sharp decline out of fear and without a pre-set plan. It may look like a way to prevent further losses, but it often turns a temporary decline into a permanent loss." },
+        { "title": "Why it happens", "body": "As a decline continues, loss aversion, a flood of negative news and seeing others sell combine to create strong fear. At that moment, the belief that the decline will continue overrides logical judgment." },
+        { "title": "Missing the recovery", "body": "An investor who sells in panic needs two right decisions: selling and buying back. When the market starts to recover, fear is often still there, so they do not buy back. The loss becomes final and the rise that follows is missed.", "visualBrief": "A price line that falls and then recovers; a Panic sell mark near the bottom, and the recovery section shaded as Missed rise." },
+        { "title": "How it differs from a stop-loss", "body": "A stop-loss is a sale at a level set before the trade, with its reason thought through in advance. Panic selling is unplanned and driven by a momentary emotion. Two sales at the same price can come from discipline in one case and fear in the other." },
+        { "title": "Precaution", "body": "Writing down in advance what you will do in declines gives you a guide to follow in a moment of panic. Holding a cash reserve you will not need in the short term and diversifying your portfolio also reduce the pressure to sell." }
+      ],
+      "quiz": [
+        { "question": "What is the main problem with panic selling?", "options": ["High commissions", "It can turn a temporary decline into a permanent loss", "It is planned"], "correctIndex": 1, "explanation": "Panic selling locks in the loss in a decline that could have recovered, and buying back usually comes too late." },
+        { "question": "What is the difference between panic selling and a stop-loss?", "options": ["A stop-loss is planned; panic selling rests on emotion", "They are the same", "Panic selling is always more profitable"], "correctIndex": 0, "explanation": "A stop-loss level is set with its reason before the trade. Panic selling is driven by momentary fear." },
+        { "question": "What does an investor who sells in panic often miss?", "options": ["A commission discount", "A dividend payment", "The recovery that follows"], "correctIndex": 2, "explanation": "When the recovery begins, fear is often still there, so the investor does not buy back and misses the rise." }
+      ]
+    },
+    {
+      "code": "12.6",
+      "version": 1,
+      "title": "Overconfidence",
+      "durationMin": 3,
+      "objective": "Recognise the risks of mistaking a few successful trades for skill.",
+      "cards": [
+        { "title": "Overconfidence", "body": "Overconfidence is seeing your knowledge, skill or forecasting accuracy as greater than it is. In studies, most people rate themselves as above-average drivers; a similar tendency is seen in investing." },
+        { "title": "Luck or skill", "body": "A few successful trades may have happened by luck in a rising market. But investors tend to attribute these results to their own skill. Losses, meanwhile, are often blamed on bad luck or outside factors.", "visualBrief": "Two columns: under Gains, My skill; under Losses, Bad luck; an Overconfidence label in the middle." },
+        { "title": "Consequences", "body": "Overconfident investors trade more often, diversify less and take larger positions. Research has shown that the returns of the individual investors who trade most are noticeably lower than those who trade less, because of trading costs." },
+        { "title": "The illusion of knowledge", "body": "Gathering more information increases confidence, but it does not always improve forecasting accuracy. Following lots of news and charts can create the impression that uncertainty has fallen. In reality, the market's future is always uncertain." },
+        { "title": "Precaution", "body": "Recording your decisions and reasons and comparing them with results shows your real hit rate. Benchmarking results against a suitable index and following position sizing rules also limit the damage from overconfidence." }
+      ],
+      "quiz": [
+        { "question": "What does overconfidence refer to?", "options": ["Seeing your knowledge and skill as greater than they are", "Never trading", "Always buying index funds"], "correctIndex": 0, "explanation": "Overconfidence is seeing your knowledge, skill or forecasting accuracy as greater than it is." },
+        { "question": "Which is typical behaviour of overconfident investors?", "options": ["Diversifying more", "Taking smaller positions", "Trading more often"], "correctIndex": 2, "explanation": "Overconfidence leads to frequent trading, little diversification and large positions, which raise costs and risk." },
+        { "question": "Which is an effective precaution against overconfidence?", "options": ["Following more news", "Recording decisions and comparing them with results", "Growing positions"], "correctIndex": 1, "explanation": "Written records show your real hit rate, which stops you from overestimating your skill." }
+      ]
+    },
+    {
+      "code": "12.7",
+      "version": 1,
+      "title": "Dopamine and overtrading",
+      "durationMin": 4,
+      "objective": "Understand how the urge to trade often links to the reward loop, and its cost.",
+      "cards": [
+        { "title": "The reward loop", "body": "Dopamine is a chemical messenger in the brain linked to the anticipation of reward. Uncertain rewards, situations that sometimes pay off and sometimes do not, activate this system especially strongly. Markets, with prices changing constantly, offer this kind of uncertainty too." },
+        { "title": "The urge to trade", "body": "Opening a trade and waiting for its result is exciting. This excitement can turn into an urge to trade even without a real reason. Notifications, constantly changing prices and colourful screens can strengthen this urge." },
+        { "title": "The cost of overtrading", "body": "Every trade creates commission and spread costs. An investor making 10 trades of $5,000 a week at 0.04% commission pays $20 a week, about $1,040 a year, in commission alone. That is about 1% of a $100,000 portfolio.", "visualBrief": "Calculation: 10 trades x $5,000 x 0.04% = $20 a week; over 52 weeks, about $1,040 a year; about 1% of the portfolio." },
+        { "title": "Activity is not progress", "body": "Trading often gives a feeling of control and progress. But in investing, there is no positive link between the number of trades and the result achieved. Often the best decision is to do nothing." },
+        { "title": "Careful in the simulator", "body": "Trading with virtual money can increase the urge to overtrade, because no real loss is felt. Habits formed in this app can carry over to real money. It is therefore useful to base every trade on a reason, as if you were trading with real money." },
+        { "title": "Precaution", "body": "Writing down the reason before trading reduces unnecessary trades. Limiting notifications, checking your portfolio at set intervals and capping the number of trades per week also stop the reward loop from running your decisions." }
+      ],
+      "quiz": [
+        { "question": "How do uncertain rewards affect the brain's reward system?", "options": ["They have no effect", "They activate it especially strongly", "They shut it down completely"], "correctIndex": 1, "explanation": "Situations that sometimes pay off and sometimes do not strongly activate the reward system, which increases the urge to repeat them." },
+        { "question": "How much commission a week does someone making 5 trades of $10,000 at 0.04% pay?", "options": ["$20", "$4", "$200"], "correctIndex": 0, "explanation": "Each trade costs $10,000 x 0.0004 = $4. Five trades total $20." },
+        { "question": "Which is an effective precaution against overtrading?", "options": ["Increasing notifications", "Making smaller but more frequent trades", "Writing down the reason before trading"], "correctIndex": 2, "explanation": "Writing the reason shows whether a trade rests on a real reason or only on excitement." }
+      ]
+    },
+    {
+      "code": "12.8",
+      "version": 1,
+      "title": "Confirmation bias",
+      "durationMin": 3,
+      "objective": "Recognise the tendency to seek only information that supports your view.",
+      "cards": [
+        { "title": "Confirmation bias", "body": "Confirmation bias is the tendency to look for, remember and trust information that supports your existing views. Information that contradicts your view is ignored or played down." },
+        { "title": "Effect on investing", "body": "After buying a stock, an investor usually reads positive comments about it and finds negative news unimportant. This delays noticing problems at the company and keeps mistaken decisions in place for a long time.", "visualBrief": "A magnifying glass enlarging positive news cards, while negative news cards stay grey and small." },
+        { "title": "Echo chambers", "body": "Social media and forums tend to bring like-minded people together. In groups of people who believe in a stock, opposing views are rarely heard. This environment strengthens confirmation bias even further." },
+        { "title": "Seeking the opposing view", "body": "Before an investment decision, it is useful to deliberately look for the strongest arguments against it. If you can explain the best argument against your own view, you have based your decision on firmer ground." },
+        { "title": "Exit conditions", "body": "When buying a stock, it is useful to write down which developments would invalidate your reason for investing, for example revenue falling for two quarters in a row. When that condition is met, reassess the decision instead of trying to defend your view." }
+      ],
+      "quiz": [
+        { "question": "What does confirmation bias refer to?", "options": ["Weighing all information equally", "Only reading negative news", "Seeking and favouring information that supports your view"], "correctIndex": 2, "explanation": "Confirmation bias is the tendency to look for information that supports your existing view and to trust it more." },
+        { "question": "Which is an effective method against confirmation bias?", "options": ["Only getting information from like-minded groups", "Looking for the strongest opposing arguments", "Not reading negative news"], "correctIndex": 1, "explanation": "Deliberately looking for the strongest opposing arguments makes risks visible that might otherwise be missed." },
+        { "question": "What is the benefit of writing down in advance the conditions that would invalidate your reason for investing?", "options": ["It leads to reassessing rather than defending your view", "It raises returns", "It lowers commission"], "correctIndex": 0, "explanation": "When the pre-written condition is met, the investor reassesses the decision instead of defending their view." }
+      ]
+    },
+    {
+      "code": "12.9",
+      "version": 1,
+      "title": "Anchoring",
+      "durationMin": 3,
+      "objective": "Understand how fixating on reference points such as the purchase price distorts decisions.",
+      "cards": [
+        { "title": "Anchoring", "body": "Anchoring is when decisions are overly influenced by the first number or reference point encountered. Even if that number is irrelevant, it pulls later estimates towards itself." },
+        { "title": "Anchoring on the purchase price", "body": "Investors anchor most on their own purchase price. For a stock bought at $50 that fell to $35, the idea of selling once it gets back to break-even is common. But the market does not know your purchase price; the stock's value is independent of it.", "visualBrief": "A price line falling from $50 to $35; a dashed Purchase price line at $50 with an anchor symbol attached." },
+        { "title": "Past peaks", "body": "A stock's previous highest price is also a strong anchor. A stock 40% below its peak can look cheap, but the reason for the decline may be a real fall in the company's value. Past prices are not a measure of future value." },
+        { "title": "In this app", "body": "The AI analysis in this app also shows where the stock sits in its 52-week price range. This gives useful context for understanding recent moves. But treating the 52-week high as what the stock should be worth is an example of anchoring." },
+        { "title": "Precaution", "body": "When evaluating a stock, set the purchase price aside and focus on what you know today. Estimating value from the company's business and numbers, without looking at the price chart, also reduces the anchor's effect." }
+      ],
+      "quiz": [
+        { "question": "What does anchoring refer to?", "options": ["Prices staying fixed", "Decisions being overly influenced by a reference number", "Long-term investing"], "correctIndex": 1, "explanation": "Anchoring is the first number encountered pulling later estimates and decisions towards itself." },
+        { "question": "Which is correct for a stock bought at $80 that fell to $60?", "options": ["The stock's value is independent of the purchase price", "The stock will certainly return to $80", "It should not be sold before break-even"], "correctIndex": 0, "explanation": "The market does not know an investor's purchase price. The stock's future depends on the company's value; $80 is only an anchor." },
+        { "question": "Which statement about the 52-week high is correct?", "options": ["It is the stock's true value", "It will certainly be reached again", "It gives context but is not a measure of value"], "correctIndex": 2, "explanation": "The 52-week range helps you understand recent moves. But a past price does not show the stock's value today." }
+      ],
+      "task": { "type": "VIEW_DETAIL", "text": "Open a stock in your watchlist and look at the 52-week range in its AI analysis.", "target": "watchlist" }
+    },
+    {
+      "code": "12.10",
+      "version": 1,
+      "title": "Herding and bubbles",
+      "durationMin": 3,
+      "objective": "Understand how following the crowd pushes prices away from value.",
+      "cards": [
+        { "title": "Herd behaviour", "body": "Herd behaviour is when individuals decide based on what others are doing rather than their own assessment. Assuming the crowd knows something is reassuring; moving with the majority gives a sense of not being alone even if you are wrong." },
+        { "title": "How bubbles form", "body": "As prices rise, more investors join the rise, and their buying pushes prices higher still. At some point, the reason for buying becomes the expectation that the price will keep rising rather than the company's value. A situation where prices drift far from value is called a bubble.", "visualBrief": "A Price line rising quickly far above a Value line and then falling sharply; the area between the two lines shaded as Bubble." },
+        { "title": "Signs of a bubble", "body": "Unprofitable companies trading at very high valuations, the spread of the idea that this time is different and inexperienced investors rushing into the market are among the signs of a bubble. The 2000 tech bubble showed many of these signs." },
+        { "title": "The difficulty of timing", "body": "Spotting a bubble does not mean knowing when it will burst. Prices can keep rising for a long time after drifting away from value. Trading on predictions of when a bubble will end therefore also carries big risks." },
+        { "title": "Precaution", "body": "Making your own assessment before moving with the crowd, and sticking to your investment policy and valuation criteria, protects against herd behaviour. Periods when everyone is talking about the same thing may be periods to be cautious." }
+      ],
+      "quiz": [
+        { "question": "What does herd behaviour refer to?", "options": ["Deciding by looking at what others do", "Deciding by independent analysis", "Never trading"], "correctIndex": 0, "explanation": "In herd behaviour, decisions rest on what others are doing rather than one's own assessment." },
+        { "question": "Which is a common sign of a bubble?", "options": ["Prices staying close to value", "Investor interest falling", "Unprofitable companies valued very highly"], "correctIndex": 2, "explanation": "Very high prices for unprofitable companies can show that buying rests on price expectations rather than value." },
+        { "question": "Which is correct about spotting a bubble?", "options": ["It also shows when it will burst", "It does not mean knowing when it will burst", "Bubbles burst immediately"], "correctIndex": 1, "explanation": "Prices can keep rising long after drifting from value. Seeing that a bubble exists is not the same as knowing when it ends." }
+      ]
+    },
+    {
+      "code": "12.11",
+      "version": 1,
+      "title": "Trading journal",
+      "durationMin": 3,
+      "objective": "Learn to make mistakes visible by recording decisions and reasons.",
+      "cards": [
+        { "title": "Trading journal", "body": "A trading journal is a log in which the reason, plan and result of every investment decision are recorded. Memory tends to recall past decisions as more logical and accurate than they were; a written record keeps what you actually thought." },
+        { "title": "What to record", "body": "For each trade, write down the date, stock, buy or sell, quantity, price and reason. Add the stop-loss level, profit target and your emotional state at the time of the trade. When the trade is closed, note the result and the lesson learned.", "visualBrief": "Journal row template with columns: Date, Stock, Direction, Quantity, Price, Reason, Stop-loss, Target, Emotion, Result, Lesson." },
+        { "title": "Seeing patterns", "body": "When the journal is reviewed after a few months, repeated mistakes become visible. For example, you may notice that most losses came from off-plan trades or that profit targets were never followed." },
+        { "title": "Process and outcome", "body": "A good decision can lead to a bad outcome, and a bad decision can bring a good outcome by luck. The journal lets you judge decisions by the information and reasoning at the time they were made, not by their outcomes. What can be improved over the long term is the process." },
+        { "title": "In this app", "body": "This app has no trading journal feature; a simple notes app or spreadsheet is enough. Keeping a short record of every trade in the simulator lets you understand your own decision habits before moving to real money." }
+      ],
+      "quiz": [
+        { "question": "What is the main purpose of a trading journal?", "options": ["Lowering commission", "Recording the reasons and results of decisions", "Predicting prices"], "correctIndex": 1, "explanation": "A journal records the reason, plan and result of each decision, which removes the misleading effect of memory." },
+        { "question": "What does a good decision leading to a bad outcome show?", "options": ["Decisions should be judged by process, not outcome", "The decision was definitely wrong", "The journal does not work"], "correctIndex": 0, "explanation": "Outcomes are affected by luck. A decision's quality should be judged by the information and reasoning at the time it was made." },
+        { "question": "What is the benefit of reviewing the journal after a few months?", "options": ["Past trades are deleted", "Commissions are refunded", "Repeated mistakes become visible"], "correctIndex": 2, "explanation": "Once enough records build up, repeated patterns of mistakes, such as off-plan trades, come to light." }
+      ]
+    },
+    {
+      "code": "12.12",
+      "version": 1,
+      "title": "Rules and discipline",
+      "durationMin": 3,
+      "objective": "Learn to limit emotional decisions with rules written in advance.",
+      "cards": [
+        { "title": "Why rules work", "body": "The moments when emotions run highest are the moments when deciding is hardest. Rules written in advance, at a calm time, take over the decision in these moments. That way, an investor does not have to decide afresh every time." },
+        { "title": "If-then rules", "body": "Effective rules should be clear and practical. If-then rules such as selling if the price falls to the stop-loss level, selling the excess if a position's weight passes 10%, or waiting 24 hours if you feel an urge to buy off-plan make decisions automatic.", "visualBrief": "Three rule cards: If the price falls to the stop-loss, sell; If a weight passes 10%, sell the excess; If you want an off-plan buy, wait 24 hours." },
+        { "title": "Checklist", "body": "Answering a short checklist before every trade is useful: the reason, the stop-loss level, whether position size fits the risk budget and whether the trade fits your investment policy. If one of these cannot be answered, that is reason enough to postpone." },
+        { "title": "Following the rule", "body": "Rules are worth only as much as they are followed. Breaking a rule because this time is different disables it exactly when it is needed most. If a rule is wrong, change it in a calm period; do not bend it during a trade." },
+        { "title": "Discipline is a habit", "body": "Discipline is not an innate trait but a habit built through repetition. Following your rules on every trade in the simulator offers a good environment to build this habit without the pressure of real money." }
+      ],
+      "quiz": [
+        { "question": "What is the main benefit of rules written in advance?", "options": ["They lock in returns", "They eliminate commission", "They take over the decision when emotions run high"], "correctIndex": 2, "explanation": "Rules are written at a calm time and take over the decision in moments when emotions run high." },
+        { "question": "What should be done if a rule seems wrong?", "options": ["Bend it during the trade", "Change it in a calm period", "Abandon it entirely at once"], "correctIndex": 1, "explanation": "Bending a rule during a trade disables it when it is most needed. Changes should be made in a calm period." },
+        { "question": "What is sensible if a question on the pre-trade checklist cannot be answered?", "options": ["Postpone the trade", "Trade immediately", "Increase the trade size"], "correctIndex": 0, "explanation": "An unanswered question shows the trade has not been thought through. Postponing it is sounder." }
+      ]
+    },
+    {
+      "code": "12.13",
+      "version": 1,
+      "title": "Level review",
+      "durationMin": 5,
+      "objective": "Reinforce psychological traps with scenario questions.",
+      "cards": [
+        { "title": "Summary: emotions and biases", "body": "Losses feel about twice as strong as gains, which leads to holding losers and selling winners early. FOMO leads to late purchases, panic selling to permanent losses and overconfidence to frequent trading and concentration." },
+        { "title": "Summary: tools", "body": "Seeking the opposing view counters confirmation bias, setting aside the purchase price counters anchoring and making your own assessment counters herding. A trading journal and rules written in advance are the most effective tools for limiting the damage from these biases." }
+      ],
+      "quiz": [
+        { "question": "What is selling a winning stock early and holding a losing one long called?", "options": ["Herd behaviour", "The disposition effect", "Anchoring"], "correctIndex": 1, "explanation": "The tendency to sell winners early and hold losers long is called the disposition effect." },
+        { "question": "What is the urge to buy, without a plan, a fast-rising stock everyone is talking about?", "options": ["FOMO", "Loss aversion", "Confirmation bias"], "correctIndex": 0, "explanation": "The urge to buy without a plan for fear of missing out on others' gains is called FOMO." },
+        { "question": "Waiting to sell a stock bought at $60, now $40, only once it gets back to break-even is which bias?", "options": ["Overconfidence", "Herd behaviour", "Anchoring"], "correctIndex": 2, "explanation": "The decision is tied to the purchase price rather than the stock's value today. This is a typical example of anchoring on the purchase price." },
+        { "question": "How much commission a week does someone making 20 trades of $2,500 at 0.04% pay?", "options": ["$2", "$20", "$200"], "correctIndex": 1, "explanation": "Each trade costs $2,500 x 0.0004 = $1. Twenty trades total $20." },
+        { "question": "Attributing a few successful trades entirely to your own skill is which bias?", "options": ["Overconfidence", "Loss aversion", "Panic selling"], "correctIndex": 0, "explanation": "Attributing gains to skill and losses to bad luck is a typical sign of overconfidence." },
+        { "question": "Reading only comments that support your view is which bias?", "options": ["Anchoring", "FOMO", "Confirmation bias"], "correctIndex": 2, "explanation": "Looking for information that supports your view and ignoring opposing information is confirmation bias." },
+        { "question": "Which statement about panic selling is correct?", "options": ["It is a sale planned in advance", "It can turn a temporary decline into a permanent loss", "It always reduces losses"], "correctIndex": 1, "explanation": "Panic selling is unplanned and can lock in the loss in a decline that could have recovered." },
+        { "question": "Which are the most effective tools for limiting the damage from biases?", "options": ["A trading journal and written rules", "Trading more often", "Following social media more"], "correctIndex": 0, "explanation": "A journal makes decisions visible, while rules take over the decision when emotions run high." }
+      ]
+    }
+  ]
+}

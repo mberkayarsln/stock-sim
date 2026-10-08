@@ -1,0 +1,243 @@
+{
+  "level": 10,
+  "title": "Hesaplı risk",
+  "sub": "Zarar kesme, pozisyon, risk/ödül",
+  "lessons": [
+    {
+      "code": "10.1",
+      "version": 1,
+      "title": "Riski tanımlamak",
+      "durationMin": 3,
+      "objective": "Riskin yalnızca oynaklık değil kalıcı sermaye kaybı olduğunu kavramak.",
+      "cards": [
+        { "title": "Riskin iki yüzü", "body": "Yatırımda risk çoğu zaman oynaklıkla, yani fiyatların ne kadar dalgalandığıyla ölçülür. Ancak yatırımcı için asıl önemli olan, sermayenin kalıcı olarak kaybedilme ihtimalidir. Geçici bir düşüş toparlanabilir; kalıcı bir kayıp ise geri gelmez." },
+        { "title": "Oynaklık ve kalıcı kayıp", "body": "Sağlam bir şirketin hissesi bir piyasa düşüşünde %30 değer kaybedip sonra toparlanabilir. İflas eden bir şirketin hissesi ise hiç toparlanmayabilir. İlki oynaklık, ikincisi kalıcı kayıptır; risk yönetiminin asıl amacı ikincisini önlemektir.", "visualBrief": "İki fiyat çizgisi: biri %30 düşüp eski seviyesine dönüyor ve Oynaklık etiketli; diğeri düşüp sıfıra yaklaşıyor ve Kalıcı kayıp etiketli." },
+        { "title": "Kalıcı kaybın kaynakları", "body": "Kalıcı kayıplar genellikle aşırı yoğunlaşma, çok pahalı fiyattan alım, aşırı borç kullanımı ve panikle en dipte satış gibi nedenlerden doğar. Bu nedenlerin çoğu, yatırımcının kendi kararlarıyla kontrol edilebilir." },
+        { "title": "Kaçınmak değil, yönetmek", "body": "Getiri elde etmek için risk almak gerekir; riskin tamamen ortadan kaldırılması getiriyi de ortadan kaldırır. Risk yönetimi, alınan riski bilinçli olarak seçmek, ölçmek ve sınırlamaktır." },
+        { "title": "Önce olası kayıp", "body": "Deneyimli yatırımcılar bir işleme girmeden önce ne kadar kazanabileceklerinden çok ne kadar kaybedebileceklerini sorar. Kayıpları sınırlı tutmak, sermayeyi korumayı ve yatırıma uzun süre devam edebilmeyi sağlar. Bu seviyedeki dersler bu sorunun yanıtını sayısallaştırır." }
+      ],
+      "quiz": [
+        { "question": "Risk yönetiminin asıl amacı hangisini önlemektir?", "options": ["Her türlü fiyat dalgalanmasını", "Kalıcı sermaye kaybını", "Komisyon ödemesini"], "correctIndex": 1, "explanation": "Fiyat dalgalanmaları yatırımın doğal bir parçasıdır ve çoğu zaman geçicidir. Risk yönetiminin asıl amacı geri gelmeyen kalıcı kayıpları önlemektir." },
+        { "question": "Aşağıdakilerden hangisi kalıcı kaybın yaygın bir nedenidir?", "options": ["Aşırı yoğunlaşma", "Çeşitlendirme", "Nakit yedeği tutmak"], "correctIndex": 0, "explanation": "Portföyün tek bir yatırıma yoğunlaşması, o yatırımdaki kalıcı bir sorunun portföyün tamamını etkilemesine yol açar." },
+        { "question": "Risk yönetimi neyi ifade eder?", "options": ["Riski tamamen ortadan kaldırmayı", "Yalnızca yüksek riskli işlemler yapmayı", "Riski bilinçli seçip ölçmeyi ve sınırlamayı"], "correctIndex": 2, "explanation": "Riskin tamamen kaldırılması getiriyi de ortadan kaldırır. Risk yönetimi, alınan riski bilinçli olarak seçmek, ölçmek ve sınırlamaktır." }
+      ]
+    },
+    {
+      "code": "10.2",
+      "version": 1,
+      "title": "Düşüş ve toparlanma",
+      "durationMin": 4,
+      "objective": "%50 kaybın neden %100 kazanç gerektirdiğini hesaplamak.",
+      "cards": [
+        { "title": "Kayıp asimetrisi", "body": "Kayıplar ve kazançlar simetrik değildir. %50 değer kaybeden bir portföyün başlangıç seviyesine dönmesi için %100 kazanması gerekir. $10.000 %50 kayıpla $5.000'a iner ve $5.000'ın yeniden $10.000 olması için ikiye katlanması gerekir." },
+        { "title": "Toparlanma tablosu", "body": "Gereken kazanç, kayıp büyüdükçe hızla artar. %10 kayıp için %11,1, %20 kayıp için %25, %30 kayıp için yaklaşık %42,9, %50 kayıp için %100 ve %75 kayıp için %300 kazanç gerekir.", "visualBrief": "Çubuk grafik, kayıp ve gereken kazanç çiftleri: %10 ile %11,1; %20 ile %25; %30 ile %42,9; %50 ile %100; %75 ile %300." },
+        { "title": "Hesap yöntemi", "body": "Gereken kazanç, 1 / (1 - kayıp oranı) - 1 formülüyle bulunur. %20 kayıpta 1 / 0,80 - 1 = 0,25, yani %25 kazanç gerekir. Bu formül, büyük kayıplardan kaçınmanın neden bu kadar önemli olduğunu gösterir." },
+        { "title": "Maksimum düşüş", "body": "Maksimum düşüş (maximum drawdown), bir yatırımın zirvesinden sonraki en düşük noktasına kadar yaşadığı en büyük yüzde kayıptır. $100.000'lık portföy $120.000'a çıkıp sonra $90.000'a inerse maksimum düşüş $30.000 / $120.000 = %25'tir." },
+        { "title": "Neden önemli", "body": "Maksimum düşüş, bir yatırımcının gerçekte ne kadar sıkıntıya katlanmak zorunda kalabileceğini gösterir. Getirisi yüksek ama maksimum düşüşü çok büyük bir yöntem, yatırımcının panikle satmasına yol açabilir. Bu nedenle getiriyle birlikte düşüş de değerlendirilir." }
+      ],
+      "quiz": [
+        { "question": "%40 değer kaybeden bir yatırımın başlangıç seviyesine dönmesi için yaklaşık ne kadar kazanması gerekir?", "options": ["%66,7", "%40", "%60"], "correctIndex": 0, "explanation": "Gereken kazanç 1 / (1 - 0,40) - 1 = 1 / 0,60 - 1 = yaklaşık %66,7'dir." },
+        { "question": "$50.000'lık portföy $80.000'a çıkıp $60.000'a inerse maksimum düşüş nedir?", "options": ["%20", "%33,3", "%25"], "correctIndex": 2, "explanation": "Maksimum düşüş zirveden ölçülür: ($80.000 - $60.000) / $80.000 = %25." },
+        { "question": "Kayıp asimetrisi neyi ifade eder?", "options": ["Kazanç ve kaybın her zaman eşit olmasını", "Kaybı telafi etmek için daha büyük oranda kazanç gerekmesini", "Kayıpların hiç telafi edilememesini"], "correctIndex": 1, "explanation": "Kayıp daha küçük bir tabana uygulandığı için, telafi etmek için gereken yüzde kazanç kayıptan her zaman daha büyüktür." }
+      ],
+      "task": { "type": "CHANGE_TIMEFRAME", "text": "Keşfet sekmesinden bir hisse açın ve grafiğin zaman aralığını 1Y olarak seçin; en büyük düşüşü bulun.", "target": "discover" }
+    },
+    {
+      "code": "10.3",
+      "version": 1,
+      "title": "Zarar kesme planı",
+      "durationMin": 4,
+      "objective": "İşleme girmeden önce zarar kesme seviyesini belirlemenin önemini öğrenmek.",
+      "cards": [
+        { "title": "Zarar kesme", "body": "Zarar kesme (stop-loss), fiyat önceden belirlenen bir seviyeye düştüğünde pozisyondan çıkma kararıdır. Amaç, bir işlemdeki kaybı kabul edilebilir bir düzeyde sınırlamaktır. Bu karar, işleme girmeden önce sakin bir zihinle verilmelidir." },
+        { "title": "Neden önceden", "body": "Fiyat düşerken karar vermek zordur; kayıptan kaçınma eğilimi yatırımcıyı biraz daha bekleme düşüncesine iter. Önceden belirlenmiş bir seviye, duygusal karar verme ihtimalini azaltır. Küçük bir kaybı kabul etmek, büyük bir kayba sürüklenmekten iyidir." },
+        { "title": "Seviyeyi belirlemek", "body": "Zarar kesme seviyesi rastgele bir yüzdeye değil, işlemin gerekçesine göre belirlenmelidir. $50'dan alınan bir hissede önemli destek $46 ise zarar kesme bu desteğin biraz altına, $45'e konulabilir. Destek kırılırsa alım gerekçesi de zayıflamış olur.", "visualBrief": "Fiyat ekseni: Giriş $50, Destek $46, Zarar kesme $45; giriş ile zarar kesme arası Risk bölgesi olarak gölgeli." },
+        { "title": "Stop emri ve boşluk riski", "body": "Birçok aracı kurum, fiyat belirlenen seviyeye ulaştığında otomatik satış yapan stop emri sunar. Ancak fiyat boşlukla açılırsa satış seviyenin çok altından gerçekleşebilir. $45 zarar kesme seviyesi olan bir hisse $40'tan açılırsa satış yaklaşık $40'tan yapılır." },
+        { "title": "Bu uygulamada", "body": "Bu uygulamada stop emri yoktur. Zarar kesme seviyenizi önceden belirleyip bir fiyat uyarısı kurabilir, uyarı geldiğinde planınıza göre market emirle satış yapabilirsiniz. Bu yöntem, kararı önceden vermenin disiplinini korur." }
+      ],
+      "quiz": [
+        { "question": "Zarar kesme seviyesi ne zaman belirlenmelidir?", "options": ["Fiyat düşmeye başladığında", "İşleme girmeden önce", "Kayıp %50'yi aştığında"], "correctIndex": 1, "explanation": "Fiyat düşerken duygular kararı zorlaştırır. Seviyeyi işleme girmeden önce belirlemek, kararın sakin bir zihinle verilmesini sağlar." },
+        { "question": "Zarar kesme seviyesini belirlemenin daha sağlıklı yolu hangisidir?", "options": ["İşlemin gerekçesine ve önemli seviyelere göre belirlemek", "Rastgele bir yüzde seçmek", "Hiç belirlememek"], "correctIndex": 0, "explanation": "Zarar kesme seviyesi, alım gerekçesinin geçersiz hale geldiği noktaya, örneğin önemli bir desteğin altına konulmalıdır." },
+        { "question": "Fiyat zarar kesme seviyesinin çok altında açılırsa stop emri ne olur?", "options": ["Belirlenen seviyeden gerçekleşir", "İptal edilir", "Seviyenin altından gerçekleşebilir"], "correctIndex": 2, "explanation": "Stop emri seviyeye ulaşıldığında piyasa fiyatından satışa dönüşür. Fiyat boşlukla açılırsa satış seviyenin altındaki açılış fiyatından yapılır." }
+      ]
+    },
+    {
+      "code": "10.4",
+      "version": 1,
+      "title": "Pozisyon büyüklüğü",
+      "durationMin": 5,
+      "objective": "Sermayenin belirli bir yüzdesini riske eden adedi hesaplamak.",
+      "cards": [
+        { "title": "Pozisyon büyüklüğü", "body": "Pozisyon büyüklüğü, bir hisseye ne kadar sermaye ayrılacağıdır. Doğru büyüklük, işlem yanlış gittiğinde portföyün ne kadar etkileneceğini belirler. Aynı hisse seçimi, farklı pozisyon büyüklükleriyle çok farklı sonuçlar doğurabilir." },
+        { "title": "İşlem başına risk", "body": "Yaygın bir yaklaşım, her işlemde toplam sermayenin küçük ve sabit bir yüzdesini riske etmektir; çoğu zaman %1 ile %2 arası tercih edilir. $100.000'lık portföyde %1 risk, tek bir işlemde en fazla $1.000 kaybetmeyi kabul etmek demektir." },
+        { "title": "Adet hesabı", "body": "Hisse başına risk, giriş fiyatı ile zarar kesme seviyesi arasındaki farktır. $50'dan girilen ve zarar kesme seviyesi $45 olan hissede risk hisse başına $5'tır. $1.000'lık risk bütçesiyle $1.000 / $5 = 200 adet alınabilir; bu da $10.000'lık bir pozisyondur.", "visualBrief": "Hesap şeması: Risk bütçesi $1.000, Hisse başına risk $50 - $45 = $5, Adet 200, Pozisyon değeri $10.000." },
+        { "title": "Seviye uzaklaştıkça adet azalır", "body": "Zarar kesme seviyesi girişten ne kadar uzaksa, aynı risk bütçesiyle o kadar az adet alınır. Aynı örnekte zarar kesme $40 olsaydı hisse başına risk $10 olur ve yalnızca 100 adet alınabilirdi. Böylece her işlemde kaybedilecek tutar aynı kalır." },
+        { "title": "Art arda kayıplar", "body": "İşlem başına %1 risk alan bir yatırımcı, art arda 10 kayıp yaşasa bile sermayesinin yaklaşık %10'unu kaybeder. İşlem başına %10 risk alan biri ise aynı seride sermayesinin yaklaşık üçte ikisini kaybedebilir. Küçük risk, kötü serilere dayanmayı sağlar." }
+      ],
+      "quiz": [
+        { "question": "$60.000'lık portföyde işlem başına %2 risk alınırsa en fazla kayıp ne olur?", "options": ["$600", "$12.000", "$1.200"], "correctIndex": 2, "explanation": "İşlem başına risk, sermaye ile risk oranının çarpımıdır: $60.000 x %2 = $1.200." },
+        { "question": "Risk bütçesi $600, giriş $30 ve zarar kesme $27 ise kaç adet alınabilir?", "options": ["20", "200", "100"], "correctIndex": 1, "explanation": "Hisse başına risk $30 - $27 = $3'tür. Adet $600 / $3 = 200 olur." },
+        { "question": "Zarar kesme seviyesi girişten uzaklaştıkça aynı risk bütçesiyle alınan adet ne olur?", "options": ["Azalır", "Artar", "Değişmez"], "correctIndex": 0, "explanation": "Hisse başına risk büyüdükçe, aynı risk bütçesine sığan adet azalır. Böylece toplam olası kayıp sabit kalır." }
+      ],
+      "task": { "type": "ORDER_FILLED", "text": "Takip listenizdeki bir hisseden, hesapladığınız pozisyon büyüklüğüne uygun adette market emirle alım yapın.", "target": "watchlist", "params": { "side": "BUY", "orderType": "MARKET" } }
+    },
+    {
+      "code": "10.5",
+      "version": 1,
+      "title": "Kâr alma planı",
+      "durationMin": 3,
+      "objective": "Kâr alma seviyesini önceden belirlemeyi ve limit emirle uygulamayı öğrenmek.",
+      "cards": [
+        { "title": "Kâr alma", "body": "Kâr alma, fiyat önceden belirlenen bir hedefe ulaştığında pozisyonun tamamını veya bir kısmını satmaktır. Zarar kesme gibi kâr alma seviyesi de işleme girmeden önce belirlenmelidir." },
+        { "title": "Neden plan gerekir", "body": "Fiyat yükselirken açgözlülük daha fazlasını beklemeye, küçük bir geri çekilme ise kazancı kaybetme korkusuyla erken satmaya iter. Önceden belirlenmiş bir hedef, bu iki duygunun kararları yönetmesini engeller." },
+        { "title": "Hedefi belirlemek", "body": "Kâr hedefi, önemli direnç seviyeleri veya değerleme tahmini gibi gerekçelere dayanmalıdır. $50'dan alınan bir hissede önemli direnç $65 civarındaysa, kâr alma hedefi bu seviyenin biraz altına, $64'e konulabilir.", "visualBrief": "Fiyat ekseni: Giriş $50, Kâr hedefi $64, Direnç $65; giriş ile hedef arası Kazanç bölgesi olarak gölgeli." },
+        { "title": "Limit emirle uygulama", "body": "Kâr alma hedefi limit satış emriyle doğrudan uygulanabilir; fiyat hedefe ulaştığında satış yapılır. Pozisyonun yalnızca bir kısmı için, örneğin 1 adet için emir vermek, kalan hisselerle yükselişe katılmaya devam etmeyi sağlar." },
+        { "title": "Esneklik", "body": "Plan katı bir kural değil, bir yol haritasıdır. Yeni ve önemli bir bilgi işlemin gerekçesini değiştirirse hedef yeniden değerlendirilebilir. Ancak bu değişiklik anlık fiyat hareketlerine değil, gerçek bir bilgiye dayanmalıdır." }
+      ],
+      "quiz": [
+        { "question": "Kâr alma seviyesi ne zaman belirlenmelidir?", "options": ["Fiyat yükselirken", "İşleme girmeden önce", "Pozisyon zarara geçtiğinde"], "correctIndex": 1, "explanation": "Kâr hedefi önceden belirlenirse açgözlülük ve korku kararları yönetemez. Bu nedenle işleme girmeden önce belirlenmelidir." },
+        { "question": "Önemli direnç $80 civarındaysa kâr hedefi için hangisi daha uygundur?", "options": ["Direncin biraz altı", "Direncin çok üzeri", "Giriş fiyatının altı"], "correctIndex": 0, "explanation": "Fiyat direnç bölgesinde zorlanabilir. Hedefi direncin biraz altına koymak, satışın gerçekleşme ihtimalini artırır." },
+        { "question": "Pozisyonun yalnızca bir kısmı için kâr alma emri vermenin avantajı nedir?", "options": ["Komisyonun sıfırlanması", "Zararın tamamen ortadan kalkması", "Kalan hisselerle yükselişe katılmaya devam etmek"], "correctIndex": 2, "explanation": "Kısmi satış kazancın bir bölümünü kesinleştirir. Kalan hisseler ise fiyat yükselmeye devam ederse kazanç sağlamayı sürdürür." }
+      ],
+      "task": { "type": "ORDER_PLACED", "text": "Elinizdeki hisseden 1 adet için Gün geçerlilikli, güncel fiyatın üzerindeki kâr hedefinize limit satış emri verin.", "target": "home", "params": { "side": "SELL", "orderType": "LIMIT" } }
+    },
+    {
+      "code": "10.6",
+      "version": 1,
+      "title": "Risk/ödül oranı",
+      "durationMin": 3,
+      "objective": "Olası kazancı olası kayıpla kıyaslayarak işlemleri değerlendirmek.",
+      "cards": [
+        { "title": "Risk/ödül oranı", "body": "Risk/ödül oranı, bir işlemde göze alınan olası kaybın beklenen olası kazanca oranıdır. Giriş $50, zarar kesme $45 ve kâr hedefi $65 ise risk hisse başına $5, ödül $15'tir. Bu işlemin risk/ödül oranı 1'e 3'tür.", "visualBrief": "Dikey fiyat ekseni: Kâr hedefi $65, Giriş $50, Zarar kesme $45; üstte yeşil Ödül $15, altta kırmızı Risk $5; yanında 1'e 3 etiketi." },
+        { "title": "Neden önemli", "body": "Risk/ödül oranı yüksek işlemlerde, yatırımcı işlemlerinin çoğunda yanılsa bile toplamda kâr edebilir. 1'e 3 oranlı işlemlerde, kazanılan bir işlem kaybedilen üç işlemi telafi eder." },
+        { "title": "Gerçekçi hedefler", "body": "Kâğıt üzerinde yüksek bir oran elde etmek için hedefi gerçek dışı uzağa koymak yanıltıcıdır. Hedef, fiyatın gerçekten ulaşabileceği seviyelere dayanmalıdır. Ulaşılması çok zor bir hedef, oran iyi görünse de işlemi kötüleştirir." },
+        { "title": "Oranları karşılaştırmak", "body": "İki işlem seçeneğinden birinde risk $4, ödül $6; diğerinde risk $5, ödül $15 olsun. İlkinin oranı 1'e 1,5, ikincisinin 1'e 3'tür. Diğer koşullar benzerse ikinci işlem, alınan riske göre daha fazla kazanç sunar." },
+        { "title": "Tek başına yetmez", "body": "Risk/ödül oranı kazanma ihtimalini hesaba katmaz. Oranı çok yüksek ama hedefe ulaşma ihtimali çok düşük bir işlem kârlı olmayabilir. Bu nedenle risk/ödül oranı kazanma oranıyla birlikte değerlendirilir; bu konu bir sonraki derste ele alınacaktır." }
+      ],
+      "quiz": [
+        { "question": "Giriş $40, zarar kesme $38 ve hedef $46 ise risk/ödül oranı nedir?", "options": ["1'e 3", "1'e 2", "1'e 6"], "correctIndex": 0, "explanation": "Risk $40 - $38 = $2, ödül $46 - $40 = $6'dır. Oran $2'ye $6, yani 1'e 3'tür." },
+        { "question": "1'e 3 oranlı işlemlerde kazanılan bir işlem kaç kaybı telafi eder?", "options": ["Bir", "Altı", "Üç"], "correctIndex": 2, "explanation": "Kazanç riskin üç katı olduğu için tek bir kazanç, aynı büyüklükteki üç kaybı telafi eder." },
+        { "question": "Risk/ödül oranının tek başına yetersiz kalmasının nedeni nedir?", "options": ["Komisyonu içermesi", "Kazanma ihtimalini hesaba katmaması", "Hisse fiyatına bağlı olması"], "correctIndex": 1, "explanation": "Oran yalnızca kazanç ve kaybın büyüklüğünü karşılaştırır. Hedefe ulaşma ihtimali düşükse yüksek oran kârlılık sağlamayabilir." }
+      ]
+    },
+    {
+      "code": "10.7",
+      "version": 1,
+      "title": "Kazanma oranı ve beklenen değer",
+      "durationMin": 5,
+      "objective": "Kazanma oranını risk/ödülle birleştirip beklenen değeri hesaplamak.",
+      "cards": [
+        { "title": "Kazanma oranı", "body": "Kazanma oranı, işlemlerin yüzde kaçının kârla sonuçlandığıdır. 10 işlemden 4'ü kârlı kapanmışsa kazanma oranı %40'tır. Yüksek kazanma oranı tek başına kârlılığı göstermez; kazançların ve kayıpların büyüklüğü de önemlidir." },
+        { "title": "Beklenen değer", "body": "Beklenen değer, aynı türden çok sayıda işlemde işlem başına ortalama sonucu gösterir. Kazanma oranı ile ortalama kazancın çarpımından, kaybetme oranı ile ortalama kaybın çarpımı çıkarılarak bulunur." },
+        { "title": "Bir örnek", "body": "Kazanma oranı %40, ortalama kazanç $300 ve ortalama kayıp $100 olsun. Beklenen değer 0,40 x $300 - 0,60 x $100 = $120 - $60 = $60'dır. İşlemlerin çoğu kayıpla sonuçlansa da işlem başına ortalama $60 kazanç beklenir.", "visualBrief": "Hesap şeması: Kazanma %40 x $300 = $120, Kaybetme %60 x $100 = $60, Beklenen değer $120 - $60 = $60." },
+        { "title": "Başa baş kazanma oranı", "body": "Belirli bir risk/ödül oranında, maliyetler hariç zarar etmemek için gereken en düşük kazanma oranı 1 / (1 + ödül/risk) formülüyle bulunur. 1'e 2 oranlı işlemlerde bu oran 1 / 3 = yaklaşık %33,3'tür. Kazanma oranı bunun üzerindeyse beklenen değer pozitiftir." },
+        { "title": "Yüksek kazanma oranı tuzağı", "body": "İşlemlerin %90'ını küçük kârlarla kapatıp birkaç işlemde büyük kayıp yaşayan bir yatırımcı, yüksek kazanma oranına rağmen zarar edebilir. Kârları erken alıp kayıpları büyütmek, bu durumun en yaygın nedenidir." },
+        { "title": "Örneklem büyüklüğü", "body": "Beklenen değer, çok sayıda işlemde ortaya çıkan ortalamadır. Az sayıda işlemde sonuçlar büyük ölçüde şansa bağlıdır. Bir yöntemi yalnızca birkaç işleme bakarak değerlendirmek yanıltıcı olabilir." }
+      ],
+      "quiz": [
+        { "question": "Kazanma oranı %50, ortalama kazanç $200 ve ortalama kayıp $100 ise beklenen değer nedir?", "options": ["$100", "$50", "$150"], "correctIndex": 1, "explanation": "Beklenen değer 0,50 x $200 - 0,50 x $100 = $100 - $50 = $50'dır." },
+        { "question": "1'e 3 oranlı işlemlerde başa baş kazanma oranı nedir?", "options": ["%25", "%33,3", "%75"], "correctIndex": 0, "explanation": "Başa baş oranı 1 / (1 + 3) = 1 / 4 = %25'tir. Kazanma oranı bunun üzerindeyse beklenen değer pozitiftir." },
+        { "question": "Yüksek kazanma oranına rağmen zarar edilmesinin yaygın nedeni nedir?", "options": ["Komisyonların düşük olması", "Çok fazla çeşitlendirme", "Kârları erken alıp kayıpları büyütmek"], "correctIndex": 2, "explanation": "Kazançlar küçük, kayıplar büyük olduğunda çok sayıda küçük kazanç birkaç büyük kayıpla silinebilir." }
+      ]
+    },
+    {
+      "code": "10.8",
+      "version": 1,
+      "title": "Kademeli giriş ve çıkış",
+      "durationMin": 3,
+      "objective": "Pozisyona parça parça girip çıkmanın riski nasıl dağıttığını anlamak.",
+      "cards": [
+        { "title": "Kademeli giriş", "body": "Kademeli giriş, pozisyonu tek seferde değil, birkaç parçada kurmaktır. Örneğin 300 adetlik bir pozisyon üç farklı zamanda 100'er adet alınarak oluşturulabilir. Bu yöntem, tek bir yanlış zamanlamanın etkisini azaltır.", "visualBrief": "Fiyat çizgisi üzerinde üç alım noktası: 1. alım 100 adet, 2. alım 100 adet, 3. alım 100 adet; altta Toplam 300 adet." },
+        { "title": "Kademeli çıkış", "body": "Kademeli çıkış, pozisyonu parça parça satmaktır. Örneğin hedefe ulaşıldığında pozisyonun yarısı satılıp kalanı için yeni bir hedef belirlenebilir. Böylece kazancın bir kısmı kesinleştirilirken yükselişin devamından yararlanma imkânı korunur." },
+        { "title": "Risk ve maliyet", "body": "Kademeli giriş ve çıkış riski zaman içine yayar, ancak her parça ayrı bir işlem olduğu için toplam komisyonu artırabilir. Komisyonun yüzde olarak alındığı durumlarda bu fark küçüktür; sabit ücretli aracı kurumlarda ise belirgin olabilir." },
+        { "title": "Kurallı uygulama", "body": "Kademeli işlemler de önceden planlanmalıdır. Kaç parçada, hangi fiyat veya zamanlarda alım ya da satım yapılacağı işleme girmeden belirlenirse, anlık duygulara göre davranma ihtimali azalır." },
+        { "title": "Ortalama maliyete etkisi", "body": "Kademeli girişte her alım ortalama maliyeti değiştirir. Fiyat düşerken yapılan ek alımlar ortalamayı düşürür, ancak toplam riski de artırır. Ek alımların toplam pozisyon büyüklüğü ve zarar kesme planıyla uyumlu olması gerekir." }
+      ],
+      "quiz": [
+        { "question": "Kademeli girişin temel amacı nedir?", "options": ["Komisyonu sıfırlamak", "Pozisyonu hemen büyütmek", "Yanlış zamanlamanın etkisini azaltmak"], "correctIndex": 2, "explanation": "Pozisyonu birkaç parçada kurmak, tek bir alım anının kötü seçilmesinin etkisini sınırlar." },
+        { "question": "Hedefe ulaşıldığında pozisyonun yarısını satmak hangi yaklaşımdır?", "options": ["Kademeli giriş", "Kademeli çıkış", "Zarar kesme"], "correctIndex": 1, "explanation": "Pozisyonu parça parça satmak kademeli çıkıştır. Kazancın bir kısmı kesinleşirken kalan hisseler pozisyonda kalır." },
+        { "question": "Kademeli işlemlerin olası dezavantajı nedir?", "options": ["Toplam komisyonun artabilmesi", "Riskin artması", "Hiç kâr edilememesi"], "correctIndex": 0, "explanation": "Her parça ayrı bir işlem olduğu için özellikle sabit ücretli aracı kurumlarda toplam komisyon artabilir." }
+      ],
+      "task": { "type": "PARTIAL_SELL", "text": "Portföyünüzdeki bir hisseden market emirle 1 adet satarak kademeli çıkışı deneyin.", "target": "home", "params": { "side": "SELL" } }
+    },
+    {
+      "code": "10.9",
+      "version": 1,
+      "title": "Korelasyon",
+      "durationMin": 3,
+      "objective": "Birlikte hareket eden varlıkların çeşitlendirmeyi nasıl zayıflattığını anlamak.",
+      "cards": [
+        { "title": "Korelasyon nedir", "body": "Korelasyon, iki varlığın fiyatlarının birlikte hareket etme eğilimini ölçer ve -1 ile +1 arasında değer alır. +1 her zaman aynı yönde, -1 her zaman ters yönde hareketi, 0 ise belirgin bir ilişki olmadığını gösterir.", "visualBrief": "Üç küçük grafik: +1 iki çizgi aynı yönde, 0 çizgiler ilişkisiz, -1 çizgiler ters yönde; her biri değeriyle etiketli." },
+        { "title": "Çeşitlendirmeye etkisi", "body": "Korelasyonu yüksek varlıklar birlikte düştüğü için birbirinin riskini azaltmaz. Korelasyonu 0,9 olan iki hisseye sahip olmak, risk açısından neredeyse tek bir hisseye sahip olmak gibidir. Çeşitlendirmenin faydası, korelasyonu düşük varlıkları birleştirmekten gelir." },
+        { "title": "Tipik korelasyonlar", "body": "Aynı sektördeki şirketlerin hisseleri genellikle yüksek korelasyon gösterir. Farklı sektörlerdeki hisselerin korelasyonu daha düşüktür. Hisseler ile tahviller arasındaki korelasyon ise dönemden döneme değişir ve bazen negatif olur." },
+        { "title": "Krizlerde korelasyon artar", "body": "Sakin dönemlerde düşük korelasyonlu görünen varlıklar kriz anlarında birlikte düşebilir. Panik dönemlerinde yatırımcılar her şeyi satmaya yöneldiği için korelasyonlar yükselir. Çeşitlendirme, tam da en çok ihtiyaç duyulduğunda zayıflayabilir." },
+        { "title": "Pratik yaklaşım", "body": "Korelasyonu hesaplamak her zaman gerekmez. Portföydeki şirketlerin farklı sektörlerde faaliyet göstermesine, farklı ekonomik koşullardan etkilenmesine ve farklı müşterilere hizmet vermesine dikkat etmek pratik bir başlangıçtır." }
+      ],
+      "quiz": [
+        { "question": "Korelasyonu -1 olan iki varlık nasıl hareket eder?", "options": ["Her zaman aynı yönde", "Her zaman ters yönde", "Birbirinden bağımsız"], "correctIndex": 1, "explanation": "-1 korelasyon, iki varlığın her zaman ters yönde hareket ettiğini gösterir. +1 aynı yönde, 0 ise ilişkisiz hareketi ifade eder." },
+        { "question": "Korelasyonu 0,9 olan iki hisse için hangisi doğrudur?", "options": ["Birbirinin riskini çok az azaltır", "Çok iyi çeşitlendirme sağlar", "Her zaman ters yönde hareket eder"], "correctIndex": 0, "explanation": "Yüksek korelasyonlu hisseler çoğu zaman birlikte hareket eder. Biri düşerken diğeri de düşeceği için risk iyi dağılmaz." },
+        { "question": "Kriz dönemlerinde korelasyonlar genellikle ne olur?", "options": ["Düşer", "Sıfırlanır", "Yükselir"], "correctIndex": 2, "explanation": "Panik dönemlerinde yatırımcılar her şeyi satmaya yönelir. Bu da varlıkların birlikte düşmesine ve korelasyonların yükselmesine yol açar." }
+      ],
+      "task": { "type": "DIVERSIFY", "text": "Keşfet sekmesinden farklı sektörlerdeki şirketleri seçerek portföyünüzdeki hisse sayısını en az 4'e çıkarın.", "target": "discover", "params": { "side": "BUY", "count": 4 } }
+    },
+    {
+      "code": "10.10",
+      "version": 1,
+      "title": "Kuyruk riski ve kara kuğu",
+      "durationMin": 3,
+      "objective": "Nadir ama yıkıcı olayların modellerde neden hafife alındığını kavramak.",
+      "cards": [
+        { "title": "Olağan ve olağandışı", "body": "Fiyat hareketlerinin büyük çoğunluğu küçük ve olağandır. Ancak nadir görülen çok büyük hareketler, toplam sonucu orantısız biçimde etkiler. Bu uç olayların riskine kuyruk riski denir." },
+        { "title": "Modeller neden yanılır", "body": "Birçok risk modeli, fiyat hareketlerinin büyük kısmının ortalama etrafında toplandığı ve uç hareketlerin çok nadir olduğu varsayımına dayanır. Gerçek piyasalarda uç hareketler bu modellerin öngördüğünden çok daha sık yaşanır.", "visualBrief": "İki dağılım eğrisi üst üste: ince kuyruklu Model varsayımı ve uçları daha kalın Gerçek piyasa; kalın kuyruk bölgeleri vurgulu." },
+        { "title": "Bir örnek", "body": "19 Ekim 1987'de S&P 500 endeksi tek günde yaklaşık %20 değer kaybetti. Yaygın risk modellerine göre böyle bir hareketin neredeyse imkânsız olması gerekiyordu. Bu olay, modellerin uç riskleri hafife alabileceğini gösteren önemli bir örnektir." },
+        { "title": "Kara kuğu", "body": "Kara kuğu, önceden öngörülmesi çok zor, etkisi çok büyük ve sonradan bakıldığında açıklanabilir görünen olaylar için kullanılan bir terimdir. Nassim Nicholas Taleb tarafından yaygınlaştırılmıştır. Salgınlar ve ani finansal krizler bu tür olaylara örnek gösterilir." },
+        { "title": "Kuyruk riskine karşı", "body": "Kuyruk riskleri tahmin edilemez, ancak etkileri sınırlanabilir. Aşırı borçtan kaçınmak, tek bir pozisyona veya sektöre aşırı yoğunlaşmamak ve yeterli nakit tutmak, beklenmedik olayların portföyü yok etmesini önlemeye yardımcı olur." }
+      ],
+      "quiz": [
+        { "question": "Kuyruk riski neyi ifade eder?", "options": ["Nadir ama çok büyük hareketlerin riskini", "Günlük küçük fiyat hareketlerini", "Komisyon maliyetlerini"], "correctIndex": 0, "explanation": "Kuyruk riski, olasılık dağılımının uçlarında yer alan nadir ama çok büyük etkili olayların riskidir." },
+        { "question": "19 Ekim 1987'de S&P 500 endeksi tek günde yaklaşık ne kadar düştü?", "options": ["%5", "%50", "%20"], "correctIndex": 2, "explanation": "S&P 500 endeksi 19 Ekim 1987'de tek günde yaklaşık %20 değer kaybetti. Bu, yaygın modellerin neredeyse imkânsız gördüğü bir hareketti." },
+        { "question": "Kuyruk riskine karşı hangisi etkili bir önlemdir?", "options": ["Tek bir hisseye yoğunlaşmak", "Aşırı yoğunlaşmadan ve borçtan kaçınmak", "Yüksek borçla yatırım yapmak"], "correctIndex": 1, "explanation": "Kuyruk olayları tahmin edilemez. Yoğunlaşmadan ve borçtan kaçınmak, bu olayların portföye vereceği zararı sınırlar." }
+      ]
+    },
+    {
+      "code": "10.11",
+      "version": 1,
+      "title": "Portföy risk limitleri",
+      "durationMin": 3,
+      "objective": "Kabul edilebilir en büyük düşüşü ve yoğunlaşma sınırını belirlemek.",
+      "cards": [
+        { "title": "Neden limit", "body": "Tek tek işlemlerdeki risk kontrolü önemlidir, ancak portföyün bütününe dair sınırlar da gerekir. Önceden belirlenmiş limitler, piyasa sert hareket ettiğinde ne yapılacağını önceden netleştirir." },
+        { "title": "Pozisyon ve sektör limitleri", "body": "Yaygın bir yaklaşım, tek bir hisseye portföyün %5 ile %10'undan, tek bir sektöre ise %25 civarından fazla ağırlık vermemektir. Bu oranlar kişiye göre değişebilir; önemli olan limitin önceden belirlenmesi ve uygulanmasıdır.", "visualBrief": "Kural kartı: Tek hisse en fazla %10, Tek sektör en fazla %25, Maksimum düşüş sınırı %20." },
+        { "title": "Maksimum düşüş sınırı", "body": "Portföy için kabul edilebilir en büyük düşüşü önceden belirlemek yararlıdır. Örneğin portföy zirvesinden %20 düştüğünde yeni işlem yapmayı durdurup stratejiyi gözden geçirmek bir kural olabilir. Bu kural, kötü bir dönemde zararın kontrolsüz büyümesini önler." },
+        { "title": "Yoğunlaşmanın sessiz büyümesi", "body": "Başlangıçta dengeli kurulan bir portföyde, çok yükselen bir hissenin ağırlığı zamanla limitin üzerine çıkabilir. %10 ağırlıkla başlayan bir hisse ikiye katlanır ve diğerleri değişmezse ağırlığı yaklaşık %18'e çıkar. Limitler düzenli olarak kontrol edilmelidir." },
+        { "title": "Kuralları yazmak", "body": "Risk limitlerini yazılı hale getirmek onları uygulamayı kolaylaştırır. Piyasa sakinken belirlenen kurallar, piyasa sertleştiğinde verilecek kararlardan genellikle daha sağlıklıdır. Bu yaklaşım ileriki bir seviyede yeniden ele alınacaktır." }
+      ],
+      "quiz": [
+        { "question": "%10 ağırlıkla başlayan bir hisse ikiye katlanır, diğerleri değişmezse ağırlığı yaklaşık ne olur?", "options": ["%20", "%18", "%10"], "correctIndex": 1, "explanation": "Portföy $100 iken hisse $10'dan $20'ye çıkar ve portföy $110 olur. Ağırlık $20 / $110 = yaklaşık %18'dir." },
+        { "question": "Risk limitleri ne zaman belirlenmelidir?", "options": ["Piyasa sakinken, önceden", "Sert bir düşüşün ortasında", "Hiç belirlenmesine gerek yoktur"], "correctIndex": 0, "explanation": "Sakin dönemde belirlenen kurallar, duyguların yoğun olduğu sert piyasalarda verilecek kararlardan genellikle daha sağlıklıdır." },
+        { "question": "Maksimum düşüş sınırının amacı nedir?", "options": ["Komisyonu azaltmak", "Getiriyi artırmak", "Kötü dönemde zararın kontrolsüz büyümesini önlemek"], "correctIndex": 2, "explanation": "Önceden belirlenmiş bir düşüş sınırı, kötü bir dönemde durup stratejiyi gözden geçirmeyi sağlar ve zararın büyümesini sınırlar." }
+      ]
+    },
+    {
+      "code": "10.12",
+      "version": 1,
+      "title": "Seviye değerlendirmesi",
+      "durationMin": 5,
+      "objective": "Risk yönetimini hesap ve senaryo sorularıyla pekiştirmek.",
+      "cards": [
+        { "title": "Özet: kayıp ve pozisyon", "body": "%50 kayıp, telafi için %100 kazanç gerektirir; bu nedenle büyük kayıplardan kaçınmak önceliklidir. Zarar kesme seviyesi işleme girmeden belirlenir. Pozisyon büyüklüğü, risk bütçesinin hisse başına riske bölünmesiyle hesaplanır." },
+        { "title": "Özet: oranlar ve limitler", "body": "Risk/ödül oranı ile kazanma oranı birlikte beklenen değeri belirler. Korelasyonu yüksek varlıklar riski azaltmaz ve korelasyonlar krizlerde artar. Pozisyon, sektör ve düşüş limitleri portföyü kuyruk risklerine karşı korur." }
+      ],
+      "quiz": [
+        { "question": "%25 kayıp için gereken toparlanma kazancı yaklaşık nedir?", "options": ["%25", "%33,3", "%50"], "correctIndex": 1, "explanation": "Gereken kazanç 1 / (1 - 0,25) - 1 = 1 / 0,75 - 1 = yaklaşık %33,3'tür." },
+        { "question": "$80.000 portföy, %1 risk, giriş $40 ve zarar kesme $36 ise kaç adet alınabilir?", "options": ["200", "20", "800"], "correctIndex": 0, "explanation": "Risk bütçesi $80.000 x %1 = $800, hisse başına risk $4'tür. Adet $800 / $4 = 200 olur." },
+        { "question": "Giriş $20, zarar kesme $18 ve hedef $26 ise risk/ödül oranı nedir?", "options": ["1'e 2", "1'e 4", "1'e 3"], "correctIndex": 2, "explanation": "Risk $2, ödül $6'dır. Oran $2'ye $6, yani 1'e 3'tür." },
+        { "question": "Kazanma oranı %30, ortalama kazanç $500 ve ortalama kayıp $150 ise beklenen değer nedir?", "options": ["$105", "$45", "$150"], "correctIndex": 1, "explanation": "Beklenen değer 0,30 x $500 - 0,70 x $150 = $150 - $105 = $45'tir." },
+        { "question": "$200.000'lık portföy $250.000'a çıkıp $175.000'a inerse maksimum düşüş nedir?", "options": ["%30", "%12,5", "%25"], "correctIndex": 0, "explanation": "Maksimum düşüş zirveden ölçülür: ($250.000 - $175.000) / $250.000 = %30." },
+        { "question": "1'e 1 oranlı işlemlerde başa baş kazanma oranı nedir?", "options": ["%33,3", "%25", "%50"], "correctIndex": 2, "explanation": "Başa baş oranı 1 / (1 + 1) = %50'dir. Kazanç ve kayıp eşit olduğunda işlemlerin yarısından fazlasını kazanmak gerekir." },
+        { "question": "Korelasyonu düşük varlıkları birleştirmenin faydası nedir?", "options": ["Komisyonu düşürür", "Riski daha iyi dağıtır", "Getiriyi kesinleştirir"], "correctIndex": 1, "explanation": "Korelasyonu düşük varlıklar aynı anda düşme eğiliminde değildir. Bu da portföy riskinin daha iyi dağılmasını sağlar." },
+        { "question": "Bu uygulamada stop emri olmadığına göre zarar kesme planı nasıl uygulanabilir?", "options": ["Fiyat uyarısı kurup uyarı gelince satarak", "Hiç uygulanamaz", "Limit alış emri vererek"], "correctIndex": 0, "explanation": "Zarar kesme seviyesine bir fiyat uyarısı kurulabilir. Uyarı geldiğinde plana göre market emirle satış yapılır." }
+      ]
+    }
+  ]
+}

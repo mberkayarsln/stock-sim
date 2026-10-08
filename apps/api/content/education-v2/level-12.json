@@ -1,0 +1,258 @@
+{
+  "level": 12,
+  "title": "Yatırım psikolojisi",
+  "sub": "Duygular, yanlılıklar, disiplin",
+  "lessons": [
+    {
+      "code": "12.1",
+      "version": 1,
+      "title": "Kararlarda duygular",
+      "durationMin": 3,
+      "objective": "Yatırım kararlarında duyguların ve zihinsel kısayolların rolünü kavramak.",
+      "cards": [
+        { "title": "Rasyonel yatırımcı varsayımı", "body": "Klasik finans teorisi, yatırımcıların tüm bilgiyi değerlendirip mantıklı kararlar verdiğini varsayar. Davranışsal finans ise insanların sistematik olarak bu varsayımdan saptığını gösterir. Bu sapmalar rastgele değildir; öngörülebilir kalıplar izler." },
+        { "title": "İki düşünme biçimi", "body": "Psikolog Daniel Kahneman düşünmeyi iki biçimde tanımlar: hızlı, sezgisel ve duygusal düşünme ile yavaş, dikkatli ve mantıksal düşünme. Günlük kararların çoğunda hızlı düşünme işe yarar, ancak yatırım gibi belirsiz ve karmaşık kararlarda sık sık yanıltır.", "visualBrief": "İki kutu: Hızlı düşünme (sezgisel, otomatik, duygusal) ve Yavaş düşünme (dikkatli, bilinçli, mantıksal); aralarında Karar oku." },
+        { "title": "Zihinsel kısayollar", "body": "Beyin, karmaşık durumlarda karar vermeyi kolaylaştırmak için zihinsel kısayollar kullanır. Bu kısayollar zaman kazandırır, ancak bilişsel yanlılık denen sistematik hatalara yol açabilir. Bu seviyede yatırımda en sık görülen yanlılıklar ele alınacaktır." },
+        { "title": "Para ve duygu", "body": "Para; korku, açgözlülük, pişmanlık ve gurur gibi güçlü duyguları tetikler. Fiyatların sürekli değiştiğini görmek bu duyguları daha da yoğunlaştırır. Duygular kararlara karıştıkça plan dışı işlemler yapma ihtimali artar." },
+        { "title": "Farkındalık ilk adımdır", "body": "Yanlılıklardan tamamen kurtulmak mümkün değildir; deneyimli profesyoneller de onlardan etkilenir. Ancak onları tanımak, ne zaman devreye girdiklerini fark etmeyi ve önlem almayı sağlar. Kurallar ve kayıt tutmak bu önlemlerin başında gelir." }
+      ],
+      "quiz": [
+        { "question": "Davranışsal finans neyi inceler?", "options": ["Yalnızca şirket bilançolarını", "Yatırımcıların sistematik karar sapmalarını", "Merkez bankası kararlarını"], "correctIndex": 1, "explanation": "Davranışsal finans, yatırımcıların mantıklı karar varsayımından nasıl ve neden sistematik olarak saptığını inceler." },
+        { "question": "Bilişsel yanlılıklar neden ortaya çıkar?", "options": ["Beynin kullandığı zihinsel kısayollar nedeniyle", "Yalnızca bilgi eksikliği nedeniyle", "Komisyonlar nedeniyle"], "correctIndex": 0, "explanation": "Beyin karar vermeyi hızlandırmak için kısayollar kullanır. Bu kısayollar belirsiz durumlarda sistematik hatalara yol açabilir." },
+        { "question": "Yanlılıklarla ilgili hangisi doğrudur?", "options": ["Deneyimli yatırımcılar onlardan etkilenmez", "Tamamen ortadan kaldırılabilir", "Tanınmaları önlem almayı kolaylaştırır"], "correctIndex": 2, "explanation": "Yanlılıklar herkesi etkiler ve tamamen ortadan kaldırılamaz. Ancak tanındıklarında kurallar ve kayıtla zararları sınırlanabilir." }
+      ]
+    },
+    {
+      "code": "12.2",
+      "version": 1,
+      "title": "Kayıptan kaçınma",
+      "durationMin": 3,
+      "objective": "Kaybın acısının kazancın hazzından güçlü hissedilmesinin etkisini anlamak.",
+      "cards": [
+        { "title": "Kayıp daha çok acıtır", "body": "Kayıptan kaçınma (loss aversion), bir kaybın verdiği acının aynı büyüklükteki bir kazancın verdiği hazdan daha güçlü hissedilmesidir. Araştırmalar, insanların kayıpları aynı tutardaki kazançlardan yaklaşık iki kat daha güçlü hissettiğini göstermektedir.", "visualBrief": "Terazi: bir kefede $100 kazanç, diğerinde $100 kayıp; kayıp kefesi yaklaşık iki kat ağır görünüyor." },
+        { "title": "Yatırıma etkisi", "body": "Kayıptan kaçınma, zarardaki bir pozisyonu satmayı zorlaştırır; çünkü satış, kaybı kesinleştirmek ve acıyı kabul etmek demektir. Yatırımcı bu nedenle zarar eden hisseyi toparlanacağı umuduyla gereğinden uzun tutabilir." },
+        { "title": "Aşırı temkin", "body": "Kayıptan kaçınma ters yönde de etki eder. Küçük dalgalanmalardan bile rahatsız olan bir yatırımcı, uzun vadeli hedefine göre çok düşük riskli araçlarda kalabilir. Bu da enflasyon karşısında satın alma gücü kaybına yol açabilir." },
+        { "title": "Sık bakmanın etkisi", "body": "Portföye çok sık bakmak, kısa vadeli dalgalanmaları daha çok kayıp olarak görmeye yol açar. Uzun vadede yükselen bir portföy bile günlük bakıldığında neredeyse her iki günden birinde düşüş gösterebilir. Bu da kayıp hissini ve gereksiz işlem isteğini artırır." },
+        { "title": "Önlem", "body": "Zarar kesme seviyesini işleme girmeden belirlemek, kaybı kabul etme kararını duyguların yoğun olmadığı bir ana taşır. Portföye daha seyrek ve önceden belirlenmiş aralıklarla bakmak da kayıp hissinin kararları yönetmesini azaltır." }
+      ],
+      "quiz": [
+        { "question": "Kayıptan kaçınma neyi ifade eder?", "options": ["Kaybın eşit kazançtan daha güçlü hissedilmesini", "Hiç yatırım yapmamayı", "Kayıpları hemen kesmeyi"], "correctIndex": 0, "explanation": "Kayıptan kaçınma, kayıpların aynı tutardaki kazançlardan yaklaşık iki kat daha güçlü hissedilmesidir." },
+        { "question": "Kayıptan kaçınma yatırımcıyı genellikle ne yapmaya iter?", "options": ["Kârdaki hisseyi uzun tutmaya", "Daha fazla çeşitlendirmeye", "Zarardaki hisseyi gereğinden uzun tutmaya"], "correctIndex": 2, "explanation": "Satış kaybı kesinleştirdiği için yatırımcı zarardaki hisseyi toparlanma umuduyla gereğinden uzun tutabilir." },
+        { "question": "Portföye çok sık bakmanın etkisi nedir?", "options": ["Getiriyi artırır", "Kayıp hissini ve gereksiz işlem isteğini artırır", "Riski azaltır"], "correctIndex": 1, "explanation": "Kısa vadede düşüş görülen günler sık olduğu için sık bakmak kayıp hissini besler ve plan dışı işlem isteğini artırır." }
+      ]
+    },
+    {
+      "code": "12.3",
+      "version": 1,
+      "title": "Elden çıkarma etkisi",
+      "durationMin": 3,
+      "objective": "Kazananı erken satıp kaybedeni uzun tutma eğilimini tanımak.",
+      "cards": [
+        { "title": "Elden çıkarma etkisi", "body": "Elden çıkarma etkisi (disposition effect), yatırımcıların kârdaki hisseleri erken satıp zarardaki hisseleri uzun süre tutma eğilimidir. Kâr gerçekleştirmek gurur, zarar gerçekleştirmek pişmanlık hissi verdiği için bu davranış doğal görünür.", "visualBrief": "İki hisse kutusu: Kârdaki hisse yanında Hemen sat oku, Zarardaki hisse yanında Bekle oku; altta Elden çıkarma etkisi etiketi." },
+        { "title": "Neden zararlıdır", "body": "Bu eğilim, portföyde iyi performans gösteren hisselerin azalmasına, zayıf performans gösterenlerin ise birikmesine yol açar. Araştırmalar, bireysel yatırımcıların sattığı kârdaki hisselerin, tuttukları zarardaki hisselerden sonraki dönemde daha iyi performans gösterdiğini bulmuştur." },
+        { "title": "Kazananı erken satmak", "body": "Kârdaki bir hisseyi kazancı kaybetme korkusuyla erken satmak, yükselişin devamından yararlanmayı engeller. Satış kararı hissenin değerine değil yalnızca kâr hissine dayanırsa, kaliteli yatırımlardan erken vazgeçilebilir." },
+        { "title": "Doğru soru", "body": "Bir hisseyi tutmaya devam ederken sorulacak soru ona ne kadar ödendiği değil, bugünkü bilgilerle o hisseyi yeniden alıp almayacağınızdır. Bugün almayacağınız bir hisseyi yalnızca zararda olduğu için tutmak, kayıptan kaçınmanın bir sonucudur." },
+        { "title": "Önlem", "body": "Her pozisyon için işleme girmeden zarar kesme ve kâr alma planı belirlemek, satış kararlarını kâr veya zarar hissinden bağımsız hale getirir. Pozisyonları düzenli aralıklarla aynı ölçütlerle gözden geçirmek de bu eğilimi azaltır." }
+      ],
+      "quiz": [
+        { "question": "Elden çıkarma etkisi hangi eğilimi ifade eder?", "options": ["Zarardaki hisseleri hemen satmayı", "Kârdakileri erken satıp zarardakileri uzun tutmayı", "Hiç satış yapmamayı"], "correctIndex": 1, "explanation": "Elden çıkarma etkisi, gurur ve pişmanlık duyguları nedeniyle kazananları erken satıp kaybedenleri uzun tutma eğilimidir." },
+        { "question": "Bir hisseyi tutmaya devam ederken sorulacak doğru soru hangisidir?", "options": ["Bugünkü bilgilerle bu hisseyi yeniden alır mıydım", "Bu hisseye ne kadar ödedim", "Başa baş noktasına ne zaman döner"], "correctIndex": 0, "explanation": "Hissenin geleceği alış fiyatınıza bağlı değildir. Karar, bugünkü bilgilere göre hissenin hâlâ tutulmaya değer olup olmadığına dayanmalıdır." },
+        { "question": "Elden çıkarma etkisinin portföye uzun vadeli etkisi nedir?", "options": ["Kazananların birikmesi", "Riskin azalması", "Zayıf performanslı hisselerin birikmesi"], "correctIndex": 2, "explanation": "Kazananlar erken satılıp kaybedenler tutulduğu için portföyde zamanla zayıf performanslı hisseler birikir." }
+      ]
+    },
+    {
+      "code": "12.4",
+      "version": 1,
+      "title": "FOMO",
+      "durationMin": 3,
+      "objective": "Geride kalma korkusunun geç ve plansız alımlara yol açmasını tanımak.",
+      "cards": [
+        { "title": "FOMO nedir", "body": "FOMO (fear of missing out), başkalarının elde ettiği kazançların dışında kalma korkusudur. Hızla yükselen bir hisse hakkında herkes konuşurken yatırımcı plansız ve aceleyle alım yapma baskısı hisseder." },
+        { "title": "Geç gelen alım", "body": "FOMO genellikle bir yükselişin geç aşamalarında ortaya çıkar; çünkü bir hisse ancak çok yükseldikten sonra geniş kitlelerin dikkatini çeker. Bu noktada alım yapan yatırımcı çoğu zaman en yüksek fiyatlara yakın bir seviyeden girer ve sonraki düşüşten en çok o etkilenir.", "visualBrief": "Sert yükselip sonra düşen fiyat çizgisi; zirveye yakın noktada FOMO alımı işareti, ardından düşüş bölümü." },
+        { "title": "Sosyal medyanın etkisi", "body": "Sosyal medyada genellikle kazançlar paylaşılır, kayıplar ise nadiren görünür. Bu durum, herkesin kazandığı ve yalnızca sizin geride kaldığınız izlenimini yaratır. Gördüğünüz tablo, gerçekte olanın seçilmiş bir parçasıdır." },
+        { "title": "Gerekçeyi sorgulamak", "body": "FOMO anında alınan kararlarda gerekçe çoğu zaman yalnızca fiyatın yükselmiş olmasıdır. Alımdan önce şirketin işini, değerlemesini ve zarar kesme seviyenizi açıklayamıyorsanız, karar büyük olasılıkla duygudan kaynaklanıyordur." },
+        { "title": "Önlem", "body": "Plan dışı bir alım isteği duyduğunuzda kararı 24 saat ertelemek, duygunun yatışmasına zaman tanır. Yatırım politikanızda yer almayan alımları yapmamak ve kaçırılan her yükselişin bir kayıp olmadığını hatırlamak da yardımcı olur." }
+      ],
+      "quiz": [
+        { "question": "FOMO genellikle bir yükselişin hangi aşamasında ortaya çıkar?", "options": ["Başlangıcında", "Hiçbir zaman", "Geç aşamalarında"], "correctIndex": 2, "explanation": "Bir hisse çok yükseldikten sonra geniş kitlelerin dikkatini çeker. Bu yüzden FOMO çoğu zaman yükselişin geç aşamalarında görülür." },
+        { "question": "Sosyal medyadaki kazanç paylaşımları neden yanıltıcı olabilir?", "options": ["Hepsi yanlış olduğu için", "Kayıplar nadiren paylaşıldığı için", "Fiyatlar gecikmeli olduğu için"], "correctIndex": 1, "explanation": "İnsanlar kazançlarını paylaşmaya, kayıplarını ise gizlemeye eğilimlidir. Bu da gerçekte olanın seçilmiş bir görüntüsünü yaratır." },
+        { "question": "Plan dışı bir alım isteğine karşı hangisi etkili bir önlemdir?", "options": ["Kararı 24 saat ertelemek", "Hemen market emirle almak", "Alım tutarını artırmak"], "correctIndex": 0, "explanation": "Kararı ertelemek duygunun yatışmasına zaman tanır. Ertesi gün hâlâ geçerli bir gerekçe varsa karar daha sakin verilebilir." }
+      ]
+    },
+    {
+      "code": "12.5",
+      "version": 1,
+      "title": "Panik satış",
+      "durationMin": 3,
+      "objective": "Sert düşüşlerde plansız satışın kalıcı kayba dönüşmesini anlamak.",
+      "cards": [
+        { "title": "Panik satış", "body": "Panik satış, sert bir düşüş sırasında korkuyla ve önceden belirlenmiş bir plana dayanmadan yapılan satıştır. Amaç daha fazla kaybı önlemek gibi görünse de çoğu zaman geçici bir düşüşü kalıcı bir kayba dönüştürür." },
+        { "title": "Neden olur", "body": "Düşüş sürerken kayıptan kaçınma, olumsuz haberlerin yoğunluğu ve başkalarının da sattığını görmek birleşerek güçlü bir korku yaratır. Bu anda düşüşün süreceği inancı, mantıklı değerlendirmenin önüne geçer." },
+        { "title": "Toparlanmayı kaçırmak", "body": "Panikle satan yatırımcının iki doğru karar vermesi gerekir: satmak ve yeniden almak. Piyasa toparlanmaya başladığında korku çoğu zaman hâlâ sürdüğü için yeniden alım yapılmaz. Böylece kayıp kesinleşir ve sonraki yükseliş kaçırılır.", "visualBrief": "Önce düşüp sonra toparlanan fiyat çizgisi; dip yakınında Panik satış işareti, ardından toparlanma bölümü Kaçırılan yükseliş olarak gölgeli." },
+        { "title": "Zarar kesmeden farkı", "body": "Zarar kesme, işleme girmeden belirlenmiş bir seviyede, gerekçesi önceden düşünülmüş bir satıştır. Panik satış ise plansızdır ve anlık duyguya dayanır. Aynı fiyattan yapılan iki satıştan biri disiplinin, diğeri korkunun sonucu olabilir." },
+        { "title": "Önlem", "body": "Düşüşlerde ne yapılacağını önceden yazılı olarak belirlemek, panik anında başvurulacak bir rehber sağlar. Kısa vadede ihtiyaç duyulmayacak bir nakit yedeği tutmak ve portföyü çeşitlendirmek de satış baskısını azaltır." }
+      ],
+      "quiz": [
+        { "question": "Panik satışın temel sorunu nedir?", "options": ["Komisyonun yüksek olması", "Geçici bir düşüşü kalıcı kayba dönüştürebilmesi", "Planlı olması"], "correctIndex": 1, "explanation": "Panik satış, toparlanabilecek bir düşüşte kaybı kesinleştirir. Yeniden alım da çoğu zaman geç kalır." },
+        { "question": "Panik satış ile zarar kesme arasındaki fark nedir?", "options": ["Zarar kesme önceden planlanır, panik satış duyguya dayanır", "İkisi aynıdır", "Panik satış her zaman daha kârlıdır"], "correctIndex": 0, "explanation": "Zarar kesme seviyesi işleme girmeden gerekçesiyle belirlenir. Panik satış ise anlık korkuyla yapılır." },
+        { "question": "Panikle satan yatırımcı çoğu zaman neyi kaçırır?", "options": ["Komisyon indirimini", "Temettü ödemesini", "Sonraki toparlanmayı"], "correctIndex": 2, "explanation": "Toparlanma başladığında korku hâlâ sürdüğü için yeniden alım yapılmaz ve yükseliş kaçırılır." }
+      ]
+    },
+    {
+      "code": "12.6",
+      "version": 1,
+      "title": "Aşırı güven",
+      "durationMin": 3,
+      "objective": "Birkaç başarılı işlemin yetenek sanılmasının risklerini tanımak.",
+      "cards": [
+        { "title": "Aşırı güven", "body": "Aşırı güven, kişinin bilgisini, becerisini veya tahminlerinin doğruluğunu olduğundan fazla görmesidir. Araştırmalarda insanların büyük çoğunluğu kendini ortalamanın üzerinde bir sürücü olarak değerlendirir; benzer bir eğilim yatırımda da görülür." },
+        { "title": "Şans mı beceri mi", "body": "Birkaç başarılı işlem, yükselen bir piyasada şans eseri gerçekleşmiş olabilir. Ancak yatırımcı bu sonuçları kendi becerisine bağlama eğilimindedir. Kayıplar ise çoğu zaman kötü şansa veya dış etkenlere yüklenir.", "visualBrief": "İki sütun: Kazançlar başlığı altında Benim becerim; Kayıplar başlığı altında Kötü şans; ortada Aşırı güven etiketi." },
+        { "title": "Sonuçları", "body": "Aşırı güvenen yatırımcılar daha sık işlem yapar, daha az çeşitlendirir ve daha büyük pozisyonlar alır. Araştırmalar, en sık işlem yapan bireysel yatırımcıların getirisinin işlem maliyetleri nedeniyle daha az işlem yapanlara göre belirgin biçimde düşük kaldığını göstermiştir." },
+        { "title": "Bilgi yanılsaması", "body": "Daha fazla bilgi toplamak güveni artırır, ancak tahminlerin doğruluğunu her zaman artırmaz. Çok sayıda haber ve grafik izlemek, belirsizliğin azaldığı izlenimini yaratabilir. Oysa piyasaların geleceği her zaman belirsizdir." },
+        { "title": "Önlem", "body": "Kararları ve gerekçeleri kaydedip sonuçlarla karşılaştırmak, gerçek isabet oranınızı görmenizi sağlar. Sonuçları uygun bir endeksle kıyaslamak ve pozisyon büyüklüğü kurallarına uymak da aşırı güvenin zararını sınırlar." }
+      ],
+      "quiz": [
+        { "question": "Aşırı güven neyi ifade eder?", "options": ["Bilgi ve beceriyi olduğundan fazla görmeyi", "Hiç işlem yapmamayı", "Her zaman endeks fonu almayı"], "correctIndex": 0, "explanation": "Aşırı güven, kişinin bilgisini, becerisini veya tahminlerinin isabetini olduğundan fazla görmesidir." },
+        { "question": "Aşırı güvenen yatırımcıların tipik davranışı hangisidir?", "options": ["Daha fazla çeşitlendirmek", "Daha küçük pozisyonlar almak", "Daha sık işlem yapmak"], "correctIndex": 2, "explanation": "Aşırı güven sık işleme, az çeşitlendirmeye ve büyük pozisyonlara yol açar. Bu da maliyetleri ve riski artırır." },
+        { "question": "Aşırı güvene karşı etkili bir önlem hangisidir?", "options": ["Daha fazla haber izlemek", "Kararları kaydedip sonuçlarla karşılaştırmak", "Pozisyonları büyütmek"], "correctIndex": 1, "explanation": "Yazılı kayıtlar gerçek isabet oranını gösterir. Bu, becerinin olduğundan fazla görülmesini önler." }
+      ]
+    },
+    {
+      "code": "12.7",
+      "version": 1,
+      "title": "Dopamin ve aşırı işlem",
+      "durationMin": 4,
+      "objective": "Sık işlem isteğinin ödül döngüsüyle ilişkisini ve maliyetini anlamak.",
+      "cards": [
+        { "title": "Ödül döngüsü", "body": "Dopamin, beynin ödül beklentisiyle ilişkili bir kimyasal habercisidir. Sonucu belirsiz ödüller, yani bazen kazandıran bazen kaybettiren durumlar bu sistemi özellikle güçlü biçimde harekete geçirir. Fiyatların sürekli değiştiği piyasalar da bu tür bir belirsizlik sunar." },
+        { "title": "İşlem yapma isteği", "body": "Bir işlem açmak ve sonucunu beklemek heyecan verir. Bu heyecan, gerçek bir gerekçe olmadan da işlem yapma isteğine dönüşebilir. Bildirimler, sürekli değişen fiyatlar ve renkli ekranlar bu isteği güçlendirebilir." },
+        { "title": "Aşırı işlemin maliyeti", "body": "Her işlem komisyon ve makas maliyeti doğurur. %0,04 komisyonla haftada 10 kez $5.000'lık işlem yapan bir yatırımcı yalnızca komisyon olarak haftada $20, yılda yaklaşık $1.040 öder. Bu, $100.000'lık bir portföyün yaklaşık %1'idir.", "visualBrief": "Hesap şeması: 10 işlem x $5.000 x %0,04 = haftada $20; 52 hafta ile yılda yaklaşık $1.040; portföyün yaklaşık %1'i." },
+        { "title": "Hareket ilerleme değildir", "body": "Sık işlem yapmak kontrol ve ilerleme hissi verir. Ancak yatırımda yapılan işlem sayısı ile elde edilen sonuç arasında olumlu bir ilişki yoktur. Çoğu zaman en iyi karar hiçbir şey yapmamaktır." },
+        { "title": "Simülasyonda dikkat", "body": "Sanal parayla işlem yapmak, gerçek bir kayıp yaşanmadığı için aşırı işlem isteğini artırabilir. Bu uygulamada edinilen alışkanlıklar gerçek paraya da taşınabilir. Bu nedenle her işlemi, gerçek parayla yapıyormuş gibi bir gerekçeye dayandırmak yararlıdır." },
+        { "title": "Önlem", "body": "İşlem yapmadan önce gerekçeyi yazmak gereksiz işlemleri azaltır. Bildirimleri sınırlamak, portföye belirli aralıklarla bakmak ve haftalık işlem sayısına üst sınır koymak da ödül döngüsünün kararları yönetmesini önler." }
+      ],
+      "quiz": [
+        { "question": "Sonucu belirsiz ödüller beynin ödül sistemini nasıl etkiler?", "options": ["Hiç etkilemez", "Özellikle güçlü biçimde harekete geçirir", "Tamamen durdurur"], "correctIndex": 1, "explanation": "Bazen kazandıran bazen kaybettiren durumlar ödül sistemini güçlü biçimde harekete geçirir. Bu da tekrar etme isteğini artırır." },
+        { "question": "%0,04 komisyonla haftada 5 kez $10.000'lık işlem yapan biri haftada ne kadar komisyon öder?", "options": ["$20", "$4", "$200"], "correctIndex": 0, "explanation": "Her işlemde $10.000 x 0,0004 = $4 ödenir. 5 işlemde toplam $20 olur." },
+        { "question": "Aşırı işleme karşı etkili bir önlem hangisidir?", "options": ["Bildirimleri artırmak", "Daha küçük ama daha sık işlem yapmak", "İşlem öncesinde gerekçeyi yazmak"], "correctIndex": 2, "explanation": "Gerekçeyi yazmak, işlemin gerçek bir nedene mi yoksa yalnızca heyecana mı dayandığını görmeyi sağlar." }
+      ]
+    },
+    {
+      "code": "12.8",
+      "version": 1,
+      "title": "Doğrulama yanlılığı",
+      "durationMin": 3,
+      "objective": "Yalnızca görüşü destekleyen bilgiyi arama eğilimini tanımak.",
+      "cards": [
+        { "title": "Doğrulama yanlılığı", "body": "Doğrulama yanlılığı (confirmation bias), insanların mevcut görüşlerini destekleyen bilgileri aramaya, hatırlamaya ve daha güvenilir bulmaya eğilimli olmasıdır. Görüşe ters düşen bilgiler ise göz ardı edilir veya küçümsenir." },
+        { "title": "Yatırıma etkisi", "body": "Bir hisseyi aldıktan sonra yatırımcı genellikle o hisse hakkındaki olumlu yorumları okur, olumsuz haberleri ise önemsiz bulur. Bu durum şirketteki sorunların fark edilmesini geciktirir ve hatalı kararların uzun süre korunmasına yol açar.", "visualBrief": "Bir büyüteç: olumlu haber kartlarını büyütüyor, olumsuz haber kartları gri ve küçük kalıyor." },
+        { "title": "Yankı odaları", "body": "Sosyal medya ve forumlar, benzer görüşteki insanları bir araya getirme eğilimindedir. Bir hisseye inanan kişilerin oluşturduğu gruplarda karşıt görüşler nadiren duyulur. Bu ortam doğrulama yanlılığını daha da güçlendirir." },
+        { "title": "Karşı görüşü aramak", "body": "Bir yatırım kararından önce, o yatırıma karşı öne sürülebilecek en güçlü gerekçeleri bilinçli olarak aramak yararlıdır. Kendi görüşünüzün karşısındaki en iyi argümanı açıklayabiliyorsanız, kararınızı daha sağlam bir temele dayandırmış olursunuz." },
+        { "title": "Çıkış koşulları", "body": "Bir hisseyi alırken, hangi gelişmelerin yatırım gerekçenizi geçersiz kılacağını yazmak yararlıdır; örneğin hasılatın iki çeyrek üst üste düşmesi. Bu koşul gerçekleştiğinde görüşü korumaya çalışmak yerine kararı yeniden değerlendirmek gerekir." }
+      ],
+      "quiz": [
+        { "question": "Doğrulama yanlılığı neyi ifade eder?", "options": ["Her bilgiyi eşit değerlendirmeyi", "Yalnızca olumsuz haberleri okumayı", "Görüşü destekleyen bilgiyi arama ve öne çıkarma eğilimini"], "correctIndex": 2, "explanation": "Doğrulama yanlılığı, mevcut görüşü destekleyen bilgileri arama ve onlara daha fazla güvenme eğilimidir." },
+        { "question": "Doğrulama yanlılığına karşı hangisi etkili bir yöntemdir?", "options": ["Yalnızca aynı görüşteki gruplarda bilgi almak", "Karşı görüşün en güçlü gerekçelerini aramak", "Olumsuz haberleri okumamak"], "correctIndex": 1, "explanation": "Karşı görüşün en güçlü gerekçelerini bilinçli olarak aramak, gözden kaçabilecek riskleri görünür hale getirir." },
+        { "question": "Yatırım gerekçesini geçersiz kılacak koşulları önceden yazmanın faydası nedir?", "options": ["Görüşü korumak yerine yeniden değerlendirmeyi sağlaması", "Getiriyi artırması", "Komisyonu azaltması"], "correctIndex": 0, "explanation": "Önceden yazılan koşul gerçekleştiğinde, yatırımcı görüşünü savunmak yerine kararı yeniden değerlendirmeye yönelir." }
+      ]
+    },
+    {
+      "code": "12.9",
+      "version": 1,
+      "title": "Çapa etkisi",
+      "durationMin": 3,
+      "objective": "Alış fiyatı gibi referans noktalarına takılmanın kararları bozmasını anlamak.",
+      "cards": [
+        { "title": "Çapa etkisi", "body": "Çapa etkisi (anchoring), kararların ilk karşılaşılan bir sayıdan veya referans noktasından aşırı derecede etkilenmesidir. Bu sayı konuyla ilgisiz olsa bile sonraki tahminleri kendine doğru çeker." },
+        { "title": "Alış fiyatına çapalanmak", "body": "Yatırımcılar en çok kendi alış fiyatlarına çapalanır. $50'dan alınıp $35'e düşen bir hisse için başa baş gelince satma düşüncesi yaygındır. Oysa piyasa sizin alış fiyatınızı bilmez; hissenin değeri bu fiyattan bağımsızdır.", "visualBrief": "Fiyat çizgisi $50'den $35'e iniyor; $50 seviyesinde kesikli Alış fiyatı çizgisi ve çizgiye bağlı bir çapa simgesi." },
+        { "title": "Geçmiş zirveler", "body": "Bir hissenin daha önce ulaştığı en yüksek fiyat da güçlü bir çapadır. Zirvesinden %40 düşmüş bir hisse ucuz görünebilir, ancak düşüşün nedeni şirketin değerindeki gerçek bir azalma olabilir. Geçmiş fiyatlar gelecekteki değerin ölçüsü değildir." },
+        { "title": "Bu uygulamada", "body": "Bu uygulamadaki yapay zekâ özeti, hissenin 52 haftalık fiyat aralığını da gösterir. Bu bilgi son dönemdeki hareketi anlamak için yararlı bir bağlam sunar. Ancak 52 haftalık en yüksek fiyatı hissenin olması gereken değeri gibi görmek bir çapa etkisidir." },
+        { "title": "Önlem", "body": "Bir hisseyi değerlendirirken alış fiyatını bir kenara bırakıp bugünkü bilgilere odaklanmak gerekir. Değer tahminini fiyat grafiğine bakmadan, şirketin işine ve rakamlarına dayanarak yapmak da çapanın etkisini azaltır." }
+      ],
+      "quiz": [
+        { "question": "Çapa etkisi neyi ifade eder?", "options": ["Fiyatların sabit kalmasını", "Kararların bir referans sayıdan aşırı etkilenmesini", "Uzun vadeli yatırımı"], "correctIndex": 1, "explanation": "Çapa etkisi, ilk karşılaşılan bir sayının sonraki tahmin ve kararları kendine doğru çekmesidir." },
+        { "question": "$80'den alınıp $60'a düşen hisse için hangisi doğrudur?", "options": ["Hissenin değeri alış fiyatından bağımsızdır", "Hisse mutlaka $80'e döner", "Başa baş gelmeden satılmamalıdır"], "correctIndex": 0, "explanation": "Piyasa yatırımcının alış fiyatını bilmez. Hissenin geleceği şirketin değerine bağlıdır, $80 yalnızca bir çapadır." },
+        { "question": "52 haftalık en yüksek fiyatla ilgili hangisi doğrudur?", "options": ["Hissenin gerçek değeridir", "Mutlaka yeniden ulaşılır", "Bağlam sunar ama değerin ölçüsü değildir"], "correctIndex": 2, "explanation": "52 haftalık aralık son dönemdeki hareketi anlamaya yardımcı olur. Ancak geçmiş bir fiyat, hissenin bugünkü değerini göstermez." }
+      ],
+      "task": { "type": "VIEW_DETAIL", "text": "Takip listenizdeki bir hisseyi açın ve yapay zekâ özetindeki 52 haftalık aralığa bakın.", "target": "watchlist" }
+    },
+    {
+      "code": "12.10",
+      "version": 1,
+      "title": "Sürü davranışı ve balonlar",
+      "durationMin": 3,
+      "objective": "Kalabalığı izlemenin fiyatları değerden nasıl uzaklaştırdığını anlamak.",
+      "cards": [
+        { "title": "Sürü davranışı", "body": "Sürü davranışı, bireylerin kendi değerlendirmelerinden çok başkalarının ne yaptığına bakarak karar vermesidir. Kalabalığın bir şey bildiği varsayımı rahatlatıcıdır; çoğunlukla birlikte hareket etmek, yanılınsa bile yalnız kalmama hissi verir." },
+        { "title": "Balonların oluşumu", "body": "Fiyatlar yükseldikçe daha fazla yatırımcı yükselişe katılır ve bu katılım fiyatları daha da yükseltir. Bir noktadan sonra alım nedeni şirketin değeri değil, fiyatın yükselmeye devam edeceği beklentisi olur. Fiyatların değerden çok uzaklaştığı bu duruma balon denir.", "visualBrief": "Fiyat çizgisi Değer çizgisinin çok üzerine hızla yükselip sert düşüyor; iki çizgi arasındaki alan Balon olarak gölgeli." },
+        { "title": "Balonun işaretleri", "body": "Kâr etmeyen şirketlerin çok yüksek değerlemelerle işlem görmesi, bu sefer farklı düşüncesinin yaygınlaşması ve deneyimsiz yatırımcıların hızla piyasaya girmesi balon işaretleri arasında sayılır. 2000 teknoloji balonu bu işaretlerin birçoğunu taşıyordu." },
+        { "title": "Zamanlamanın zorluğu", "body": "Bir balonu tespit etmek, ne zaman söneceğini bilmek anlamına gelmez. Fiyatlar değerden uzaklaştıktan sonra uzun süre yükselmeye devam edebilir. Bu nedenle bir balonun ne zaman sona ereceğine dair tahminlere dayanarak işlem yapmak da büyük riskler taşır." },
+        { "title": "Önlem", "body": "Kalabalıkla birlikte hareket etmeden önce kendi değerlendirmenizi yapmak, yatırım politikanıza ve değerleme ölçütlerine bağlı kalmak sürü davranışına karşı koruma sağlar. Herkesin aynı şeyi konuştuğu dönemler, temkinli olmanın gerekebileceği dönemlerdir." }
+      ],
+      "quiz": [
+        { "question": "Sürü davranışı neyi ifade eder?", "options": ["Başkalarının davranışına bakarak karar vermeyi", "Bağımsız analizle karar vermeyi", "Hiç işlem yapmamayı"], "correctIndex": 0, "explanation": "Sürü davranışında karar, kişinin kendi değerlendirmesine değil, başkalarının ne yaptığına dayanır." },
+        { "question": "Balonun yaygın işaretlerinden biri hangisidir?", "options": ["Fiyatların değere yakın seyretmesi", "Yatırımcı ilgisinin azalması", "Kâr etmeyen şirketlerin çok yüksek değerlenmesi"], "correctIndex": 2, "explanation": "Kâr etmeyen şirketlerin çok yüksek fiyatlanması, alımların değere değil fiyat beklentisine dayandığını gösterebilir." },
+        { "question": "Bir balonu tespit etmekle ilgili hangisi doğrudur?", "options": ["Ne zaman söneceğini de gösterir", "Ne zaman söneceğini bilmek anlamına gelmez", "Balonlar hemen söner"], "correctIndex": 1, "explanation": "Fiyatlar değerden uzaklaştıktan sonra da uzun süre yükselebilir. Balonun varlığını görmek, sonunun zamanını bilmek demek değildir." }
+      ]
+    },
+    {
+      "code": "12.11",
+      "version": 1,
+      "title": "İşlem günlüğü",
+      "durationMin": 3,
+      "objective": "Kararları ve gerekçeleri kaydederek hataları görünür kılmayı öğrenmek.",
+      "cards": [
+        { "title": "İşlem günlüğü", "body": "İşlem günlüğü, her yatırım kararının gerekçesinin, planının ve sonucunun kaydedildiği bir defterdir. Hafıza, geçmiş kararları olduğundan daha mantıklı ve isabetli hatırlama eğilimindedir; yazılı kayıt ise gerçekte ne düşünüldüğünü korur." },
+        { "title": "Ne kaydedilir", "body": "Her işlem için tarih, hisse, alış veya satış, adet, fiyat ve gerekçe yazılır. Bunlara zarar kesme seviyesi, kâr hedefi ve işlem anındaki duygu durumu eklenir. İşlem kapandığında sonuç ve çıkarılan ders de not edilir.", "visualBrief": "Günlük satırı şablonu, sütunlar: Tarih, Hisse, Yön, Adet, Fiyat, Gerekçe, Zarar kesme, Hedef, Duygu, Sonuç, Ders." },
+        { "title": "Kalıpları görmek", "body": "Birkaç ay sonra günlük gözden geçirildiğinde tekrar eden hatalar görünür hale gelir. Örneğin kayıpların çoğunun plan dışı işlemlerden geldiği veya kâr hedeflerine hiç sadık kalınmadığı fark edilebilir." },
+        { "title": "Süreç ve sonuç", "body": "İyi bir karar kötü bir sonuç verebilir, kötü bir karar da şans eseri iyi bir sonuç getirebilir. Günlük, kararları sonuçlarına göre değil, alındıkları andaki bilgi ve gerekçeye göre değerlendirmeyi sağlar. Uzun vadede iyileştirilebilecek olan süreçtir." },
+        { "title": "Bu uygulamada", "body": "Bu uygulamada işlem günlüğü özelliği yoktur; basit bir not uygulaması veya tablo yeterlidir. Simülasyondaki her işlem için kısa bir kayıt tutmak, gerçek paraya geçmeden önce kendi karar alışkanlıklarınızı tanımanızı sağlar." }
+      ],
+      "quiz": [
+        { "question": "İşlem günlüğünün temel amacı nedir?", "options": ["Komisyonu azaltmak", "Kararların gerekçesini ve sonucunu kayıt altına almak", "Fiyatları tahmin etmek"], "correctIndex": 1, "explanation": "Günlük, her kararın gerekçesini, planını ve sonucunu kaydeder. Böylece hafızanın yanıltıcı etkisi ortadan kalkar." },
+        { "question": "İyi bir kararın kötü sonuç vermesi neyi gösterir?", "options": ["Kararın sonuca değil sürece göre değerlendirilmesini", "Kararın mutlaka hatalı olduğunu", "Günlüğün işe yaramadığını"], "correctIndex": 0, "explanation": "Sonuçlar şanstan etkilenir. Kararın kalitesi, alındığı andaki bilgi ve gerekçeye göre değerlendirilmelidir." },
+        { "question": "Günlüğü birkaç ay sonra gözden geçirmenin faydası nedir?", "options": ["Geçmiş işlemlerin silinmesi", "Komisyonların iade edilmesi", "Tekrar eden hataların görünür hale gelmesi"], "correctIndex": 2, "explanation": "Yeterli sayıda kayıt biriktiğinde, plan dışı işlemler gibi tekrar eden hata kalıpları ortaya çıkar." }
+      ]
+    },
+    {
+      "code": "12.12",
+      "version": 1,
+      "title": "Kurallar ve disiplin",
+      "durationMin": 3,
+      "objective": "Önceden yazılmış kurallarla duygusal kararları sınırlamayı öğrenmek.",
+      "cards": [
+        { "title": "Kurallar neden işe yarar", "body": "Duyguların en yoğun olduğu anlar, karar vermenin en zor olduğu anlardır. Önceden, sakin bir zamanda yazılmış kurallar bu anlarda kararı devralır. Böylece yatırımcı her durumda yeniden karar vermek zorunda kalmaz." },
+        { "title": "Eğer-ise kuralları", "body": "Etkili kurallar açık ve uygulanabilir olmalıdır. Fiyat zarar kesme seviyesine düşerse satmak, bir pozisyonun ağırlığı %10'u aşarsa fazlasını satmak veya plan dışı bir alım isteğinde 24 saat beklemek gibi eğer-ise kuralları kararları otomatikleştirir.", "visualBrief": "Üç kural kartı: Fiyat zarar kesme seviyesine düşerse sat; Ağırlık %10'u aşarsa fazlasını sat; Plan dışı alım isteği varsa 24 saat bekle." },
+        { "title": "Kontrol listesi", "body": "Her işlemden önce kısa bir kontrol listesini yanıtlamak yararlıdır: gerekçe, zarar kesme seviyesi, pozisyon büyüklüğünün risk bütçesine uygunluğu ve yatırım politikasıyla uyum. Bu sorulardan biri yanıtlanamıyorsa işlemi ertelemek için yeterli bir neden vardır." },
+        { "title": "Kurala uymak", "body": "Kuralların değeri, uygulandıkları ölçüdedir. Bir kuralı bu sefer farklı diyerek çiğnemek, onu en çok gerektiği anda devre dışı bırakmak demektir. Kural yanlışsa sakin bir dönemde değiştirilmeli, işlem sırasında esnetilmemelidir." },
+        { "title": "Disiplin bir alışkanlıktır", "body": "Disiplin doğuştan gelen bir özellik değil, tekrar yoluyla kazanılan bir alışkanlıktır. Simülasyonda her işlemde kurallara uymak, bu alışkanlığı gerçek paranın baskısı olmadan geliştirmek için uygun bir ortam sunar." }
+      ],
+      "quiz": [
+        { "question": "Önceden yazılmış kuralların temel faydası nedir?", "options": ["Getiriyi kesinleştirmesi", "Komisyonu sıfırlaması", "Duygular yoğunken kararı devralması"], "correctIndex": 2, "explanation": "Kurallar sakin bir zamanda yazılır ve duyguların yoğun olduğu anlarda kararı devralır." },
+        { "question": "Bir kural yanlış görünüyorsa ne yapılmalıdır?", "options": ["İşlem sırasında esnetilmelidir", "Sakin bir dönemde değiştirilmelidir", "Hemen tümüyle terk edilmelidir"], "correctIndex": 1, "explanation": "Kuralı işlem sırasında esnetmek onu en gerekli anda devre dışı bırakır. Değişiklik sakin bir dönemde yapılmalıdır." },
+        { "question": "İşlem öncesi kontrol listesindeki bir soru yanıtlanamıyorsa ne yapılması uygundur?", "options": ["İşlemi ertelemek", "Hemen işlem yapmak", "İşlem tutarını artırmak"], "correctIndex": 0, "explanation": "Yanıtlanamayan bir soru, işlemin yeterince düşünülmediğini gösterir. Bu durumda ertelemek daha sağlıklıdır." }
+      ]
+    },
+    {
+      "code": "12.13",
+      "version": 1,
+      "title": "Seviye değerlendirmesi",
+      "durationMin": 5,
+      "objective": "Psikolojik tuzakları senaryo sorularıyla pekiştirmek.",
+      "cards": [
+        { "title": "Özet: duygular ve yanlılıklar", "body": "Kayıplar kazançlardan yaklaşık iki kat güçlü hissedilir; bu da zarardaki hisseleri uzun tutmaya ve kazananları erken satmaya yol açar. FOMO geç alımlara, panik satış kalıcı kayıplara, aşırı güven ise sık işleme ve yoğunlaşmaya neden olur." },
+        { "title": "Özet: araçlar", "body": "Doğrulama yanlılığına karşı karşı görüşü aramak, çapa etkisine karşı alış fiyatını bir kenara bırakmak, sürü davranışına karşı kendi değerlendirmenizi yapmak gerekir. İşlem günlüğü ve önceden yazılmış kurallar, bu yanlılıkların zararını sınırlayan en etkili araçlardır." }
+      ],
+      "quiz": [
+        { "question": "Kârdaki hisseyi erken satıp zarardakini uzun tutmaya ne denir?", "options": ["Sürü davranışı", "Elden çıkarma etkisi", "Çapa etkisi"], "correctIndex": 1, "explanation": "Kazananları erken satıp kaybedenleri uzun tutma eğilimine elden çıkarma etkisi denir." },
+        { "question": "Herkes konuşurken hızla yükselen bir hisseyi plansız alma isteği hangisidir?", "options": ["FOMO", "Kayıptan kaçınma", "Doğrulama yanlılığı"], "correctIndex": 0, "explanation": "Başkalarının kazançlarının dışında kalma korkusuyla plansız alım yapma isteği FOMO olarak adlandırılır." },
+        { "question": "$60'tan alınıp $40'a düşen hisseyi yalnızca başa baş gelince satmak için beklemek hangi yanlılıktır?", "options": ["Aşırı güven", "Sürü davranışı", "Çapa etkisi"], "correctIndex": 2, "explanation": "Karar, hissenin bugünkü değerine değil alış fiyatına bağlanmıştır. Bu, alış fiyatına çapalanmanın tipik bir örneğidir." },
+        { "question": "%0,04 komisyonla haftada 20 kez $2.500'lük işlem yapan biri haftada ne kadar komisyon öder?", "options": ["$2", "$20", "$200"], "correctIndex": 1, "explanation": "Her işlemde $2.500 x 0,0004 = $1 ödenir. 20 işlemde toplam $20 olur." },
+        { "question": "Birkaç başarılı işlemi tamamen kendi becerisine bağlamak hangi yanlılıktır?", "options": ["Aşırı güven", "Kayıptan kaçınma", "Panik satış"], "correctIndex": 0, "explanation": "Kazançları beceriye, kayıpları kötü şansa bağlamak aşırı güvenin tipik bir belirtisidir." },
+        { "question": "Yalnızca görüşünü destekleyen yorumları okumak hangi yanlılıktır?", "options": ["Çapa etkisi", "FOMO", "Doğrulama yanlılığı"], "correctIndex": 2, "explanation": "Mevcut görüşü destekleyen bilgileri arayıp karşıt bilgileri göz ardı etmek doğrulama yanlılığıdır." },
+        { "question": "Panik satışla ilgili hangisi doğrudur?", "options": ["Önceden planlanmış bir satıştır", "Geçici düşüşü kalıcı kayba dönüştürebilir", "Her zaman zararı azaltır"], "correctIndex": 1, "explanation": "Panik satış plansızdır ve toparlanabilecek bir düşüşte kaybı kesinleştirebilir." },
+        { "question": "Yanlılıkların zararını sınırlamada en etkili araçlar hangileridir?", "options": ["İşlem günlüğü ve yazılı kurallar", "Daha sık işlem yapmak", "Sosyal medyayı daha çok izlemek"], "correctIndex": 0, "explanation": "Günlük kararları görünür kılar, kurallar ise duyguların yoğun olduğu anlarda kararı devralır." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "level": 14,
+  "title": "Other markets",
+  "sub": "Bonds, gold, FX, crypto, funds, BIST",
+  "lessons": [
+    {
+      "code": "14.1",
+      "version": 1,
+      "title": "Bonds",
+      "durationMin": 4,
+      "objective": "Learn that a bond is a debt instrument, and the concepts of coupon and maturity.",
+      "cards": [
+        { "title": "What is a bond", "body": "A bond is a security issued by governments or companies to borrow money from investors. An investor who buys a bond does not become a part-owner of the issuer; they lend it money. In return, they expect regular interest payments and repayment of the principal at maturity." },
+        { "title": "Key concepts", "body": "Face value is the principal repaid at maturity, the coupon is the interest paid regularly, and maturity is the date the principal is repaid. A bond with a $1,000 face value, a 5% coupon and a 10-year maturity pays $50 interest every year and repays $1,000 at the end of year 10.", "visualBrief": "Timeline, 10 years: a $50 coupon arrow each year from year 1 to 10, plus a $1,000 principal arrow in year 10; a $1,000 face value label at the start." },
+        { "title": "Types of bonds", "body": "Government bonds are generally considered to carry the lowest default risk for debt in the government's own currency. US Treasury bonds and Turkish government domestic debt securities are examples. Corporate bonds carry higher risk and therefore usually pay higher interest." },
+        { "title": "Credit risk", "body": "Credit risk is the chance that the issuer cannot make its interest or principal payments. Credit rating agencies express this risk as ratings. Bonds of issuers with low ratings, meaning high risk, pay higher interest to persuade investors." },
+        { "title": "Role in a portfolio", "body": "Bonds usually carry lower expected returns and lower volatility than stocks. Providing regular income and sometimes moving in a different direction from stocks lets them play a balancing role in a portfolio." },
+        { "title": "In this app", "body": "In this app, bonds cannot be bought or sold directly. Most of the markets in this level are not available in the app; the aim is to understand investment instruments other than stocks at a conceptual level and to tell their risks apart." }
+      ],
+      "quiz": [
+        { "question": "What relationship does an investor who buys a bond have with the issuer?", "options": ["Becomes a part-owner", "Lends it money", "Becomes an employee"], "correctIndex": 1, "explanation": "A bond is a debt instrument. The investor lends to the issuer and in return expects interest and repayment of the principal." },
+        { "question": "How much interest a year does a bond with a $2,000 face value and a 4% coupon pay?", "options": ["$40", "$400", "$80"], "correctIndex": 2, "explanation": "The annual coupon is the face value times the coupon rate: $2,000 x 4% = $80." },
+        { "question": "What is expected from a bond issued by an issuer with a low credit rating?", "options": ["Higher interest payments", "No interest payments at all", "Being safer than government bonds"], "correctIndex": 0, "explanation": "High-risk issuers have to pay higher interest to persuade investors to take on that risk." }
+      ]
+    },
+    {
+      "code": "14.2",
+      "version": 1,
+      "title": "Bond prices and rates",
+      "durationMin": 4,
+      "objective": "Understand the inverse relationship between interest rates and bond prices.",
+      "cards": [
+        { "title": "Bonds are traded too", "body": "Bonds can be held to maturity or sold to other investors in the market before maturity. In that case, the bond's price can differ from its face value and changes with market interest rates." },
+        { "title": "The inverse relationship", "body": "When market interest rates rise, older bonds with lower coupons become less attractive and their prices fall. When rates fall, older bonds with higher coupons become more valuable and their prices rise. Interest rates and bond prices move in opposite directions." },
+        { "title": "An example", "body": "Consider a bond that will pay $1,050 in one year: $1,000 principal and a $50 coupon. If the market rate is 5%, the bond's present value is $1,050 / 1.05 = $1,000. If the market rate rises to 6%, the value falls to $1,050 / 1.06 = about $990.57.", "visualBrief": "Seesaw: at one end, Market rate rises from 5% to 6%; at the other end, Bond price falls from $1,000 to $990.57." },
+        { "title": "Maturity and sensitivity", "body": "Long-term bonds are more sensitive to rate changes, because payments further in the future are affected more by a change in the discount rate. When rates rise by the same amount, a 30-year bond's price falls much more than a 2-year bond's." },
+        { "title": "Bonds carry risk too", "body": "Although bonds are known as a safe investment, they can lose significant value when rates rise quickly. In 2022, as rates rose rapidly, the prices of long-term US Treasury bonds fell markedly. For bonds not held to maturity, this loss can become real." }
+      ],
+      "quiz": [
+        { "question": "What happens to existing bond prices when market interest rates rise?", "options": ["They rise", "They do not change", "They fall"], "correctIndex": 2, "explanation": "New bonds offer higher interest, so older bonds with low coupons become less attractive and their prices fall." },
+        { "question": "A bond will pay $1,100 in one year. What is it worth if the market rate is 10%?", "options": ["$1,000", "$1,100", "$990"], "correctIndex": 0, "explanation": "Present value is the future payment divided by (1 + rate): $1,100 / 1.10 = $1,000." },
+        { "question": "Which bond is more sensitive to rate changes?", "options": ["2-year", "30-year", "Both are the same"], "correctIndex": 1, "explanation": "Payments far in the future are affected more by changes in the discount rate. Long-term bonds are therefore more rate-sensitive." }
+      ]
+    },
+    {
+      "code": "14.3",
+      "version": 1,
+      "title": "Commodity markets",
+      "durationMin": 3,
+      "objective": "Learn what drives the prices of energy, metal and agricultural commodities.",
+      "cards": [
+        { "title": "What is a commodity", "body": "Commodities are standardised raw materials traded in large quantities. The main groups are energy products such as oil and natural gas, metals such as gold and copper, and agricultural products such as wheat and coffee." },
+        { "title": "What drives prices", "body": "Commodity prices depend largely on supply and demand. Weather affects agricultural products, geopolitics and production decisions affect oil, and industrial output affects metals such as copper. Most commodities are priced in dollars, so the dollar's value also affects prices.", "visualBrief": "Three boxes: Energy (oil, gas) with Geopolitics and Production; Metals (gold, copper) with Industrial demand; Agriculture (wheat, coffee) with Weather." },
+        { "title": "No cash flow", "body": "Stocks generate profits and dividends and bonds generate interest; commodities do not generate cash flow on their own. A barrel of oil or an ounce of gold does not multiply over time. Returns from a commodity come only from price changes." },
+        { "title": "Ways to invest", "body": "Individual investors usually invest in commodities through commodity ETFs or futures. The returns of futures-based ETFs can differ markedly from the commodity's current price because of the costs of rolling contracts." },
+        { "title": "Volatility", "body": "Commodity prices can be very volatile. The price of oil can halve or double in a short time. So even when commodities make up a small part of a portfolio, they can noticeably affect overall volatility." }
+      ],
+      "quiz": [
+        { "question": "What is the key feature that sets commodities apart from stocks and bonds?", "options": ["They carry no volatility", "They generate no cash flow on their own", "They trade only in lira"], "correctIndex": 1, "explanation": "Stocks generate profits and bonds generate interest. Commodities generate no cash flow; returns come only from price changes." },
+        { "question": "Which is one of the factors that most affects agricultural prices?", "options": ["Weather", "Share buybacks", "Dividend decisions"], "correctIndex": 0, "explanation": "Weather such as drought, floods and frost affects the harvest. This directly changes the supply and price of agricultural products." },
+        { "question": "Why can futures-based commodity ETF returns differ from the current price?", "options": ["Because no commission is charged", "Because ETFs never trade", "Because of contract roll costs"], "correctIndex": 2, "explanation": "These ETFs keep rolling expiring contracts. Roll costs can make returns deviate from the commodity's current price." }
+      ]
+    },
+    {
+      "code": "14.4",
+      "version": 1,
+      "title": "Gold and safe havens",
+      "durationMin": 3,
+      "objective": "Understand gold's safe haven role and the limits of that role.",
+      "cards": [
+        { "title": "Safe haven", "body": "A safe haven is an asset investors turn to in times of uncertainty and crisis. Gold, US Treasury bonds and some strong currencies are counted among these assets. Gold's role comes from its use as a store of value for centuries." },
+        { "title": "What affects gold", "body": "The price of gold is affected by real interest rates, the dollar's value, central bank gold purchases and the level of uncertainty. When real rates fall, the relative cost of holding gold, which pays no return, decreases and gold is usually supported." },
+        { "title": "Its limits", "body": "Gold does not rise in every crisis and can lose value for long periods. After peaking at about $850 an ounce in 1980, it declined for many years and only reached that level again in nominal terms in 2008. Adjusted for inflation, the recovery took much longer.", "visualBrief": "Gold price line: a peak of about $850 in 1980, then a long decline and flat period, returning to the same level in 2008; both points labelled." },
+        { "title": "Gold in Türkiye", "body": "In Türkiye, gold is a traditional way to save and has provided protection when the lira lost value. Gold's return in lira combines the change in the ounce price and the change in the dollar rate. This calculation follows the same logic as the lira return calculation in level 9." },
+        { "title": "Place in a portfolio", "body": "Because gold generates no cash flow, it lacks the long-term growth potential of stocks. But its low correlation with stocks lets it play a balancing role with a limited share of a portfolio. Putting all your savings into gold, however, carries concentration risk." }
+      ],
+      "quiz": [
+        { "question": "How is gold usually affected when real interest rates fall?", "options": ["It is supported", "It comes under pressure", "It is not affected at all"], "correctIndex": 0, "explanation": "Gold pays no interest. When real rates fall, the relative cost of holding gold decreases and gold is usually supported." },
+        { "question": "Which statement about gold is correct?", "options": ["It always rises in every crisis", "It never loses value", "It can lose value for long periods"], "correctIndex": 2, "explanation": "Gold declined for many years after its 1980 peak. Its safe haven role does not mean it gains value in every period." },
+        { "question": "If the ounce price rises 10% and the dollar rate 20%, what is gold's return in lira?", "options": ["30%", "32%", "10%"], "correctIndex": 1, "explanation": "The lira return is calculated multiplicatively: 1.10 x 1.20 - 1 = 0.32, or 32%." }
+      ]
+    },
+    {
+      "code": "14.5",
+      "version": 1,
+      "title": "Foreign exchange (forex)",
+      "durationMin": 3,
+      "objective": "Learn how currency pairs are read and what drives exchange rates.",
+      "cards": [
+        { "title": "The forex market", "body": "The foreign exchange market (forex) is the world's largest financial market, where currencies are bought and sold against each other. It has no central exchange; banks and institutions trade with each other around the clock on weekdays." },
+        { "title": "Reading a pair", "body": "Rates are shown as currency pairs. If EUR/USD is 1.10, 1 euro is worth 1.10 dollars; the first currency is the base and the second is the quote currency. If USD/TRY is 40, 1 dollar is worth 40 TL. When the pair rises, the base currency has gained value.", "visualBrief": "Two pair cards: EUR/USD 1.10, 1 euro = 1.10 dollars; USD/TRY 40, 1 dollar = 40 TL; Base and Quote currency labels on each card." },
+        { "title": "What drives rates", "body": "Exchange rates are affected by interest rate differences, inflation differences, the current account balance and confidence in the country. If a country's inflation is higher than its partners', its currency usually loses value over the long term. Central bank decisions also have a strong effect on rates." },
+        { "title": "Risks for individuals", "body": "Forex trading offered to individual investors usually uses high leverage. Because of leverage, even small currency moves turn into large gains or losses. In Türkiye, this kind of trading is subject to SPK regulation; leverage is covered in detail in the next level." },
+        { "title": "Currency risk", "body": "Even if you do not trade forex, every investment in a foreign currency carries currency risk. The US stocks in this app are in dollars; the result in lira depends on the change in the dollar rate as well as the stock's return." }
+      ],
+      "quiz": [
+        { "question": "What does a EUR/USD rate of 1.20 mean?", "options": ["1 dollar is worth 1.20 euros", "1 euro is worth 1.20 dollars", "The euro is cheaper than the dollar"], "correctIndex": 1, "explanation": "The first currency in a pair is the base. EUR/USD 1.20 shows that 1 euro is worth 1.20 dollars." },
+        { "question": "If a country's inflation stays above its partners', what usually happens to its currency?", "options": ["It gains value", "It stays flat", "It loses value"], "correctIndex": 2, "explanation": "High inflation erodes the currency's purchasing power faster than other currencies. This leads to a loss of value over the long term." },
+        { "question": "What is the main risk of retail forex trading?", "options": ["Large losses from high leverage", "Trades not being possible at all", "Rates never changing"], "correctIndex": 0, "explanation": "Leverage turns small currency moves into large gains or losses. This can lead to serious losses in a short time." }
+      ]
+    },
+    {
+      "code": "14.6",
+      "version": 1,
+      "title": "Crypto assets",
+      "durationMin": 3,
+      "objective": "Learn how crypto assets work and how they differ from stocks.",
+      "cards": [
+        { "title": "What is a crypto asset", "body": "Crypto assets are digital assets whose records are kept in a distributed database called a blockchain. Transactions are verified by many computers on the network rather than a central institution." },
+        { "title": "Bitcoin", "body": "Bitcoin, the first and best-known crypto asset, appeared in 2009. Its total supply is capped at 21 million coins. Its supporters see this limited supply as the main reason Bitcoin can be a digital store of value.", "visualBrief": "Blocks linked in a chain, each labelled Transactions; below, Total supply cap of 21 million Bitcoin." },
+        { "title": "How it differs from stocks", "body": "A share is an ownership stake in a company, and its value rests on the company's profits and cash flows. Crypto assets such as Bitcoin generate no cash flow; their value depends largely on supply, demand and users' expectations. The valuation methods in level 8 therefore cannot be applied to them." },
+        { "title": "Different types", "body": "Some crypto assets aim to serve as payment or a store of value, while others are used on smart contract platforms. Crypto assets designed to hold a value pegged to a currency are called stablecoins. Most of the thousands of crypto assets have lost almost all of their value over time." },
+        { "title": "In this app", "body": "In this app, crypto assets cannot be bought or sold. Because of their high risks, they are introduced only conceptually in this lesson; their risks are covered in the next lesson." }
+      ],
+      "quiz": [
+        { "question": "How are transactions verified for crypto assets?", "options": ["By a single central bank", "By many computers on the network", "By brokers"], "correctIndex": 1, "explanation": "For crypto assets, transactions are verified by many computers on a distributed network rather than a central institution." },
+        { "question": "What is Bitcoin's total supply cap?", "options": ["21 million", "100 million", "Unlimited"], "correctIndex": 0, "explanation": "Bitcoin's total supply is capped at 21 million coins." },
+        { "question": "Why can valuation methods not be applied to Bitcoin?", "options": ["Its price never changes", "It can only be bought in lira", "It generates no cash flow"], "correctIndex": 2, "explanation": "Methods such as P/E and DCF rely on profits and cash flow. Bitcoin generates no cash flow, so these methods cannot be applied." }
+      ]
+    },
+    {
+      "code": "14.7",
+      "version": 1,
+      "title": "Crypto risks",
+      "durationMin": 3,
+      "objective": "Recognise the volatility, custody and regulatory risks of crypto assets.",
+      "cards": [
+        { "title": "Extreme volatility", "body": "Crypto assets are much more volatile than stocks. Bitcoin lost about 75% of its value from its peak at the end of 2021 to the end of 2022. Declines in smaller crypto assets have often been much sharper.", "visualBrief": "Price line: Peak at the end of 2021, Bottom at the end of 2022; the decline between them labelled as about 75%." },
+        { "title": "Custody risk", "body": "Crypto assets are controlled with digital passwords called private keys. Losing a key or having it stolen means losing the assets irreversibly. Keeping assets on a platform means depending on that platform's security and financial health." },
+        { "title": "Platform risk", "body": "Investors have suffered large losses from crypto platform bankruptcies and fraud. The collapse of FTX, a large crypto platform, in 2022 showed what can happen when customer assets are not kept separate. The custody safeguards of stock investing are not found on every crypto platform." },
+        { "title": "Regulation", "body": "Crypto regulation differs from country to country and is changing quickly. In Türkiye, a 2024 law placed crypto asset service providers under SPK supervision. Trading on unauthorised platforms carries additional risk." },
+        { "title": "Fraud", "body": "The crypto space is often used for fake projects, schemes promising high returns and price manipulation. Crypto projects promising multiples of your money in a short time call for particular caution. This topic is covered in detail in the final level." }
+      ],
+      "quiz": [
+        { "question": "What does losing a private key mean for crypto assets?", "options": ["Losing the assets irreversibly", "A bank issues a new one", "It has no effect"], "correctIndex": 0, "explanation": "If the private key that controls crypto assets is lost, access is lost permanently. There is no central institution to restore it." },
+        { "question": "Which risk did the collapse of FTX in 2022 show?", "options": ["Interest rate risk", "Currency risk", "Platform and custody risk"], "correctIndex": 2, "explanation": "The collapse of a platform that did not keep customer assets separate led to large losses for investors." },
+        { "question": "In Türkiye, crypto asset service providers are supervised by which institution?", "options": ["TurkStat", "SPK", "SEC"], "correctIndex": 1, "explanation": "A 2024 law placed crypto asset service providers under the supervision of the Capital Markets Board of Türkiye (SPK)." }
+      ]
+    },
+    {
+      "code": "14.8",
+      "version": 1,
+      "title": "Mutual funds",
+      "durationMin": 3,
+      "objective": "Learn the structure, types and costs of mutual funds.",
+      "cards": [
+        { "title": "Mutual fund", "body": "A mutual fund pools the money of many investors and invests it according to a specific strategy through a professional manager. An investor who buys fund units holds a claim on all of the fund's assets in proportion to their share." },
+        { "title": "Types of funds", "body": "Funds are classified by the assets they invest in. Money market funds invest in short-term low-risk instruments, bond funds in bonds, equity funds in stocks and gold funds in gold. Risk and expected return vary by type.", "visualBrief": "Four boxes along a risk axis, low to high: Money market fund, Bond fund, Gold fund, Equity fund." },
+        { "title": "Price and trading", "body": "The unit price of traditional mutual funds is usually calculated once a day, and buy and sell requests are filled at that price. In Türkiye, a large share of mutual funds can be bought and sold through the Turkish Electronic Fund Trading Platform (TEFAS)." },
+        { "title": "Costs", "body": "Funds deduct management fees and other expenses from the fund's assets. These expenses do not appear as a separate bill to the investor, but they reduce returns every year. As seen in level 4, small differences in expenses turn into large differences in results over the long term." },
+        { "title": "Choosing a fund", "body": "When choosing a fund, look at what it invests in, its expense ratio, how the manager's past performance compares with a suitable benchmark and the fund's risk level. Past returns are not an indicator of future returns." }
+      ],
+      "quiz": [
+        { "question": "How often is a traditional mutual fund's unit price usually calculated?", "options": ["Every second", "Once a day", "Once a year"], "correctIndex": 1, "explanation": "Traditional funds are usually priced once a day and requests are filled at that price. ETFs trade throughout the day." },
+        { "question": "Which type of fund usually carries the lowest risk?", "options": ["Equity fund", "Gold fund", "Money market fund"], "correctIndex": 2, "explanation": "Money market funds invest in short-term, low-risk instruments. Their risk and expected return are therefore usually the lowest." },
+        { "question": "How do fund expenses affect the investor?", "options": ["They reduce returns every year", "They are paid as a separate bill", "They are only charged in losing years"], "correctIndex": 0, "explanation": "Expenses are deducted from the fund's assets and reflected in returns. Even without a separate bill, they reduce returns every year." }
+      ]
+    },
+    {
+      "code": "14.9",
+      "version": 1,
+      "title": "Borsa Istanbul",
+      "durationMin": 3,
+      "objective": "Get to know Borsa Istanbul's structure, sessions and indices.",
+      "cards": [
+        { "title": "Borsa Istanbul", "body": "Borsa Istanbul (BIST) is Türkiye's exchange, bringing together the equity, debt securities, derivatives and precious metals markets under one roof. Stocks trade on the equity market and prices are in Turkish lira." },
+        { "title": "Sessions", "body": "Continuous trading on the equity market usually runs on weekdays from 10:00 to 18:00. There is an opening session before continuous trading and a closing session after it. Session hours can change from time to time, so check the current hours on Borsa Istanbul's official website.", "visualBrief": "Day chart, Türkiye time: Opening session, 10:00–18:00 Continuous trading, Closing session; three parts in different shades." },
+        { "title": "Indices", "body": "BIST 100 is the main benchmark, covering 100 companies selected from stocks traded on Borsa Istanbul. BIST 30 covers the 30 largest companies, while sector indices track groups such as banks, industrials and technology." },
+        { "title": "Institutional structure", "body": "Trading on Borsa Istanbul is regulated and supervised by the SPK. Company disclosures are published on the Public Disclosure Platform (KAP), and shares are held in the investor's name at the Central Registry Agency (MKK)." },
+        { "title": "In this app", "body": "In this app, only US stocks and ETFs can be bought and sold; Borsa Istanbul stocks are not available. But most of the concepts learned in this course apply in the same way on Borsa Istanbul." }
+      ],
+      "quiz": [
+        { "question": "In which currency are stock prices on Borsa Istanbul quoted?", "options": ["Dollars", "Euros", "Turkish lira"], "correctIndex": 2, "explanation": "On Borsa Istanbul's equity market, stock prices are in Turkish lira." },
+        { "question": "What does the BIST 30 index cover?", "options": ["The 30 largest companies", "Only banks", "All listed companies"], "correctIndex": 0, "explanation": "BIST 30 is the index covering the 30 largest companies on Borsa Istanbul. BIST 100 covers 100 companies." },
+        { "question": "Where are company disclosures published for Borsa Istanbul?", "options": ["With the SEC", "On the Public Disclosure Platform (KAP)", "At the Central Registry Agency"], "correctIndex": 1, "explanation": "In Türkiye, important disclosures by listed companies are published on KAP. The MKK keeps the records of shares." }
+      ]
+    },
+    {
+      "code": "14.10",
+      "version": 1,
+      "title": "BIST vs US markets",
+      "durationMin": 3,
+      "objective": "Learn the differences in rules and workings between BIST and US markets.",
+      "cards": [
+        { "title": "Size and liquidity", "body": "The US stock market is the world's largest, and thousands of companies' shares trade with high liquidity. Borsa Istanbul is a smaller market; some stocks can have low trading volume and wide spreads. Low liquidity can make price moves sharper." },
+        { "title": "Price limits", "body": "On BIST, a stock can usually rise or fall at most 10% in a day from the previous close; these limits are called the ceiling and the floor. A stock that closed at 100 TL has a ceiling of 110 TL and a floor of 90 TL. The US has no fixed daily limit, but has mechanisms that pause trading temporarily in sharp moves.", "visualBrief": "Two columns: under BIST, Previous close 100 TL, Ceiling 110 TL, Floor 90 TL; under US, No fixed daily limit, Temporary trading pauses." },
+        { "title": "Settlement period", "body": "Settlement is the period after a trade in which shares and cash change hands. Since 2024, US stock trades settle one business day after the trade date, while Borsa Istanbul trades settle two business days after. When cash from a sale becomes withdrawable depends on this period." },
+        { "title": "Currency and hours", "body": "BIST stocks are in lira and US stocks are in dollars, so US stocks also carry currency risk. The BIST session falls during daytime in Türkiye, while the US session starts in the afternoon Türkiye time and can run until midnight." },
+        { "title": "Common ground", "body": "In both markets, order types, the order book, spreads, valuation methods and risk management principles work the same way. The differences mostly concern rules, liquidity and currency. The core concepts in this course can be used in both markets." }
+      ],
+      "quiz": [
+        { "question": "On BIST, what is the daily ceiling price of a stock that closed at 50 TL?", "options": ["60 TL", "55 TL", "50 TL"], "correctIndex": 1, "explanation": "The daily limit is usually 10% from the previous close: 50 TL x 1.10 = 55 TL." },
+        { "question": "Which is correct about daily price limits for individual US stocks?", "options": ["There is a 10% ceiling and floor", "The price cannot change", "There is no fixed daily limit"], "correctIndex": 2, "explanation": "The US has no fixed ceiling and floor. There are mechanisms that pause trading temporarily in sharp moves." },
+        { "question": "When do US stock trades settle?", "options": ["One business day after the trade date", "One week after the trade", "In the same second"], "correctIndex": 0, "explanation": "Since 2024, US stock trades settle one business day after the trade date. On Borsa Istanbul, it is two business days." }
+      ]
+    },
+    {
+      "code": "14.11",
+      "version": 1,
+      "title": "Level review",
+      "durationMin": 5,
+      "objective": "Reinforce other markets with summaries and questions.",
+      "cards": [
+        { "title": "Summary: bonds, commodities, FX", "body": "A bond is a debt instrument; when rates rise, bond prices fall, and long-term bonds are more sensitive. Commodities generate no cash flow and can be very volatile. Exchange rates are affected by interest and inflation differences; every investment in a foreign currency carries currency risk." },
+        { "title": "Summary: crypto, funds and BIST", "body": "Crypto assets generate no cash flow and carry extreme volatility, custody and platform risks. Mutual funds are priced once a day and their expenses reduce returns. BIST and US markets differ in liquidity, price limits, settlement period and currency." }
+      ],
+      "quiz": [
+        { "question": "How much interest a year does a bond with a $5,000 face value and a 6% coupon pay?", "options": ["$30", "$600", "$300"], "correctIndex": 2, "explanation": "The annual coupon is the face value times the coupon rate: $5,000 x 6% = $300." },
+        { "question": "A bond will pay $1,080 in one year. What is it worth if the market rate is 8%?", "options": ["$1,000", "$1,080", "$1,166"], "correctIndex": 0, "explanation": "The present value is $1,080 / 1.08 = $1,000." },
+        { "question": "When rates rise, which bond's price falls the most?", "options": ["1-year", "30-year", "5-year"], "correctIndex": 1, "explanation": "Long-term bonds are more sensitive to rate changes. The largest drop is therefore in the 30-year bond." },
+        { "question": "If USD/TRY rises from 40 to 44, how much has the dollar changed against the lira?", "options": ["4%", "10%", "44%"], "correctIndex": 1, "explanation": "The change is divided by the starting value: (44 - 40) / 40 = 10%. The dollar has gained 10% against the lira." },
+        { "question": "What do commodities and Bitcoin have in common?", "options": ["Regular dividend payments", "Interest payments", "They generate no cash flow on their own"], "correctIndex": 2, "explanation": "Commodities and Bitcoin generate no profit, dividends or interest. Returns come only from price changes." },
+        { "question": "What should you check first against platform risk in crypto?", "options": ["Whether it is authorised and supervised", "The price change over the last week", "The platform's advertising budget"], "correctIndex": 0, "explanation": "Customer assets may not be protected on unauthorised platforms. In Türkiye, crypto asset service providers are supervised by the SPK." },
+        { "question": "On BIST, what is the floor price of a stock that closed at 80 TL?", "options": ["70 TL", "72 TL", "88 TL"], "correctIndex": 1, "explanation": "The daily lower limit is usually 10% below the previous close: 80 TL x 0.90 = 72 TL." },
+        { "question": "Which statement about gold is correct?", "options": ["It never loses value", "It pays regular interest", "It can lose value for long periods"], "correctIndex": 2, "explanation": "Gold only returned to its 1980 peak in nominal terms in 2008. Its safe haven role does not mean it gains value continuously." }
+      ]
+    }
+  ]
+}

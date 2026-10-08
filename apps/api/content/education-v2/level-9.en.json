@@ -1,0 +1,238 @@
+{
+  "level": 9,
+  "title": "Macroeconomics",
+  "sub": "Rates, inflation, cycles, currency",
+  "lessons": [
+    {
+      "code": "9.1",
+      "version": 1,
+      "title": "The economy and the market",
+      "durationMin": 3,
+      "objective": "Understand how the overall economy affects company profits and prices.",
+      "cards": [
+        { "title": "Macroeconomics", "body": "Macroeconomics studies topics that belong to the economy as a whole, such as growth, employment, inflation, interest rates and exchange rates. A single company's success depends on its own business, but these general conditions set the environment all companies operate in." },
+        { "title": "Profits and the economy", "body": "When the economy grows, consumers spend more, companies invest more and profits usually rise. When the economy contracts, demand weakens and profits come under pressure. Share prices reflect these changes.", "visualBrief": "Cycle diagram: Economic growth, Rising spending, Rising company profits, Rising share prices; arrows linking them in turn." },
+        { "title": "The market is not the economy", "body": "The stock market and the economy do not always move in the same direction. Share prices reflect expectations about the future more than the current situation. So the market can rise while the economy is weak, or fall while it is strong." },
+        { "title": "Two channels", "body": "Macroeconomic conditions affect stocks in two ways. The first is company profits; the second is the value the market places on those profits. Interest rates work mainly through the second channel, covered in the next lesson." },
+        { "title": "A measured view", "body": "Following macroeconomic developments helps you understand the market's general environment. But predicting short-term price moves from economic data is very hard. Even professional forecasters often get recessions and interest rate changes wrong." }
+      ],
+      "quiz": [
+        { "question": "What usually happens to company profits when the economy contracts?", "options": ["They come under pressure", "They rise quickly", "They stay the same"], "correctIndex": 0, "explanation": "When the economy contracts, consumer spending and company investment fall. Weaker demand puts profits under pressure." },
+        { "question": "What is the main reason the market and the economy can move in different directions?", "options": ["The market depends only on interest rates", "Economic data is kept secret", "Prices reflect expectations about the future"], "correctIndex": 2, "explanation": "Share prices reflect future expectations more than the current situation, so they may not move with the economy at the same time." },
+        { "question": "What does macroeconomics study?", "options": ["A single company's balance sheet", "The economy as a whole", "A stock's chart"], "correctIndex": 1, "explanation": "Macroeconomics studies topics that belong to the economy as a whole, such as growth, employment, inflation, interest rates and exchange rates." }
+      ]
+    },
+    {
+      "code": "9.2",
+      "version": 1,
+      "title": "Interest rates and valuation",
+      "durationMin": 4,
+      "objective": "Understand how rising rates weigh on valuations through the discount rate.",
+      "cards": [
+        { "title": "What is interest", "body": "Interest is the price of using borrowed money. Interest rates in the economy are influenced by the policy rate set by the central bank and by supply and demand in the market. Rates affect many things, from companies' borrowing costs to the returns investors expect." },
+        { "title": "The discounting channel", "body": "Future cash flows are brought to today with a discount rate. When rates rise, that rate rises too and the present value of the same cash flows falls. The example company's DCF value fell from $35.31 to $29.43 per share when the discount rate rose from 8% to 9%.", "visualBrief": "Two bars: at an 8% discount rate, Value per share $35.31; at 9%, $29.43; the drop highlighted." },
+        { "title": "Alternative returns", "body": "When rates rise, lower-risk investments such as deposits and bonds become more attractive. Investors demand higher returns from stocks, and the multiples they are willing to pay for stocks can fall." },
+        { "title": "Direct effect on companies", "body": "Higher rates raise companies' borrowing costs and reduce the profits of companies with high interest expense. Because consumer credit also becomes more expensive, credit-financed purchases such as homes and cars can slow down." },
+        { "title": "Who is affected more", "body": "Growth companies expected to earn most of their profits far in the future are usually more sensitive to rate changes. The reason is that distant cash flows are affected more by changes in the discount rate. Heavily indebted companies are also hurt by rising rates." }
+      ],
+      "quiz": [
+        { "question": "When rates rise, what happens to the present value of future cash flows?", "options": ["It rises", "It falls", "It stays the same"], "correctIndex": 1, "explanation": "Rising rates raise the discount rate. Cash flows discounted at a higher rate have a lower present value." },
+        { "question": "Which companies are usually more sensitive to rate changes?", "options": ["Growth companies expected to earn far in the future", "Mature companies with no debt", "Defensive companies with high current profit"], "correctIndex": 0, "explanation": "Distant cash flows are affected more by changes in the discount rate, so growth companies are more rate-sensitive." },
+        { "question": "Which is a direct effect of rising rates on companies?", "options": ["The share count rises", "Commissions fall", "Borrowing costs rise"], "correctIndex": 2, "explanation": "When rates rise, the cost of new and variable-rate debt rises. This can reduce profits." }
+      ]
+    },
+    {
+      "code": "9.3",
+      "version": 1,
+      "title": "Central banks",
+      "durationMin": 4,
+      "objective": "Learn the policy tools of the Fed and the CBRT and their effect on markets.",
+      "cards": [
+        { "title": "Central bank", "body": "A central bank is the institution that runs a country's monetary policy. Its core duties include price stability, which means keeping inflation under control. To do this, it steers interest rates and the amount of money in the market." },
+        { "title": "The Fed", "body": "The US Federal Reserve (the Fed) targets both price stability and maximum employment. Its long-term inflation target is 2%. The policy rate is set by the Federal Open Market Committee (FOMC), which meets eight times a year." },
+        { "title": "The CBRT", "body": "The main objective of the Central Bank of the Republic of Türkiye (CBRT, TCMB in Turkish) is price stability, and its medium-term inflation target is 5%. The policy rate is set at Monetary Policy Committee meetings. CBRT decisions directly affect the Turkish lira and the investment environment in Türkiye." },
+        { "title": "Policy tools", "body": "The main tool of central banks is the policy rate. Raising it aims to slow the economy and bring inflation down, while cutting it aims to stimulate the economy. Central banks can also buy and sell bonds to influence the amount of money in the market.", "visualBrief": "Two-way diagram: a Rate hike arrow to Economy slows and Inflation falls; a Rate cut arrow to Economy picks up and Inflation risk rises." },
+        { "title": "Expectations matter", "body": "Markets usually price in central bank decisions in advance. So when an expected rate hike is announced, prices may react little. The sharp moves come when the decision or the message about the future differs from expectations." }
+      ],
+      "quiz": [
+        { "question": "What is the Fed's long-term inflation target?", "options": ["5%", "0%", "2%"], "correctIndex": 2, "explanation": "The Fed's long-term inflation target is 2%. 5% is the CBRT's medium-term target." },
+        { "question": "What does a central bank usually aim for when it raises rates?", "options": ["Bringing inflation down", "Increasing borrowing", "Raising share prices"], "correctIndex": 0, "explanation": "A rate hike makes borrowing and spending more expensive and slows the economy. The aim is to bring inflation down." },
+        { "question": "Why can the market's reaction to an expected rate hike be limited?", "options": ["Decisions are kept secret", "The expectation was priced in", "Rates have no effect on stocks"], "correctIndex": 1, "explanation": "Markets price expected decisions in advance. If the decision matches expectations, the reaction is limited." }
+      ]
+    },
+    {
+      "code": "9.4",
+      "version": 1,
+      "title": "Inflation and companies",
+      "durationMin": 3,
+      "objective": "Understand how inflation affects costs, margins and valuations.",
+      "cards": [
+        { "title": "Cost pressure", "body": "During inflation, raw material, energy, wage and transport costs rise. If a company cannot pass these increases on in its prices, its profit margins shrink. Inflation therefore directly affects companies' profitability." },
+        { "title": "Pricing power", "body": "Companies with a strong brand or competitive advantage can pass cost increases on to customers more easily and protect their margins better. Companies with weak pricing power may have to absorb the cost increases.", "visualBrief": "Two boxes: Strong pricing power, cost increase passed into price, margin protected; Weak pricing power, cost stays with the company, margin shrinks." },
+        { "title": "Effect on valuation", "body": "High inflation usually means high interest rates, which lower valuations by raising discount rates. That is why an unexpected rise in inflation is usually received badly in stock markets." },
+        { "title": "Moderate inflation", "body": "Low and stable inflation is a normal part of a growing economy. The real problem is high, unpredictable inflation that makes planning hard for companies and consumers. Deflation, a general fall in prices, is also risky because it weakens demand." },
+        { "title": "Stocks and inflation", "body": "Because companies can raise prices, stocks have tended to protect against inflation better than cash over the long term. In the short term, however, stocks can also lose significant value during periods when inflation rises quickly." }
+      ],
+      "quiz": [
+        { "question": "Which companies protect their margins best during inflation?", "options": ["Those with high pricing power", "Those with high debt", "Those facing the most competition"], "correctIndex": 0, "explanation": "Companies with high pricing power can pass rising costs into their prices, which helps them protect their margins." },
+        { "question": "How does an unexpected rise in inflation usually affect valuations?", "options": ["It raises them", "It has no effect", "It lowers them"], "correctIndex": 2, "explanation": "Unexpected inflation strengthens expectations of rate hikes. Higher discount rates lower valuations." },
+        { "question": "What is a general fall in prices called?", "options": ["Inflation", "Deflation", "Recession"], "correctIndex": 1, "explanation": "A fall in the general price level is called deflation. A recession is a contraction in economic activity." }
+      ]
+    },
+    {
+      "code": "9.5",
+      "version": 1,
+      "title": "Economic indicators",
+      "durationMin": 4,
+      "objective": "Learn what growth, employment, inflation and PMI data measure.",
+      "cards": [
+        { "title": "GDP", "body": "Gross domestic product (GDP) is the value of all goods and services produced in a country over a period. It is the broadest measure of whether the economy is growing. It is published quarterly in both the US and Türkiye." },
+        { "title": "Employment data", "body": "Employment data shows how many jobs the economy is creating. In the US, the nonfarm payrolls report is usually released on the first Friday of each month and is closely watched by markets. The unemployment rate is published in the same report." },
+        { "title": "Inflation data", "body": "The consumer price index (CPI) measures the change in the price of a basket of goods and services bought by consumers. In the US, the monthly CPI and the personal consumption expenditures (PCE) price index, preferred by the Fed, directly affect interest rate expectations." },
+        { "title": "PMI", "body": "The purchasing managers' index (PMI) is based on surveys of company managers and shows the economy's direction early. Values above 50 point to expansion, and values below 50 to contraction.", "visualBrief": "A gauge from 0 to 100 with the 50 threshold in the middle; above 50 labelled Expansion, below 50 Contraction." },
+        { "title": "Leading and lagging indicators", "body": "Some indicators signal the economy's direction in advance; PMI and new orders are examples. Others, such as GDP and the unemployment rate, confirm what has already happened. Leading indicators are generally more informative for investors." }
+      ],
+      "quiz": [
+        { "question": "What does a PMI reading of 47 point to?", "options": ["Expansion", "Contraction", "Falling inflation"], "correctIndex": 1, "explanation": "In the PMI, 50 is the threshold. Values below 50 point to contraction." },
+        { "question": "What is the broadest measure of whether the economy is growing?", "options": ["Unemployment rate", "PMI", "GDP"], "correctIndex": 2, "explanation": "GDP measures the value of all goods and services produced in the country, so it is the broadest measure of growth." },
+        { "question": "Which of these is a leading indicator?", "options": ["PMI", "Last year's GDP", "The actual unemployment rate"], "correctIndex": 0, "explanation": "PMI is based on managers' expectations, so it shows the economy's direction in advance. GDP and unemployment confirm what has already happened." }
+      ]
+    },
+    {
+      "code": "9.6",
+      "version": 1,
+      "title": "The economic calendar",
+      "durationMin": 3,
+      "objective": "Understand that data releases are priced against expectations.",
+      "cards": [
+        { "title": "Economic calendar", "body": "An economic calendar lists the dates and times of important data releases and central bank meetings. For each release, it usually shows the previous value, the market expectation and the actual value." },
+        { "title": "Comparing with expectations", "body": "Markets react not to the data itself but to how far it deviates from expectations. If annual inflation was 3.0% last month, the expectation is 3.2% and the release is 3.5%, the result beats expectations. Stocks can fall on fears of a rate hike.", "visualBrief": "Calendar row: Annual CPI, Previous 3.0%, Forecast 3.2%, Actual 3.5%; the actual value highlighted." },
+        { "title": "Good news, bad news", "body": "Sometimes economically good news is received badly by the stock market. Stronger-than-expected employment data can raise expectations that the central bank will keep rates high. That can put pressure on stocks." },
+        { "title": "Volatility around releases", "body": "Right after important data releases, prices can move sharply in a short time and the spread can widen. Many important US releases come out at 08:30 New York time, before the regular session opens. In the summer period, that is 15:30 Türkiye time." },
+        { "title": "Using the calendar", "body": "Following the economic calendar tells you in advance when sharp price moves may happen. A long-term investor does not need to react to every release. But knowing the timing of important releases when trading helps avoid unexpected slippage." }
+      ],
+      "quiz": [
+        { "question": "How do markets react to economic data?", "options": ["According to the absolute value", "According to the deviation from expectations", "Only versus the previous month"], "correctIndex": 1, "explanation": "Because expectations are priced in, markets mainly react to how far the data deviates from them." },
+        { "question": "Why can stronger-than-expected employment data push stocks down?", "options": ["It raises expectations of high rates", "It directly reduces company profits", "It raises unemployment"], "correctIndex": 0, "explanation": "Strong employment strengthens expectations that the central bank may keep rates high, which weighs on valuations." },
+        { "question": "A US release at 08:30 comes out at what time in Türkiye during the summer period?", "options": ["16:30", "14:30", "15:30"], "correctIndex": 2, "explanation": "In the summer period, New York is 7 hours behind Türkiye. 08:30 corresponds to 15:30 Türkiye time." }
+      ]
+    },
+    {
+      "code": "9.7",
+      "version": 1,
+      "title": "Currency and lira returns",
+      "durationMin": 4,
+      "objective": "Calculate how the exchange rate affects a dollar return converted to Turkish lira.",
+      "cards": [
+        { "title": "Two separate returns", "body": "Someone in Türkiye who invests in a US stock faces two separate effects: the stock's return in dollars and the change in the dollar against the Turkish lira. The return in lira combines these two effects." },
+        { "title": "An example", "body": "Imagine buying a $1,000 stock when the dollar is 30 TL; your cost is 30,000 TL. A year later, the stock gains 10% to $1,100 and the dollar rises to 36 TL, so your investment is worth 39,600 TL. The dollar return is 10%, while the lira return is 32%.", "visualBrief": "Two-row table: Start $1,000 x 30 TL = 30,000 TL; one year later $1,100 x 36 TL = 39,600 TL; below, Dollar return 10%, Lira return 32%." },
+        { "title": "How to calculate it", "body": "The lira return is found by combining the two returns multiplicatively: (1 + dollar return) x (1 + currency change) - 1. In the example, 1.10 x 1.20 - 1 = 0.32, or 32%. Simply adding the two percentages gives only an approximate result." },
+        { "title": "If the currency moves the other way", "body": "If the dollar loses value against the lira, part of the stock's gain can be wiped out. If the stock gains 10% in dollars while the dollar loses 5%, the lira return is 1.10 x 0.95 - 1 = about 4.5%." },
+        { "title": "Real return", "body": "A high return in lira does not mean the same increase in purchasing power when inflation is high. If the lira return is 32% while annual inflation is 40%, purchasing power has fallen. Pay attention to which currency and which inflation you measure a return against." },
+        { "title": "In this app", "body": "In this app, your portfolio and all results are shown in US dollars. To see your return in lira, you need to factor in the change in the dollar rate separately." }
+      ],
+      "quiz": [
+        { "question": "If the dollar return is 20% and the currency change 10%, what is the lira return?", "options": ["30%", "32%", "10%"], "correctIndex": 1, "explanation": "The lira return is calculated multiplicatively: 1.20 x 1.10 - 1 = 0.32, or 32%." },
+        { "question": "What happens to the lira return if the dollar loses value against the lira?", "options": ["It falls", "It rises", "It stays the same"], "correctIndex": 0, "explanation": "When the dollar loses value, the same dollar amount is worth fewer lira. That reduces the return in lira." },
+        { "question": "What happens to purchasing power if the lira return is 25% while annual inflation is 35%?", "options": ["It rises", "It stays the same", "It falls"], "correctIndex": 2, "explanation": "The return is below inflation, so the real return is negative. The lira amount grows, but purchasing power falls." }
+      ]
+    },
+    {
+      "code": "9.8",
+      "version": 1,
+      "title": "Economic cycles",
+      "durationMin": 3,
+      "objective": "Recognise the expansion, peak, contraction and trough phases.",
+      "cards": [
+        { "title": "Economic cycle", "body": "Economies do not grow in a straight line; periods of expansion and contraction follow each other. This repeating movement is called the economic cycle, or business cycle. Its four phases are expansion, peak, contraction and trough.", "visualBrief": "A wave-shaped curve with the Expansion, Peak, Contraction and Trough phases labelled in turn; a new Expansion begins after." },
+        { "title": "Expansion and peak", "body": "During expansion, output, employment and company profits rise. As the peak approaches, the economy overheats, inflation can rise and central banks may raise rates. The peak is the highest point of growth." },
+        { "title": "Contraction and trough", "body": "During contraction, spending falls, companies postpone investment and unemployment rises. The trough is the economy's weakest point. In this period, central banks usually cut rates to stimulate the economy." },
+        { "title": "The market moves first", "body": "Because stock markets price in the future, they often turn before the economy. The market usually starts falling before the economy peaks and rising before it reaches the trough. So the market can be recovering when economic data is at its worst." },
+        { "title": "Forecasting cycles", "body": "The length and severity of each cycle differ. Peaks and troughs can only be identified for certain in hindsight. Rather than trying to time the cycle, building a balanced portfolio that can withstand different phases is a more realistic approach." }
+      ],
+      "quiz": [
+        { "question": "What are the four phases of the economic cycle?", "options": ["Expansion, peak, contraction, trough", "Inflation, deflation, interest, currency", "Buy, sell, profit, loss"], "correctIndex": 0, "explanation": "The economic cycle consists of expansion, peak, contraction and trough, and these phases repeat." },
+        { "question": "How do stock markets usually move relative to the economic cycle?", "options": ["They turn after the economy", "They turn before the economy", "They are unrelated to the economy"], "correctIndex": 1, "explanation": "Share prices price in the future, so the market often changes direction before the economy." },
+        { "question": "What do central banks usually do during a contraction?", "options": ["Raise rates", "Withdraw from the market completely", "Cut rates"], "correctIndex": 2, "explanation": "During a contraction, central banks usually cut rates to make borrowing and spending easier." }
+      ]
+    },
+    {
+      "code": "9.9",
+      "version": 1,
+      "title": "Bull and bear markets",
+      "durationMin": 3,
+      "objective": "Learn the definitions and typical features of bull and bear markets.",
+      "cards": [
+        { "title": "Bull market", "body": "A period when prices generally rise for a long time is called a bull market. By the common definition, an index rising 20% or more from its low marks the start of a bull market. Optimism and willingness to take risk are high in these periods." },
+        { "title": "Bear market", "body": "A period when prices generally fall is called a bear market. By the common definition, an index falling 20% or more from its peak is considered a bear market. Pessimism and risk aversion dominate these periods.", "visualBrief": "A price line: the section falling more than 20% from a peak labelled Bear market; the section rising more than 20% from the low labelled Bull market." },
+        { "title": "Correction", "body": "A fall of 10% to 20% from a peak is called a correction. Corrections happen often, even within bull markets, and most do not turn into bear markets. Mistaking a correction for a lasting crash is a common error." },
+        { "title": "Duration and size", "body": "In US history, bull markets have on average lasted much longer and produced bigger gains than bear markets. Bear markets have generally been shorter but sharper. This is an important fact for long-term investors." },
+        { "title": "Phases are hard to call", "body": "When a bear market starts or ends is usually only clear in hindsight. At the bottom, everything looks at its worst while a recovery may already have begun. So sticking to a pre-set plan is sounder than trying to forecast the market's phase." }
+      ],
+      "quiz": [
+        { "question": "By the common definition, what is an index falling 25% from its peak?", "options": ["A correction", "A bear market", "A bull market"], "correctIndex": 1, "explanation": "A fall of 20% or more from a peak is considered a bear market by the common definition." },
+        { "question": "What is a 12% fall from a peak called?", "options": ["A correction", "A bear market", "A recession"], "correctIndex": 0, "explanation": "Falls of 10% to 20% from a peak are called corrections. A recession is an economic, not a market, term." },
+        { "question": "Which is correct about bull and bear markets in US history?", "options": ["Bear markets lasted longer", "They always lasted equally long", "Bull markets lasted longer on average"], "correctIndex": 2, "explanation": "In US history, bull markets have lasted longer on average and produced bigger gains. Bear markets have been shorter but sharp." }
+      ]
+    },
+    {
+      "code": "9.10",
+      "version": 1,
+      "title": "Recession",
+      "durationMin": 3,
+      "objective": "Learn the definition and signs of a recession and its typical effect on stocks.",
+      "cards": [
+        { "title": "What is a recession", "body": "A recession is a period of broad and significant decline in economic activity. A common rule of thumb is two consecutive quarters of shrinking GDP. In the US, the official call is made by an independent committee that looks at many indicators such as employment and output." },
+        { "title": "Signs of recession", "body": "Rising jobless claims, falling PMI readings, weakening retail sales and short-term rates rising above long-term rates can signal recession risk. But no indicator predicts a recession with certainty." },
+        { "title": "Effect on stocks", "body": "In recessions, company profits usually fall and stock markets lose value. Cyclical sectors are hit harder, while defensive sectors such as consumer staples and utilities can hold up relatively better.", "visualBrief": "Title Recession period; two bars: Cyclical sectors large fall, Defensive sectors smaller fall." },
+        { "title": "The market turns first", "body": "Stock markets often start falling before a recession is officially declared and start rising before it ends. Because official calls usually come months later, much of the decline may already have happened by the time a recession is declared." },
+        { "title": "Preparing for a recession", "body": "It is not possible to know when recessions will come. Keeping enough of a cash reserve, keeping debt limited and diversifying the portfolio are therefore sounder preparation than trying to predict a recession." }
+      ],
+      "quiz": [
+        { "question": "What is the common rule of thumb for a recession?", "options": ["Inflation above 5%", "Two consecutive quarters of shrinking GDP", "The market falling 20%"], "correctIndex": 1, "explanation": "The common rule of thumb is two consecutive quarters of shrinking GDP. A 20% market fall is the definition of a bear market." },
+        { "question": "Which sectors can hold up relatively better in recessions?", "options": ["Cyclical sectors", "Consumer discretionary", "Defensive sectors"], "correctIndex": 2, "explanation": "In defensive sectors such as consumer staples and utilities, demand is less affected by economic contraction." },
+        { "question": "When do stock markets usually start to rise?", "options": ["Before the recession ends", "Years after the recession ends", "With no relation to the recession"], "correctIndex": 0, "explanation": "Because the market prices in the future, it reflects the recovery in advance and often starts rising before the recession ends." }
+      ]
+    },
+    {
+      "code": "9.11",
+      "version": 1,
+      "title": "Lessons from crises",
+      "durationMin": 4,
+      "objective": "Learn the general lessons drawn from the 2000, 2008 and 2020 declines.",
+      "cards": [
+        { "title": "The 2000 tech bubble", "body": "In the late 1990s, excessive optimism about internet companies led even unprofitable companies to be priced very high. The Nasdaq Composite fell about 78% from its 2000 peak to 2002 and only surpassed that peak in 2015." },
+        { "title": "The 2008 global financial crisis", "body": "The collapse of risky loans in the US housing market shook the banking system and led to a global recession. The S&P 500 lost about 57% from its 2007 peak to its 2009 low. Excessive borrowing by households and banks was among the main causes." },
+        { "title": "The 2020 pandemic decline", "body": "As the pandemic spread, the S&P 500 fell about 34% in roughly a month in February and March 2020. After large support packages from central banks and governments, the index returned to its previous peak in August the same year.", "visualBrief": "Three bars, peak-to-trough decline: 2000–2002 Nasdaq Composite about 78%, 2007–2009 S&P 500 about 57%, 2020 S&P 500 about 34%." },
+        { "title": "Common lessons", "body": "Crises show that excessive optimism and excessive debt can end at a heavy cost. They also remind us that recovery times can differ greatly: some declines were recovered within months, while others took years." },
+        { "title": "The cost of panic selling", "body": "In all three crises, investors who sold on the worst days locked in their losses and missed the recovery that followed. Investors who kept a broad, diversified portfolio were able to recover their losses over time. In concentrated portfolios, however, this was not always possible." }
+      ],
+      "quiz": [
+        { "question": "Roughly how much did the Nasdaq Composite fall from its peak in 2000–2002?", "options": ["34%", "78%", "57%"], "correctIndex": 1, "explanation": "As the tech bubble burst, the Nasdaq Composite fell about 78% and only surpassed its 2000 peak in 2015." },
+        { "question": "Which was one of the main causes of the 2008 crisis?", "options": ["Excessive borrowing", "Low inflation", "Cheap tech stocks"], "correctIndex": 0, "explanation": "Risky loans in the housing market and excessive borrowing by households and banks were among the main causes of the 2008 crisis." },
+        { "question": "Which statement about recovery times after crises is correct?", "options": ["They always take a few months", "They always take more than ten years", "They can differ greatly by crisis"], "correctIndex": 2, "explanation": "The 2020 decline was recovered within months, while the Nasdaq took about 15 years to return to its 2000 peak." }
+      ]
+    },
+    {
+      "code": "9.12",
+      "version": 1,
+      "title": "Level review",
+      "durationMin": 5,
+      "objective": "Reinforce macroeconomic concepts with scenario questions.",
+      "cards": [
+        { "title": "Summary: rates, inflation, currency", "body": "Rising rates weigh on valuations by raising discount rates. Inflation raises costs; companies with high pricing power protect their margins better. The lira return is the multiplicative combination of the dollar return and the currency change." },
+        { "title": "Summary: cycles and crises", "body": "The economy moves through expansion, peak, contraction and trough; the market usually turns before the economy. A 20% fall from a peak counts as a bear market. Crises show the cost of excessive optimism and debt, and that panic selling can lead to lasting losses." }
+      ],
+      "quiz": [
+        { "question": "What does a PMI reading of 54 point to?", "options": ["Contraction", "Expansion", "Deflation"], "correctIndex": 1, "explanation": "In the PMI, values above 50 point to expansion." },
+        { "question": "If the dollar return is 10% and the currency change 30%, what is the lira return?", "options": ["43%", "40%", "33%"], "correctIndex": 0, "explanation": "The lira return is calculated multiplicatively: 1.10 x 1.30 - 1 = 0.43, or 43%." },
+        { "question": "If inflation is expected at 2.8% and comes out at 2.5%, which is correct?", "options": ["It beat expectations", "It matched expectations", "It came in below expectations"], "correctIndex": 2, "explanation": "The actual 2.5% is below the expected 2.8%. Lower-than-expected inflation can strengthen expectations of rate cuts." },
+        { "question": "What does a central bank usually aim for when it cuts rates?", "options": ["Bringing inflation down", "Stimulating the economy", "Fixing the exchange rate"], "correctIndex": 1, "explanation": "A rate cut makes borrowing and spending easier and aims to stimulate the economy." },
+        { "question": "If an index falls 15% from its peak, what is the decline called?", "options": ["A correction", "A bear market", "A recession"], "correctIndex": 0, "explanation": "Falls of 10% to 20% from a peak are called corrections." },
+        { "question": "Which stocks are usually hit hardest by rate hikes?", "options": ["Defensive stocks with no debt", "Cash-rich mature companies", "Growth stocks expected to earn far in the future"], "correctIndex": 2, "explanation": "Distant cash flows are affected more by a rise in the discount rate, so growth stocks are more sensitive to rates." },
+        { "question": "How does the stock market usually move relative to the economic cycle?", "options": ["It turns after the economy", "It turns before the economy", "It is unaffected by the cycle"], "correctIndex": 1, "explanation": "Because share prices price in the future, the market often changes direction before the economy." },
+        { "question": "Which is a sounder way to prepare for a recession?", "options": ["A cash reserve and diversification", "Predicting the date of the recession", "Putting all savings into one stock"], "correctIndex": 0, "explanation": "The timing of a recession cannot be known. A cash reserve, limited debt and diversification are sounder preparation for any outcome." }
+      ]
+    }
+  ]
+}

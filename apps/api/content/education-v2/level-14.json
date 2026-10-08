@@ -1,0 +1,219 @@
+{
+  "level": 14,
+  "title": "Diğer piyasalar",
+  "sub": "Tahvil, emtia, döviz, kripto, fon, BIST",
+  "lessons": [
+    {
+      "code": "14.1",
+      "version": 1,
+      "title": "Tahviller",
+      "durationMin": 4,
+      "objective": "Tahvilin bir borç aracı olduğunu, kupon ve vade kavramlarını öğrenmek.",
+      "cards": [
+        { "title": "Tahvil nedir", "body": "Tahvil (bond), devletlerin veya şirketlerin yatırımcılardan borç almak için çıkardığı bir menkul kıymettir. Tahvil alan yatırımcı ihraççıya ortak olmaz, ona borç vermiş olur. Karşılığında düzenli faiz ödemesi ve vadenin sonunda anaparanın geri ödenmesini bekler." },
+        { "title": "Temel kavramlar", "body": "Nominal değer vadenin sonunda geri ödenecek anapara, kupon düzenli ödenen faiz, vade ise anaparanın geri ödeneceği tarihtir. $1.000 nominal değerli, %5 kuponlu ve 10 yıl vadeli bir tahvil her yıl $50 faiz öder ve 10. yılın sonunda $1.000 geri öder.", "visualBrief": "Zaman çizelgesi, 10 yıl: 1. ile 10. yıl arasında her yıl $50 kupon oku, 10. yılda ek olarak $1.000 anapara oku; başta $1.000 nominal değer etiketi." },
+        { "title": "Tahvil türleri", "body": "Devlet tahvilleri, devletin kendi para birimindeki borcu için genellikle en düşük temerrüt riskine sahip kabul edilir. ABD'de Hazine tahvilleri, Türkiye'de devlet iç borçlanma senetleri bu türe örnektir. Şirket tahvilleri ise daha yüksek risk taşıdığı için genellikle daha yüksek faiz öder." },
+        { "title": "Kredi riski", "body": "Kredi riski, ihraççının faiz veya anapara ödemesini yapamama ihtimalidir. Kredi derecelendirme kuruluşları bu riski notlarla ifade eder. Notu düşük, yani riski yüksek ihraççıların tahvilleri yatırımcıyı ikna etmek için daha yüksek faiz öder." },
+        { "title": "Portföydeki rolü", "body": "Tahviller hisselere göre genellikle daha düşük getiri beklentisi ve daha düşük oynaklık taşır. Düzenli gelir sağlamaları ve bazı dönemlerde hisselerle farklı yönde hareket etmeleri, portföyde dengeleyici bir rol oynamalarını sağlar." },
+        { "title": "Bu uygulamada", "body": "Bu uygulamada tahvil doğrudan alınıp satılamaz. Bu seviyedeki piyasaların çoğu uygulamada bulunmaz; amaç, hisse dışındaki yatırım araçlarını kavramsal düzeyde tanımak ve risklerini ayırt edebilmektir." }
+      ],
+      "quiz": [
+        { "question": "Tahvil alan yatırımcı ihraççıyla nasıl bir ilişkiye girer?", "options": ["Ortak olur", "Borç vermiş olur", "Çalışanı olur"], "correctIndex": 1, "explanation": "Tahvil bir borç aracıdır. Yatırımcı ihraççıya borç verir ve karşılığında faiz ile anaparanın geri ödenmesini bekler." },
+        { "question": "$2.000 nominal değerli, %4 kuponlu bir tahvil yılda ne kadar faiz öder?", "options": ["$40", "$400", "$80"], "correctIndex": 2, "explanation": "Yıllık kupon, nominal değer ile kupon oranının çarpımıdır: $2.000 x %4 = $80." },
+        { "question": "Kredi notu düşük bir ihraççının tahvili için hangisi beklenir?", "options": ["Daha yüksek faiz ödemesi", "Hiç faiz ödememesi", "Devlet tahvilinden daha güvenli olması"], "correctIndex": 0, "explanation": "Riski yüksek ihraççılar, yatırımcıyı bu riski üstlenmeye ikna etmek için daha yüksek faiz ödemek zorunda kalır." }
+      ]
+    },
+    {
+      "code": "14.2",
+      "version": 1,
+      "title": "Tahvil fiyatı ve faiz",
+      "durationMin": 4,
+      "objective": "Faiz ile tahvil fiyatı arasındaki ters ilişkiyi anlamak.",
+      "cards": [
+        { "title": "Tahviller de alınıp satılır", "body": "Tahviller vadesine kadar tutulabileceği gibi vadeden önce piyasada başka yatırımcılara satılabilir. Bu durumda tahvilin fiyatı, nominal değerinden farklı olabilir ve piyasadaki faiz oranlarına göre değişir." },
+        { "title": "Ters ilişki", "body": "Piyasadaki faizler yükseldiğinde, eski ve daha düşük kuponlu tahviller daha az cazip hale gelir ve fiyatları düşer. Faizler düştüğünde ise eski ve yüksek kuponlu tahviller daha değerli hale gelir ve fiyatları yükselir. Faiz ile tahvil fiyatı ters yönde hareket eder." },
+        { "title": "Bir örnek", "body": "Bir yıl sonra $1.050 ödeyecek bir tahvil düşünün: $1.000 anapara ve $50 kupon. Piyasa faizi %5 ise tahvilin bugünkü değeri $1.050 / 1,05 = $1.000'dır. Piyasa faizi %6'ya çıkarsa değer $1.050 / 1,06 = yaklaşık $990,57'ye düşer.", "visualBrief": "Tahterevalli: bir uçta Piyasa faizi %5'ten %6'ya yükseliyor, diğer uçta Tahvil fiyatı $1.000'dan $990,57'ye iniyor." },
+        { "title": "Vade ve duyarlılık", "body": "Vadesi uzun tahviller faiz değişimlerine daha duyarlıdır, çünkü daha uzak gelecekteki ödemeler iskonto oranındaki değişimden daha çok etkilenir. Faizler aynı oranda yükseldiğinde 30 yıllık bir tahvilin fiyatı, 2 yıllık bir tahvilinkinden çok daha fazla düşer." },
+        { "title": "Tahvil de risk taşır", "body": "Tahviller güvenli bir yatırım olarak bilinse de faizlerin hızla yükseldiği dönemlerde ciddi değer kaybedebilir. 2022'de faizlerin hızla yükselmesiyle uzun vadeli ABD Hazine tahvillerinin fiyatları belirgin biçimde düştü. Vadeye kadar tutulmayan tahvillerde bu kayıp gerçekleşebilir." }
+      ],
+      "quiz": [
+        { "question": "Piyasa faizleri yükseldiğinde mevcut tahvillerin fiyatı ne olur?", "options": ["Yükselir", "Değişmez", "Düşer"], "correctIndex": 2, "explanation": "Yeni tahviller daha yüksek faiz önerdiği için eski, düşük kuponlu tahviller daha az cazip hale gelir ve fiyatları düşer." },
+        { "question": "Bir yıl sonra $1.100 ödeyecek tahvilin değeri, piyasa faizi %10 iken nedir?", "options": ["$1.000", "$1.100", "$990"], "correctIndex": 0, "explanation": "Bugünkü değer, gelecekteki ödemenin (1 + faiz) ile bölünmesiyle bulunur: $1.100 / 1,10 = $1.000." },
+        { "question": "Faiz değişimlerine hangi tahvil daha duyarlıdır?", "options": ["2 yıllık", "30 yıllık", "İkisi de aynıdır"], "correctIndex": 1, "explanation": "Uzak gelecekteki ödemeler iskonto oranındaki değişimden daha çok etkilenir. Bu nedenle uzun vadeli tahviller faize daha duyarlıdır." }
+      ]
+    },
+    {
+      "code": "14.3",
+      "version": 1,
+      "title": "Emtia piyasaları",
+      "durationMin": 3,
+      "objective": "Enerji, metal ve tarım emtialarının fiyatını belirleyen etkenleri öğrenmek.",
+      "cards": [
+        { "title": "Emtia nedir", "body": "Emtia, standart nitelikte olan ve büyük miktarlarda alınıp satılan ham maddelerdir. Başlıca gruplar petrol ve doğal gaz gibi enerji ürünleri, altın ve bakır gibi metaller ile buğday ve kahve gibi tarım ürünleridir." },
+        { "title": "Fiyatı belirleyenler", "body": "Emtia fiyatları büyük ölçüde arz ve talebe bağlıdır. Hava koşulları tarım ürünlerini, jeopolitik gelişmeler ve üretim kararları petrolü, sanayi üretimi ise bakır gibi metalleri etkiler. Emtiaların çoğu dolar cinsinden fiyatlandığı için doların değeri de fiyatları etkiler.", "visualBrief": "Üç kutu: Enerji (petrol, doğal gaz) yanında Jeopolitik ve Üretim; Metal (altın, bakır) yanında Sanayi talebi; Tarım (buğday, kahve) yanında Hava koşulları." },
+        { "title": "Nakit akışı yoktur", "body": "Hisseler kâr ve temettü, tahviller faiz üretir; emtialar ise kendi başına nakit akışı üretmez. Bir varil petrol ya da bir ons altın zamanla çoğalmaz. Emtiadan elde edilen getiri yalnızca fiyat değişiminden gelir." },
+        { "title": "Emtiaya yatırım yolları", "body": "Bireysel yatırımcılar emtialara genellikle emtia ETF'leri veya vadeli işlemler üzerinden yatırım yapar. Vadeli işlemlere dayanan ETF'lerin getirisi, sözleşmelerin yenilenme maliyetleri nedeniyle emtianın güncel fiyatından belirgin biçimde farklı olabilir." },
+        { "title": "Oynaklık", "body": "Emtia fiyatları çok oynak olabilir. Petrol fiyatı kısa sürede yarı yarıya düşebilir ya da iki katına çıkabilir. Bu nedenle emtialar, portföyün küçük bir bölümünü oluştursa bile toplam oynaklığı belirgin biçimde etkileyebilir." }
+      ],
+      "quiz": [
+        { "question": "Emtiaları hisse ve tahvillerden ayıran temel özellik nedir?", "options": ["Hiç oynaklık taşımamaları", "Kendi başına nakit akışı üretmemeleri", "Yalnızca TL ile işlem görmeleri"], "correctIndex": 1, "explanation": "Hisseler kâr, tahviller faiz üretir. Emtialar ise nakit akışı üretmez; getiri yalnızca fiyat değişiminden gelir." },
+        { "question": "Tarım ürünlerinin fiyatını en çok etkileyen etkenlerden biri hangisidir?", "options": ["Hava koşulları", "Hisse geri alımları", "Temettü kararları"], "correctIndex": 0, "explanation": "Kuraklık, sel ve don gibi hava koşulları hasadı etkiler. Bu da tarım ürünlerinin arzını ve fiyatını doğrudan değiştirir." },
+        { "question": "Vadeli işlemlere dayanan emtia ETF'lerinin getirisi neden güncel fiyattan farklı olabilir?", "options": ["Komisyon alınmadığı için", "ETF'ler hiç işlem görmediği için", "Sözleşme yenileme maliyetleri nedeniyle"], "correctIndex": 2, "explanation": "Bu ETF'ler vadesi dolan sözleşmeleri sürekli yeniler. Yenileme maliyetleri, getirinin emtianın güncel fiyatından sapmasına yol açabilir." }
+      ]
+    },
+    {
+      "code": "14.4",
+      "version": 1,
+      "title": "Altın ve güvenli liman",
+      "durationMin": 3,
+      "objective": "Altının güvenli liman rolünü ve bu rolün sınırlarını anlamak.",
+      "cards": [
+        { "title": "Güvenli liman", "body": "Güvenli liman, belirsizlik ve kriz dönemlerinde yatırımcıların yöneldiği varlıklara verilen addır. Altın, ABD Hazine tahvilleri ve bazı güçlü para birimleri bu varlıklar arasında sayılır. Altının bu rolü, yüzyıllardır değer saklama aracı olarak kullanılmasından gelir." },
+        { "title": "Altını etkileyenler", "body": "Altının fiyatı reel faizlerden, doların değerinden, merkez bankalarının altın alımlarından ve belirsizlik düzeyinden etkilenir. Reel faizler düştüğünde getiri sağlamayan altını tutmanın görece maliyeti azalır ve altın genellikle desteklenir." },
+        { "title": "Sınırları", "body": "Altın her krizde yükselmez ve uzun süre değer kaybedebilir. Ons fiyatı 1980'de yaklaşık $850 ile zirve yaptıktan sonra uzun yıllar geriledi ve bu seviyeye nominal olarak ancak 2008'de yeniden ulaştı. Enflasyondan arındırıldığında toparlanma çok daha uzun sürdü.", "visualBrief": "Altın fiyat çizgisi: 1980'de yaklaşık $850 zirve, ardından uzun düşüş ve yatay dönem, 2008'de aynı seviyeye dönüş; iki nokta etiketli." },
+        { "title": "Türkiye'de altın", "body": "Türkiye'de altın geleneksel bir birikim aracıdır ve TL'nin değer kaybettiği dönemlerde koruma sağlamıştır. TL bazındaki altın getirisi, ons fiyatı ile dolar kurundaki değişimin birleşimidir. Bu hesap, 9. seviyedeki TL bazında getiri hesabıyla aynı mantığa dayanır." },
+        { "title": "Portföydeki yeri", "body": "Altın nakit akışı üretmediği için uzun vadede hisselerin büyüme potansiyeline sahip değildir. Ancak hisselerle düşük korelasyonu, portföyde sınırlı bir payla dengeleyici bir rol oynayabilmesini sağlar. Tüm birikimi altına yatırmak ise yoğunlaşma riski taşır." }
+      ],
+      "quiz": [
+        { "question": "Reel faizler düştüğünde altın genellikle nasıl etkilenir?", "options": ["Desteklenir", "Baskı altına girer", "Hiç etkilenmez"], "correctIndex": 0, "explanation": "Altın faiz ödemez. Reel faizler düştüğünde altını tutmanın görece maliyeti azalır ve altın genellikle desteklenir." },
+        { "question": "Altınla ilgili hangisi doğrudur?", "options": ["Her krizde mutlaka yükselir", "Hiç değer kaybetmez", "Uzun süre değer kaybedebilir"], "correctIndex": 2, "explanation": "Altın 1980 zirvesinin ardından uzun yıllar geriledi. Güvenli liman rolü, her dönemde değer kazanacağı anlamına gelmez." },
+        { "question": "Ons fiyatı %10, dolar kuru %20 artarsa TL bazında altın getirisi nedir?", "options": ["%30", "%32", "%10"], "correctIndex": 1, "explanation": "TL getirisi çarpımsal hesaplanır: 1,10 x 1,20 - 1 = 0,32, yani %32." }
+      ]
+    },
+    {
+      "code": "14.5",
+      "version": 1,
+      "title": "Döviz piyasası (forex)",
+      "durationMin": 3,
+      "objective": "Döviz paritelerinin okunuşunu ve kuru etkileyen etkenleri öğrenmek.",
+      "cards": [
+        { "title": "Döviz piyasası", "body": "Döviz piyasası (forex), para birimlerinin birbirine karşı alınıp satıldığı, dünyanın en büyük finansal piyasasıdır. Merkezi bir borsası yoktur; bankalar ve kurumlar arasında hafta içi günün her saatinde işlem yapılır." },
+        { "title": "Pariteyi okumak", "body": "Kurlar parite olarak gösterilir. EUR/USD 1,10 ise 1 euro 1,10 dolar eder; ilk para birimi temel, ikincisi karşı para birimidir. USD/TRY 40 ise 1 dolar 40 TL eder. Parite yükseldiğinde temel para birimi değer kazanmış olur.", "visualBrief": "İki parite kartı: EUR/USD 1,10, 1 euro = 1,10 dolar; USD/TRY 40, 1 dolar = 40 TL; her kartta Temel ve Karşı para birimi etiketleri." },
+        { "title": "Kuru etkileyenler", "body": "Döviz kurlarını faiz farkları, enflasyon farkları, cari işlemler dengesi ve ülkeye duyulan güven etkiler. Bir ülkenin enflasyonu ortaklarından yüksekse para birimi uzun vadede genellikle değer kaybeder. Merkez bankası kararları da kurlar üzerinde güçlü etki yaratır." },
+        { "title": "Bireysel yatırımcı için riskler", "body": "Bireysel yatırımcılara sunulan forex işlemleri genellikle yüksek kaldıraçla yapılır. Küçük kur hareketleri bile kaldıraç nedeniyle büyük kazanç veya kayıplara dönüşür. Türkiye'de bu tür işlemler SPK düzenlemesine tabidir; kaldıraç konusu sonraki seviyede ayrıntılı ele alınacaktır." },
+        { "title": "Kur riski", "body": "Forex işlemi yapmasanız bile yabancı para birimindeki her yatırım kur riski taşır. Bu uygulamadaki ABD hisseleri dolar cinsindendir; TL bazındaki sonuç, hisse getirisinin yanında dolar kurundaki değişime de bağlıdır." }
+      ],
+      "quiz": [
+        { "question": "EUR/USD paritesi 1,20 ise ne anlama gelir?", "options": ["1 dolar 1,20 euro eder", "1 euro 1,20 dolar eder", "Euro dolardan ucuzdur"], "correctIndex": 1, "explanation": "Paritede ilk para birimi temeldir. EUR/USD 1,20, 1 euronun 1,20 dolar ettiğini gösterir." },
+        { "question": "Bir ülkenin enflasyonu ortaklarından sürekli yüksekse para birimi uzun vadede genellikle ne olur?", "options": ["Değer kazanır", "Sabit kalır", "Değer kaybeder"], "correctIndex": 2, "explanation": "Yüksek enflasyon paranın satın alma gücünü diğer para birimlerine göre daha hızlı azaltır. Bu da uzun vadede değer kaybına yol açar." },
+        { "question": "Bireysel forex işlemlerinin temel riski nedir?", "options": ["Yüksek kaldıraç nedeniyle büyük kayıplar", "İşlemlerin hiç yapılamaması", "Kurların hiç değişmemesi"], "correctIndex": 0, "explanation": "Kaldıraç küçük kur hareketlerini büyük kazanç veya kayıplara dönüştürür. Bu da kısa sürede ciddi kayıplara yol açabilir." }
+      ]
+    },
+    {
+      "code": "14.6",
+      "version": 1,
+      "title": "Kripto varlıklar",
+      "durationMin": 3,
+      "objective": "Kripto varlıkların çalışma mantığını ve hisselerden farkını öğrenmek.",
+      "cards": [
+        { "title": "Kripto varlık nedir", "body": "Kripto varlıklar, kayıtları blok zinciri (blockchain) adı verilen dağıtık bir veri tabanında tutulan dijital varlıklardır. İşlemler merkezi bir kurum yerine ağa katılan çok sayıda bilgisayar tarafından doğrulanır." },
+        { "title": "Bitcoin", "body": "İlk ve en bilinen kripto varlık olan Bitcoin 2009'da ortaya çıktı. Toplam arzı 21 milyon adetle sınırlandırılmıştır. Bu sınırlı arz, destekçileri tarafından Bitcoin'in dijital bir değer saklama aracı olarak görülmesinin başlıca gerekçesidir.", "visualBrief": "Zincir halinde bağlı bloklar; her blokta İşlemler etiketi; altta Toplam arz sınırı 21 milyon Bitcoin." },
+        { "title": "Hisselerden farkı", "body": "Hisse bir şirkette ortaklık payıdır ve değeri şirketin kâr ve nakit akışlarına dayanır. Bitcoin gibi kripto varlıklar ise nakit akışı üretmez; değerleri büyük ölçüde arz, talep ve kullanıcıların beklentilerine bağlıdır. Bu nedenle 8. seviyedeki değerleme yöntemleri bu varlıklara uygulanamaz." },
+        { "title": "Farklı türler", "body": "Kripto varlıkların bir kısmı ödeme veya değer saklama amacı taşırken, bir kısmı akıllı sözleşme platformlarında kullanılır. Değeri bir para birimine sabitlenmek istenen kripto varlıklara sabit değerli kripto (stablecoin) denir. Binlerce kripto varlığın büyük çoğunluğu zamanla değerinin neredeyse tamamını kaybetmiştir." },
+        { "title": "Bu uygulamada", "body": "Bu uygulamada kripto varlık alınıp satılamaz. Kripto varlıklar, yüksek riskleri nedeniyle bu derste yalnızca kavramsal olarak tanıtılmaktadır; riskleri bir sonraki derste ele alınacaktır." }
+      ],
+      "quiz": [
+        { "question": "Kripto varlıklarda işlemler nasıl doğrulanır?", "options": ["Tek bir merkez bankası tarafından", "Ağa katılan çok sayıda bilgisayar tarafından", "Aracı kurumlar tarafından"], "correctIndex": 1, "explanation": "Kripto varlıklarda işlemler merkezi bir kurum yerine dağıtık bir ağdaki çok sayıda bilgisayar tarafından doğrulanır." },
+        { "question": "Bitcoin'in toplam arz sınırı kaç adettir?", "options": ["21 milyon", "100 milyon", "Sınırsız"], "correctIndex": 0, "explanation": "Bitcoin'in toplam arzı 21 milyon adetle sınırlandırılmıştır." },
+        { "question": "Bitcoin'e değerleme yöntemlerinin uygulanamamasının nedeni nedir?", "options": ["Fiyatının hiç değişmemesi", "Yalnızca TL ile alınması", "Nakit akışı üretmemesi"], "correctIndex": 2, "explanation": "F/K ve DCF gibi yöntemler kâr ve nakit akışına dayanır. Bitcoin nakit akışı üretmediği için bu yöntemler uygulanamaz." }
+      ]
+    },
+    {
+      "code": "14.7",
+      "version": 1,
+      "title": "Kripto riskleri",
+      "durationMin": 3,
+      "objective": "Kripto varlıklardaki oynaklık, saklama ve düzenleme risklerini tanımak.",
+      "cards": [
+        { "title": "Aşırı oynaklık", "body": "Kripto varlıklar hisselere göre çok daha oynaktır. Bitcoin 2021 sonundaki zirvesinden 2022 sonuna kadar yaklaşık %75 değer kaybetti. Daha küçük kripto varlıklarda düşüşler çoğu zaman çok daha sert olmuştur.", "visualBrief": "Fiyat çizgisi: 2021 sonunda Zirve, 2022 sonunda Dip; aradaki düşüş yaklaşık %75 olarak etiketli." },
+        { "title": "Saklama riski", "body": "Kripto varlıklar özel anahtar denen dijital şifrelerle kontrol edilir. Anahtarın kaybedilmesi veya çalınması, varlıkların geri dönüşü olmayan biçimde kaybedilmesi demektir. Varlıkları bir platformda tutmak ise o platformun güvenliğine ve mali durumuna bağımlı kalmak anlamına gelir." },
+        { "title": "Platform riski", "body": "Kripto platformlarının iflası veya dolandırıcılığı nedeniyle yatırımcılar büyük kayıplar yaşamıştır. 2022'de büyük bir kripto platformu olan FTX'in çöküşü, müşteri varlıklarının ayrı tutulmadığı durumlarda neler olabileceğini gösterdi. Hisse yatırımındaki saklama güvenceleri her kripto platformunda bulunmaz." },
+        { "title": "Düzenleme", "body": "Kripto varlıklarla ilgili düzenlemeler ülkeden ülkeye farklıdır ve hızla değişmektedir. Türkiye'de 2024'te yapılan yasal düzenlemeyle kripto varlık hizmet sağlayıcıları SPK'nın denetimine bağlanmıştır. Yetkisiz platformlarda işlem yapmak ek risk taşır." },
+        { "title": "Dolandırıcılık", "body": "Kripto alanı, sahte projeler, yüksek getiri vaat eden düzenler ve fiyat manipülasyonları için sık kullanılır. Kısa sürede kat kat kazanç vaat eden kripto projeleri özellikle dikkat gerektirir. Bu konu son seviyede ayrıntılı ele alınacaktır." }
+      ],
+      "quiz": [
+        { "question": "Kripto varlıklarda özel anahtarın kaybedilmesi ne anlama gelir?", "options": ["Varlıkların geri dönüşü olmayan biçimde kaybedilmesi", "Banka tarafından yenisinin verilmesi", "Hiçbir etkisinin olmaması"], "correctIndex": 0, "explanation": "Kripto varlıkları kontrol eden özel anahtar kaybolursa varlıklara erişim kalıcı olarak kaybedilir. Bunu geri getirecek merkezi bir kurum yoktur." },
+        { "question": "FTX'in 2022'deki çöküşü hangi riski gösterdi?", "options": ["Faiz riskini", "Kur riskini", "Platform ve saklama riskini"], "correctIndex": 2, "explanation": "Müşteri varlıklarının ayrı tutulmadığı bir platformun çöküşü, yatırımcıların büyük kayıplar yaşamasına yol açtı." },
+        { "question": "Türkiye'de kripto varlık hizmet sağlayıcıları hangi kurumun denetimine bağlanmıştır?", "options": ["TÜİK", "SPK", "SEC"], "correctIndex": 1, "explanation": "2024'teki yasal düzenlemeyle kripto varlık hizmet sağlayıcıları Sermaye Piyasası Kurulu'nun denetimine bağlanmıştır." }
+      ]
+    },
+    {
+      "code": "14.8",
+      "version": 1,
+      "title": "Yatırım fonları",
+      "durationMin": 3,
+      "objective": "Yatırım fonlarının yapısını, türlerini ve maliyetlerini öğrenmek.",
+      "cards": [
+        { "title": "Yatırım fonu", "body": "Yatırım fonu, çok sayıda yatırımcının parasını bir havuzda toplayıp profesyonel bir yönetici aracılığıyla belirli bir stratejiye göre yatıran yapıdır. Fon payı alan yatırımcı, fonun tüm varlıklarında payı oranında hak sahibi olur." },
+        { "title": "Fon türleri", "body": "Fonlar yatırım yaptıkları varlıklara göre ayrılır. Para piyasası fonları kısa vadeli düşük riskli araçlara, borçlanma araçları fonları tahvillere, hisse senedi yoğun fonlar hisselere, altın fonları ise altına yatırım yapar. Risk ve getiri beklentisi türe göre değişir.", "visualBrief": "Risk ekseni boyunca dört kutu, düşükten yükseğe: Para piyasası fonu, Borçlanma araçları fonu, Altın fonu, Hisse senedi yoğun fon." },
+        { "title": "Fiyat ve işlem", "body": "Klasik yatırım fonlarının pay fiyatı genellikle günde bir kez hesaplanır ve alım ile satım talepleri bu fiyattan gerçekleşir. Türkiye'de yatırım fonlarının önemli bir kısmı, Türkiye Elektronik Fon Alım Satım Platformu (TEFAS) üzerinden alınıp satılabilir." },
+        { "title": "Maliyetler", "body": "Fonlar yönetim ücreti ve diğer giderleri fonun varlıklarından keser. Bu giderler yatırımcıya ayrı bir fatura olarak görünmez, ancak getiriyi her yıl azaltır. 4. seviyede görüldüğü gibi küçük gider farkları uzun vadede büyük sonuç farklarına dönüşür." },
+        { "title": "Fon seçerken", "body": "Fon seçerken fonun neye yatırım yaptığına, gider oranına, yöneticisinin geçmiş performansını uygun bir karşılaştırma ölçütüyle kıyaslamaya ve fonun risk düzeyine bakmak gerekir. Geçmiş getiri, gelecekteki getirinin göstergesi değildir." }
+      ],
+      "quiz": [
+        { "question": "Klasik yatırım fonlarının pay fiyatı genellikle ne sıklıkla hesaplanır?", "options": ["Saniyede bir", "Günde bir kez", "Yılda bir kez"], "correctIndex": 1, "explanation": "Klasik fonların fiyatı genellikle günde bir kez hesaplanır ve talepler bu fiyattan gerçekleşir. ETF'ler ise gün boyunca işlem görür." },
+        { "question": "Hangi fon türü genellikle en düşük riski taşır?", "options": ["Hisse senedi yoğun fon", "Altın fonu", "Para piyasası fonu"], "correctIndex": 2, "explanation": "Para piyasası fonları kısa vadeli ve düşük riskli araçlara yatırım yapar. Bu nedenle risk ve getiri beklentileri genellikle en düşüktür." },
+        { "question": "Fon giderleri yatırımcıyı nasıl etkiler?", "options": ["Getiriyi her yıl azaltır", "Ayrı fatura olarak ödenir", "Yalnızca zarar eden yıllarda alınır"], "correctIndex": 0, "explanation": "Giderler fonun varlıklarından kesilir ve getiriye yansır. Ayrı bir fatura olarak görünmese de her yıl getiriyi azaltır." }
+      ]
+    },
+    {
+      "code": "14.9",
+      "version": 1,
+      "title": "Borsa İstanbul",
+      "durationMin": 3,
+      "objective": "Borsa İstanbul'un yapısını, seanslarını ve endekslerini tanımak.",
+      "cards": [
+        { "title": "Borsa İstanbul", "body": "Borsa İstanbul (BIST), Türkiye'nin hisse senedi, borçlanma araçları, vadeli işlem ve kıymetli maden piyasalarını tek çatı altında toplayan borsasıdır. Hisse senetleri pay piyasasında işlem görür ve fiyatlar TL cinsindendir." },
+        { "title": "Seanslar", "body": "Pay piyasasında sürekli işlem genellikle hafta içi 10:00 ile 18:00 arasında yapılır. Sürekli işlemden önce bir açılış seansı, sonrasında ise bir kapanış seansı bulunur. Seans saatleri zaman zaman değişebildiği için güncel saatleri Borsa İstanbul'un resmi sitesinden kontrol etmek gerekir.", "visualBrief": "Gün çizelgesi, Türkiye saati: Açılış seansı, 10:00–18:00 Sürekli işlem, Kapanış seansı; üç bölüm farklı tonlarda." },
+        { "title": "Endeksler", "body": "BIST 100, Borsa İstanbul'da işlem gören hisselerden seçilen 100 şirketi kapsayan ana göstergedir. BIST 30 en büyük 30 şirketi, sektör endeksleri ise banka, sanayi ve teknoloji gibi grupları izler." },
+        { "title": "Kurumsal yapı", "body": "Borsa İstanbul'daki işlemler SPK'nın düzenleme ve denetimi altındadır. Şirket açıklamaları Kamuyu Aydınlatma Platformu'nda (KAP) yayımlanır, paylar ise Merkezi Kayıt Kuruluşu (MKK) nezdinde yatırımcı adına kayıtlı tutulur." },
+        { "title": "Bu uygulamada", "body": "Bu uygulamada yalnızca ABD hisseleri ve ETF'leri alınıp satılabilir; Borsa İstanbul hisseleri bulunmaz. Ancak bu eğitimde öğrenilen kavramların büyük çoğunluğu Borsa İstanbul'da da aynı biçimde geçerlidir." }
+      ],
+      "quiz": [
+        { "question": "Borsa İstanbul'da hisse fiyatları hangi para birimiyle ifade edilir?", "options": ["Dolar", "Euro", "TL"], "correctIndex": 2, "explanation": "Borsa İstanbul pay piyasasında hisse fiyatları Türk lirası cinsindendir." },
+        { "question": "BIST 30 endeksi neyi kapsar?", "options": ["En büyük 30 şirketi", "Yalnızca bankaları", "Tüm halka açık şirketleri"], "correctIndex": 0, "explanation": "BIST 30, Borsa İstanbul'daki en büyük 30 şirketi kapsayan endekstir. BIST 100 ise 100 şirketi kapsar." },
+        { "question": "Borsa İstanbul'da şirket açıklamaları nerede yayımlanır?", "options": ["SEC'te", "Kamuyu Aydınlatma Platformu'nda", "Merkezi Kayıt Kuruluşu'nda"], "correctIndex": 1, "explanation": "Türkiye'de halka açık şirketlerin önemli açıklamaları KAP'ta yayımlanır. MKK ise payların kaydını tutar." }
+      ]
+    },
+    {
+      "code": "14.10",
+      "version": 1,
+      "title": "BIST ile ABD farkları",
+      "durationMin": 3,
+      "objective": "BIST ile ABD piyasaları arasındaki kural ve işleyiş farklarını öğrenmek.",
+      "cards": [
+        { "title": "Büyüklük ve likidite", "body": "ABD hisse piyasası dünyanın en büyük piyasasıdır ve binlerce şirketin hissesi yüksek likiditeyle işlem görür. Borsa İstanbul daha küçük bir piyasadır; bazı hisselerde işlem hacmi düşük ve makas geniş olabilir. Düşük likidite, fiyat hareketlerini sertleştirebilir." },
+        { "title": "Fiyat limitleri", "body": "BIST'te bir hisse bir günde genellikle önceki kapanışa göre en fazla %10 yükselip düşebilir; bu sınırlara tavan ve taban denir. Önceki kapanışı 100 TL olan hissenin tavanı 110 TL, tabanı 90 TL olur. ABD'de sabit günlük sınır yoktur, ancak sert hareketlerde işlemi geçici durduran mekanizmalar bulunur.", "visualBrief": "İki sütun: BIST altında Önceki kapanış 100 TL, Tavan 110 TL, Taban 90 TL; ABD altında Sabit günlük sınır yok, Geçici durdurma mekanizmaları." },
+        { "title": "Takas süresi", "body": "Takas, işlemin ardından hisse ile paranın el değiştirdiği süredir. ABD'de hisse işlemleri 2024'ten bu yana işlem gününden bir iş günü sonra, Borsa İstanbul'da ise iki iş günü sonra takasa girer. Satıştan elde edilen paranın çekilebilir hale gelmesi bu süreye bağlıdır." },
+        { "title": "Para birimi ve saat", "body": "BIST hisseleri TL, ABD hisseleri dolar cinsindendir; bu nedenle ABD hisselerinde kur riski de taşınır. BIST seansı Türkiye'de gündüz saatlerine denk gelirken, ABD seansı Türkiye saatiyle öğleden sonra başlayıp gece yarısına kadar uzanabilir." },
+        { "title": "Ortak noktalar", "body": "İki piyasada da emir türleri, emir defteri, makas, değerleme yöntemleri ve risk yönetimi ilkeleri aynı biçimde işler. Farklılıklar çoğunlukla kurallar, likidite ve para birimiyle ilgilidir. Bu eğitimdeki temel kavramlar her iki piyasada da kullanılabilir." }
+      ],
+      "quiz": [
+        { "question": "BIST'te önceki kapanışı 50 TL olan hissenin günlük tavan fiyatı yaklaşık nedir?", "options": ["60 TL", "55 TL", "50 TL"], "correctIndex": 1, "explanation": "Günlük sınır genellikle önceki kapanışa göre %10'dur: 50 TL x 1,10 = 55 TL." },
+        { "question": "ABD'de tek tek hisseler için günlük fiyat sınırı ile ilgili hangisi doğrudur?", "options": ["%10 tavan ve taban vardır", "Fiyat hiç değişemez", "Sabit günlük sınır yoktur"], "correctIndex": 2, "explanation": "ABD'de sabit tavan ve taban uygulaması yoktur. Sert hareketlerde işlemi geçici olarak durduran mekanizmalar bulunur." },
+        { "question": "ABD'de hisse işlemleri ne zaman takasa girer?", "options": ["İşlem gününden bir iş günü sonra", "İşlemden bir hafta sonra", "Aynı saniyede"], "correctIndex": 0, "explanation": "ABD'de hisse işlemleri 2024'ten bu yana işlem gününden bir iş günü sonra takasa girer. Borsa İstanbul'da bu süre iki iş günüdür." }
+      ]
+    },
+    {
+      "code": "14.11",
+      "version": 1,
+      "title": "Seviye değerlendirmesi",
+      "durationMin": 5,
+      "objective": "Diğer piyasaları özet ve sorularla pekiştirmek.",
+      "cards": [
+        { "title": "Özet: tahvil, emtia ve döviz", "body": "Tahvil bir borç aracıdır; faizler yükseldiğinde tahvil fiyatları düşer ve uzun vadeli tahviller daha duyarlıdır. Emtialar nakit akışı üretmez ve çok oynak olabilir. Döviz kurları faiz ve enflasyon farklarından etkilenir; yabancı para birimindeki her yatırım kur riski taşır." },
+        { "title": "Özet: kripto, fon ve BIST", "body": "Kripto varlıklar nakit akışı üretmez; aşırı oynaklık, saklama ve platform riskleri taşır. Yatırım fonları günde bir kez fiyatlanır ve giderleri getiriyi azaltır. BIST ile ABD piyasaları likidite, fiyat limitleri, takas süresi ve para birimi açısından farklıdır." }
+      ],
+      "quiz": [
+        { "question": "$5.000 nominal değerli, %6 kuponlu tahvil yılda ne kadar faiz öder?", "options": ["$30", "$600", "$300"], "correctIndex": 2, "explanation": "Yıllık kupon, nominal değer ile kupon oranının çarpımıdır: $5.000 x %6 = $300." },
+        { "question": "Bir yıl sonra $1.080 ödeyecek tahvilin değeri, piyasa faizi %8 iken nedir?", "options": ["$1.000", "$1.080", "$1.166"], "correctIndex": 0, "explanation": "Bugünkü değer $1.080 / 1,08 = $1.000'dır." },
+        { "question": "Faizler yükselince hangi tahvilin fiyatı en çok düşer?", "options": ["1 yıllık", "30 yıllık", "5 yıllık"], "correctIndex": 1, "explanation": "Vadesi uzun tahviller faiz değişimlerine daha duyarlıdır. Bu nedenle en büyük düşüş 30 yıllık tahvilde görülür." },
+        { "question": "USD/TRY 40'tan 44'e çıkarsa doların TL karşısındaki değişimi nedir?", "options": ["%4", "%10", "%44"], "correctIndex": 1, "explanation": "Değişim başlangıç değerine bölünür: (44 - 40) / 40 = %10. Dolar TL karşısında %10 değer kazanmıştır." },
+        { "question": "Emtialar ve Bitcoin'in ortak özelliği hangisidir?", "options": ["Düzenli temettü ödemeleri", "Faiz ödemeleri", "Kendi başına nakit akışı üretmemeleri"], "correctIndex": 2, "explanation": "Emtialar ve Bitcoin kâr, temettü veya faiz üretmez. Getiri yalnızca fiyat değişiminden gelir." },
+        { "question": "Kripto varlıklarda platform riskine karşı ilk kontrol edilmesi gereken nedir?", "options": ["Platformun yetkili ve denetlenen bir kuruluş olup olmadığı", "Fiyatın son bir haftadaki değişimi", "Platformun reklam bütçesi"], "correctIndex": 0, "explanation": "Yetkisiz platformlarda müşteri varlıkları korunmayabilir. Türkiye'de kripto varlık hizmet sağlayıcıları SPK denetimine tabidir." },
+        { "question": "BIST'te önceki kapanışı 80 TL olan hissenin taban fiyatı yaklaşık nedir?", "options": ["70 TL", "72 TL", "88 TL"], "correctIndex": 1, "explanation": "Günlük alt sınır genellikle önceki kapanışın %10 altıdır: 80 TL x 0,90 = 72 TL." },
+        { "question": "Altınla ilgili hangisi doğrudur?", "options": ["Hiç değer kaybetmez", "Düzenli faiz öder", "Uzun süre değer kaybedebilir"], "correctIndex": 2, "explanation": "Altın 1980 zirvesine nominal olarak ancak 2008'de geri döndü. Güvenli liman rolü sürekli değer kazanacağı anlamına gelmez." }
+      ]
+    }
+  ]
+}

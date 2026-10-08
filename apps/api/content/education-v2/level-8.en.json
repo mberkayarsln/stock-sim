@@ -1,0 +1,259 @@
+{
+  "level": 8,
+  "title": "Valuation",
+  "sub": "Multiples, DCF, intrinsic value",
+  "lessons": [
+    {
+      "code": "8.1",
+      "version": 1,
+      "title": "Price and value",
+      "durationMin": 3,
+      "objective": "Understand the difference between market price and a company's value.",
+      "cards": [
+        { "title": "Price and value differ", "body": "Price is the amount paid for a share in the market. Value is an estimate of what the company stake that share represents is really worth. Price is always visible on screen, while value can only be estimated through analysis." },
+        { "title": "What value rests on", "body": "A company's value rests on the cash flows it will provide to shareholders in the future. The size of these cash flows, when they arrive and how uncertain they are determine value. Value therefore depends on assumptions about the future." },
+        { "title": "Why the market can be wrong", "body": "In the short term, prices can drift away from value because of fear, enthusiasm and overreaction to news. Benjamin Graham likened the market to a partner who quotes a price every day in a different mood. You are not obliged to accept those quotes." },
+        { "title": "Convergence over time", "body": "Over the long term, prices tend to move in line with a company's earnings and cash flows. But when this convergence will happen is uncertain and can take years. Investing based on value analysis therefore requires patience.", "visualBrief": "Over a long period, a highly volatile Price line and a smoother rising Value line; the price sometimes above, sometimes below the value." },
+        { "title": "Valuation methods", "body": "There are two main ways to estimate value. Relative valuation compares a company with its peers through multiples. Absolute valuation calculates a value directly from the company's future cash flows. Both are covered in this level." }
+      ],
+      "quiz": [
+        { "question": "What does a company's value fundamentally rest on?", "options": ["The share price's past moves", "The cash flows it will provide in the future", "Trading volume"], "correctIndex": 1, "explanation": "A company's value rests on the size, timing and uncertainty of the cash flows it will provide to shareholders in the future." },
+        { "question": "What is the difference between price and value?", "options": ["Price is what is paid; value is an estimate", "They are always the same", "Value is shown on screen; price is calculated"], "correctIndex": 0, "explanation": "Price is the amount paid in the market and is always visible. Value is an estimate made through analysis and involves uncertainty." },
+        { "question": "What is comparing a company with its peers through multiples called?", "options": ["Absolute valuation", "Technical analysis", "Relative valuation"], "correctIndex": 2, "explanation": "Relative valuation compares a company's multiples with similar companies. Absolute valuation calculates value directly from cash flows." }
+      ]
+    },
+    {
+      "code": "8.2",
+      "version": 1,
+      "title": "P/E and PEG",
+      "durationMin": 4,
+      "objective": "Calculate the P/E ratio and interpret it with the growth-adjusted PEG.",
+      "cards": [
+        { "title": "P/E ratio", "body": "The price-to-earnings ratio (P/E) is the share price divided by earnings per share. It shows how many dollars an investor pays for $1 of the company's annual profit. If the example company's share is $30 and its EPS $2, the P/E is 15.", "visualBrief": "Fraction: Price $30 on top, EPS $2 below, result P/E 15." },
+        { "title": "Interpreting P/E", "body": "A high P/E can show that the market expects strong growth, or that the stock is expensive. A low P/E can point to a cheap stock, or to market concern about the company's future. P/E alone does not decide whether a stock is cheap or expensive." },
+        { "title": "Trailing and forward P/E", "body": "P/E can be calculated with the actual earnings of the last 12 months or with expected earnings for the next 12 months. When comparing, check which one is used. If the company is making a loss, P/E does not give a meaningful value." },
+        { "title": "Earnings yield", "body": "The earnings yield, the inverse of P/E, is earnings per share divided by the price. The example company, with a P/E of 15, has an earnings yield of $2 / $30 = about 6.7%. This makes it easier to compare a stock with other returns such as interest rates." },
+        { "title": "PEG ratio", "body": "The PEG ratio is P/E divided by annual earnings growth (in percent) and takes growth into account. If the example company has a P/E of 15 and expected earnings growth of 10% a year, its PEG is 1.5. A PEG below 1 can be read as relatively cheap for its growth." },
+        { "title": "The limit of PEG", "body": "PEG relies on a forecast of future growth, and such forecasts are often wrong. It also gives no meaningful result for companies with very low or negative growth. PEG should therefore be used together with other measures." }
+      ],
+      "quiz": [
+        { "question": "What is the P/E of a stock priced at $45 with EPS of $3?", "options": ["15", "135", "0.07"], "correctIndex": 0, "explanation": "P/E is the price divided by EPS: $45 / $3 = 15." },
+        { "question": "What is the earnings yield of a stock with a P/E of 20?", "options": ["20%", "2%", "5%"], "correctIndex": 2, "explanation": "Earnings yield is the inverse of P/E: 1 / 20 = 5%." },
+        { "question": "What is the PEG of a stock with a P/E of 24 and annual earnings growth of 12%?", "options": ["0.5", "2", "12"], "correctIndex": 1, "explanation": "PEG is P/E divided by the growth rate: 24 / 12 = 2." }
+      ]
+    },
+    {
+      "code": "8.3",
+      "version": 1,
+      "title": "P/B ratio",
+      "durationMin": 3,
+      "objective": "Learn the ratio that compares market value with book value and its limits.",
+      "cards": [
+        { "title": "Book value", "body": "Book value is the equity on the balance sheet. Book value per share is equity divided by the number of shares. If the example company has $300 million of equity and 35 million shares, its book value per share is about $8.57." },
+        { "title": "P/B ratio", "body": "The price-to-book ratio (P/B) is market capitalization divided by equity. With the example company's share at $30, its market capitalization is 35 million x $30 = $1,050 million. The P/B is $1,050 million / $300 million = 3.5.", "visualBrief": "Two bars: Market capitalization $1,050 million and Book value $300 million; a P/B 3.5 label above." },
+        { "title": "Where it works", "body": "P/B is more meaningful for institutions such as banks and insurers, whose assets are carried on the balance sheet close to their real values. For these companies, a P/B below 1 can show the market pricing the assets below book value." },
+        { "title": "Limits", "body": "The most important assets of software or brand-driven companies do not appear on the balance sheet. Their P/B ratios therefore come out high and do not show expensiveness on their own. Large share buybacks can also shrink equity and inflate P/B artificially." },
+        { "title": "Together with ROE", "body": "Companies with a high return on equity (ROE) are usually priced well above book value. For a company with a low ROE, a low P/B may signal weak profitability rather than cheapness. P/B is therefore interpreted together with ROE." }
+      ],
+      "quiz": [
+        { "question": "What is the P/B of a company with a market capitalization of $600 million and equity of $200 million?", "options": ["0.33", "400", "3"], "correctIndex": 2, "explanation": "P/B is market capitalization divided by equity: $600 million / $200 million = 3." },
+        { "question": "For which companies is P/B more meaningful?", "options": ["Software companies", "Banks and insurers", "Brand-driven consumer companies"], "correctIndex": 1, "explanation": "Banks and insurers carry their assets on the balance sheet close to real values, so P/B is more meaningful for them." },
+        { "question": "What can a low P/B show for a company with a low ROE?", "options": ["Weak profitability", "Definite cheapness", "High growth"], "correctIndex": 0, "explanation": "It is normal for a company that earns little on its capital to be priced near book value. This can reflect weak profitability rather than cheapness." }
+      ]
+    },
+    {
+      "code": "8.4",
+      "version": 1,
+      "title": "EV and EV/EBITDA",
+      "durationMin": 4,
+      "objective": "Learn enterprise value, which includes debt and cash, and the EV/EBITDA ratio.",
+      "cards": [
+        { "title": "Enterprise value", "body": "Enterprise value (EV) roughly shows the cost of buying the whole company and is found by adding net debt to market capitalization. Someone buying the company takes on its debts along with the shares, while the cash in the company becomes theirs." },
+        { "title": "An example", "body": "The example company has a market capitalization of $1,050 million and net debt of $200 million. Its enterprise value is $1,050 million + $200 million = $1,250 million. A company with no debt and lots of cash can have an enterprise value below its market capitalization.", "visualBrief": "Stacked bar: Market capitalization $1,050 million at the bottom, Net debt $200 million on top; total Enterprise value $1,250 million." },
+        { "title": "EV/EBITDA ratio", "body": "EV/EBITDA is enterprise value divided by EBITDA. For the example company, it is $1,250 million / $120 million = about 10.4. The ratio roughly shows how many times its annual operating earnings the whole company is priced at." },
+        { "title": "Why it is used", "body": "P/E is affected by capital structure; a heavily indebted company's interest expense lowers its net income. EV/EBITDA includes debt in enterprise value and pre-interest profit in EBITDA, so it is better suited to comparing companies with different debt levels." },
+        { "title": "Limits", "body": "EBITDA does not show real investment needs such as replacing machinery and equipment. In capital-intensive sectors, a low EV/EBITDA can be misleading. The ratio is therefore evaluated together with free cash flow." }
+      ],
+      "quiz": [
+        { "question": "How is enterprise value calculated?", "options": ["Market capitalization - net debt", "Market capitalization + net debt", "Equity + EBITDA"], "correctIndex": 1, "explanation": "Enterprise value is market capitalization plus net debt. Someone buying the company also takes on its debts." },
+        { "question": "What is the EV/EBITDA of a company with an enterprise value of $900 million and EBITDA of $100 million?", "options": ["9", "0.11", "800"], "correctIndex": 0, "explanation": "EV/EBITDA is enterprise value divided by EBITDA: $900 million / $100 million = 9." },
+        { "question": "What is the advantage of EV/EBITDA over P/E?", "options": ["It has no lag", "It can only be used for banks", "It suits comparing companies with different debt levels"], "correctIndex": 2, "explanation": "EV/EBITDA takes into account both debt and pre-interest profit, so it is better suited to comparing companies with different debt levels." }
+      ]
+    },
+    {
+      "code": "8.5",
+      "version": 1,
+      "title": "Dividend yield",
+      "durationMin": 3,
+      "objective": "Measure dividend sustainability with dividend yield and payout ratio.",
+      "cards": [
+        { "title": "Dividend yield", "body": "Dividend yield is the annual dividend per share divided by the share price. If the example company pays a $0.60 dividend per share a year and its share is $30, the dividend yield is $0.60 / $30 = 2%.", "visualBrief": "Fraction: Annual dividend $0.60 on top, Share price $30 below, result Dividend yield 2%." },
+        { "title": "Payout ratio", "body": "The payout ratio is the dividend divided by earnings per share and shows how much of the profit is paid out. For the example company, it is $0.60 / $2 = 30%. The remaining 70% is kept in the company for reinvestment or debt repayment." },
+        { "title": "Sustainability", "body": "A payout ratio above 100% shows the company is paying out more than it earns. This cannot last and can lead to a dividend cut. It is also worth checking whether the dividend is covered by free cash flow." },
+        { "title": "The high-yield trap", "body": "Dividend yield rises as the price falls. A company whose share falls from $30 to $15 while its $0.60 dividend stays the same sees its yield rise from 2% to 4%. But this fall may reflect market concern that the dividend will be cut." },
+        { "title": "Total return", "body": "A dividend is only part of total return. An investor's total return is the dividend plus the change in the share price. A stock that pays a high dividend but keeps falling in price can lose money overall." }
+      ],
+      "quiz": [
+        { "question": "What is the dividend yield of a company with a $40 share price and a $1.20 annual dividend?", "options": ["3%", "33%", "1.2%"], "correctIndex": 0, "explanation": "Dividend yield is the annual dividend divided by the price: $1.20 / $40 = 3%." },
+        { "question": "Which is correct for a company with EPS of $4 and a dividend per share of $5?", "options": ["Its payout ratio is 80%", "Its dividend will keep rising", "It is paying out more than it earns"], "correctIndex": 2, "explanation": "The payout ratio is $5 / $4 = 125%. The company is paying out more than its profit, which cannot last." },
+        { "question": "What can a rising dividend yield on a stock whose price fell sharply show?", "options": ["The stock is definitely cheap", "The market fears a dividend cut", "The dividend was raised"], "correctIndex": 1, "explanation": "The yield rises because the price fell while the dividend stayed the same. The fall can show market concern that the dividend is unsustainable." }
+      ]
+    },
+    {
+      "code": "8.6",
+      "version": 1,
+      "title": "Comparing with multiples",
+      "durationMin": 3,
+      "objective": "Compare multiples correctly with peers and with historical values.",
+      "cards": [
+        { "title": "A multiple alone means little", "body": "A P/E of 15 alone does not show whether a stock is cheap or expensive. Multiples only gain meaning with a point of comparison. The most common comparisons are similar companies, the company's own history and the overall market." },
+        { "title": "With similar companies", "body": "The companies used for comparison should be in the same sector, of similar size and with a similar business model. If the sector average P/E is 18 and the example company's P/E is 15, the company is priced lower than its peers.", "visualBrief": "Two horizontal bars: Sector average P/E 18 and Example company P/E 15; the example company bar highlighted." },
+        { "title": "Question the reason for the gap", "body": "A low multiple does not always mean cheapness. The company may be growing more slowly, carrying more debt or taking more risk than its peers. What matters is understanding whether there is a good reason for the gap." },
+        { "title": "With the company's own history", "body": "Comparing a company's current multiple with its average over the last ten years is also useful. A multiple well below its historical average signals either cheapness or a worsening of the company's situation." },
+        { "title": "Choosing the right multiple", "body": "The best multiple differs by sector. P/B is more common for banks, EV/EBITDA for industrial companies with different capital structures and P/E for mature, profitable companies. For companies that are not yet profitable, sales-based multiples are used." }
+      ],
+      "quiz": [
+        { "question": "How are multiples used most meaningfully?", "options": ["Evaluated on their own", "Together with a point of comparison", "Only with the share price"], "correctIndex": 1, "explanation": "A multiple alone does not show cheapness or expensiveness. It gains meaning when compared with peers, the company's history or the market." },
+        { "question": "What should be asked first about a company with a P/E below its sector average?", "options": ["Is there a good reason for the gap", "How much is the commission", "What is the share price"], "correctIndex": 0, "explanation": "A low multiple can come from good reasons such as slow growth, high debt or high risk. That should be asked first." },
+        { "question": "Which multiple is more commonly used to value banks?", "options": ["EV/EBITDA", "PEG", "P/B"], "correctIndex": 2, "explanation": "Banks carry their assets on the balance sheet close to real values, so P/B is widely used for them." }
+      ]
+    },
+    {
+      "code": "8.7",
+      "version": 1,
+      "title": "Discounting and present value",
+      "durationMin": 4,
+      "objective": "Calculate the present value of future cash by discounting it.",
+      "cards": [
+        { "title": "Money today is worth more", "body": "Money you hold today can be invested to earn a return. So $100 received in a year is worth less than $100 received today. Finding the present value of future money is called discounting." },
+        { "title": "Calculating present value", "body": "A future amount is brought to today by dividing it by (1 + discount rate) for each year. At a 10% annual discount rate, $110 in one year is worth $110 / 1.10 = $100 today. $121 in two years is also worth $121 / 1.10 / 1.10 = $100 today.", "visualBrief": "Timeline: Today $100, Year 1 $110, Year 2 $121; arrows back to today with a 10% discount label." },
+        { "title": "What the discount rate is", "body": "The discount rate is the minimum return an investor expects from an investment. The risk-free interest rate and the investment's risk set this rate. A risky company's cash flows are discounted at a higher rate, so their present value comes out lower." },
+        { "title": "The far future is worth less", "body": "The further away a cash flow is, the lower its present value. At a 10% discount rate, $100 in 10 years is worth about $38.55 today. Valuations that rely on profits far in the future are therefore more uncertain." },
+        { "title": "Interest and value", "body": "When interest rates rise, discount rates rise too and the present value of future cash flows falls. That is why rising interest rates usually weigh on stock valuations. This relationship is revisited in the macroeconomics level." }
+      ],
+      "quiz": [
+        { "question": "At a 5% discount rate, what is $105 in one year worth today?", "options": ["$100", "$110.25", "$105"], "correctIndex": 0, "explanation": "Present value is the future amount divided by (1 + discount rate): $105 / 1.05 = $100." },
+        { "question": "What discount rate applies to a risky company's cash flows?", "options": ["A lower one", "Zero", "A higher one"], "correctIndex": 2, "explanation": "Investors expect a higher return for more risk, so risky cash flows are discounted at a higher rate." },
+        { "question": "When interest rates rise, what happens to the present value of future cash flows?", "options": ["It rises", "It falls", "It stays the same"], "correctIndex": 1, "explanation": "When rates rise, the discount rate rises too. Future cash flows divided by a higher rate have a lower present value." }
+      ]
+    },
+    {
+      "code": "8.8",
+      "version": 1,
+      "title": "Discounted cash flow",
+      "durationMin": 5,
+      "objective": "Understand the logic of the DCF method and its sensitivity to assumptions.",
+      "cards": [
+        { "title": "The DCF method", "body": "The discounted cash flow (DCF) method estimates the cash flows a company will generate in the future and discounts each of them to today. The sum of these present values gives the company's estimated value." },
+        { "title": "Steps", "body": "In a DCF, you first forecast free cash flow for the coming years. Next, you set a suitable discount rate. Finally, a terminal value is calculated for the period after the forecast and all values are brought to today." },
+        { "title": "A simplified example", "body": "Assume the example company's free cash flow will be $61.8 million next year and then grow 3% a year. At a 9% discount rate, the value is $61.8 million / (9% - 3%) = $1,030 million. That is about $29.43 per share for 35 million shares.", "visualBrief": "Calculation: Next year's cash flow $61.8 million, divided by (9% - 3%), Value $1,030 million, divided by 35 million shares, Per share $29.43." },
+        { "title": "Sensitivity to assumptions", "body": "In the same example, using an 8% discount rate instead of 9% raises the value to $1,236 million, about $35.31 per share. A small change in a single assumption changed the result by about 20%. A DCF result is only as reliable as its assumptions." },
+        { "title": "Proper use", "body": "A DCF does not produce an exact price; it produces an estimate that depends on assumptions. It is therefore sounder to calculate a range of values with different assumptions rather than a single result. The examples here are simplified calculations that leave out details such as debt." }
+      ],
+      "quiz": [
+        { "question": "What is the DCF method based on?", "options": ["The share price's past moves", "The present value of future cash flows", "Similar companies' P/E ratios"], "correctIndex": 1, "explanation": "DCF estimates a company's future cash flows and discounts them to today to calculate value. Comparing with similar companies is relative valuation." },
+        { "question": "Next year's cash flow $50 million, growth 2%, discount rate 7%: what is the value in the simple model?", "options": ["$1,000 million", "$714 million", "$2,500 million"], "correctIndex": 0, "explanation": "Value is next year's cash flow divided by (discount rate - growth): $50 million / (7% - 2%) = $1,000 million." },
+        { "question": "What affects a DCF result the most?", "options": ["Trading volume", "The share price", "Discount rate and growth assumptions"], "correctIndex": 2, "explanation": "A DCF result is very sensitive to assumptions. A small change in the discount rate or growth forecast can change the value considerably." }
+      ]
+    },
+    {
+      "code": "8.9",
+      "version": 1,
+      "title": "Intrinsic value",
+      "durationMin": 3,
+      "objective": "Learn to estimate a range of intrinsic value with different methods.",
+      "cards": [
+        { "title": "Intrinsic value", "body": "Intrinsic value is the estimated value implied by a company's business and future cash flows. It is calculated independently of the market price, but it is not an exact figure; it is an estimate that contains uncertainty." },
+        { "title": "More than one method", "body": "Using different methods together when estimating intrinsic value reduces the risk of being wrong. Multiples show the value the market assigns to similar companies, while a DCF shows the value based on the company's own cash flows. If the results are close, confidence in the estimate grows." },
+        { "title": "A range estimate", "body": "Suppose the P/E method gives the example company a value between $26 and $34, and the DCF between $29 and $35. The overlap between the two ranges, $29 to $34, can be treated as a reasonable intrinsic value zone.", "visualBrief": "Two horizontal range bars: P/E method $26–$34, DCF $29–$35; the overlapping $29–$34 area highlighted and labelled Intrinsic value zone." },
+        { "title": "Accepting uncertainty", "body": "Because no method knows the future, intrinsic value is always a range. For predictable businesses the range is narrow; for fast-changing or cyclical businesses it is wide. The width of the range also shows how uncertain the investment is." },
+        { "title": "Comparing with price", "body": "An intrinsic value estimate gains meaning when compared with the market price. If the price is well below the range, the stock may be priced below its value. If the price is within the range, it may be fairly priced; above it, expensively priced." }
+      ],
+      "quiz": [
+        { "question": "Which statement about intrinsic value is correct?", "options": ["It is the price shown on screen", "It is the same for every investor", "It is an estimate that contains uncertainty"], "correctIndex": 2, "explanation": "Intrinsic value is an estimate based on future cash flows. Different assumptions give different results, and it is not an exact figure." },
+        { "question": "If one method gives $40–$50 and another $45–$55, what is the overlapping zone?", "options": ["$40–$55", "$45–$50", "$50–$55"], "correctIndex": 1, "explanation": "The common part of the two ranges is $45 to $50. This zone is supported by both methods." },
+        { "question": "For which businesses is the intrinsic value range wider?", "options": ["Fast-changing and cyclical businesses", "Very predictable businesses", "It is the same for all businesses"], "correctIndex": 0, "explanation": "The harder the future is to predict, the wider the value range. Fast-changing and cyclical businesses carry more uncertainty." }
+      ]
+    },
+    {
+      "code": "8.10",
+      "version": 1,
+      "title": "Margin of safety",
+      "durationMin": 4,
+      "objective": "Understand Graham's margin of safety principle and its role against estimation error.",
+      "cards": [
+        { "title": "Margin of safety", "body": "A margin of safety means buying a stock at a price well below its estimated intrinsic value. Popularised by Benjamin Graham, this principle creates a buffer against errors in the value estimate." },
+        { "title": "Why it is needed", "body": "Intrinsic value estimates can be wrong; growth may turn out lower and risks higher than expected. A margin of safety reduces the chance of a serious loss even if the estimate is off. It is like engineers building a bridge much stronger than the load it will carry." },
+        { "title": "A calculation", "body": "If you want a 25% margin of safety on a stock you value at $35, you are willing to pay at most $35 x 0.75 = $26.25. If the price is above that level, you may prefer to wait.", "visualBrief": "Vertical price axis: Intrinsic value $35, a shaded 25% margin of safety band below it, and at its lower edge the Maximum buy price $26.25." },
+        { "title": "Size of the margin", "body": "How large a margin of safety to demand depends on how much you trust the estimate. A smaller margin may be enough for predictable, stable businesses, while a wider margin is demanded for uncertain ones." },
+        { "title": "Applying it with a limit order", "body": "The margin of safety principle can be applied naturally with a limit order. Placing a limit buy order at your calculated maximum buy price ensures you do not buy above it. The price is that nothing is bought if the price never falls to that level." },
+        { "title": "The price of patience", "body": "A margin of safety requires waiting. Some good companies may not fall to the desired price for years and may keep rising in the meantime. A disciplined investor prefers this to the cost of mistaken purchases made at high prices." }
+      ],
+      "quiz": [
+        { "question": "With a 20% margin of safety, what is the maximum buy price for a stock with an intrinsic value of $80?", "options": ["$96", "$64", "$60"], "correctIndex": 1, "explanation": "The maximum buy price is intrinsic value multiplied by (1 - margin of safety): $80 x 0.80 = $64." },
+        { "question": "What is the main purpose of a margin of safety?", "options": ["A buffer against estimation errors", "Lowering commissions", "Making the stock rise immediately"], "correctIndex": 0, "explanation": "An intrinsic value estimate can be wrong. Buying well below value helps limit the loss even if the estimate is off." },
+        { "question": "How should the margin of safety be for an uncertain business?", "options": ["Zero", "Smaller", "Wider"], "correctIndex": 2, "explanation": "The less the estimate can be trusted, the larger the possible error. Uncertain businesses therefore call for a wider margin of safety." }
+      ],
+      "task": { "type": "ORDER_PLACED", "text": "Place a limit buy order well below the current price for a stock in your watchlist.", "target": "watchlist", "params": { "side": "BUY", "orderType": "LIMIT" } }
+    },
+    {
+      "code": "8.11",
+      "version": 1,
+      "title": "Value and growth investing",
+      "durationMin": 3,
+      "objective": "Compare the logic and risks of value and growth approaches.",
+      "cards": [
+        { "title": "Value investing", "body": "Value investing focuses on picking stocks thought to be priced below their intrinsic value. These stocks usually have low P/E and P/B ratios. The approach rests on the assumption that the market sometimes punishes companies more than it should for temporary problems." },
+        { "title": "Growth investing", "body": "Growth investing focuses on companies whose revenue and profit are rising well above average. These stocks usually trade at high multiples. The investor expects today's high price to be justified by strong future growth.", "visualBrief": "Two columns: under Value, Low P/E, Low P/B, Mature business; under Growth, High P/E, Fast growth, Reinvestment." },
+        { "title": "Different risks", "body": "In value investing, the risk is that a company that looks cheap has lasting problems. In growth investing, the risk is that growth falls short of expectations. A stock with a high multiple can fall sharply even on a small slowdown in growth." },
+        { "title": "Periods change", "body": "Historical data shows long periods when value stocks led, as well as long periods, as in the 2010s, when growth stocks led. It is hard to know in advance which approach will succeed in which period." },
+        { "title": "The line is not sharp", "body": "Value and growth are not opposites. Growth is one of the most important components of a company's value; buying a good growth company at a reasonable price can also count as value investing. The real question is whether the price paid is reasonable for the company's future." }
+      ],
+      "quiz": [
+        { "question": "What does value investing focus on?", "options": ["Stocks priced below intrinsic value", "The fastest-growing companies", "Stocks with the highest trading volume"], "correctIndex": 0, "explanation": "Value investing focuses on picking stocks the market is thought to price below their value." },
+        { "question": "What is the main risk of high-multiple growth stocks?", "options": ["They never pay dividends", "Their commissions are high", "They can fall sharply on a growth slowdown"], "correctIndex": 2, "explanation": "A high multiple reflects strong growth expectations. If growth falls short, the multiple shrinks and the price can fall sharply." },
+        { "question": "Which statement about value and growth approaches is correct?", "options": ["One always beats the other", "Which one succeeds can change by period", "They are complete opposites"], "correctIndex": 1, "explanation": "Historically, each approach has had long periods of leadership. It is hard to know in advance which will succeed." }
+      ]
+    },
+    {
+      "code": "8.12",
+      "version": 1,
+      "title": "Value traps",
+      "durationMin": 3,
+      "objective": "Understand why stocks that look cheap can stay cheap.",
+      "cards": [
+        { "title": "What is a value trap", "body": "A value trap is a stock that looks cheap on low multiples but has good reasons to stay cheap. It is bought because the price is low, but because the company's problems continue, the price does not rise or falls further." },
+        { "title": "Declining businesses", "body": "Companies whose products face a lasting drop in demand because of technological change can trade at a low P/E. But if profits fall every year, today's low P/E is misleading. When next year's profit falls, the same price corresponds to a higher P/E.", "visualBrief": "A falling Profit line and a Price line falling in parallel; the P/E always looks low but the price does not rise." },
+        { "title": "Cyclical peak earnings", "body": "Cyclical companies' profits are at their highest at the peak of an economic expansion. In that period, P/E looks very low, but profits can melt quickly in a contraction. For cyclical companies, a low P/E can sometimes signal expensiveness and a high P/E cheapness." },
+        { "title": "High debt", "body": "Stocks of heavily indebted companies can trade at low multiples. But interest payments and debt maturities can leave shareholders very little value when things go wrong. That is why debt should also be checked when looking at P/E." },
+        { "title": "Avoiding the trap", "body": "Do not buy without a clear answer to why a stock looks cheap. Check the direction of profits and cash flow, the level of debt and the competitive position. Whether the cheapness comes from a temporary problem or a lasting decline is decisive." }
+      ],
+      "quiz": [
+        { "question": "What is a value trap?", "options": ["A fast-rising growth stock", "A stock that looks cheap but has good reasons to stay cheap", "Any stock that pays no dividend"], "correctIndex": 1, "explanation": "A value trap looks cheap on low multiples, but its price does not rise because its problems are lasting." },
+        { "question": "Why is the low P/E of a company whose profits fall every year misleading?", "options": ["As profit falls, the same price means a higher P/E", "P/E never changes", "A low P/E always leads to a rise"], "correctIndex": 0, "explanation": "The denominator of P/E is profit. As profit falls, the same price means a higher P/E, so the stock is not actually cheap." },
+        { "question": "What can a low P/E at an economic peak show for a cyclical company?", "options": ["Definite cheapness", "That it has no debt", "That profits may fall later"], "correctIndex": 2, "explanation": "Peak profits make P/E look low. When profits melt in a contraction, the stock can turn out to be expensive." }
+      ]
+    },
+    {
+      "code": "8.13",
+      "version": 1,
+      "title": "Level review",
+      "durationMin": 5,
+      "objective": "Reinforce valuation methods with calculation questions.",
+      "cards": [
+        { "title": "Summary: multiples", "body": "P/E, P/B, EV/EBITDA and dividend yield show how a company is priced by different measures. Multiples only gain meaning when compared with similar companies, the company's history and in the right sector context." },
+        { "title": "Summary: value and margin", "body": "A DCF estimates value by bringing future cash flows to today and is very sensitive to assumptions. Intrinsic value is a range. A margin of safety protects against estimation errors, while value traps call for questioning the reason for cheapness." }
+      ],
+      "quiz": [
+        { "question": "What is the P/E of a stock priced at $60 with EPS of $4?", "options": ["240", "15", "0.07"], "correctIndex": 1, "explanation": "P/E is the price divided by EPS: $60 / $4 = 15." },
+        { "question": "What is the PEG of a stock with a P/E of 18 and annual earnings growth of 9%?", "options": ["2", "0.5", "27"], "correctIndex": 0, "explanation": "PEG is P/E divided by the growth rate: 18 / 9 = 2." },
+        { "question": "With a market cap of $500 million, net debt of $100 million and EBITDA of $60 million, what is EV/EBITDA?", "options": ["6.7", "8.3", "10"], "correctIndex": 2, "explanation": "Enterprise value is $500 million + $100 million = $600 million. EV/EBITDA is $600 million / $60 million = 10." },
+        { "question": "What is the dividend yield of a company with a $25 share price and a $1 annual dividend?", "options": ["25%", "4%", "1%"], "correctIndex": 1, "explanation": "Dividend yield is the annual dividend divided by the price: $1 / $25 = 4%." },
+        { "question": "At a 10% discount rate, what is $220 in one year worth today?", "options": ["$200", "$242", "$198"], "correctIndex": 0, "explanation": "Present value is the future amount divided by 1.10: $220 / 1.10 = $200." },
+        { "question": "With a 30% margin of safety, what is the maximum buy price for a stock with an intrinsic value of $50?", "options": ["$65", "$45", "$35"], "correctIndex": 2, "explanation": "The maximum buy price is 70% of intrinsic value: $50 x 0.70 = $35." },
+        { "question": "Next year's cash flow $30 million, growth 4%, discount rate 10%: what is the value in the simple model?", "options": ["$300 million", "$500 million", "$750 million"], "correctIndex": 1, "explanation": "Value is the cash flow divided by (discount rate - growth): $30 million / (10% - 4%) = $500 million." },
+        { "question": "Which is a sign that a low-P/E stock may be a value trap?", "options": ["Its profits fall every year", "Its debt is very low", "Its cash flow is rising"], "correctIndex": 0, "explanation": "For companies whose profits keep falling, a low P/E is misleading. As profit falls, the stock stops being cheap." }
+      ]
+    }
+  ]
+}
