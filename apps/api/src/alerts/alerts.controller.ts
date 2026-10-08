@@ -1,4 +1,6 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, Post, Query, UseGuards } from '@nestjs/common';
+import { Throttle } from '@nestjs/throttler';
+import { STRICT_LIMIT } from '../common/throttle/rate-limits';
 import { SupabaseAuthGuard } from '../common/auth/supabase-auth.guard';
 import { CurrentUser } from '../common/auth/current-user.decorator';
 import { AuthenticatedUser } from '../common/auth/authenticated-user';
@@ -17,6 +19,7 @@ export class AlertsController {
   }
 
   @Post()
+  @Throttle(STRICT_LIMIT)
   create(@CurrentUser() user: AuthenticatedUser, @Body() dto: CreateAlertDto): Promise<PriceAlertView> {
     return this.alerts.create(user.id!, dto);
   }

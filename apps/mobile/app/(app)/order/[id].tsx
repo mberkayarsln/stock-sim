@@ -128,7 +128,8 @@ export default function OrderScreen() {
       }
       router.back();
     } catch (e) {
-      toast.show(t('order.error', { message: String(e) }));
+      const rateLimited = e instanceof Error && e.message.startsWith('429 ');
+      toast.show(rateLimited ? t('order.rateLimited') : t('order.error', { message: String(e) }));
     }
   }
 

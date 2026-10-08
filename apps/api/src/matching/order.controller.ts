@@ -1,4 +1,6 @@
 import { Body, Controller, Delete, Get, Param, Post, UseGuards } from '@nestjs/common';
+import { Throttle } from '@nestjs/throttler';
+import { STRICT_LIMIT } from '../common/throttle/rate-limits';
 import { SupabaseAuthGuard } from '../common/auth/supabase-auth.guard';
 import { CurrentUser } from '../common/auth/current-user.decorator';
 import { AuthenticatedUser } from '../common/auth/authenticated-user';
@@ -12,6 +14,7 @@ export class OrderController {
   constructor(private readonly orders: OrderService) {}
 
   @Post()
+  @Throttle(STRICT_LIMIT)
   place(@CurrentUser() user: AuthenticatedUser, @Body() dto: PlaceOrderDto): Promise<OrderView> {
     return this.orders.place(user.id!, dto);
   }
@@ -22,6 +25,7 @@ export class OrderController {
   }
 
   @Delete(':id')
+  @Throttle(STRICT_LIMIT)
   cancel(@CurrentUser() user: AuthenticatedUser, @Param('id') id: string): Promise<OrderView> {
     return this.orders.cancel(user.id!, id);
   }

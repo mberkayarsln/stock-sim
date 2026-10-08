@@ -171,6 +171,7 @@ export const en: Messages = {
     sellFilled: 'Sell filled · {{qty}} shares',
     submitted: 'Order submitted · it will be evaluated at the next price',
     error: 'Error: {{message}}',
+    rateLimited: 'You have made too many requests in a short time. Please try again shortly.',
     cashHint: 'Cash {{cash}} · up to {{max}} shares',
     ownedHint: '{{qty}} shares in portfolio',
     dayHint: 'Expires at the end of the day',

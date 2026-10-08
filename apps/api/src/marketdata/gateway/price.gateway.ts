@@ -22,6 +22,8 @@ interface QuoteMessage {
   at: string;
 }
 
+const MAX_SYMBOLS_PER_CLIENT = 50;
+
 function toMessage(quote: Quote): QuoteMessage {
   return { symbol: quote.symbol, price: quote.price.toString(), at: quote.at.toISOString() };
 }
@@ -70,6 +72,9 @@ export class PriceGateway implements OnGatewayConnection, OnGatewayDisconnect {
     for (const symbol of requested) {
       if (symbols.has(symbol)) {
         continue;
+      }
+      if (symbols.size >= MAX_SYMBOLS_PER_CLIENT) {
+        break;
       }
       symbols.add(symbol);
       void client.join(symbol);

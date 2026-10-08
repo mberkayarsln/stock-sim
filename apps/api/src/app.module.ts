@@ -1,4 +1,6 @@
 import { Module } from '@nestjs/common';
+import { APP_GUARD } from '@nestjs/core';
+import { ThrottlerModule } from '@nestjs/throttler';
 import { EventEmitterModule } from '@nestjs/event-emitter';
 import { ScheduleModule } from '@nestjs/schedule';
 import { LoggerModule } from 'nestjs-pino';
@@ -16,6 +18,8 @@ import { NotificationsModule } from './notifications/notifications.module';
 import { EducationModule } from './education/education.module';
 import { InsightModule } from './insight/insight.module';
 import { AlertsModule } from './alerts/alerts.module';
+import { DEFAULT_LIMIT } from './common/throttle/rate-limits';
+import { UserThrottlerGuard } from './common/throttle/user-throttler.guard';
 
 @Module({
   imports: [
@@ -26,6 +30,7 @@ import { AlertsModule } from './alerts/alerts.module';
     }),
     EventEmitterModule.forRoot(),
     ScheduleModule.forRoot(),
+    ThrottlerModule.forRoot([DEFAULT_LIMIT]),
     AppConfigModule,
     PrismaModule,
     AuthModule,
@@ -41,5 +46,6 @@ import { AlertsModule } from './alerts/alerts.module';
     AlertsModule,
     HealthModule,
   ],
+  providers: [{ provide: APP_GUARD, useClass: UserThrottlerGuard }],
 })
 export class AppModule {}

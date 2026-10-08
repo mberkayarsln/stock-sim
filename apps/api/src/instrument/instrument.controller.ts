@@ -1,4 +1,6 @@
 import { Controller, Get, Param, Query, UseGuards } from '@nestjs/common';
+import { Throttle } from '@nestjs/throttler';
+import { SEARCH_LIMIT } from '../common/throttle/rate-limits';
 import { SupabaseAuthGuard } from '../common/auth/supabase-auth.guard';
 import { InstrumentService } from './instrument.service';
 import { SearchInstrumentsDto } from './dto/search-instruments.dto';
@@ -10,6 +12,7 @@ export class InstrumentController {
   constructor(private readonly instruments: InstrumentService) {}
 
   @Get('search')
+  @Throttle(SEARCH_LIMIT)
   search(@Query() query: SearchInstrumentsDto): Promise<InstrumentView[]> {
     return this.instruments.search(query.q, query.limit);
   }

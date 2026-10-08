@@ -169,6 +169,7 @@ export const tr = {
     sellFilled: 'Satış gerçekleşti · {{qty}} adet',
     submitted: 'Emir iletildi · sıradaki fiyatta değerlendirilecek',
     error: 'Hata: {{message}}',
+    rateLimited: 'Kısa sürede çok fazla işlem yaptınız. Lütfen biraz sonra tekrar deneyin.',
     cashHint: 'Nakit {{cash}} · en fazla {{max}} adet',
     ownedHint: 'Portföyde {{qty}} adet',
     dayHint: 'Gün sonunda geçersiz',
