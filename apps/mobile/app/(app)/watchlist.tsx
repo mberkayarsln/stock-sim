@@ -83,7 +83,7 @@ export default function WatchlistScreen() {
       <ScrollView contentContainerStyle={{ paddingBottom: 24 }}>
         <View style={{ paddingHorizontal: 16, paddingTop: 8, gap: 4 }}>
           <AppText style={styles.bigTitle}>{t('watchlist.title')}</AppText>
-          <AppText variant="body" color="muted" tabular>{t('common.shares', { n: items.length })}</AppText>
+          <AppText variant="body" color="muted" tabular>{t('common.shares', { n: items.length, count: items.length })}</AppText>
         </View>
 
         <View style={{ marginTop: 20 }}>

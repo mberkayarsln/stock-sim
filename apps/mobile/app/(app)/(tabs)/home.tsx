@@ -131,7 +131,7 @@ export default function HomeScreen() {
               </View>
               <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
                 <AppText variant="bodyMedium" style={{ fontWeight: '500' }}>{t('home.holdings')}</AppText>
-                <AppText variant="caption" color="muted" tabular>{t('common.shares', { n: positions.length })}</AppText>
+                <AppText variant="caption" color="muted" tabular>{t('common.shares', { n: positions.length, count: positions.length })}</AppText>
               </View>
               <AppText variant="bodyMedium" tabular style={{ fontWeight: '500' }}>
                 ${formatNumber(positionsValueUSD)}
@@ -161,7 +161,7 @@ export default function HomeScreen() {
                 <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
                   <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>{p.symbol}</AppText>
                   <AppText variant="caption" color="muted" tabular numberOfLines={1}>
-                    {t('home.positionMeta', { qty: formatNumber(p.quantity, 0), avg: `${currencySymbol(p.currency)}${formatNumber(p.avgCost)}` })}
+                    {t('home.positionMeta', { qty: formatNumber(p.quantity, 0), count: Number(p.quantity), avg: `${currencySymbol(p.currency)}${formatNumber(p.avgCost)}` })}
                   </AppText>
                 </View>
                 <View style={{ alignItems: 'flex-end', gap: 2 }}>
@@ -192,7 +192,7 @@ export default function HomeScreen() {
             </View>
             <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
               <AppText variant="bodyMedium" style={{ fontWeight: '500' }}>{t('home.watchlist')}</AppText>
-              <AppText variant="caption" color="muted" tabular>{t('common.shares', { n: (watchlist.data ?? []).length })}</AppText>
+              <AppText variant="caption" color="muted" tabular>{t('common.shares', { n: (watchlist.data ?? []).length, count: (watchlist.data ?? []).length })}</AppText>
             </View>
             <AppText style={{ fontSize: 20, color: c.muted }}>›</AppText>
           </Pressable>

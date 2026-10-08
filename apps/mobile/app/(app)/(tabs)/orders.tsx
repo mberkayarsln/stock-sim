@@ -20,7 +20,7 @@ function meta(o: OrderView): string {
   const sym = currencySymbol(o.currency);
   const type = i18n.t(o.type === 'LIMIT' ? 'orders.typeLimit' : 'orders.typeMarket');
   const price = o.type === 'LIMIT' && o.limitPrice ? ` @ ${sym}${formatNumber(o.limitPrice)}` : '';
-  return i18n.t('orders.meta', { type, qty: formatNumber(o.quantity, 0), price });
+  return i18n.t('orders.meta', { type, qty: formatNumber(o.quantity, 0), count: Number(o.quantity), price });
 }
 
 function orderTime(iso: string): string {

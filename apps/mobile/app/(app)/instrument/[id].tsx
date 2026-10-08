@@ -221,7 +221,7 @@ export default function InstrumentDetail() {
             <Stat label={t(`instrument.range${timeframe}`)} value={periodLow != null ? `${sym}${formatNumber(periodLow)} – ${sym}${formatNumber(periodHigh!)}` : '—'} />
             <Stat label={t(`instrument.volume${timeframe}`)} value={volume > 0 ? formatVolume(volume, sym) : '—'} />
             <Stat label={t('instrument.type')} value={item.type} />
-            {positionQty > 0 ? <Stat label={t('instrument.inPortfolio')} value={t('common.units', { n: formatNumber(positionQty, 0) })} /> : <View style={{ width: '50%' }} />}
+            {positionQty > 0 ? <Stat label={t('instrument.inPortfolio')} value={t('common.units', { n: formatNumber(positionQty, 0), count: positionQty })} /> : <View style={{ width: '50%' }} />}
           </View>
 
           <TipCard screen="instrument" style={{ marginHorizontal: 16, marginTop: 24 }} />

@@ -122,7 +122,7 @@ export default function OrderScreen() {
         }
       }
       if (order.status === 'FILLED') {
-        toast.show(t(side === 'BUY' ? 'order.buyFilled' : 'order.sellFilled', { qty }));
+        toast.show(t(side === 'BUY' ? 'order.buyFilled' : 'order.sellFilled', { qty, count: Number(qty) }));
       } else {
         toast.show(t('order.submitted'));
       }
@@ -133,7 +133,7 @@ export default function OrderScreen() {
     }
   }
 
-  const qtyHint = side === 'BUY' ? t('order.cashHint', { cash: money(cash), max: maxQty }) : t('order.ownedHint', { qty: formatNumber(owned, 0) });
+  const qtyHint = side === 'BUY' ? t('order.cashHint', { cash: money(cash), max: maxQty, count: Number(maxQty) }) : t('order.ownedHint', { qty: formatNumber(owned, 0), count: Number(owned) });
   const tifHint = tif === 'DAY' ? t('order.dayHint') : t('order.gtcHint');
 
   return (
