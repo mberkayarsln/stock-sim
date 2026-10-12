@@ -1,6 +1,21 @@
+import Constants from 'expo-constants';
+
+const DEFAULT_API_PORT = '3000';
+
+function devServerUrl(configured: string | undefined): string | null {
+  if (!__DEV__) return null;
+  const host = Constants.expoConfig?.hostUri?.split(':')[0];
+  if (!host) return null;
+  const port = configured?.match(/:(\d+)\/?$/)?.[1] ?? DEFAULT_API_PORT;
+  return `http://${host}:${port}`;
+}
+
+const configuredApi = process.env.EXPO_PUBLIC_API_URL;
+const configuredWs = process.env.EXPO_PUBLIC_WS_URL;
+
 export const env = {
-  apiUrl: process.env.EXPO_PUBLIC_API_URL ?? '',
-  wsUrl: process.env.EXPO_PUBLIC_WS_URL ?? '',
+  apiUrl: devServerUrl(configuredApi) ?? configuredApi ?? '',
+  wsUrl: devServerUrl(configuredWs) ?? configuredWs ?? '',
   supabaseUrl: process.env.EXPO_PUBLIC_SUPABASE_URL ?? '',
   supabaseAnonKey: process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? '',
   googleWebClientId: process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID,
