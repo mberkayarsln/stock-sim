@@ -2,8 +2,11 @@ import Constants from 'expo-constants';
 
 const DEFAULT_API_PORT = '3000';
 
+const LOCAL_HOST = /^https?:\/\/(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/;
+
 function devServerUrl(configured: string | undefined): string | null {
   if (!__DEV__) return null;
+  if (configured && !LOCAL_HOST.test(configured)) return null;
   const host = Constants.expoConfig?.hostUri?.split(':')[0];
   if (!host) return null;
   const port = configured?.match(/:(\d+)\/?$/)?.[1] ?? DEFAULT_API_PORT;
