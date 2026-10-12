@@ -8,8 +8,13 @@ describe('education content', () => {
   });
 
   it('serves translated text for the same lesson id', () => {
-    expect(lessonEntry('l-1-1', 'tr')?.lesson.title).toBe('Borsa ve hisse senedi');
-    expect(lessonEntry('l-1-1', 'en')?.lesson.title).toBe('Stock market and shares');
+    expect(lessonEntry('l-1-1', 'tr')?.lesson.title).toBe('Paranın değeri ve enflasyon');
+    expect(lessonEntry('l-1-1', 'en')?.lesson.title).toBe('The value of money and inflation');
+  });
+
+  it('keeps visual briefs out of the served cards', () => {
+    const cards = CONTENT.tr.flatMap((l) => l.lessons.flatMap((x) => x.cards));
+    expect(cards.some((c) => 'visualBrief' in c)).toBe(false);
   });
 
   it('rejects a translation whose structure differs', () => {

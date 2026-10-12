@@ -48,11 +48,11 @@ describe('RuleBasedInsightGenerator', () => {
     const candles = series(30, now);
     candles[candles.length - 1].v = D(2000);
     const facts = computeMarketFacts('abc', D(100), candles, now)!;
-    const lessons = [{ id: 'l-3-5', code: '3.5', title: 'Hacim' }];
+    const lessons = [{ id: 'l-5-8', code: '5.8', title: 'Hacim' }];
     const insight = await new RuleBasedInsightGenerator().generate(facts, lessons, 'tr');
     expect(isSafeInsight(insight, 'tr')).toBe(true);
     expect(insight.volume).toContain('belirgin şekilde üzerindeydi');
-    expect(insight.relatedLessonId).toBe('l-3-5');
+    expect(insight.relatedLessonId).toBe('l-5-8');
   });
 
   it('produces English text', async () => {

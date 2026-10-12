@@ -14,8 +14,8 @@ import { GeneratedInsight, InsightPoint, InsightSource, InsightView, LessonOptio
 
 const TTL_MS = 60 * 60 * 1000;
 const CONCENTRATION_PCT = 25;
-const LESSON_IDS = ['l-2-4', 'l-2-5', 'l-3-3', 'l-3-4', 'l-3-5', 'l-3-6', 'l-3-8'];
-const DIVERSIFY_LESSON = 'l-2-4';
+const LESSON_IDS = ['l-3-8', 'l-10-4', 'l-5-4', 'l-5-6', 'l-5-8', 'l-6-2', 'l-6-11'];
+const DIVERSIFY_LESSON = 'l-3-8';
 
 const TEXT = {
   tr: {

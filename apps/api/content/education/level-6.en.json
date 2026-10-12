@@ -1,110 +1,237 @@
 {
   "level": 6,
-  "title": "Macroeconomics",
-  "sub": "Interest rates, inflation, currency, cycles",
+  "title": "Technical indicators",
+  "sub": "Moving averages, RSI, MACD, Bollinger",
   "lessons": [
     {
       "code": "6.1",
       "version": 1,
-      "title": "Interest rates and stocks",
+      "title": "What is an indicator",
       "durationMin": 3,
-      "objective": "Understand how changes in interest rates can affect stock prices.",
+      "objective": "Understand that indicators are derived from price and lag behind it.",
       "cards": [
-        { "title": "Interest is the price of money", "body": "Interest is the cost of borrowing and the return on holding money in safe instruments. It affects every area of the economy.", "visual": {"type": "illustration", "params": {"name": "lesson-6-1-interest"}} },
-        { "title": "Cost of borrowing", "body": "When interest rates rise, companies' borrowing costs increase. This can put pressure on profits and slow growth investments." },
-        { "title": "Alternative investments", "body": "When the return on lower-risk instruments such as deposits and bonds increases, some investors move from stocks to these instruments." },
-        { "title": "Present value of future profits", "body": "High interest rates reduce the present value of profits expected in the future. Growth companies, which are expected to earn most of their profits in the future, are more sensitive to interest rates." },
-        { "title": "General tendency", "body": "Interest rate cuts generally support stocks, while rate increases put pressure on them. However, the market is influenced by many different factors at the same time." }
+        { "title": "Technical indicator", "body": "A technical indicator is a value calculated from price and volume data using a set formula. Indicators try to summarise numerically the trend, speed or volatility that is hard to spot by eye on a chart." },
+        { "title": "Types of indicators", "body": "Indicators are usually grouped by what they measure. Trend indicators measure the price's direction, momentum indicators the speed of the move, volatility indicators the size of fluctuations and volume indicators the intensity of trading.", "visual": { "type": "v-6-1-2" } },
+        { "title": "Indicators lag", "body": "Because most indicators are calculated from past prices, they follow behind the price. The indicator changes some time after the price changes direction. This lag is a reminder that indicators summarise the past, not the future." },
+        { "title": "No new information", "body": "An indicator shows price and volume information that is already on the chart in a different form. It contains no new information about the company, the economy or the news. Indicators help interpret price, but they do not explain why it moved." },
+        { "title": "In this app", "body": "Technical indicators are not shown on this app's charts. The concepts in this level are explained so you can interpret the indicators you will meet on other platforms correctly." }
       ],
       "quiz": [
-        { "question": "How do rising interest rates generally affect companies?", "options": ["They increase the cost of borrowing", "They eliminate debt entirely", "They have no effect"], "correctIndex": 0, "explanation": "Higher interest rates mean that indebted companies pay more interest." },
-        { "question": "Which companies are generally more sensitive to interest rate increases?", "options": ["Mature companies that distribute their profit today", "Growth companies expected to earn most of their profit in the future", "None"], "correctIndex": 1, "explanation": "The present value of profits in the distant future decreases more when interest rates rise." }
+        { "question": "What is a technical indicator?", "options": ["A company's financial report", "A value calculated from price and volume with a formula", "A ratio published by the regulator"], "correctIndex": 1, "explanation": "A technical indicator is calculated from price and volume data using a set formula. It contains no new information about the company or the economy." },
+        { "question": "Why do most indicators lag?", "options": ["They are calculated from past prices", "Exchange data arrives late", "Because of commissions"], "correctIndex": 0, "explanation": "Indicators are calculated from past prices, so they change some time after the price changes direction." },
+        { "question": "What do momentum indicators measure?", "options": ["Trading intensity", "A company's profitability", "The speed of the price move"], "correctIndex": 2, "explanation": "Momentum indicators measure the speed and strength of the price move. Trading intensity is measured by volume indicators." }
       ]
     },
     {
       "code": "6.2",
       "version": 1,
-      "title": "Inflation",
-      "durationMin": 2,
-      "objective": "Understand the effect of inflation on the value of money and of companies.",
+      "title": "Simple moving average",
+      "durationMin": 4,
+      "objective": "Learn how a simple moving average is calculated and how it smooths the trend.",
       "cards": [
-        { "title": "What is inflation?", "body": "Inflation is an increase in the general level of prices of goods and services. During inflation, the same amount of money buys fewer goods and services over time." },
-        { "title": "Cash loses value", "body": "With annual inflation of 5%, the purchasing power of cash that earns no return decreases by approximately 5% each year.", "visual": {"type": "illustration", "params": {"name": "lesson-6-2-inflation"}} },
-        { "title": "Relation to interest rates", "body": "High inflation leads central banks to raise interest rates. As discussed in the previous lesson, this can affect stocks." },
-        { "title": "Pricing power", "body": "Companies that can raise their selling prices when their costs increase are more resilient to inflation. This characteristic is called pricing power." }
+        { "title": "Moving average", "body": "A moving average is the average of a set number of recent closing prices, recalculated every day. The new day's price is added and the oldest day dropped. The average thus moves along with the price over time." },
+        { "title": "Simple average calculation", "body": "A simple moving average (SMA) gives every day equal weight. If the last five closes are $10, $11, $12, $13 and $14, the five-day average is $60 / 5 = $12. If the next day closes at $15, the average rises to $13.", "visual": { "type": "v-6-2-2" } },
+        { "title": "Smoothing the price", "body": "A moving average smooths daily swings and makes the overall direction more visible. A rising average points to an upward trend and a falling one to a downward trend. Whether the price is above or below the average also hints at the trend.", "visual": { "type": "movingAverage" } },
+        { "title": "Choosing the period", "body": "Common periods are 20, 50 and 200 days. Short-period averages stay close to the price and react quickly. Long-period averages such as the 200-day move slowly and show the long-term trend." },
+        { "title": "Lag", "body": "Because a moving average is calculated from past prices, it always lags. The longer the period, the greater the lag. In a sharp reversal, the average shows the change of direction only after the price has moved some way in the new direction." }
       ],
       "quiz": [
-        { "question": "What does inflation reduce?", "options": ["The purchasing power of money", "The number of companies", "Trading hours"], "correctIndex": 0, "explanation": "When the general level of prices rises, the same amount buys fewer goods and services." },
-        { "question": "What can a company with pricing power do?", "options": ["Become exempt from taxes", "Raise its selling prices when costs increase", "Keep its number of shares fixed"], "correctIndex": 1, "explanation": "Being able to raise prices without losing customers helps preserve profitability in inflationary periods." }
+        { "question": "If the last four closes are $20, $22, $24 and $26, what is the four-day simple average?", "options": ["$23", "$26", "$24"], "correctIndex": 0, "explanation": "The four closes total $92. The simple average is $92 / 4 = $23." },
+        { "question": "Which average reacts faster to the price?", "options": ["50-day", "200-day", "20-day"], "correctIndex": 2, "explanation": "Short-period averages contain fewer days, so new prices affect them more and they react faster." },
+        { "question": "What happens as a moving average's period gets longer?", "options": ["It stays closer to the price", "The lag increases", "The lag decreases"], "correctIndex": 1, "explanation": "A longer average contains more past prices, so it moves more slowly and lags more." }
       ]
     },
     {
       "code": "6.3",
       "version": 1,
-      "title": "Central banks",
-      "durationMin": 2,
-      "objective": "Understand why central bank decisions affect markets.",
+      "title": "Exponential moving average",
+      "durationMin": 4,
+      "objective": "Understand that an exponential average gives more weight to recent prices.",
       "cards": [
-        { "title": "Mandate and tools", "body": "The main task of central banks is to ensure price stability; their most important tool is the policy rate. The central bank of the US is the Fed (Federal Reserve).", "visual": {"type": "illustration", "params": {"name": "lesson-6-3-central-bank"}} },
-        { "title": "Interest rate decisions", "body": "When inflation is high, central banks aim to slow the economy by raising interest rates; in periods of recession, they aim to stimulate it by cutting rates." },
-        { "title": "Meetings and statements", "body": "Sharp market moves can be seen on the days interest rate decisions are announced and during officials' speeches. In addition to the decision, signals about the coming period also matter." },
-        { "title": "The role of expectations", "body": "The market prices in the expected decision in advance. Decisions that differ from expectations lead to larger price moves." }
+        { "title": "Exponential moving average", "body": "An exponential moving average (EMA) gives more weight to recent prices and less to older ones. As a result, it reacts to price changes faster than a simple average." },
+        { "title": "How it is calculated", "body": "Each day, an EMA adds a set share of the difference between the new close and the previous EMA. For a 9-day EMA, that share is 2 / (9 + 1) = 0.2. If the previous EMA is $50 and the close $56, the new EMA is $50 + ($56 - $50) x 0.2 = $51.20.", "visual": { "type": "v-6-3-2" } },
+        { "title": "Compared with the SMA", "body": "When the price rises sharply, the EMA turns up earlier than an SMA of the same period. This helps catch changes early. But reacting faster also means reacting more to short-lived swings.", "visual": { "type": "v-6-3-3" } },
+        { "title": "Which to use when", "body": "The EMA is preferred when sensitivity to short-term changes matters. The SMA offers a calmer, more stable trend line. Both use the same underlying information; the only difference is how they weight it." },
+        { "title": "A building block for others", "body": "The EMA is used in calculating many other indicators. MACD, covered later in this level, is based directly on the difference between two EMAs." }
       ],
       "quiz": [
-        { "question": "What is a central bank's most important tool?", "options": ["Stock splits", "Dividends", "The policy rate"], "correctIndex": 2, "explanation": "Through its interest rate decisions, the central bank affects money and credit conditions in the economy." },
-        { "question": "Why does the market sometimes not react when an expected interest rate decision is announced?", "options": ["Because the decision was priced in beforehand", "Because the exchange is closed that day", "Because interest rates do not affect stocks"], "correctIndex": 0, "explanation": "An expected development is reflected in the price in advance; noticeable reactions generally come with surprise decisions." }
+        { "question": "What distinguishes the EMA from the SMA?", "options": ["It gives more weight to recent prices", "It only uses volume", "It has no lag at all"], "correctIndex": 0, "explanation": "The EMA gives more weight to recent prices. Because it is still calculated from past prices, its lag does not disappear entirely." },
+        { "question": "What share is used in a 4-day EMA?", "options": ["0.25", "0.2", "0.4"], "correctIndex": 2, "explanation": "The share is found with 2 / (period + 1): 2 / (4 + 1) = 0.4." },
+        { "question": "What is the drawback of the EMA reacting faster?", "options": ["It cannot be calculated", "It also reacts to short-lived swings", "It shows the long-term trend better"], "correctIndex": 1, "explanation": "By weighting recent prices more, the EMA is also affected more by short-lived swings, not just meaningful changes." }
       ]
     },
     {
       "code": "6.4",
       "version": 1,
-      "title": "Currency risk",
+      "title": "Moving average crossovers",
       "durationMin": 3,
-      "objective": "See that the exchange rate is a separate source of risk in investments in US stocks.",
+      "objective": "Learn what crossovers mean and how they mislead in sideways markets.",
       "cards": [
-        { "title": "Two separate factors", "body": "For an investor whose home currency is not the dollar, the return on a US stock depends on two factors: the change in the stock's price in dollars and the change in the dollar's value against the home currency." },
-        { "title": "Positive effect of the exchange rate", "body": "Even if the stock's price in dollars does not change, the investment makes a profit in the home currency if the dollar strengthens against that currency." },
-        { "title": "Negative effect of the exchange rate", "body": "If the stock rises 10% in dollars while the dollar loses 10% against the home currency, the investment is approximately break-even, or even at a slight loss, in the home currency.", "visual": {"type": "fxEffect"} },
-        { "title": "In this app", "body": "In the app, your account and all results are in dollars. When investing with real money, currency risk should be assessed separately." }
+        { "title": "Price and average crossover", "body": "The price rising above a moving average can signal buyers gaining strength in the short term. Falling below it can show sellers becoming dominant. These crossovers are watched as possible signs of a change in trend." },
+        { "title": "Two averages crossing", "body": "A short-period average crossing above a long-period one is read as a bullish sign. The 50-day average crossing above the 200-day is called a golden cross, and crossing below it a death cross.", "visual": { "type": "v-6-4-2" } },
+        { "title": "The cost of lag", "body": "Crossovers come late because they are made of averages. By the time the 50-day and 200-day averages cross, the price may already have moved a long way in the new direction. Crossovers aim to catch the continuation of a move, not its start." },
+        { "title": "False signals in sideways markets", "body": "When the price moves sideways, averages stay close together and cross often. Each crossover looks like a signal, but the price does not go anywhere definite. Trading on these crossovers can lead to a string of small losses and commissions." },
+        { "title": "Interpreting crossovers", "body": "Crossovers work best in strong, long-lasting trends. When judging a crossover, also looking at the overall trend structure, volume and support and resistance levels makes the signal more reliable." }
       ],
       "quiz": [
-        { "question": "If a stock rises 20% in dollars and the exchange rate against the home currency does not change, what is the approximate return in the home currency?", "options": ["0%", "40%", "20%"], "correctIndex": 2, "explanation": "When the exchange rate stays constant, the return in the home currency is the same as the return in dollars." },
-        { "question": "If a stock stays flat in dollars and the dollar strengthens 15% against the home currency, what is the result in the home currency?", "options": ["Approximately 15% profit", "15% loss", "No change"], "correctIndex": 0, "explanation": "The home-currency value of the dollar-denominated asset has increased by 15%." }
+        { "question": "What is the 50-day average crossing above the 200-day called?", "options": ["Death cross", "Neckline", "Golden cross"], "correctIndex": 2, "explanation": "The short 50-day average crossing above the long 200-day average is called a golden cross." },
+        { "question": "In which market condition do average crossovers mislead the most?", "options": ["A strong uptrend", "A sideways market", "A strong downtrend"], "correctIndex": 1, "explanation": "In a sideways market, averages stay close and cross often. Most of these crossovers do not turn into a clear move." },
+        { "question": "What is the main drawback of crossover signals?", "options": ["They arrive late", "They never form", "They rely only on volume"], "correctIndex": 0, "explanation": "Crossovers are made of averages, so they follow the price. By the time a signal forms, part of the move may already have happened." }
       ]
     },
     {
       "code": "6.5",
       "version": 1,
-      "title": "Economic indicators",
-      "durationMin": 2,
-      "objective": "Recognize the main economic data that affect markets.",
+      "title": "RSI",
+      "durationMin": 4,
+      "objective": "Learn how the RSI shows overbought and oversold zones.",
       "cards": [
-        { "title": "Economic calendar", "body": "Data such as inflation, employment, growth and interest rate decisions are released on predetermined dates. The list showing these dates is called the economic calendar." },
-        { "title": "Key data", "body": "Consumer prices (inflation), employment and unemployment, economic growth and central bank decisions are among the data that affect markets the most." },
-        { "title": "Expectation and outcome", "body": "For each data release, there is an expectation in the market. The market mainly reacts to how far the released figure deviates from the expectation.", "visual": {"type": "econCalendar"} },
-        { "title": "The moment of release", "body": "In the minutes when important data is released, prices can move sharply and quickly. Slippage on market orders placed during this time can increase." }
+        { "title": "Momentum", "body": "Momentum refers to the speed and strength of a price move. When the price keeps moving in the same direction but the move slows, that can be an early sign that direction may change. Momentum indicators try to measure this speed." },
+        { "title": "What is the RSI", "body": "The relative strength index (RSI) compares average gains with average losses over a period and gives the result as a value between 0 and 100. The most common period is 14." },
+        { "title": "How it is calculated", "body": "The RSI is calculated from the ratio of average gain to average loss: RSI = 100 - 100 / (1 + ratio). If the average gain is twice the average loss, the ratio is 2 and the RSI is 100 - 100 / 3 = about 66.7. If gains and losses are equal, the RSI is 50." },
+        { "title": "Overbought and oversold", "body": "An RSI above 70 is read as overbought and below 30 as oversold. These zones show the price has moved very fast in a short time.", "visual": { "type": "rsi" } },
+        { "title": "A common mistake", "body": "Overbought does not mean the price is about to fall. In strong uptrends, the RSI can stay above 70 for weeks. Using the RSI alone as a buy or sell signal can therefore be misleading." }
       ],
       "quiz": [
-        { "question": "What does the market mainly react to in an economic data release?", "options": ["The time of the release", "How far the figure deviates from the expectation", "The length of the release"], "correctIndex": 1, "explanation": "The expectation is reflected in the price in advance; what moves the price is the part of the data that deviates from the expectation." },
-        { "question": "What is the risk of placing a market order while important data is being released?", "options": ["Slippage can increase", "The order is cancelled", "Commission doubles"], "correctIndex": 0, "explanation": "Because the price can move sharply within seconds, the order may fill at a price different from what was expected." }
+        { "question": "What range does the RSI take values in?", "options": ["-100 to 100", "0 to 100", "0 to 1"], "correctIndex": 1, "explanation": "The RSI is calculated from the ratio of average gains and losses and always takes a value between 0 and 100." },
+        { "question": "What is the RSI if average gain equals average loss?", "options": ["50", "70", "30"], "correctIndex": 0, "explanation": "When they are equal, the ratio is 1: RSI = 100 - 100 / (1 + 1) = 50." },
+        { "question": "Which statement about an RSI of 75 is correct?", "options": ["The price will fall immediately", "The stock is cheap", "The price has risen fast in a short time"], "correctIndex": 2, "explanation": "Above 70 shows the price rose fast in a short time. In strong trends, the RSI can stay there a long time; it does not mean an immediate fall." }
       ]
     },
     {
       "code": "6.6",
       "version": 1,
-      "title": "Bull, bear and market cycles",
-      "durationMin": 3,
-      "objective": "Understand that markets go through long periods of rising and falling prices.",
+      "title": "MACD",
+      "durationMin": 4,
+      "objective": "Interpret the MACD line, signal line and histogram.",
       "cards": [
-        { "title": "Bull market", "body": "A bull market is a period in which prices generally rise for a long time and optimism prevails." },
-        { "title": "Bear market", "body": "By the common definition, a bear market is a period in which an index falls 20% or more from its peak. Pessimism prevails during these periods." },
-        { "title": "Correction", "body": "Declines of between 10% and 20% from the peak are called corrections. Corrections are also common in rising markets." },
-        { "title": "Economic cycles", "body": "The economy goes through periods of expansion and contraction, and markets follow these cycles. When cycles will begin and end cannot be known with certainty in advance.", "visual": {"type": "illustration", "params": {"name": "lesson-6-6-cycles"}} },
-        { "title": "Past and future", "body": "Historically, the US market has recovered over the long term after major declines. However, recovery periods have varied, and there is no guarantee that this will happen in the same way in the future." }
+        { "title": "What is MACD", "body": "MACD (Moving Average Convergence Divergence) is an indicator based on the difference between two exponential moving averages. It is usually calculated by subtracting the 26-day EMA from the 12-day EMA. It is used to follow both trend direction and momentum." },
+        { "title": "Three components", "body": "The MACD line is the difference between the two EMAs. The signal line is the 9-day EMA of the MACD line. The histogram shows the difference between the MACD line and the signal line as bars.", "visual": { "type": "v-6-6-2" } },
+        { "title": "An example", "body": "If the 12-day EMA is $52 and the 26-day EMA $50, the MACD line is 2. If the signal line is 1.5, the histogram is 2 - 1.5 = 0.5. A positive MACD shows the short-term average is above the long-term one." },
+        { "title": "Interpretation", "body": "The MACD line crossing above the signal line is read as bullish and crossing below as bearish. A shrinking histogram can signal that the current move is losing speed. MACD above zero generally indicates an upward trend." },
+        { "title": "Limits", "body": "Because MACD is derived from moving averages, it lags. In sideways markets, it can cross the signal line often and produce false signals. It also has no fixed upper or lower bound, so it is not used as an overbought or oversold gauge." }
       ],
       "quiz": [
-        { "question": "By the common definition, what is a bear market?", "options": ["A 5% decline", "A decline of 20% or more from the peak", "Any day that closes lower"], "correctIndex": 1, "explanation": "The 20% threshold is a widely used definition; declines of between 10% and 20% are called corrections." },
-        { "question": "Which is true about the timing of market cycles?", "options": ["It is known in advance from the calendar", "They repeat every 4 years", "It cannot be known with certainty in advance"], "correctIndex": 2, "explanation": "Cycles exist; however, their start and end times cannot be predicted." }
+        { "question": "How is the MACD line calculated?", "options": ["12-day EMA - 26-day EMA", "26-day EMA - 9-day EMA", "20-day SMA + 2 standard deviations"], "correctIndex": 0, "explanation": "The MACD line is the difference between the 12-day EMA and the 26-day EMA." },
+        { "question": "If MACD is 1.8 and the signal line 2.1, what is the histogram?", "options": ["0.3", "3.9", "-0.3"], "correctIndex": 2, "explanation": "The histogram is the MACD line minus the signal line: 1.8 - 2.1 = -0.3." },
+        { "question": "What can a shrinking histogram signal?", "options": ["The move is speeding up", "The move is losing speed", "Volume is rising"], "correctIndex": 1, "explanation": "The histogram is the gap between MACD and the signal line. A shrinking gap can mean the current move is losing momentum." }
+      ]
+    },
+    {
+      "code": "6.7",
+      "version": 1,
+      "title": "Bollinger Bands",
+      "durationMin": 4,
+      "objective": "Learn how Bollinger Bands measure volatility.",
+      "cards": [
+        { "title": "Standard deviation", "body": "Standard deviation is a statistical value that measures how widely prices are spread around their average. If prices stay close to the average, the standard deviation is small; if they move far from it, it is large. It is used as a numerical measure of volatility." },
+        { "title": "Bollinger Bands", "body": "Bollinger Bands usually consist of a 20-day simple average and two bands drawn 2 standard deviations above and below it. If the average is $100 and the standard deviation $3, the upper band is $106 and the lower band $94.", "visual": { "type": "v-6-7-2" } },
+        { "title": "Squeeze and expansion", "body": "When volatility rises, the bands widen; when it falls, they narrow. Bands that stay narrow for a long time show a calm period, which is often followed by sharper moves. A squeeze, however, says nothing about the direction of the move.", "visual": { "type": "v-6-7-3" } },
+        { "title": "Touching a band", "body": "The price touching the upper band is not a sell signal on its own, nor is touching the lower band a buy signal. In strong trends, the price can travel near one band for a long time. The bands only show whether the price is relatively high or low versus its recent past." },
+        { "title": "Using the bands", "body": "In sideways markets, the bands can help show the price's relative extremes. In trending markets, bands widening in one direction can show a strong move. In both cases, the bands are judged together with other evidence, not alone." }
+      ],
+      "quiz": [
+        { "question": "If the average is $50 and the standard deviation $2, what is the upper band at 2 standard deviations?", "options": ["$54", "$52", "$56"], "correctIndex": 0, "explanation": "The upper band is the average plus 2 standard deviations: $50 + 2 x $2 = $54." },
+        { "question": "What does a narrowing of the bands show?", "options": ["The price will fall", "Volume is rising", "Volatility is falling"], "correctIndex": 2, "explanation": "Band width depends on standard deviation. Narrowing bands show falling volatility; they say nothing about direction." },
+        { "question": "Which statement about the price touching the upper band is correct?", "options": ["It is a definite sell signal", "It is not a sell signal on its own", "It shows the stock is cheap"], "correctIndex": 1, "explanation": "In strong trends, the price can stay near the upper band a long time. Touching it only shows the price is relatively high." }
+      ]
+    },
+    {
+      "code": "6.8",
+      "version": 1,
+      "title": "Volume indicators",
+      "durationMin": 4,
+      "objective": "Understand how indicators such as OBV and VWAP measure buying and selling pressure.",
+      "cards": [
+        { "title": "Volume indicators", "body": "Volume indicators summarise numerically the trading intensity that accompanies price moves. The aim is to see whether buying or selling pressure is building before the price, or together with it." },
+        { "title": "On-balance volume (OBV)", "body": "On-balance volume (OBV) adds the volume of days when the price rose and subtracts the volume of days when it fell. If 1,000 shares trade on an up day, 400 on a down day, then 700 on an up day, OBV is 1,000, 600 and 1,300 in turn.", "visual": { "type": "v-6-8-2" } },
+        { "title": "Reading OBV", "body": "What matters with OBV is its direction, not its absolute value. OBV rising while the price moves sideways can show buying quietly increasing. OBV falling while the price rises can show the rise is not backed by broad participation." },
+        { "title": "Volume-weighted average price", "body": "The volume-weighted average price (VWAP) is the average price of the day's trades weighted by volume. If 100 shares trade at $10 and 300 at $12, VWAP is ($1,000 + $3,600) / 400 = $11.50." },
+        { "title": "Using VWAP", "body": "VWAP is used especially by institutional investors as a benchmark for the quality of their intraday trades. An institution that buys below VWAP is considered to have beaten the day's average price. Because it is an intraday measure, it has limited use in long-term analysis." }
+      ],
+      "quiz": [
+        { "question": "What does OBV do with the volume of a day when the price fell?", "options": ["Adds it", "Subtracts it", "Ignores it"], "correctIndex": 1, "explanation": "OBV adds the volume of up days and subtracts the volume of down days." },
+        { "question": "If 50 shares traded at $20 and 150 at $24, what is VWAP?", "options": ["$23", "$22", "$24"], "correctIndex": 0, "explanation": "The total is $1,000 + $3,600 = $4,600 for 200 shares. VWAP is $4,600 / 200 = $23." },
+        { "question": "What can it show if OBV falls while the price rises?", "options": ["Buying is strong", "There is no volume", "The rise lacks broad participation"], "correctIndex": 2, "explanation": "Price and OBV moving in opposite directions can signal that the volume behind the rise is weak." }
+      ]
+    },
+    {
+      "code": "6.9",
+      "version": 1,
+      "title": "Combining indicators",
+      "durationMin": 3,
+      "objective": "Use different types of indicators so that they confirm one another.",
+      "cards": [
+        { "title": "One indicator is not enough", "body": "Each indicator measures only one aspect of the market, and each has periods when it gives false signals. Deciding on the basis of a single indicator leaves you fully exposed to its weak points." },
+        { "title": "Combining different types", "body": "When combining indicators, it is useful to choose from different types. For example, a moving average for trend, the RSI for momentum and volume for confirmation can be used together. When all three point the same way, the signal becomes more meaningful.", "visual": { "type": "v-6-9-2" } },
+        { "title": "Repeating the same information", "body": "Using several indicators of the same type means seeing the same information over and over. Two momentum indicators showing overbought at the same time do not count as two separate confirmations. This can create a false sense of confidence." },
+        { "title": "Conflicting signals", "body": "Indicators often contradict each other; one can point up and another down. That shows the market is uncertain. When they conflict, not trading is also a valid decision." },
+        { "title": "A simple approach", "body": "Filling a chart with many indicators does not improve analysis; it makes deciding harder. A few well-understood indicators that complement each other are generally more useful than a complex setup." }
+      ],
+      "quiz": [
+        { "question": "Which is more useful when combining indicators?", "options": ["Many indicators of the same type", "A single indicator", "Complementary indicators of different types"], "correctIndex": 2, "explanation": "Different types of indicators measure different aspects of the market. When they agree, the confirmation is more meaningful." },
+        { "question": "Which is correct when two momentum indicators show overbought at once?", "options": ["They largely repeat the same information", "They are two independent confirmations", "It is a definite sell signal"], "correctIndex": 0, "explanation": "Indicators of the same type process similar data in similar ways. They therefore do not confirm each other independently." },
+        { "question": "What is a sensible approach when indicators conflict?", "options": ["Adding more indicators", "Seeing not trading as an option too", "Following the indicator that changed last"], "correctIndex": 1, "explanation": "Conflicting signals show the market is uncertain. Not trading is also a valid decision in that case." }
+      ]
+    },
+    {
+      "code": "6.10",
+      "version": 1,
+      "title": "Overfitting",
+      "durationMin": 3,
+      "objective": "Understand why settings fitted too closely to the past do not carry into the future.",
+      "cards": [
+        { "title": "What is overfitting", "body": "Overfitting is when a method's settings are fitted so closely to past data that random fluctuations in the past are mistaken for rules. Such a method looks perfect on the past but fails on new data." },
+        { "title": "How it happens", "body": "Imagine testing an indicator period at every value from 5 to 50 and trying dozens of threshold levels too. Among hundreds of combinations, one may have done very well in the past purely by chance. There is no guarantee that this combination will work in the future." },
+        { "title": "An analogy", "body": "Imagine a student who memorises the answers to past exams instead of learning the subject. They score full marks on the same questions but fail on new ones. An overfitted method also memorises past data instead of learning how the market works." },
+        { "title": "Warning signs", "body": "Methods with many settings, whose results break down sharply when the settings change slightly, and that almost never lost money in the past, are suspected of overfitting. In real markets, no method wins all the time.", "visual": { "type": "v-6-10-4" } },
+        { "title": "Ways to guard against it", "body": "Simple rules with few settings are generally more robust. Testing a method on a separate period of data that was not used to build it also helps reveal overfitting. These testing methods are covered in detail in a later level." }
+      ],
+      "quiz": [
+        { "question": "Which statement is correct for an overfitted method?", "options": ["It does just as well on new data", "It looks good on the past but can fail on new data", "It has no settings"], "correctIndex": 1, "explanation": "An overfitted method also memorises random patterns in the past. Because those patterns do not repeat, it fails on new data." },
+        { "question": "Which is a sign that raises suspicion of overfitting?", "options": ["Results breaking down sharply when settings change slightly", "Simple rules", "Testing on a separate period"], "correctIndex": 0, "explanation": "A robust method gives similar results with small setting changes. Sharp breakdowns show the settings were fitted too closely to the past." },
+        { "question": "Which is a way to guard against overfitting?", "options": ["Adding more settings", "Picking only the best-performing setting", "Testing the method on a separate data period"], "correctIndex": 2, "explanation": "Testing on a period not used to build the method helps show whether its success was luck." }
+      ]
+    },
+    {
+      "code": "6.11",
+      "version": 1,
+      "title": "Limits of technical analysis",
+      "durationMin": 4,
+      "objective": "Understand that technical analysis offers probabilities, not certainty.",
+      "cards": [
+        { "title": "Probability, not certainty", "body": "Technical analysis tries to weigh probabilities based on past price behaviour. A pattern or indicator signal can make a move more likely, but it does not make it certain. Every method is wrong some of the time." },
+        { "title": "The academic debate", "body": "Whether technical analysis gives a consistent edge after trading costs is debated in academic research. Some studies find patterns that work in certain periods and markets, while many show that the edge fades over time." },
+        { "title": "Self-fulfilling signals", "body": "When many investors watch the same level or indicator, similar orders are placed at that level. This can make some signals partly self-fulfilling. For the same reason, false breakouts are common at levels everyone is watching." },
+        { "title": "Hindsight bias", "body": "Looking at past charts, patterns and signals look very clear because the outcome is already known. At the time, the same chart was uncertain and open to different readings. This bias can make technical analysis look stronger than it is." },
+        { "title": "Cost and frequency", "body": "Approaches based on technical analysis usually require more frequent trading. Commission, the spread and slippage paid on each trade come out of the total return. A method that looks profitable on paper can turn into a loss once these costs are added." },
+        { "title": "Proper use", "body": "Technical analysis can be a useful tool for improving trade timing, setting risk levels and reading the market's overall mood. It is used most soundly together with risk management and fundamental analysis. Fundamental analysis is covered in the next level." }
+      ],
+      "quiz": [
+        { "question": "What does technical analysis offer?", "options": ["Probability-based assessments", "Exact price forecasts", "A company's true value"], "correctIndex": 0, "explanation": "Technical analysis weighs probabilities based on past price behaviour. It does not make outcomes certain or measure a company's value." },
+        { "question": "How does hindsight bias affect technical analysis?", "options": ["It makes it look weaker than it is", "It has no effect", "It can make it look stronger than it is"], "correctIndex": 2, "explanation": "Once the outcome is known, patterns look very clear. Seeing in hindsight what was uncertain at the time overstates a method's strength." },
+        { "question": "Why can a method that looks profitable on paper lose money in practice?", "options": ["The charts were drawn wrong", "Commission, spread and slippage come out of the return", "Indicators have no lag"], "correctIndex": 1, "explanation": "In methods that trade often, each trade's cost comes out of the return. These costs can wipe out the profit on paper." }
+      ]
+    },
+    {
+      "code": "6.12",
+      "version": 1,
+      "title": "Level review",
+      "durationMin": 5,
+      "objective": "Reinforce indicator concepts with a summary and questions.",
+      "cards": [
+        { "title": "Summary: averages and momentum", "body": "Moving averages smooth the price and show the trend; the EMA gives more weight to recent prices. The RSI measures momentum between 0 and 100, and MACD is based on the difference between two EMAs. All these indicators are calculated from past prices and lag." },
+        { "title": "Summary: volatility, volume, limits", "body": "Bollinger Bands measure volatility, while OBV and VWAP measure trading intensity. Combining different types of indicators strengthens confirmation. Overfitted methods look good on the past; technical analysis offers probability, not certainty." }
+      ],
+      "quiz": [
+        { "question": "If the last three closes are $30, $33 and $36, what is the three-day simple average?", "options": ["$36", "$33", "$32"], "correctIndex": 1, "explanation": "The three closes total $99. The simple average is $99 / 3 = $33." },
+        { "question": "If the previous EMA is $40, the close $45 and the share 0.2, what is the new EMA?", "options": ["$41", "$45", "$42"], "correctIndex": 0, "explanation": "New EMA = $40 + ($45 - $40) x 0.2 = $40 + $1 = $41." },
+        { "question": "If the average gain is three times the average loss, what is the RSI?", "options": ["66.7", "50", "75"], "correctIndex": 2, "explanation": "The ratio is 3: RSI = 100 - 100 / (1 + 3) = 100 - 25 = 75." },
+        { "question": "If the 12-day EMA is $80 and the 26-day EMA $78, what is the MACD line?", "options": ["-2", "2", "158"], "correctIndex": 1, "explanation": "The MACD line is the 12-day EMA minus the 26-day EMA: 80 - 78 = 2." },
+        { "question": "If the average is $70 and the standard deviation $4, what is the lower band at 2 standard deviations?", "options": ["$62", "$66", "$74"], "correctIndex": 0, "explanation": "The lower band is the average minus 2 standard deviations: $70 - 2 x $4 = $62." },
+        { "question": "With a previous OBV of 2,000, what is the new OBV if 500 shares trade on a down day?", "options": ["2,500", "2,000", "1,500"], "correctIndex": 2, "explanation": "The volume of a down day is subtracted from OBV: 2,000 - 500 = 1,500." },
+        { "question": "What is the risk of trading on average crossovers in a sideways market?", "options": ["No signals form", "A string of false signals and costs", "No commission is charged"], "correctIndex": 1, "explanation": "In a sideways market, averages cross often. Most of these signals do not turn into moves, and each trade has a cost." },
+        { "question": "What is the risk of picking the best past performer among hundreds of combinations?", "options": ["Overfitting", "Lag", "Dilution"], "correctIndex": 0, "explanation": "The best result among many attempts may have come about by chance. This is a typical source of overfitting." }
       ]
     }
   ]

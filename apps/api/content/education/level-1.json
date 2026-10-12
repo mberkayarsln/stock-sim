@@ -1,113 +1,260 @@
 {
   "level": 1,
-  "title": "Temeller",
-  "sub": "Hisse, fiyat, emir tipleri",
+  "title": "Borsaya giriş",
+  "sub": "Para, enflasyon, hisse, borsa, endeks",
   "lessons": [
     {
       "code": "1.1",
       "version": 1,
-      "title": "Borsa ve hisse senedi",
-      "durationMin": 2,
-      "objective": "Hisse senedinin bir şirketteki ortaklık payı olduğunu ve fiyatın neden değiştiğini anlamak.",
+      "title": "Paranın değeri ve enflasyon",
+      "durationMin": 3,
+      "objective": "Enflasyonun nakdin satın alma gücünü zamanla nasıl azalttığını anlamak.",
       "cards": [
-        { "title": "Hisse senedi nedir?", "body": "Hisse senedi, bir şirketin sermayesini temsil eden eşit paylardan biridir. Bir hisse satın aldığınızda o şirkete küçük bir oranda ortak olursunuz.", "visual": {"type": "illustration", "params": {"name": "lesson-1-1-company"}} },
-        { "title": "Borsa nedir?", "body": "Borsa, hisse senetlerinin belirli kurallar çerçevesinde alınıp satıldığı düzenli bir piyasadır. Alıcılar ve satıcılar burada karşılaşır.", "visual": {"type": "illustration", "params": {"name": "lesson-1-1-exchange"}} },
-        { "title": "Fiyat neden değişir?", "body": "Bir hisseyi almak isteyenler satmak isteyenlerden fazla olduğunda fiyat yükselir, az olduğunda düşer. Şirket haberleri, finansal sonuçlar ve genel ekonomik koşullar bu dengeyi etkiler." },
-        { "title": "Bu uygulamada", "body": "Uygulamada ABD borsalarında işlem gören gerçek hisse senetlerini görürsünüz. Fiyatlar gerçektir; işlemlerde kullanılan para ise sanaldır." }
+        { "title": "Satın alma gücü", "body": "Paranın değeri, onunla satın alabileceğiniz mal ve hizmet miktarıyla ölçülür. Buna satın alma gücü denir. Elinizdeki tutar aynı kalsa bile fiyatlar yükseldikçe aynı parayla daha az şey alabilirsiniz." },
+        { "title": "Enflasyon nedir", "body": "Enflasyon (inflation), mal ve hizmet fiyatlarının genel düzeyinin zaman içinde sürekli artmasıdır. Türkiye'de TÜİK tarafından açıklanan tüketici fiyat endeksi (TÜFE), enflasyonun en yaygın kullanılan göstergesidir." },
+        { "title": "Enflasyonun nakde etkisi", "body": "Yıllık enflasyonun %10 olduğu bir ortamda bugün 1.000 TL'ye alınan bir sepet, bir yıl sonra 1.100 TL olur. Elinizde beklettiğiniz 1.000 TL ise bu sepetin yalnızca yaklaşık %91'ini almaya yeter." },
+        { "title": "Nominal ve reel getiri", "body": "Nominal getiri, paranızın tutar olarak artışıdır. Reel getiri ise enflasyondan arındırılmış artıştır. Örneğin yıllık %8 faiz kazanırken enflasyon %10 ise, tutarınız artsa da satın alma gücünüz yaklaşık %2 azalır." },
+        { "title": "Beklemenin de bir maliyeti var", "body": "Enflasyon, birikimi hiçbir şey yapmadan bekletmenin de bir maliyeti olduğunu gösterir. Yatırımın temel amaçlarından biri, en azından enflasyon kadar getiri elde ederek satın alma gücünü korumaktır." }
       ],
       "quiz": [
-        { "question": "Bir hisse satın aldığınızda neye sahip olursunuz?", "options": ["Şirkete verilmiş bir borca", "Şirketin küçük bir payına", "Şirketin ürünlerinde indirim hakkına"], "correctIndex": 1, "explanation": "Hisse senedi bir ortaklık payıdır. Şirkete borç veren kişi ise tahvil sahibidir ve ortak sayılmaz." },
-        { "question": "Alıcıların sayısı satıcılardan fazla olduğunda fiyat genellikle nasıl hareket eder?", "options": ["Düşer", "Değişmez", "Yükselir"], "correctIndex": 2, "explanation": "Talep arzı aştığında alıcılar daha yüksek fiyatları kabul eder ve fiyat yükselir." }
-      ],
-      "task": { "type": "WATCH_ADD", "text": "Keşfet sekmesinden bir hisse seçerek ★ simgesiyle takip listenize ekleyin.", "target": "discover" }
+        { "question": "Enflasyon neyi ifade eder?", "options": ["Tek bir ürünün fiyatının düşmesini", "Genel fiyat düzeyinin sürekli artmasını", "Faiz oranlarının yükselmesini"], "correctIndex": 1, "explanation": "Enflasyon tek bir ürünü değil, mal ve hizmet fiyatlarının genel düzeyindeki sürekli artışı ifade eder." },
+        { "question": "Yıllık %12 getiri elde edilirken enflasyon %15 ise satın alma gücüne ne olur?", "options": ["Artar", "Değişmez", "Azalır"], "correctIndex": 2, "explanation": "Getiri enflasyonun altında kaldığı için reel getiri negatiftir. Tutar artsa da aynı parayla daha az mal ve hizmet alınabilir." },
+        { "question": "Reel getiri nasıl tanımlanır?", "options": ["Enflasyondan arındırılmış getiri", "Vergi öncesi toplam getiri", "Bankanın ilan ettiği faiz oranı"], "correctIndex": 0, "explanation": "Reel getiri, nominal getiriden enflasyonun etkisi çıkarıldıktan sonra kalan, satın alma gücündeki gerçek değişimdir." }
+      ]
     },
     {
       "code": "1.2",
       "version": 1,
-      "title": "Fiyat nasıl oluşur",
+      "title": "Neden yatırım yapılır",
       "durationMin": 3,
-      "objective": "Son işlem fiyatını, alış-satış tekliflerini ve makas kavramını öğrenmek.",
+      "objective": "Tasarruf ile yatırım arasındaki farkı ve yatırımın amacını kavramak.",
       "cards": [
-        { "title": "Fiyat bir anlaşmadır", "body": "Ekranda gördüğünüz fiyat, en son gerçekleşen işlemin fiyatıdır. Bir alıcı ile bir satıcı bu fiyatta anlaşmıştır." },
-        { "title": "Alış ve satış teklifleri", "body": "Piyasada her an alıcılar alış teklifi, satıcılar ise satış teklifi verir. En yüksek alış teklifi ile en düşük satış teklifi arasındaki farka makas (spread) denir.", "visual": {"type": "bidAsk"} },
-        { "title": "Makasın önemi", "body": "Hemen almak istediğinizde satıcının istediği fiyatı, hemen satmak istediğinizde alıcının teklif ettiği fiyatı kabul etmiş olursunuz. Az işlem gören hisselerde makas genişler." },
-        { "title": "Grafik işlemlerin geçmişidir", "body": "Hisse detayındaki grafik, zaman içinde gerçekleşen işlemlerin fiyatlarını gösterir.", "visual": {"type": "trend"} }
+        { "title": "Tasarruf", "body": "Tasarruf, gelirin harcanmayan kısmıdır ve birikimin ilk adımıdır. Ancak tek başına paranın değerini korumaz. Kasada ya da vadesiz hesapta bekleyen para, enflasyon karşısında zamanla satın alma gücü kaybeder." },
+        { "title": "Yatırım", "body": "Yatırım, birikimi gelecekte getiri sağlaması beklenen varlıklara yönlendirmektir. Mevduat, tahvil, hisse senedi ve gayrimenkul yatırım araçlarına örnektir. Her araç farklı bir getiri beklentisi ve farklı bir risk taşır." },
+        { "title": "Yatırımın amaçları", "body": "Yatırımın amacı kişiden kişiye değişir. Satın alma gücünü korumak, emeklilik gibi uzun vadeli bir hedefe birikim yapmak veya düzenli ek gelir elde etmek başlıca amaçlardır. Amacın net olması, uygun aracı seçmeyi kolaylaştırır." },
+        { "title": "Zaman ufku", "body": "Zaman ufku (time horizon), paraya ne zaman ihtiyaç duyacağınızdır. Birkaç ay içinde gerekecek para ile on yıl sonra kullanılacak para farklı değerlendirilir. Genel olarak ufuk uzadıkça kısa vadeli dalgalanmaları taşıma kapasitesi artar." },
+        { "title": "Önce sağlam bir temel", "body": "Yatırıma başlamadan önce acil durumlar için bir nakit yedeğinin bulunması ve yüksek faizli borçların azaltılması genellikle önerilir. Bu konu, eğitimin son seviyesinde ayrıntılı olarak ele alınacaktır." }
       ],
       "quiz": [
-        { "question": "Ekranda gördüğünüz fiyat neyi gösterir?", "options": ["En son gerçekleşen işlemin fiyatını", "Şirketin gerçek değerini", "Ertesi günün fiyatını"], "correctIndex": 0, "explanation": "Ekrandaki fiyat son işlem fiyatıdır. Şirketin gerçek değeri ise ayrı bir değerlendirme konusudur." },
-        { "question": "Makas (spread) nedir?", "options": ["Komisyon oranı", "Günlük fiyat değişimi", "En yüksek alış teklifi ile en düşük satış teklifi arasındaki fark"], "correctIndex": 2, "explanation": "Makas, en iyi alış ve en iyi satış teklifi arasındaki farktır. Dar makas, kolay alınıp satılabilen bir hisseye işaret eder." }
-      ],
-      "task": { "type": "VIEW_DETAIL", "text": "Takip listenizdeki bir hissenin detayını açarak grafiğini inceleyin.", "target": "watchlist" }
+        { "question": "Tasarruf ile yatırım arasındaki temel fark nedir?", "options": ["Tasarruf her zaman daha kârlıdır", "Yatırım, birikimi getiri beklenen varlıklara yönlendirir", "Yatırım yalnızca bankalar tarafından yapılabilir"], "correctIndex": 1, "explanation": "Tasarruf gelirin harcanmayan kısmıdır. Yatırım ise bu birikimin getiri sağlaması beklenen varlıklara yönlendirilmesidir." },
+        { "question": "Zaman ufku neyi ifade eder?", "options": ["Paraya ne zaman ihtiyaç duyulacağını", "Borsanın açık kaldığı süreyi", "Bir hissenin fiyat geçmişini"], "correctIndex": 0, "explanation": "Zaman ufku, yatırılan paraya ne zaman ihtiyaç duyulacağıdır. Ufuk uzadıkça kısa vadeli dalgalanmaları taşıma kapasitesi genellikle artar." },
+        { "question": "Kasada bekleyen paranın temel riski nedir?", "options": ["Fiyatının her gün değişmesi", "Her ay komisyon ödenmesi", "Enflasyon karşısında değer kaybı"], "correctIndex": 2, "explanation": "Kasadaki paranın tutarı değişmez, ancak fiyatlar yükseldikçe satın alma gücü azalır. Bu kayıp enflasyondan kaynaklanır." }
+      ]
     },
     {
       "code": "1.3",
       "version": 1,
-      "title": "Sanal hesap ve piyasa saatleri",
-      "durationMin": 2,
-      "objective": "Uygulamanın temel kurallarını öğrenmek: sanal bakiye, fiyatların kaynağı ve seans saatleri.",
+      "title": "Bileşik getiri",
+      "durationMin": 4,
+      "objective": "Getirinin yeniden getiri üretmesinin uzun vadede yarattığı farkı görmek.",
       "cards": [
-        { "title": "Sanal hesabınız", "body": "Hesabınız sanal bir bakiyeyle açılır. Bu bakiyeyle gerçek fiyatlardan hisse alıp satabilirsiniz. Elde edilen kâr ve zarar da sanaldır." },
-        { "title": "Fiyatların kaynağı", "body": "ABD'de birden fazla borsa bulunur. Uygulamadaki fiyatlar bunlardan biri olan IEX'teki işlemlerden anlık olarak alınır. Bu nedenle başka kaynaklardaki fiyatlarla küçük farklar görülebilir." },
-        { "title": "Piyasa saatleri", "body": "ABD borsaları hafta içi New York saatiyle 09:30-16:00 arasında açıktır. Bu, Türkiye saatiyle yaklaşık 16:30-23:00 (Mart-Kasım) ve 17:30-00:00 (Kasım-Mart) aralığına karşılık gelir.", "visual": {"type": "marketHours"} },
-        { "title": "Piyasa kapalıyken verilen emir", "body": "Piyasa kapalıyken verdiğiniz emir bekletilir ve seans açıldığında işleme alınır." }
+        { "title": "Basit getiri", "body": "Basit getiride kazanç yalnızca ana para üzerinden hesaplanır. Yıllık %7 basit getiriyle $1.000'lık bir birikim her yıl $70 kazandırır ve 10 yılın sonunda $1.700'e ulaşır." },
+        { "title": "Bileşik getiri", "body": "Bileşik getiride (compound return) her dönemin kazancı ana paraya eklenir ve sonraki dönemlerde o da getiri üretir. Yıllık %7 bileşik getiriyle aynı $1.000, 10 yılın sonunda yaklaşık $1.967 olur.", "visual": { "type": "v-1-3-2" } },
+        { "title": "Zamanın etkisi", "body": "Bileşik getirinin etkisi süre uzadıkça belirginleşir. Aynı %7 oranla $1.000, 20 yılda yaklaşık $3.870, 30 yılda yaklaşık $7.612 olur. Bu nedenle erken başlamak, sonucu katkı tutarından daha fazla etkileyebilir.", "visual": { "type": "v-1-3-3" } },
+        { "title": "72 kuralı", "body": "72 kuralı, bir birikimin yaklaşık kaç yılda ikiye katlanacağını tahmin etmenin pratik bir yoludur. 72 sayısı yıllık getiri oranına bölünür. Yıllık %7 getiriyle bu süre yaklaşık 10 yıl olarak hesaplanır." },
+        { "title": "Bileşik etki iki yönlüdür", "body": "Bileşik etki yalnızca kazançlarda değil, maliyetlerde ve kayıplarda da birikir. Yüksek komisyonlar ve yıllık ücretler uzun vadede sonucu önemli ölçüde aşındırabilir. Ayrıca gerçek getiriler her yıl sabit değildir; örnekler hesaplamayı göstermek içindir." }
       ],
       "quiz": [
-        { "question": "ABD piyasası yaz döneminde Türkiye saatiyle yaklaşık hangi saatlerde açıktır?", "options": ["09:00-18:00", "16:30-23:00", "Günün her saati"], "correctIndex": 1, "explanation": "New York saatiyle 09:30-16:00 olan seans, yaz döneminde Türkiye saatiyle yaklaşık 16:30-23:00 aralığına denk gelir." },
-        { "question": "Piyasa kapalıyken verilen market emre ne olur?", "options": ["Hemen gerçekleşir", "Reddedilir", "Seans açıldığında işleme alınır"], "correctIndex": 2, "explanation": "Emir bekletilir ve seans açıldığında geçerli fiyattan işleme alınır." }
+        { "question": "Bileşik getiriyi basit getiriden ayıran nedir?", "options": ["Kazancın da yeniden getiri üretmesi", "Yalnızca hisse senetlerinde geçerli olması", "Getiri oranının her yıl artması"], "correctIndex": 0, "explanation": "Bileşik getiride her dönemin kazancı ana paraya eklenir ve sonraki dönemlerde o da getiri üretir." },
+        { "question": "72 kuralına göre yıllık %9 getiriyle bir birikim yaklaşık kaç yılda ikiye katlanır?", "options": ["4 yıl", "8 yıl", "12 yıl"], "correctIndex": 1, "explanation": "72 sayısı yıllık getiri oranına bölünür: 72 / 9 = 8. Birikim yaklaşık 8 yılda ikiye katlanır." },
+        { "question": "Yüksek yıllık ücretler uzun vadede neden önemlidir?", "options": ["Yalnızca ilk yılı etkiler", "Bileşik getiriyi artırır", "Bileşik etkiyle sonucu giderek aşındırır"], "correctIndex": 2, "explanation": "Maliyetler de bileşik olarak birikir. Her yıl kesilen ücret, o tutarın gelecekte üreteceği getiriyi de ortadan kaldırır." }
       ]
     },
     {
       "code": "1.4",
       "version": 1,
-      "title": "Market emir",
+      "title": "Risk, getiri ve oynaklık",
       "durationMin": 3,
-      "objective": "Market emrin hızlı gerçekleştiğini ancak fiyat garantisi sunmadığını anlamak.",
+      "objective": "Daha yüksek getiri beklentisinin daha yüksek risk taşıdığını kavramak.",
       "cards": [
-        { "title": "Market emir nedir?", "body": "Market emir, hissenin o anki piyasa fiyatından alınması veya satılması talimatıdır. En hızlı gerçekleşen emir tipidir.", "visual": {"type": "marketSpeed"} },
-        { "title": "Fiyat garantisi", "body": "Market emir, ekranda gördüğünüz fiyattan değil, emrin işleme alındığı andaki fiyattan gerçekleşir. Aradaki farka kayma (slippage) denir.", "visual": {"type": "compare"} },
-        { "title": "Bu uygulamada", "body": "Market emriniz o anki son fiyattan hemen gerçekleşir. Piyasa kapalıysa emir, seans açıldığında işleme alınır." },
-        { "title": "Kullanım alanı", "body": "Market emir, fiyattan çok işlemin hemen gerçekleşmesinin önemli olduğu durumlarda tercih edilir. Hızlı hareket eden veya az işlem gören hisselerde kayma büyüyebilir." }
+        { "title": "Risk nedir", "body": "Yatırımda risk, gerçekleşen sonucun beklenenden farklı olma ihtimalidir. Bu fark, beklenenden düşük bir getiri ya da ana paranın bir kısmının kaybı şeklinde ortaya çıkabilir." },
+        { "title": "Risk ve getiri dengesi", "body": "Yatırımcılar daha fazla risk üstlenmek için genellikle daha yüksek getiri beklentisi talep eder. Bu nedenle beklenen getirisi yüksek araçların riski de genellikle yüksektir. Ancak yüksek risk almak, yüksek getiri elde edileceği anlamına gelmez." },
+        { "title": "Oynaklık", "body": "Oynaklık (volatilite), bir varlığın fiyatının belirli bir sürede ne kadar dalgalandığını gösterir. Fiyatı günde %1 oynayan bir varlığa kıyasla %8 oynayan bir varlığın değeri kısa vadede çok daha belirsizdir.", "visual": { "type": "v-1-4-3" } },
+        { "title": "Araçların karşılaştırılması", "body": "Mevduat genellikle düşük risk ve düşük getiri beklentisi taşır. Hisse senetleri uzun vadede daha yüksek getiri potansiyeline sahip olabilir, ancak fiyatları kısa vadede sert biçimde düşebilir. Uygun tercih, kişinin hedefine ve zaman ufkuna bağlıdır." },
+        { "title": "Risk toleransı", "body": "Risk toleransı, bir kişinin değer kayıplarını finansal ve duygusal olarak ne ölçüde taşıyabileceğidir. Aynı düşüş bir yatırımcı için kabul edilebilirken, paraya yakında ihtiyacı olan biri için ciddi bir sorun yaratabilir." }
       ],
       "quiz": [
-        { "question": "Market emrin temel avantajı nedir?", "options": ["Fiyat garantisi sunması", "Hızlı gerçekleşmesi", "Komisyonsuz olması"], "correctIndex": 1, "explanation": "Market emir o anki fiyattan hemen gerçekleşir. Fiyat garantisi sunmaz ve diğer emir tiplerinde olduğu gibi komisyona tabidir." },
-        { "question": "Kayma (slippage) nedir?", "options": ["Beklenen fiyat ile gerçekleşen fiyat arasındaki fark", "Komisyon", "Makas"], "correctIndex": 0, "explanation": "Kayma, emri verirken beklediğiniz fiyat ile emrin gerçekleştiği fiyat arasındaki farktır." }
-      ],
-      "task": { "type": "ORDER_FILLED", "text": "Takip listenizdeki bir hisseden 1 adetlik market alış emri verin.", "target": "watchlist", "params": {"side": "BUY", "orderType": "MARKET"} }
+        { "question": "Oynaklık neyi ölçer?", "options": ["Şirketin kârlılığını", "Fiyatın ne kadar dalgalandığını", "İşlem komisyonunu"], "correctIndex": 1, "explanation": "Oynaklık, bir varlığın fiyatının belirli bir sürede ne kadar dalgalandığını gösterir. Oynaklık arttıkça kısa vadeli belirsizlik de artar." },
+        { "question": "Yüksek risk almakla ilgili hangisi doğrudur?", "options": ["Her zaman yüksek getiri sağlar", "Riski tamamen ortadan kaldırır", "Getiri beklentisiyle birlikte kayıp ihtimalini de artırır"], "correctIndex": 2, "explanation": "Yüksek risk, yüksek getiri beklentisiyle birlikte gelir; ancak sonucun beklenenden kötü olma ve kayıp yaşama ihtimalini de artırır." },
+        { "question": "Risk toleransı nedir?", "options": ["Değer kayıplarını taşıyabilme ölçüsü", "Bir hissenin en yüksek fiyatı", "Bankaların uyguladığı faiz sınırı"], "correctIndex": 0, "explanation": "Risk toleransı, bir kişinin değer kayıplarını finansal ve duygusal olarak ne ölçüde taşıyabileceğidir." }
+      ]
     },
     {
       "code": "1.5",
       "version": 1,
-      "title": "Limit emir, Gün ve GTC",
+      "title": "Şirket ve ortaklık",
       "durationMin": 3,
-      "objective": "Limit emrin fiyat kontrolü sağladığını ancak gerçekleşme garantisi sunmadığını anlamak.",
+      "objective": "Sermaye, ortaklık payı ve sınırlı sorumluluk kavramlarını öğrenmek.",
       "cards": [
-        { "title": "Limit emir nedir?", "body": "Limit emir, belirlediğiniz fiyattan veya daha iyi bir fiyattan alım ya da satım talimatıdır. İşlem fiyatını siz belirlersiniz." },
-        { "title": "Alışta ve satışta limit", "body": "Limit alış emri, belirlediğiniz fiyatta veya altında gerçekleşir. Limit satış emri ise belirlediğiniz fiyatta veya üstünde gerçekleşir.", "visual": {"type": "limitZone"} },
-        { "title": "Gerçekleşme garantisi", "body": "Fiyat belirlediğiniz seviyeye ulaşmazsa emir gerçekleşmez ve bekler. Bu, fiyat kontrolünün karşılığında üstlenilen risktir." },
-        { "title": "Gün ve GTC emirleri", "body": "Gün emri, gerçekleşmediği takdirde seans sonunda iptal edilir. GTC (iptal edilene kadar geçerli) emri ise siz iptal edene kadar geçerliliğini korur.", "visual": {"type": "validity"} },
-        { "title": "Bekleyen emirler", "body": "Limit emirleriniz Emirler sekmesinde \"Bekleyen\" başlığı altında listelenir. Bu ekrandan emirlerinizi iptal edebilirsiniz." }
+        { "title": "Şirket nedir", "body": "Şirket, kâr elde etmek amacıyla bir araya getirilen kaynaklarla kurulan ve ortaklarından ayrı bir tüzel kişiliğe sahip işletmedir. Şirket kendi adına sözleşme yapabilir, borçlanabilir ve mülk edinebilir." },
+        { "title": "Sermaye", "body": "Sermaye, ortakların şirkete koyduğu kaynaktır. Bir şirketi kurmak ve büyütmek için gereken para çoğu zaman tek bir kişinin karşılayabileceğinden fazladır. Bu nedenle sermaye birden fazla ortaktan toplanır." },
+        { "title": "Ortaklık payı", "body": "Her ortağın şirketteki payı, koyduğu sermayeyle orantılıdır. Örneğin $100.000 sermayeli bir şirkete $25.000 koyan bir ortak şirketin %25'ine sahip olur ve kârdan da aynı oranda pay alma hakkı kazanır.", "visual": { "type": "v-1-5-3" } },
+        { "title": "Sınırlı sorumluluk", "body": "Anonim şirketlerde ortakların sorumluluğu, koydukları sermayeyle sınırlıdır. Şirket zarar eder veya iflas ederse ortak, kişisel varlıklarıyla şirketin borçlarından sorumlu tutulmaz. En fazla yatırdığı tutarı kaybedebilir." },
+        { "title": "Paylara bölünen sermaye", "body": "Anonim şirketlerin sermayesi paylara bölünür ve bu paylar devredilebilir; yani ortaklık bir başkasına satılabilir. Bir sonraki derste, bu payların borsada işlem gören biçimi olan hisse senedi ele alınacaktır." }
       ],
       "quiz": [
-        { "question": "Limit alış emri hangi fiyatlarda gerçekleşebilir?", "options": ["Yalnızca belirlenen fiyatta", "Belirlenen fiyatta veya üstünde", "Belirlenen fiyatta veya altında"], "correctIndex": 2, "explanation": "Limit alış emri belirlediğiniz fiyatta veya daha düşük bir fiyatta gerçekleşir; daha yüksek bir fiyatta gerçekleşmez." },
-        { "question": "Seans sonuna kadar gerçekleşmeyen gün emrine ne olur?", "options": ["İptal edilir", "Ertesi gün geçerli olmaya devam eder", "Market emre dönüşür"], "correctIndex": 0, "explanation": "Gün emri yalnızca verildiği seans boyunca geçerlidir; seans kapandığında iptal edilir." }
-      ],
-      "task": { "type": "ORDER_PLACED", "text": "Güncel fiyatın biraz altında bir fiyattan limit alış emri verin.", "target": "watchlist", "params": {"side": "BUY", "orderType": "LIMIT"} }
+        { "question": "$200.000 sermayeli bir şirkete $50.000 koyan ortağın payı yüzde kaçtır?", "options": ["%20", "%25", "%40"], "correctIndex": 1, "explanation": "Ortaklık payı, konulan sermayenin toplam sermayeye oranıdır: $50.000 / $200.000 = %25." },
+        { "question": "Sınırlı sorumluluk ne anlama gelir?", "options": ["Ortak en fazla koyduğu sermayeyi kaybedebilir", "Ortak şirketin tüm borçlarını öder", "Ortak kârdan pay alamaz"], "correctIndex": 0, "explanation": "Anonim şirket ortağı, şirketin borçlarından kişisel varlıklarıyla sorumlu değildir. Kaybı en fazla koyduğu sermaye kadardır." },
+        { "question": "Sermayenin birden çok ortaktan toplanmasının temel nedeni nedir?", "options": ["Vergiden muaf olmak", "Kâr dağıtma zorunluluğundan kurtulmak", "Gereken kaynağın tek kişinin imkânını aşması"], "correctIndex": 2, "explanation": "Bir şirketi kurmak ve büyütmek için gereken para çoğu zaman tek bir kişinin karşılayabileceğinden fazladır." }
+      ]
     },
     {
       "code": "1.6",
       "version": 1,
-      "title": "Komisyon ve işlem maliyeti",
-      "durationMin": 2,
-      "objective": "Her işlemin bir maliyeti olduğunu ve işlem sıklığı arttıkça bu maliyetin büyüdüğünü görmek.",
+      "title": "Hisse senedi nedir",
+      "durationMin": 3,
+      "objective": "Hissenin şirkette ortaklık payı olduğunu ve hissedar haklarını öğrenmek.",
       "cards": [
-        { "title": "Komisyon nedir?", "body": "Aracı kurumlar her işlem için bir ücret alır; buna komisyon denir. Bu uygulamada komisyon, işlem tutarının %0,04'üdür. Gerçek aracı kurumlarda oranlar farklılık gösterir." },
-        { "title": "Örnek hesaplama", "body": "$1.000 tutarındaki bir alışta komisyon $0,40'tır. Aynı hisseyi sattığınızda ayrıca bir komisyon daha ödenir.", "visual": {"type": "calc"} },
-        { "title": "Maliyetlerin birikmesi", "body": "Sık işlem yapan bir yatırımcı, fiyatlar hiç değişmese bile her işlemde komisyon öder. Bu küçük tutarlar zamanla önemli bir maliyete dönüşebilir.", "visual": {"type": "bars"} },
-        { "title": "Toplam maliyet", "body": "Emir ekranındaki \"Toplam ödenecek\" tutarı, alışta işlem tutarı ile komisyonun toplamıdır. \"Tahmini net gelir\" ise satışta işlem tutarından komisyonun düşülmesiyle bulunur." }
+        { "title": "Hisse senedi", "body": "Hisse senedi (stock), bir anonim şirketin sermayesindeki payı temsil eden menkul kıymettir. Bir hisse satın aldığınızda o şirketin küçük bir bölümüne ortak olursunuz. Şirketin hisselerine sahip olan kişilere hissedar denir." },
+        { "title": "Payın büyüklüğü", "body": "Bir hissedarın şirketteki payı, sahip olduğu hisse sayısının toplam hisse sayısına oranıdır. Toplam 1.000.000 hissesi bulunan bir şirketin 1.000 hissesine sahip olan yatırımcı, şirketin %0,1'ine ortaktır." },
+        { "title": "Hissedarın hakları", "body": "Hissedarlar genellikle şirketin dağıtmaya karar verdiği kârdan pay alma, genel kurulda oy kullanma ve şirketin açıkladığı bilgilere erişme haklarına sahiptir. Hakların kapsamı hisse türüne ve ülke mevzuatına göre değişebilir." },
+        { "title": "Hisseden kazanç", "body": "Hisse yatırımcısı iki yoldan kazanç elde edebilir. Birincisi, fiyat alış fiyatının üzerine çıktığında satıştan doğan fiyat kazancıdır. İkincisi, şirketin dağıttığı kâr payıdır (temettü). Fiyat düşerse satış zararla sonuçlanabilir." },
+        { "title": "Hissedarın riski", "body": "Şirket iflas ederse hissedarlar, alacaklılardan sonra gelir. Bu nedenle şirket kötü performans gösterdiğinde hisse değeri ciddi biçimde düşebilir, nadir durumlarda sıfıra yaklaşabilir. Normal bir hisse alımında kayıp, yatırılan tutarı aşmaz." }
       ],
       "quiz": [
-        { "question": "$2.000 tutarındaki bir alışta %0,04 komisyon ne kadardır?", "options": ["$8", "$0,08", "$0,80"], "correctIndex": 2, "explanation": "2.000 × 0,0004 = 0,80. Komisyon $0,80'dir." },
-        { "question": "Bir hisse alınıp aynı fiyattan satıldığında sonuç ne olur?", "options": ["Başa baş", "İki komisyon tutarı kadar zarar", "Küçük bir kâr"], "correctIndex": 1, "explanation": "Fiyat değişmese de alışta ve satışta birer komisyon ödenir; sonuç küçük bir zarardır." }
+        { "question": "Bir hisse senedi satın alan kişi şirketle nasıl bir ilişkiye girer?", "options": ["Şirkete ortak olur", "Şirkete borç vermiş olur", "Şirketin çalışanı olur"], "correctIndex": 0, "explanation": "Hisse senedi şirketin sermayesindeki payı temsil eder. Hisse alan kişi, sahip olduğu hisse oranında şirkete ortak olur." },
+        { "question": "Toplam 500.000 hissesi olan bir şirketin 5.000 hissesine sahip kişinin payı nedir?", "options": ["%5", "%0,1", "%1"], "correctIndex": 2, "explanation": "Pay, sahip olunan hissenin toplam hisseye oranıdır: 5.000 / 500.000 = %1." },
+        { "question": "Şirket iflas ettiğinde hissedarlar hangi sıradadır?", "options": ["Alacaklılardan önce", "Alacaklılardan sonra", "Herkesten önce"], "correctIndex": 1, "explanation": "İflas durumunda önce alacaklıların hakları karşılanır. Hissedarlar sıralamada sonra gelir ve çoğu zaman yatırımlarının büyük kısmını kaybeder." }
+      ]
+    },
+    {
+      "code": "1.7",
+      "version": 1,
+      "title": "Borsa nedir",
+      "durationMin": 4,
+      "objective": "Borsanın alıcı ile satıcıyı kurallı bir pazarda buluşturduğunu anlamak.",
+      "cards": [
+        { "title": "Borsa", "body": "Borsa (stock exchange), hisse senedi gibi menkul kıymetlerin belirli kurallar altında alınıp satıldığı organize pazardır. Alıcıları ve satıcıları bir araya getirir; işlemlerin şeffaf, kayıtlı ve denetlenen bir ortamda yapılmasını sağlar." },
+        { "title": "Halka arz", "body": "Bir şirketin hisselerinin ilk kez geniş yatırımcı kitlesine satılmasına halka arz denir. Halka arzdan sonra hisseler borsada işlem görmeye başlar. Halka arz sürecinin ayrıntıları ileriki bir seviyede ele alınacaktır." },
+        { "title": "Birincil ve ikincil piyasa", "body": "Halka arzda yatırımcılar hisseyi şirketten alır; buna birincil piyasa denir. Sonrasında hisseler yatırımcılar arasında el değiştirir; buna ikincil piyasa denir. Borsada bir hisse aldığınızda para şirkete değil, hisseyi satan yatırımcıya gider.", "visual": { "type": "v-1-7-3" } },
+        { "title": "Borsanın sağladıkları", "body": "Borsa, yatırımcılara hisselerini istedikleri zaman satabilme imkânı verir. Sürekli oluşan fiyatlar sayesinde bir şirketin piyasa tarafından nasıl değerlendirildiği görülebilir. Borsada işlem gören şirketler de düzenli bilgi açıklama yükümlülüğü altına girer." },
+        { "title": "Başlıca borsalar", "body": "ABD'nin en büyük borsaları New York Borsası (NYSE) ve Nasdaq'tır. Türkiye'de hisse senetleri Borsa İstanbul'da işlem görür. Aynı şirketin hissesi bazen birden fazla borsada işlem görebilir." },
+        { "title": "Bu uygulamada", "body": "Bu uygulamadaki fiyatlar, ABD'deki IEX borsasından gerçek zamanlı olarak alınır. IEX, ABD hisselerinin işlem gördüğü borsalardan biridir. Bu nedenle başka kaynaklarda görülen fiyatlarla aranızda küçük farklar oluşabilir." }
+      ],
+      "quiz": [
+        { "question": "Borsada bir hisse aldığınızda ödediğiniz para kime gider?", "options": ["Hisseyi ihraç eden şirkete", "Hisseyi satan yatırımcıya", "Düzenleyici kuruma"], "correctIndex": 1, "explanation": "Borsadaki işlemler ikincil piyasada yapılır. Hisse yatırımcılar arasında el değiştirir ve para hisseyi satan yatırımcıya gider." },
+        { "question": "Hisselerin ilk kez yatırımcılara satıldığı piyasa hangisidir?", "options": ["Birincil piyasa", "İkincil piyasa", "Döviz piyasası"], "correctIndex": 0, "explanation": "Halka arzda yatırımcılar hisseyi doğrudan şirketten alır. Bu işlemlerin yapıldığı piyasaya birincil piyasa denir." },
+        { "question": "Borsanın yatırımcıya sağladığı temel imkân hangisidir?", "options": ["Getirinin önceden belirlenmesi", "Hisselerin değer kaybetmemesi", "Hisseleri istenen zamanda satabilme"], "correctIndex": 2, "explanation": "Borsa alıcı ile satıcıyı sürekli buluşturduğu için yatırımcılar hisselerini istedikleri zaman satabilir. Fiyat ve getiri ise önceden belli değildir." }
+      ]
+    },
+    {
+      "code": "1.8",
+      "version": 1,
+      "title": "Endeks nedir",
+      "durationMin": 3,
+      "objective": "Endeksin bir hisse grubunun ortak yönünü özetleyen gösterge olduğunu öğrenmek.",
+      "cards": [
+        { "title": "Endeks", "body": "Endeks (index), belirli kurallarla seçilmiş bir hisse grubunun toplam performansını tek bir sayıyla özetleyen göstergedir. Tek tek hisselere bakmadan piyasanın genel olarak yükselip düştüğünü anlamayı sağlar." },
+        { "title": "Endeks puanı", "body": "Endeksler puan olarak ifade edilir ve önemli olan puanın kendisi değil, değişimidir. Örneğin 5.000 puandan 5.100 puana çıkan bir endeks %2 yükselmiş demektir. Bu, endeksteki hisselerin ağırlıklı ortalamada %2 değer kazandığını gösterir.", "visual": { "type": "v-1-8-2" } },
+        { "title": "Başlıca endeksler", "body": "ABD'de S&P 500, yaklaşık 500 büyük şirketi kapsar ve piyasanın geneli için en yaygın ölçüttür. Nasdaq Bileşik endeksinde teknoloji şirketlerinin ağırlığı yüksektir. Türkiye'de BIST 100, Borsa İstanbul'daki 100 hisseyi kapsar." },
+        { "title": "Endeksin kullanım alanları", "body": "Endeksler, piyasanın genel yönünü izlemek ve bir yatırımın sonucunu kıyaslamak için kullanılır. Örneğin bir yıl içinde portföyünüz %6 kazandırırken endeks %10 yükseldiyse, portföyünüz piyasanın gerisinde kalmıştır." },
+        { "title": "Endeks ve tek hisse", "body": "Endeksin yükselmesi, içindeki her hissenin yükseldiği anlamına gelmez; endeks yükselirken bazı hisseler düşebilir. Endekslerin hesaplanma yöntemleri ve endeksi izleyen fonlar ileriki bir seviyede ele alınacaktır." }
+      ],
+      "quiz": [
+        { "question": "Endeks neyi gösterir?", "options": ["Tek bir şirketin kârını", "Bir hisse grubunun toplam performansını", "Bir ülkenin faiz oranını"], "correctIndex": 1, "explanation": "Endeks, belirli kurallarla seçilmiş bir hisse grubunun toplam performansını tek bir sayıyla özetler." },
+        { "question": "4.000 puandan 4.200 puana çıkan bir endeks yüzde kaç yükselmiştir?", "options": ["%5", "%2", "%20"], "correctIndex": 0, "explanation": "Değişim başlangıç puanına bölünür: (4.200 - 4.000) / 4.000 = 200 / 4.000 = %5." },
+        { "question": "Endeks yükseldiğinde aşağıdakilerden hangisi doğrudur?", "options": ["İçindeki tüm hisseler yükselmiştir", "Hiçbir hisse düşmemiştir", "Bazı hisseler düşmüş olabilir"], "correctIndex": 2, "explanation": "Endeks ağırlıklı bir ortalamayı yansıtır. Genel yön yukarı olsa bile endeksteki bazı hisseler değer kaybetmiş olabilir." }
+      ]
+    },
+    {
+      "code": "1.9",
+      "version": 1,
+      "title": "Aracı kurumun rolü",
+      "durationMin": 3,
+      "objective": "Bireysel yatırımcının borsaya aracı kurum üzerinden eriştiğini öğrenmek.",
+      "cards": [
+        { "title": "Aracı kurum", "body": "Bireysel yatırımcılar borsada doğrudan işlem yapamaz. Emirlerini borsaya üye ve yetkili bir aracı kurum (broker) üzerinden iletirler. Aracı kurum emri borsaya ulaştırır ve işlem gerçekleşince sonucu hesabınıza yansıtır." },
+        { "title": "Aracı kurumun görevleri", "body": "Aracı kurum yatırım hesabı açar, emirleri iletir, alınan menkul kıymetleri yatırımcı adına saklar ve hesap hareketlerini raporlar. Türkiye'de bu hizmetleri yetkili yatırım kuruluşları ve bazı bankalar sunar." },
+        { "title": "Varlıkların ayrı tutulması", "body": "Yatırımcının hesabındaki varlıklar, aracı kurumun kendi varlıklarından ayrı tutulur. Türkiye'de paylar, Merkezi Kayıt Kuruluşu (MKK) nezdinde yatırımcı adına kayıtlı olarak izlenir. Bu ayrım, kurumun mali sorunlarında yatırımcıyı korumaya yöneliktir." },
+        { "title": "Aracılık maliyetleri", "body": "Aracı kurumlar hizmetleri karşılığında komisyon ve çeşitli ücretler alır. Komisyon, her işlemde ödenen ücrettir; bunun yanında saklama, döviz çevirme veya veri ücretleri de olabilir. Bu maliyetler toplam getiriyi doğrudan etkiler." },
+        { "title": "Bu uygulamada", "body": "Bu uygulamada gerçek bir aracı kurum bulunmaz; emirleriniz sanal olarak işleme alınır. Gerçek işlemlere benzer bir maliyet yapısı oluşturmak için her alış ve satış işleminde %0,04 sanal komisyon uygulanır." }
+      ],
+      "quiz": [
+        { "question": "Bireysel yatırımcı borsada nasıl işlem yapar?", "options": ["Doğrudan borsaya bağlanarak", "Şirketten hisse talep ederek", "Yetkili bir aracı kurum üzerinden"], "correctIndex": 2, "explanation": "Bireysel yatırımcılar borsaya doğrudan erişemez. Emirler, borsaya üye ve yetkili bir aracı kurum üzerinden iletilir." },
+        { "question": "Türkiye'de paylar yatırımcı adına nerede kayıtlı olarak izlenir?", "options": ["Merkezi Kayıt Kuruluşu (MKK)", "Şirketin muhasebe biriminde", "Yatırımcının bankasında"], "correctIndex": 0, "explanation": "Türkiye'de paylar MKK nezdinde yatırımcı adına kayıtlı izlenir ve aracı kurumun kendi varlıklarından ayrı tutulur." },
+        { "question": "Aşağıdakilerden hangisi aracılık maliyetlerinden biridir?", "options": ["Endeks puanı", "İşlem başına komisyon", "Ortaklık payı"], "correctIndex": 1, "explanation": "Komisyon, aracı kurumun her işlem için aldığı ücrettir. Saklama ve döviz çevirme ücretleri de aracılık maliyetleri arasındadır." }
+      ]
+    },
+    {
+      "code": "1.10",
+      "version": 1,
+      "title": "Düzenleyiciler: SPK ve SEC",
+      "durationMin": 4,
+      "objective": "Piyasayı denetleyen kurumların yatırımcıyı nasıl koruduğunu öğrenmek.",
+      "cards": [
+        { "title": "Düzenleyici kurum", "body": "Sermaye piyasalarında kuralları belirleyen ve bu kurallara uyulup uyulmadığını denetleyen kamu kurumlarına düzenleyici kurum denir. Amaçları, piyasaların güvenilir, şeffaf ve adil biçimde işlemesini sağlamaktır." },
+        { "title": "Türkiye'de SPK", "body": "Türkiye'de sermaye piyasasını Sermaye Piyasası Kurulu (SPK) düzenler ve denetler. SPK aracı kurumlara faaliyet izni verir, halka arzları onaylar, şirketlerin bilgi açıklama yükümlülüklerini ve piyasa dolandırıcılığını denetler." },
+        { "title": "ABD'de SEC", "body": "ABD'de bu görevi Menkul Kıymetler ve Borsa Komisyonu (SEC, Securities and Exchange Commission) yürütür. SEC, halka açık şirketlerin finansal raporlarını düzenli olarak açıklamasını zorunlu tutar ve içeriden bilgi ticareti gibi ihlalleri soruşturur." },
+        { "title": "Kamuyu aydınlatma", "body": "Halka açık şirketler, fiyatı etkileyebilecek önemli gelişmeleri kamuya duyurmak zorundadır. Türkiye'de bu açıklamalar Kamuyu Aydınlatma Platformu'nda (KAP) yayımlanır. Amaç, tüm yatırımcıların aynı bilgiye aynı anda erişmesidir." },
+        { "title": "Düzenlemenin sınırı", "body": "Düzenleyici kurumlar kuralları ve şeffaflığı korur, ancak bir yatırımın kâr getireceğine dair güvence vermez. Fiyat düşüşlerinden doğan kayıplar yatırımcıya aittir. Kurumların koruması, dolandırıcılık ve kurallara aykırılık gibi durumlara yöneliktir." },
+        { "title": "Yetki kontrolü", "body": "Türkiye'de yatırım hizmeti sunmak için SPK izni gereklidir ve izinli kurumların listesi SPK'nın resmi internet sitesinde yayımlanır. İzni olmayan platformlara para yatırmak ciddi kayıp riski taşır. Bu konu son seviyede ayrıntılı olarak ele alınacaktır." }
+      ],
+      "quiz": [
+        { "question": "Türkiye'de sermaye piyasasını düzenleyen kurum hangisidir?", "options": ["SPK", "SEC", "TÜİK"], "correctIndex": 0, "explanation": "Türkiye'de sermaye piyasasını Sermaye Piyasası Kurulu (SPK) düzenler. SEC, ABD'deki karşılığıdır." },
+        { "question": "Halka açık şirketlerin önemli açıklamaları Türkiye'de nerede yayımlanır?", "options": ["Merkezi Kayıt Kuruluşu", "Kamuyu Aydınlatma Platformu (KAP)", "Aracı kurum bültenleri"], "correctIndex": 1, "explanation": "Fiyatı etkileyebilecek önemli gelişmeler KAP'ta yayımlanır. Böylece tüm yatırımcılar aynı bilgiye aynı anda erişir." },
+        { "question": "Düzenleyici kurumlar hangi konuda koruma sağlamaz?", "options": ["Dolandırıcılığa karşı", "Bilgi açıklama kurallarının uygulanmasında", "Fiyat düşüşünden doğan kayıplarda"], "correctIndex": 2, "explanation": "Düzenleyiciler kuralları ve şeffaflığı korur. Piyasa koşullarına bağlı fiyat düşüşlerinden doğan kayıplar ise yatırımcıya aittir." }
+      ]
+    },
+    {
+      "code": "1.11",
+      "version": 1,
+      "title": "ABD piyasa saatleri",
+      "durationMin": 3,
+      "objective": "New York seansını yaz ve kış dönemine göre Türkiye saatiyle okumak.",
+      "cards": [
+        { "title": "Normal seans", "body": "ABD borsalarında normal işlem seansı, New York yerel saatiyle hafta içi 09:30 ile 16:00 arasındadır. Hafta sonları ve ABD'deki resmi tatillerde borsalar kapalıdır." },
+        { "title": "Türkiye saatiyle yaz dönemi", "body": "ABD'de yaz saati uygulaması, mart ayının ikinci pazarından kasım ayının ilk pazarına kadar sürer. Bu dönemde normal seans Türkiye saatiyle 16:30 ile 23:00 arasındadır.", "visual": { "type": "marketHours" } },
+        { "title": "Türkiye saatiyle kış dönemi", "body": "Kasım ayının ilk pazarından mart ayının ikinci pazarına kadar ABD kış saatini uygular. Türkiye saat değiştirmediği için bu dönemde normal seans Türkiye saatiyle 17:30 ile 00:00 arasında olur.", "visual": { "type": "v-1-11-3" } },
+        { "title": "Seans öncesi ve sonrası", "body": "Normal seansın dışında, sınırlı işlem yapılabilen seans öncesi ve seans sonrası dönemler de vardır. Bu dönemlerde işleme katılan yatırımcı sayısı az olduğundan fiyat hareketleri daha sert olabilir. Ayrıntılar ileriki bir seviyede ele alınacaktır." },
+        { "title": "Bu uygulamada", "body": "Bu uygulamada işlemler normal seans saatlerinde gerçekleşir. Piyasa kapalıyken verdiğiniz emir bekletilir ve seans açıldığında işleme girer. Seans öncesi ve seans sonrası işlem bu uygulamada yoktur." }
+      ],
+      "quiz": [
+        { "question": "New York yerel saatiyle normal seans hangi saatler arasındadır?", "options": ["09:30–16:00", "08:00–17:00", "10:00–18:00"], "correctIndex": 0, "explanation": "ABD borsalarında normal seans, New York yerel saatiyle hafta içi 09:30 ile 16:00 arasındadır." },
+        { "question": "ABD yaz saati döneminde seans Türkiye saatiyle kaçta açılır?", "options": ["17:30", "16:30", "15:30"], "correctIndex": 1, "explanation": "Yaz döneminde New York ile Türkiye arasındaki fark 7 saattir. 09:30 açılış, Türkiye saatiyle 16:30'a denk gelir." },
+        { "question": "Piyasa kapalıyken bu uygulamada verilen emre ne olur?", "options": ["İptal edilir", "Hemen son fiyattan gerçekleşir", "Seans açıldığında işleme girer"], "correctIndex": 2, "explanation": "Piyasa kapalıyken verilen emir bekletilir ve seans açıldığında işleme alınır." }
+      ]
+    },
+    {
+      "code": "1.12",
+      "version": 1,
+      "title": "Simülasyonu tanıyın",
+      "durationMin": 4,
+      "objective": "Sanal bakiye, gerçek zamanlı fiyat ve uygulamanın sınırlarını öğrenmek.",
+      "cards": [
+        { "title": "Simülasyon nedir", "body": "Simülasyon, gerçek koşulları taklit eden bir deneme ortamıdır. Bu uygulamada gerçek piyasa fiyatlarıyla, gerçek para kullanmadan işlem yaparsınız. Böylece öğrendiğiniz kavramları risk almadan uygulayabilirsiniz." },
+        { "title": "Sanal bakiye", "body": "Her kullanıcı $100.000 sanal bakiyeyle başlar. Hesap ve tüm sonuçlar dolar bazında gösterilir. Bu tutar gerçek değildir; çekilemez ve gerçek paraya dönüştürülemez." },
+        { "title": "Gerçek zamanlı fiyatlar", "body": "Hisse ve ETF fiyatları, ABD'deki IEX borsasından gerçek zamanlı olarak alınır. Bu sayede piyasadaki gerçek fiyat hareketlerini izleyerek işlem yapabilirsiniz. ETF kavramı ileriki bir seviyede açıklanacaktır." },
+        { "title": "Uygulamada neler var", "body": "Uygulamada ABD hisseleri ve ETF'ler alınıp satılabilir. Portföyünüzü, takip listenizi ve fiyat grafiklerini izleyebilir, fiyat uyarıları kurabilirsiniz. Her alış ve satış işleminde %0,04 sanal komisyon uygulanır." },
+        { "title": "Uygulamada neler yok", "body": "Bu uygulamada açığa satış, kaldıraç, opsiyon, vadeli işlem, kripto para ve gerçek parayla işlem yoktur. Temettü ödemesi de yapılmaz. Bu konuların bir kısmı, eğitimin ilerleyen seviyelerinde kavramsal olarak anlatılacaktır." },
+        { "title": "Simülasyonun sınırı", "body": "Simülasyonda duygusal baskı, gerçek parayla yapılan işlemlere göre daha düşüktür. Sanal bir kayıp, gerçek bir kayıp kadar zorlayıcı hissettirmeyebilir. Simülasyon sonuçlarını değerlendirirken bu farkı göz önünde bulundurmak yararlı olur." },
+        { "title": "Takip listesi", "body": "Takip listesi (watchlist), satın almadan izlemek istediğiniz hisseleri bir arada gördüğünüz listedir. Bir hissenin detay ekranında ★ simgesine dokunarak ya da Keşfet sekmesinde satırı sola kaydırarak hisseyi listenize ekleyebilirsiniz." }
+      ],
+      "quiz": [
+        { "question": "Uygulamada başlangıç sanal bakiyesi ne kadardır?", "options": ["$10.000", "$50.000", "$100.000"], "correctIndex": 2, "explanation": "Her kullanıcı $100.000 sanal bakiyeyle başlar. Bu tutar gerçek değildir ve gerçek paraya dönüştürülemez." },
+        { "question": "Aşağıdakilerden hangisi bu uygulamada yoktur?", "options": ["Fiyat uyarıları", "Açığa satış", "Takip listesi"], "correctIndex": 1, "explanation": "Fiyat uyarıları ve takip listesi uygulamada bulunur. Açığa satış ise bu uygulamada yoktur." },
+        { "question": "Takip listesi ne için kullanılır?", "options": ["Hisseleri satın almadan izlemek için", "Komisyonu düşürmek için", "Sanal bakiyeyi artırmak için"], "correctIndex": 0, "explanation": "Takip listesi, satın almadan izlemek istediğiniz hisseleri bir arada görmenizi sağlar." }
+      ],
+      "task": { "type": "WATCH_ADD", "text": "Keşfet sekmesinden bir hisse seçerek ★ simgesiyle takip listenize ekleyin.", "target": "discover" }
+    },
+    {
+      "code": "1.13",
+      "version": 1,
+      "title": "Seviye değerlendirmesi",
+      "durationMin": 5,
+      "objective": "Borsaya giriş kavramlarını özet ve sorularla pekiştirmek.",
+      "cards": [
+        { "title": "Özet: para ve yatırım", "body": "Enflasyon, nakdin satın alma gücünü azaltır. Yatırım, birikimi getiri beklenen varlıklara yönlendirerek bu kaybı dengelemeyi amaçlar. Bileşik getirinin etkisi zamanla artar; ancak daha yüksek getiri beklentisi, daha yüksek risk anlamına gelir." },
+        { "title": "Özet: borsa ve kurumlar", "body": "Hisse, şirkette ortaklık payıdır ve borsada aracı kurum üzerinden alınıp satılır. Endeks, piyasanın genel yönünü özetler. SPK ve SEC kuralları denetler, ancak piyasa kayıplarını karşılamaz. ABD seansı Türkiye saatiyle yazın 16:30–23:00, kışın 17:30–00:00 arasındadır." }
+      ],
+      "quiz": [
+        { "question": "Yıllık %20 getiri elde edilirken enflasyon %25 ise reel getiri nasıldır?", "options": ["Pozitif", "Sıfır", "Negatif"], "correctIndex": 2, "explanation": "Getiri enflasyonun altında kaldığında reel getiri negatif olur. Tutar artsa da satın alma gücü azalır." },
+        { "question": "$1.000, yıllık %10 bileşik getiriyle 2 yıl sonra kaç dolar olur?", "options": ["$1.200", "$1.210", "$1.100"], "correctIndex": 1, "explanation": "İlk yıl $1.000 x 1,10 = $1.100 olur. İkinci yıl $1.100 x 1,10 = $1.210 olur. Fark, ilk yılın kazancının da getiri üretmesinden gelir." },
+        { "question": "Fiyatı kısa sürede sert dalgalanan bir hissenin hangi özelliği yüksektir?", "options": ["Oynaklığı", "Sermayesi", "Ortaklık payı"], "correctIndex": 0, "explanation": "Oynaklık, fiyatın belirli bir sürede ne kadar dalgalandığını gösterir. Sert dalgalanma, yüksek oynaklık anlamına gelir." },
+        { "question": "Toplam 2.000.000 hissesi olan şirketin 20.000 hissesine sahip kişinin payı nedir?", "options": ["%0,1", "%10", "%1"], "correctIndex": 2, "explanation": "Pay, sahip olunan hissenin toplam hisseye oranıdır: 20.000 / 2.000.000 = %1." },
+        { "question": "Borsada başka bir yatırımcıdan hisse alındığında işlem hangi piyasada gerçekleşir?", "options": ["İkincil piyasa", "Birincil piyasa", "Döviz piyasası"], "correctIndex": 0, "explanation": "Hisselerin yatırımcılar arasında el değiştirdiği piyasaya ikincil piyasa denir. Bu işlemde para şirkete değil, satıcıya gider." },
+        { "question": "Bir endeksin 8.000 puandan 7.600 puana inmesi yüzde kaçlık düşüştür?", "options": ["%4", "%5", "%40"], "correctIndex": 1, "explanation": "Düşüş başlangıç puanına bölünür: (8.000 - 7.600) / 8.000 = 400 / 8.000 = %5." },
+        { "question": "ABD kış saati döneminde seans Türkiye saatiyle hangi saatler arasındadır?", "options": ["16:30–23:00", "15:30–22:00", "17:30–00:00"], "correctIndex": 2, "explanation": "Kış döneminde New York ile Türkiye arasındaki fark 8 saattir. Seans Türkiye saatiyle 17:30 ile 00:00 arasındadır." },
+        { "question": "SPK izni olmayan bir platformla ilgili hangisi doğrudur?", "options": ["Kayıplar SPK tarafından karşılanır", "Para yatırmak ciddi kayıp riski taşır", "SEC tarafından otomatik olarak denetlenir"], "correctIndex": 1, "explanation": "Türkiye'de yatırım hizmeti için SPK izni gerekir. İzinsiz platformlar denetlenmez ve bu platformlara para yatırmak ciddi kayıp riski taşır." }
       ]
     }
   ]

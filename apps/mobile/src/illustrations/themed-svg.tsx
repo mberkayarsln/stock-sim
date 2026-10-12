@@ -7,12 +7,20 @@ import { DIAGRAM_SVGS, ILLUSTRATION_SVGS } from './svgs';
 import { DIAGRAM_SVGS_2, ILLUSTRATION_SVGS_2 } from './svgs-2';
 import { DIAGRAM_SVGS_3 } from './svgs-3';
 import { DIAGRAM_SVGS_4 } from './svgs-4';
+import { DIAGRAM_SVGS_5 } from './svgs-5';
+import { DIAGRAM_SVGS_6 } from './svgs-6';
+import { DIAGRAM_SVGS_7 } from './svgs-7';
+import { DIAGRAM_SVGS_8 } from './svgs-8';
+import { DIAGRAM_SVGS_9 } from './svgs-9';
+import { DIAGRAM_SVGS_10 } from './svgs-10';
+import { DIAGRAM_SVGS_11 } from './svgs-11';
+import { DIAGRAM_SVGS_12 } from './svgs-12';
 import { ILLUSTRATION_SVGS_EXTRA } from './svgs-extra';
 import { diagramToEnglish } from './diagram-en';
 import { anchorMixedText } from './text-anchor';
 import { useLanguage } from '@/i18n';
 
-const DIAGRAMS: Record<string, string> = { ...DIAGRAM_SVGS, ...DIAGRAM_SVGS_2, ...DIAGRAM_SVGS_3, ...DIAGRAM_SVGS_4 };
+const DIAGRAMS: Record<string, string> = { ...DIAGRAM_SVGS, ...DIAGRAM_SVGS_2, ...DIAGRAM_SVGS_3, ...DIAGRAM_SVGS_4, ...DIAGRAM_SVGS_5, ...DIAGRAM_SVGS_6, ...DIAGRAM_SVGS_7, ...DIAGRAM_SVGS_8, ...DIAGRAM_SVGS_9, ...DIAGRAM_SVGS_10, ...DIAGRAM_SVGS_11, ...DIAGRAM_SVGS_12 };
 const ILLUSTRATIONS: Record<string, string> = { ...ILLUSTRATION_SVGS, ...ILLUSTRATION_SVGS_2, ...ILLUSTRATION_SVGS_EXTRA };
 
 function aspectOf(xml: string): number {

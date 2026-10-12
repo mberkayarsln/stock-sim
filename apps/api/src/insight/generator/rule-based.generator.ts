@@ -98,10 +98,10 @@ export class RuleBasedInsightGenerator implements InsightGenerator {
   private pickLesson(f: MarketFacts, lessons: LessonOption[]): string | null {
     const allowed = new Set(lessons.map((l) => l.id));
     const candidates: string[] = [];
-    if (f.volumeRatio.greaterThanOrEqualTo('1.5') || f.volumeRatio.lessThanOrEqualTo('0.6')) candidates.push('l-3-5');
-    if (f.rangePosition.greaterThanOrEqualTo('0.9') || f.rangePosition.lessThanOrEqualTo('0.1')) candidates.push('l-3-4');
-    if (f.vsSma5Pct.abs().greaterThanOrEqualTo(3)) candidates.push('l-3-6');
-    candidates.push('l-3-3');
+    if (f.volumeRatio.greaterThanOrEqualTo('1.5') || f.volumeRatio.lessThanOrEqualTo('0.6')) candidates.push('l-5-8');
+    if (f.rangePosition.greaterThanOrEqualTo('0.9') || f.rangePosition.lessThanOrEqualTo('0.1')) candidates.push('l-5-6');
+    if (f.vsSma5Pct.abs().greaterThanOrEqualTo(3)) candidates.push('l-6-2');
+    candidates.push('l-5-4');
     return candidates.find((id) => allowed.has(id)) ?? null;
   }
 }

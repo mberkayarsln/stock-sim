@@ -1,113 +1,266 @@
 {
   "level": 2,
-  "title": "Portföy",
-  "sub": "Maliyet, kâr/zarar, çeşitlendirme, risk",
+  "title": "İlk işlemler",
+  "sub": "Emir defteri, emir türleri, maliyetler",
   "lessons": [
     {
       "code": "2.1",
       "version": 1,
-      "title": "Ortalama maliyet",
+      "title": "Fiyat nasıl oluşur",
       "durationMin": 3,
-      "objective": "Aynı hisseden birden fazla alım yapıldığında maliyetin nasıl hesaplandığını anlamak.",
+      "objective": "Fiyatın alıcı ile satıcı arasındaki son işlemle belirlendiğini anlamak.",
       "cards": [
-        { "title": "Ortalama maliyet nedir?", "body": "Aynı hisseyi farklı fiyatlardan birden fazla kez satın aldığınızda, elinizdeki hisselerin adet başına ortalama fiyatına ortalama maliyet denir." },
-        { "title": "Hesaplama yöntemi", "body": "Ödenen toplam tutar toplam adede bölünür. Örneğin 10 adet $100'dan ve 10 adet $120'den alım yapıldığında toplam $2.200 ödenmiş olur. 20 adet için ortalama maliyet $110'dur.", "visual": {"type": "avgCost"} },
-        { "title": "Adet ağırlığı", "body": "Ortalama, alım sayısına göre değil adede göre hesaplanır. 10 adet $100'dan ve 30 adet $120'den alındığında ortalama maliyet $110 değil, $115 olur." },
-        { "title": "Satışın etkisi", "body": "Hisselerinizin bir kısmını sattığınızda kalan hisselerin ortalama maliyeti değişmez; yalnızca adet azalır." },
-        { "title": "Bu uygulamada", "body": "Ana sayfadaki varlık satırında \"ort.\" ile gösterilen değer ortalama maliyetinizdir. Bu uygulamada komisyon ortalama maliyete dahil edilmez." }
+        { "title": "Fiyat bir anlaşmadır", "body": "Borsada bir hissenin fiyatını şirket ya da borsa belirlemez. Fiyat, bir alıcı ile bir satıcının anlaştığı tutardır. Ekranda gördüğünüz fiyat genellikle en son gerçekleşen işlemin fiyatıdır." },
+        { "title": "Arz ve talep", "body": "Bir hisseyi almak isteyenler satmak isteyenlerden daha istekliyse, alıcılar daha yüksek fiyat teklif eder ve fiyat yükselir. Satıcılar daha istekliyse daha düşük fiyatları kabul eder ve fiyat düşer. Bu dengeye arz ve talep denir." },
+        { "title": "Fiyatı ne etkiler", "body": "Şirketin açıkladığı sonuçlar, sektörle ilgili haberler, ekonomik gelişmeler ve yatırımcıların beklentileri arz ile talebi değiştirir. Fiyat, bu bilgilerin ve beklentilerin piyasadaki ortak yansımasıdır." },
+        { "title": "Fiyat sürekli değişir", "body": "Seans boyunca her yeni işlem fiyatı güncelleyebilir. Bu nedenle hisse fiyatı gün içinde defalarca değişir. Kısa süreli fiyat hareketleri çoğu zaman şirketin değerinde bir değişiklik olduğu anlamına gelmez." },
+        { "title": "Bu uygulamada", "body": "Hisse detay ekranında hissenin son fiyatını ve fiyat grafiğini görebilirsiniz. Fiyatlar IEX borsasından gerçek zamanlı geldiği için seans boyunca ekranda güncellenir." }
       ],
       "quiz": [
-        { "question": "5 adet $40'tan ve 5 adet $60'tan alım yapıldığında ortalama maliyet nedir?", "options": ["$45", "$55", "$50"], "correctIndex": 2, "explanation": "Toplam $500 ödenmiştir (200 + 300) ve 10 adet hisse vardır. 500 ÷ 10 = $50." },
-        { "question": "Hisselerin bir kısmı satıldığında kalanların ortalama maliyeti nasıl değişir?", "options": ["Değişmez", "Düşer", "Yükselir"], "correctIndex": 0, "explanation": "Satış yalnızca adedi azaltır. Kalan hisseler aynı ortalama maliyetle tutulmaya devam eder." }
+        { "question": "Ekranda görülen hisse fiyatı genellikle neyi gösterir?", "options": ["Şirketin belirlediği sabit fiyatı", "En son gerçekleşen işlemin fiyatını", "Günün en yüksek fiyatını"], "correctIndex": 1, "explanation": "Fiyatı şirket belirlemez. Ekrandaki fiyat genellikle alıcı ile satıcı arasında en son gerçekleşen işlemin fiyatıdır." },
+        { "question": "Alıcılar satıcılardan daha istekli olduğunda fiyat genellikle nasıl hareket eder?", "options": ["Yükselir", "Düşer", "Değişmez"], "correctIndex": 0, "explanation": "Alıcılar daha istekliyse daha yüksek fiyat teklif etmeye başlar. Bu da fiyatın yükselmesine yol açar." },
+        { "question": "Kısa süreli fiyat hareketleriyle ilgili hangisi doğrudur?", "options": ["Her zaman şirketin değerinin değiştiğini gösterir", "Yalnızca seans dışında olur", "Şirketin değerinin değiştiği anlamına gelmeyebilir"], "correctIndex": 2, "explanation": "Fiyat her yeni işlemle değişebilir. Kısa süreli hareketler çoğu zaman şirketin değerinde bir değişiklik olduğu anlamına gelmez." }
       ],
-      "task": { "type": "BUY_MORE", "text": "Sahip olduğunuz bir hisseden yeniden alım yapın ve ana sayfada ortalama maliyetinizdeki değişimi inceleyin.", "target": "home", "params": {"side": "BUY"} }
+      "task": { "type": "VIEW_DETAIL", "text": "Takip listenizdeki hisseye dokunarak detay ekranını açın ve son fiyatı inceleyin.", "target": "watchlist" }
     },
     {
       "code": "2.2",
       "version": 1,
-      "title": "Gerçekleşmemiş ve gerçekleşmiş K/Z",
-      "durationMin": 3,
-      "objective": "Satış yapılana kadar kâr veya zararın kesinleşmediğini anlamak.",
+      "title": "Emir defteri",
+      "durationMin": 4,
+      "objective": "Alış ve satış tekliflerinin emir defterinde nasıl sıralandığını öğrenmek.",
       "cards": [
-        { "title": "Gerçekleşmemiş kâr/zarar", "body": "Elinizde tuttuğunuz hissenin güncel fiyatı ile ortalama maliyetiniz arasındaki farka gerçekleşmemiş kâr/zarar (K/Z) denir. Fiyat değiştikçe bu tutar da değişir." },
-        { "title": "Gerçekleşmiş kâr/zarar", "body": "Hisseyi sattığınızda, satılan kısım için kâr veya zarar kesinleşir. Buna gerçekleşmiş K/Z denir." },
-        { "title": "Örnek hesaplama", "body": "Ortalama maliyetiniz $110 iken 5 adedi $130'dan satarsanız gerçekleşmiş kârınız (130 − 110) × 5 = $100 olur. Komisyon bu tutardan düşülür.", "visual": {"type": "realizedPnl"} },
-        { "title": "Zarar durumunda", "body": "Fiyat maliyetinizin altındayken satış yaparsanız zarar kesinleşir. Satış yapılmadığı sürece zarar kâğıt üzerindedir; ancak bu, fiyatın mutlaka geri döneceği anlamına gelmez." },
-        { "title": "Bu uygulamada", "body": "Ana sayfadaki yeşil ve kırmızı tutarlar gerçekleşmemiş K/Z'yi gösterir. Emirler > Geçmiş bölümündeki satış satırında görünen K/Z ise gerçekleşmiştir." }
+        { "title": "Emir nedir", "body": "Emir (order), bir yatırımcının belirli bir hisseyi belirli koşullarda alma veya satma talimatıdır. Emirde hangi hisse, alış mı satış mı, kaç adet ve hangi fiyat koşuluyla işlem yapılacağı belirtilir." },
+        { "title": "Emir defteri", "body": "Emir defteri (order book), bir hisse için bekleyen tüm alış ve satış emirlerinin fiyat sırasına göre listelendiği kayıttır. Alış tarafında en yüksek fiyat, satış tarafında en düşük fiyat en üstte yer alır." },
+        { "title": "Alış ve satış fiyatı", "body": "Alış fiyatı (bid), o anda bir alıcının ödemeye hazır olduğu en yüksek fiyattır. Satış fiyatı (ask), bir satıcının kabul ettiği en düşük fiyattır. Örneğin bir hissede alış fiyatı $99,95 ve satış fiyatı $100,05 olabilir.", "visual": { "type": "v-2-2-3" } },
+        { "title": "İşlem nasıl gerçekleşir", "body": "Bir işlem, alıcının teklif ettiği fiyat ile satıcının istediği fiyat buluştuğunda gerçekleşir. Hemen almak isteyen bir yatırımcı en düşük satış fiyatını, hemen satmak isteyen ise en yüksek alış fiyatını kabul eder." },
+        { "title": "Derinlik", "body": "Emir defterinde her fiyat seviyesinde kaç adet hisse beklediği de görülür; buna derinlik denir. Derinliği az olan bir hissede büyük bir emir birkaç fiyat seviyesini birden tüketebilir ve ortalama işlem fiyatı beklenenden farklı olabilir." }
       ],
       "quiz": [
-        { "question": "Ortalama maliyet $50, güncel fiyat $60 ve adet 10 ise gerçekleşmemiş kâr ne kadardır?", "options": ["$600", "$100", "$10"], "correctIndex": 1, "explanation": "(60 − 50) × 10 = $100. Satış yapılmadığı için bu kâr henüz kesinleşmemiştir." },
-        { "question": "Gerçekleşmiş K/Z ne zaman oluşur?", "options": ["Fiyat her değiştiğinde", "Hisse satın alındığında", "Hisse satıldığında"], "correctIndex": 2, "explanation": "Satış anında maliyet ile satış fiyatı arasındaki fark kesinleşir." }
-      ],
-      "task": { "type": "PARTIAL_SELL", "text": "En az 2 adet bulunan bir pozisyonunuzdan 1 adet satın; pozisyonu tamamen kapatmayın.", "target": "home", "params": {"side": "SELL"} }
+        { "question": "Alış fiyatı (bid) neyi ifade eder?", "options": ["Alıcının ödemeye hazır olduğu en yüksek fiyatı", "Satıcının kabul ettiği en düşük fiyatı", "Günün kapanış fiyatını"], "correctIndex": 0, "explanation": "Alış fiyatı, o anda bir alıcının ödemeye hazır olduğu en yüksek fiyattır. Satıcının kabul ettiği en düşük fiyat ise satış fiyatıdır." },
+        { "question": "Alış $49,98, satış $50,02 iken hemen almak isteyen yatırımcı yaklaşık hangi fiyatı öder?", "options": ["$49,98", "$50,00", "$50,02"], "correctIndex": 2, "explanation": "Hemen almak isteyen yatırımcı, bekleyen en düşük satış fiyatını kabul eder. Bu örnekte o fiyat $50,02'dir." },
+        { "question": "Emir defterinde satış tarafında en üstte hangi fiyat yer alır?", "options": ["En yüksek satış fiyatı", "En düşük satış fiyatı", "Son işlem fiyatı"], "correctIndex": 1, "explanation": "Satış tarafında alıcı için en uygun fiyat, yani en düşük satış fiyatı en üstte yer alır." }
+      ]
     },
     {
       "code": "2.3",
       "version": 1,
-      "title": "Nakit yönetimi",
-      "durationMin": 2,
-      "objective": "Bakiyenin tamamını tek seferde yatırmamanın ve nakit tutmanın önemini görmek.",
+      "title": "Alış-satış makası",
+      "durationMin": 3,
+      "objective": "Makasın (spread) oluşumunu ve işlem maliyetine etkisini kavramak.",
       "cards": [
-        { "title": "Nakit de bir pozisyondur", "body": "Yatırılmayan para atıl değildir. Hisse fiyatlarındaki düşüşlerden etkilenmez ve uygun bir fırsat ortaya çıktığında kullanılabilir." },
-        { "title": "Tek seferde yatırım", "body": "Bakiyenin tamamı tek seferde yatırıldığında, hemen ardından gelebilecek bir düşüşte ek alım yapma imkânı kalmaz." },
-        { "title": "Kademeli alım", "body": "Bir pozisyonu tek seferde değil birkaç parça halinde oluşturmak, uygun olmayan bir anda alım yapma riskini azaltır. Hiçbir yöntem en iyi fiyatı garanti etmez.", "visual": {"type": "stagedBuy"} },
-        { "title": "Emir öncesi kontrol", "body": "Emir ekranında kullanılabilir nakdinizi ve alabileceğiniz en fazla adedi görebilirsiniz. Bekleyen limit alış emirleri için ayrılan tutar kullanılabilir nakitten düşülür." }
+        { "title": "Makas nedir", "body": "Makas (spread), satış fiyatı ile alış fiyatı arasındaki farktır. Alış fiyatı $99,95 ve satış fiyatı $100,05 olan bir hissede makas $0,10'dur. Makas, alıcı ile satıcının henüz anlaşamadığı fiyat aralığını gösterir." },
+        { "title": "Makas bir maliyettir", "body": "Hemen alıp hemen satan bir yatırımcı, satış fiyatından alır ve alış fiyatından satar. Yukarıdaki örnekte $100,05'ten alınıp $99,95'ten satılan her hisse için $0,10 kaybedilir. Bu kayıp, komisyondan ayrı ve görünmeyen bir maliyettir." },
+        { "title": "Yüzde olarak makas", "body": "Makası fiyata oranlamak, farklı fiyattaki hisseleri karşılaştırmayı kolaylaştırır. $100'lık bir hissede $0,10'luk makas yaklaşık %0,1'dir. $5'lık bir hissede aynı $0,10'luk makas ise yaklaşık %2'ye karşılık gelir.", "visual": { "type": "v-2-3-3" } },
+        { "title": "Makası etkileyenler", "body": "Çok sayıda alıcı ve satıcının bulunduğu hisselerde makas genellikle dardır; büyük şirketlerde çoğu zaman bir sent civarındadır. Az işlem gören hisselerde, seansın açılış ve kapanış anlarında veya önemli haberler sırasında makas genişleyebilir." },
+        { "title": "Sık işlemde makas", "body": "Makas her alım ve satımda yeniden ödenir. Bu nedenle sık işlem yapan bir yatırımcı için makasın toplam maliyete etkisi, uzun süre elde tutan bir yatırımcıya göre çok daha büyüktür." }
       ],
       "quiz": [
-        { "question": "Bakiyenin tamamını tek seferde yatırmanın temel riski nedir?", "options": ["Ardından gelen bir düşüşte hareket alanının kalmaması", "Komisyonun azalması", "Hissenin bölünmesi"], "correctIndex": 0, "explanation": "Nakit kalmadığında düşüşlerde ek alım yapılamaz ve fırsatlar değerlendirilemez." },
-        { "question": "Kademeli alım neyi garanti eder?", "options": ["En düşük fiyattan alım yapmayı", "Kâr elde etmeyi", "Hiçbir şeyi; yalnızca zamanlama riskini azaltır"], "correctIndex": 2, "explanation": "Kademeli alım bir risk azaltma yöntemidir; herhangi bir sonucu garanti etmez." }
+        { "question": "Alış $24,90 ve satış $25,10 olan bir hissede makas ne kadardır?", "options": ["$0,10", "$0,20", "$25,00"], "correctIndex": 1, "explanation": "Makas, satış fiyatı ile alış fiyatı arasındaki farktır: $25,10 - $24,90 = $0,20." },
+        { "question": "Makas genellikle hangi durumda daha geniştir?", "options": ["Az işlem gören hisselerde", "Çok sayıda alıcı ve satıcı olduğunda", "Büyük şirketlerin hisselerinde"], "correctIndex": 0, "explanation": "Alıcı ve satıcı sayısı az olduğunda fiyatlar arasındaki boşluk büyür. Bu nedenle az işlem gören hisselerde makas genellikle geniştir." },
+        { "question": "$10'lık bir hissede $0,10'luk makas yaklaşık yüzde kaçtır?", "options": ["%0,1", "%10", "%1"], "correctIndex": 2, "explanation": "Makas fiyata oranlanır: $0,10 / $10 = %1. Aynı makas, düşük fiyatlı hisselerde daha büyük bir yüzdeye karşılık gelir." }
       ]
     },
     {
       "code": "2.4",
       "version": 1,
-      "title": "Çeşitlendirme",
+      "title": "Likidite",
       "durationMin": 3,
-      "objective": "Tek bir hisseye bağlı riski azaltmanın yollarını öğrenmek.",
+      "objective": "Likiditenin işlem kolaylığı, makas ve fiyat istikrarıyla ilişkisini anlamak.",
       "cards": [
-        { "title": "Yoğunlaşma riski", "body": "Paranın tamamı tek bir hisseye yatırıldığında, o şirkete özgü olumsuz bir gelişme portföyün tamamını etkiler." },
-        { "title": "Birden fazla hisse", "body": "Yatırımı farklı şirketlere dağıtmak, bunlardan birinde yaşanabilecek sert bir düşüşün portföy üzerindeki etkisini azaltır.", "visual": {"type": "illustration", "params": {"name": "lesson-2-4-baskets"}} },
-        { "title": "Farklı sektörler", "body": "Aynı sektördeki şirketler çoğu zaman benzer yönde hareket eder. Teknoloji, sağlık ve enerji gibi farklı sektörlere yayılmak çeşitlendirmeyi güçlendirir." },
-        { "title": "Çeşitlendirmenin sınırı", "body": "Genel piyasa düştüğünde hisselerin çoğu birlikte değer kaybedebilir. Çeşitlendirme riski azaltır, ancak ortadan kaldırmaz." }
+        { "title": "Likidite nedir", "body": "Likidite (liquidity), bir varlığın fiyatını önemli ölçüde etkilemeden hızlıca alınıp satılabilme kolaylığıdır. Likit bir hissede emriniz kısa sürede ve beklediğinize yakın bir fiyattan gerçekleşir." },
+        { "title": "İşlem hacmi", "body": "İşlem hacmi, belirli bir sürede el değiştiren hisse sayısıdır. Hacmi yüksek hisselerde her an çok sayıda alıcı ve satıcı bulunur. Hacim, likiditenin en yaygın göstergelerinden biridir; grafiklerdeki rolü ileriki bir seviyede ele alınacaktır." },
+        { "title": "Likit ve az likit hisse", "body": "Likit hisselerde makas dar, emir defteri derindir ve büyük emirler fiyatı az etkiler. Az likit hisselerde makas geniştir; birkaç büyük emir fiyatı sert biçimde hareket ettirebilir.", "visual": { "type": "liquidity" } },
+        { "title": "Satış anında likidite", "body": "Likidite özellikle satış anında önem kazanır. Fiyat düşerken az likit bir hisseyi satmak isteyen yatırımcı alıcı bulmakta zorlanabilir ve beklediğinden çok daha düşük bir fiyatı kabul etmek zorunda kalabilir." },
+        { "title": "Likidite değişkendir", "body": "Likidite her zaman aynı kalmaz. Seansın ilk ve son dakikalarında, tatil öncesi günlerde veya piyasada panik olduğunda likit hisselerde bile makas genişleyebilir. Bu dönemlerde işlem yaparken daha dikkatli olmak yararlı olabilir." }
       ],
       "quiz": [
-        { "question": "Çeşitlendirme en çok hangi riski azaltır?", "options": ["Tüm piyasanın düşme riskini", "Tek bir şirkete bağlı riski", "Komisyon maliyetini"], "correctIndex": 1, "explanation": "Şirkete özgü riskler dağıtılmış olur; tüm piyasayı etkileyen düşüşler ise yine hissedilir." },
-        { "question": "Aynı sektörden 5 hisse almak neden tam bir çeşitlendirme sayılmaz?", "options": ["5 hisse yetersiz bir sayıdır", "Komisyon artar", "Aynı sektördeki şirketler çoğu zaman birlikte hareket eder"], "correctIndex": 2, "explanation": "Sektöre özgü olumsuz bir gelişme bu şirketlerin tamamını aynı anda etkileyebilir." }
-      ],
-      "task": { "type": "DIVERSIFY", "text": "Henüz sahip olmadığınız bir hisseden alım yaparak en az 3 farklı hissede pozisyon oluşturun.", "target": "discover", "params": {"side": "BUY", "count": 3} }
+        { "question": "Likidite neyi ifade eder?", "options": ["Bir hissenin uzun vadeli getirisini", "Fiyatı fazla etkilemeden hızlı alıp satabilmeyi", "Şirketin kasasındaki nakit miktarını"], "correctIndex": 1, "explanation": "Likidite, bir varlığın fiyatını önemli ölçüde etkilemeden hızlıca alınıp satılabilme kolaylığıdır." },
+        { "question": "Az likit bir hissenin tipik özelliği hangisidir?", "options": ["Dar makas", "Derin emir defteri", "Geniş makas"], "correctIndex": 2, "explanation": "Az likit hisselerde alıcı ve satıcı sayısı azdır. Bu nedenle makas geniş, emir defteri sığdır." },
+        { "question": "İşlem hacmi neyi gösterir?", "options": ["Belirli sürede el değiştiren hisse sayısını", "Şirketin toplam hisse sayısını", "Hissenin günlük fiyat değişimini"], "correctIndex": 0, "explanation": "İşlem hacmi, belirli bir sürede el değiştiren hisse sayısıdır ve likiditenin yaygın göstergelerinden biridir." }
+      ]
     },
     {
       "code": "2.5",
       "version": 1,
-      "title": "Risk ve pozisyon büyüklüğü",
+      "title": "Market emir",
       "durationMin": 3,
-      "objective": "Bir pozisyonun portföydeki payının toplam riski nasıl belirlediğini anlamak.",
+      "objective": "Market emrin hızla gerçekleştiğini ancak fiyatın önceden belli olmadığını öğrenmek.",
       "cards": [
-        { "title": "Oynaklık", "body": "Bazı hisselerin fiyatı gün içinde çok az, bazılarınınki ise çok fazla değişir. Fiyatın dalgalanma derecesine oynaklık (volatilite) denir." },
-        { "title": "Portföydeki pay", "body": "Bir hissenin riskini yalnızca oynaklığı değil, portföydeki payı da belirler. Portföyün yarısını oluşturan bir hisse %20 düşerse portföy %10 değer kaybeder.", "visual": {"type": "positionImpact"} },
-        { "title": "Alım öncesi değerlendirme", "body": "Alım yapmadan önce \"Bu hisse %30 düşerse portföyüm ne kadar etkilenir?\" sorusunu değerlendirmek faydalıdır. Sonuç kabul edilebilir değilse pozisyon gereğinden büyüktür." },
-        { "title": "Kayıp toleransı", "body": "Gerçek parayla yatırım yaparken yalnızca kaybedilmesi göze alınabilecek tutarlar kullanılmalıdır. Bu alışkanlığı sanal bakiyeyle kazanabilirsiniz." }
+        { "title": "Market emir", "body": "Market emir (piyasa emri), hissenin o anda bulunabilen en iyi fiyattan hemen alınması veya satılması talimatıdır. Emirde fiyat belirtilmez; yalnızca hisse, işlem yönü ve adet girilir." },
+        { "title": "Hangi fiyattan gerçekleşir", "body": "Market alış emri emir defterindeki en düşük satış fiyatından, market satış emri ise en yüksek alış fiyatından gerçekleşir. Alış $99,95 ve satış $100,05 iken verilen market alış emri $100,05 civarından işlem görür." },
+        { "title": "Avantajı: hız", "body": "Market emrin en önemli avantajı, likit hisselerde neredeyse anında gerçekleşmesidir. İşlemin yapılması fiyattan daha önemliyse market emir uygun bir seçenek olabilir." },
+        { "title": "Dezavantajı: fiyat belirsizliği", "body": "Market emirde ödeyeceğiniz fiyat önceden belli değildir. Fiyat hızla hareket ediyorsa, makas genişse veya emriniz emir defterindeki tek bir seviyeden büyükse, gerçekleşen fiyat ekranda gördüğünüz fiyattan farklı olabilir." },
+        { "title": "Dikkat gerektiren durumlar", "body": "Az likit hisselerde, önemli haber anlarında ve seansın açılışında market emir beklenmedik fiyatlardan gerçekleşebilir. Bu durumlarda fiyatı sınırlayan emir türleri daha sağlıklı olabilir; bu türler sonraki derslerde anlatılacaktır." }
       ],
       "quiz": [
-        { "question": "Portföyün %20'sini oluşturan bir hisse %50 düşerse portföy yaklaşık ne kadar değer kaybeder?", "options": ["%10", "%20", "%50"], "correctIndex": 0, "explanation": "0,20 × 0,50 = 0,10. Portföy yaklaşık %10 değer kaybeder." },
-        { "question": "Oynaklık (volatilite) neyi ifade eder?", "options": ["Şirketin kârını", "Fiyatın dalgalanma derecesini", "İşlem saatlerini"], "correctIndex": 1, "explanation": "Oynaklığı yüksek hisselerde fiyat kısa sürede büyük ölçüde değişebilir." }
+        { "question": "Market alış emri hangi fiyattan gerçekleşir?", "options": ["En düşük satış fiyatından", "En yüksek alış fiyatından", "Bir önceki günün kapanışından"], "correctIndex": 0, "explanation": "Market alış emri, emir defterinde bekleyen en düşük satış fiyatından hemen gerçekleşir." },
+        { "question": "Market emrin temel avantajı nedir?", "options": ["Fiyatın önceden bilinmesi", "Komisyon alınmaması", "Hızlı gerçekleşmesi"], "correctIndex": 2, "explanation": "Market emir, likit hisselerde neredeyse anında gerçekleşir. Ancak ödenecek fiyat önceden belli değildir." },
+        { "question": "Market emirde gerçekleşen fiyat hangi durumda ekrandakinden farklı olabilir?", "options": ["Hisse çok likitse ve piyasa sakinse", "Fiyat hızla hareket ediyorsa", "Emir küçük ve makas darsa"], "correctIndex": 1, "explanation": "Fiyat emri verdiğiniz an ile gerçekleştiği an arasında değişebilir. Hızlı hareketlerde gerçekleşen fiyat ekrandakinden farklı olabilir." }
       ]
     },
     {
       "code": "2.6",
       "version": 1,
-      "title": "Performansı değerlendirmek",
-      "durationMin": 2,
-      "objective": "Hesap değerini, başlangıçtan bu yana K/Z'yi ve yüzde ile tutar arasındaki farkı doğru yorumlamak.",
+      "title": "İlk alım işleminiz",
+      "durationMin": 4,
+      "objective": "Emir ekranını okuyarak market emirle ilk alımı yapmak.",
       "cards": [
-        { "title": "Hesap değeri", "body": "Ana sayfadaki sanal hesap değeri, nakdinizin ve hisselerinizin güncel değerinin toplamıdır. Bu iki kalemi ayrı satırlarda görebilirsiniz.", "visual": {"type": "accountValue"} },
-        { "title": "Başlangıçtan bu yana", "body": "Bu değer, hesap değerinin başlangıç bakiyesine göre farkını gösterir. Gerçekleşmiş ve gerçekleşmemiş K/Z ile ödenen komisyonları birlikte kapsar." },
-        { "title": "Yüzde ve tutar", "body": "$100 kâr, $1.000'lık bir pozisyonda %10'a, $10.000'lık bir pozisyonda ise %1'e karşılık gelir. Pozisyonları karşılaştırırken yüzdeleri esas almak daha doğrudur." },
-        { "title": "Kısa vadeli dalgalanmalar", "body": "Günlük fiyat hareketleri sık ve çoğu zaman rastlantısaldır. Kararları tek bir günün sonucuna göre değil, daha uzun bir dönemin değerlendirmesine göre vermek gerekir." }
+        { "title": "Emir ekranı", "body": "Emir ekranı, bir işlemin ayrıntılarını onaylamadan önce gördüğünüz ekrandır. Burada işlem yönü, emir türü, adet ve tahmini tutar yer alır. Onaylamadan önce her alanı kontrol etmek hatalı işlemleri önler." },
+        { "title": "Adet ve tutar", "body": "Hisseler adet olarak alınır ve tutar, adet ile fiyatın çarpımıdır. Örneğin $50'lık bir hisseden 4 adet almak $200 tutar ve buna %0,04 oranında $0,08 komisyon eklenir. Bakiyenizin bu toplamı karşılaması gerekir.", "visual": { "type": "v-2-6-2" } },
+        { "title": "Küçük başlamak", "body": "İlk işlemlerde portföyün küçük bir bölümüyle başlamak, öğrenme sürecinde hataların etkisini sınırlar. Tüm bakiyeyi tek bir hisseye yatırmak, o hissedeki bir düşüşün portföyün tamamını etkilemesine yol açar. Pozisyon büyüklüğü ileriki seviyelerde ele alınacaktır." },
+        { "title": "Neden en az 2 adet", "body": "Bir hissede sahip olduğunuz adetlerin tümüne pozisyon denir. Sonraki derslerde pozisyonun bir kısmını satmayı da deneyeceksiniz; bunun için en az 2 adet gerekir. Bu nedenle ilk alımda en az 2 adet almanız önerilir." },
+        { "title": "Bu uygulamada", "body": "Bu uygulamada alış emrini hisse detay ekranından verebilirsiniz. Emir ekranındaki Toplam ödenecek satırı, hisse tutarına %0,04 komisyon eklenmiş toplamı gösterir. Piyasa açıksa market emir onaylandığında hemen gerçekleşir." }
       ],
       "quiz": [
-        { "question": "Sanal hesap değeri nelerden oluşur?", "options": ["Yalnızca nakitten", "Yalnızca hisselerden", "Nakit ve hisselerin güncel değerinden"], "correctIndex": 2, "explanation": "Hesap değeri, nakit ile elde tutulan hisselerin güncel değerinin toplamıdır." },
-        { "question": "$5.000'lık bir pozisyonda $500 kâr yüzde kaça karşılık gelir?", "options": ["%10", "%1", "%5"], "correctIndex": 0, "explanation": "500 ÷ 5.000 = 0,10, yani %10." }
+        { "question": "$40'lık bir hisseden 5 adet almanın komisyon hariç tutarı nedir?", "options": ["$400", "$45", "$200"], "correctIndex": 2, "explanation": "Tutar, adet ile fiyatın çarpımıdır: 5 x $40 = $200. Komisyon bu tutarın üzerine eklenir." },
+        { "question": "Bir hissede sahip olduğunuz adetlerin tümüne ne denir?", "options": ["Makas", "Pozisyon", "Emir defteri"], "correctIndex": 1, "explanation": "Bir hissede sahip olunan adetlerin tümüne pozisyon denir. Örneğin elinizde 3 adet varsa, o hissede 3 adetlik pozisyonunuz vardır." },
+        { "question": "İlk işlemlerde portföyün küçük bir bölümüyle başlamanın amacı nedir?", "options": ["Hataların etkisini sınırlamak", "Komisyonu sıfırlamak", "Getiriyi artırmak"], "correctIndex": 0, "explanation": "Küçük tutarlarla başlamak, öğrenme sürecinde yapılabilecek hataların portföy üzerindeki etkisini sınırlar." }
+      ],
+      "task": { "type": "ORDER_FILLED", "text": "Takip listenizdeki bir hisseyi açın ve market emirle en az 2 adet alın.", "target": "watchlist", "params": { "side": "BUY", "orderType": "MARKET" } }
+    },
+    {
+      "code": "2.7",
+      "version": 1,
+      "title": "Limit emir",
+      "durationMin": 4,
+      "objective": "Limit emrin fiyat kontrolü sağladığını ama gerçekleşmeyebileceğini öğrenmek.",
+      "cards": [
+        { "title": "Limit emir", "body": "Limit emir, işlemin yalnızca belirlediğiniz fiyattan veya daha iyi bir fiyattan yapılması talimatıdır. Limit alış emri belirlenen fiyattan ya da daha düşükten, limit satış emri belirlenen fiyattan ya da daha yüksekten gerçekleşir." },
+        { "title": "Bir örnek", "body": "Bir hisse $100 civarında işlem görürken $97'den limit alış emri verdiğinizi düşünün. Fiyat $97'ye veya altına inip o seviyede satıcı bulunursa emriniz gerçekleşir. Fiyat $97'nin üzerinde kalırsa emir gerçekleşmeden bekler.", "visual": { "type": "limitZone" } },
+        { "title": "Avantajı: fiyat kontrolü", "body": "Limit emirde ödeyeceğiniz en yüksek veya alacağınız en düşük fiyat önceden bellidir. Bu, hızlı fiyat hareketlerinde ve makasın geniş olduğu hisselerde beklenmedik fiyatlardan işlem yapma riskini ortadan kaldırır." },
+        { "title": "Dezavantajı: gerçekleşmeme", "body": "Fiyat limit seviyenize ulaşmazsa emir hiç gerçekleşmeyebilir. Fiyat limitinize yaklaşıp geri dönerse almak istediğiniz hisseyi alamayabilirsiniz. Ayrıca fiyat limitinize değse bile o seviyedeki emirlerin sırası size gelmeyebilir." },
+        { "title": "Limit fiyatı belirlemek", "body": "Limit fiyat güncel fiyata yakın seçilirse gerçekleşme ihtimali artar, ancak fiyat avantajı azalır. Uzak seçilirse fiyat avantajı artar, ama gerçekleşme ihtimali düşer. Limit fiyat, bu iki unsur arasında bir tercihtir." },
+        { "title": "Market ve limit karşılaştırması", "body": "Market emir işlemin yapılmasını önceler ve fiyatı belirsiz bırakır. Limit emir ise fiyatı önceler ve işlemin yapılıp yapılmayacağını belirsiz bırakır. Hangisinin uygun olduğu, o anki önceliğinize bağlıdır." }
+      ],
+      "quiz": [
+        { "question": "$60'tan limit alış emri verilmiş bir hissede fiyat $62'de kalırsa ne olur?", "options": ["Emir $62'den gerçekleşir", "Emir gerçekleşmeden bekler", "Emir market emre dönüşür"], "correctIndex": 1, "explanation": "Limit alış emri belirlenen fiyattan veya daha düşükten gerçekleşir. Fiyat $60'ın üzerinde kaldıkça emir bekler." },
+        { "question": "Limit satış emri hangi fiyattan gerçekleşebilir?", "options": ["Belirlenen fiyattan veya daha yüksekten", "Yalnızca seansın açılış fiyatından", "Belirlenen fiyattan veya daha düşükten"], "correctIndex": 0, "explanation": "Limit satış emri, satıcıya belirlediği fiyattan daha kötü bir fiyat verilmesini engeller. Bu nedenle o fiyattan veya daha yüksekten gerçekleşir." },
+        { "question": "Limit emrin temel dezavantajı nedir?", "options": ["Komisyonunun daha yüksek olması", "Fiyatın belirsiz olması", "Hiç gerçekleşmeyebilmesi"], "correctIndex": 2, "explanation": "Fiyat limit seviyesine ulaşmazsa emir gerçekleşmez. Limit emir fiyatı korur, ancak işlemin yapılıp yapılmayacağı belirsizdir." }
+      ],
+      "task": { "type": "ORDER_PLACED", "text": "Takip listenizdeki bir hisse için güncel fiyatın altında bir limit alış emri verin.", "target": "watchlist", "params": { "side": "BUY", "orderType": "LIMIT" } }
+    },
+    {
+      "code": "2.8",
+      "version": 1,
+      "title": "Emir geçerliliği: Gün ve GTC",
+      "durationMin": 3,
+      "objective": "Gün ve iptal edilene kadar geçerli emirlerin ömrünü ayırt etmek.",
+      "cards": [
+        { "title": "Emrin geçerlilik süresi", "body": "Gerçekleşmeyen bir emrin ne kadar bekleyeceği, emrin geçerlilik süresiyle belirlenir. Market emirler genellikle hemen gerçekleştiği için bu ayar en çok limit emirlerde önem taşır." },
+        { "title": "Gün emri", "body": "Gün (DAY) emri, verildiği seansın sonuna kadar geçerlidir. Seans kapanana kadar gerçekleşmezse otomatik olarak iptal edilir. Piyasa kapalıyken verilen bir Gün emri, bir sonraki seans boyunca geçerli olur." },
+        { "title": "İptal edilene kadar geçerli", "body": "İptal edilene kadar geçerli (GTC, Good Till Canceled) emir, gerçekleşene ya da siz iptal edene kadar günlerce bekleyebilir. Gerçek piyasada birçok aracı kurum bu emirlere 60 ila 90 gün gibi bir üst süre uygular.", "visual": { "type": "validity" } },
+        { "title": "Unutulan emirler", "body": "GTC emirler unutulduğunda risk oluşturabilir. Haftalar önce verilmiş bir limit emir, koşullar değişmişken beklenmedik bir anda gerçekleşebilir. Bekleyen emirleri düzenli olarak gözden geçirmek bu riski azaltır." },
+        { "title": "Hangisi ne zaman", "body": "Yalnızca o günkü fiyat koşullarına göre işlem yapmak istiyorsanız Gün emri daha uygundur. Belirli bir fiyat seviyesini günlerce beklemeye hazırsanız GTC emir kullanılabilir." },
+        { "title": "Bu uygulamada", "body": "Bu uygulamada emir verirken Gün ve İptal edilene kadar (GTC) seçeneklerinden birini belirleyebilirsiniz. Seçiminiz, emir gerçekleşmezse ne kadar süre bekleyeceğini belirler." }
+      ],
+      "quiz": [
+        { "question": "Seans sonuna kadar gerçekleşmeyen Gün emrine ne olur?", "options": ["Otomatik olarak iptal edilir", "Ertesi gün de geçerli kalır", "Market emre dönüşür"], "correctIndex": 0, "explanation": "Gün emri yalnızca verildiği seans boyunca geçerlidir. Seans sonunda gerçekleşmemişse otomatik olarak iptal edilir." },
+        { "question": "GTC emir ne zamana kadar geçerlidir?", "options": ["Yalnızca verildiği seansın sonuna kadar", "Bir saat boyunca", "Gerçekleşene veya iptal edilene kadar"], "correctIndex": 2, "explanation": "GTC, iptal edilene kadar geçerli anlamına gelir. Emir gerçekleşene ya da iptal edilene kadar bekler." },
+        { "question": "Unutulan GTC emirlerin riski nedir?", "options": ["Komisyonlarının iki katına çıkması", "Koşullar değişmişken beklenmedik anda gerçekleşmeleri", "Market emre dönüşmeleri"], "correctIndex": 1, "explanation": "Haftalar önce verilmiş bir emir, piyasa koşulları değiştikten sonra gerçekleşebilir. Bekleyen emirleri gözden geçirmek bu riski azaltır." }
+      ]
+    },
+    {
+      "code": "2.9",
+      "version": 1,
+      "title": "Seans dışında verilen emir",
+      "durationMin": 3,
+      "objective": "Piyasa kapalıyken verilen emrin açılışta hangi fiyattan işlenebileceğini anlamak.",
+      "cards": [
+        { "title": "Kapalı piyasada emir", "body": "Piyasa kapalıyken de emir verilebilir, ancak bu emir hemen gerçekleşmez. Emir bekletilir ve bir sonraki seans açıldığında işleme alınır. Bu süre içinde hissenin fiyatı değişebilir." },
+        { "title": "Açılış fiyatı farklı olabilir", "body": "Seanslar arasında şirket haberleri, ekonomik veriler veya diğer piyasalardaki gelişmeler yaşanabilir. Bu nedenle bir hisse, önceki günün kapanış fiyatından belirgin biçimde yüksek veya düşük bir fiyatla açılabilir." },
+        { "title": "Market emrin riski", "body": "Kapalı piyasada verilen market emir, açılıştaki fiyattan gerçekleşir. Önceki gün $100'dan kapanan bir hisse ertesi gün $106'dan açılırsa, market alış emriniz yaklaşık $106'dan işlem görür. Bu fiyat, emri verirken gördüğünüzden %6 yüksektir.", "visual": { "type": "v-2-9-3" } },
+        { "title": "Limit emirle koruma", "body": "Kapalı piyasada limit emir vermek, açılış fiyatına karşı koruma sağlar. Aynı örnekte $101'den limit alış emri verilmiş olsaydı, hisse $106'dan açıldığında emir gerçekleşmez ve fiyat $101'e inene kadar beklerdi." },
+        { "title": "Açılış anı", "body": "Seansın ilk dakikalarında fiyatlar genellikle daha oynaktır ve makas daha geniş olabilir. Gece boyunca biriken emirler bu sırada işleme girdiği için kısa süreli sert hareketler görülebilir." },
+        { "title": "Bu uygulamada", "body": "Bu uygulamada piyasa kapalıyken verdiğiniz emirler bekletilir ve seans açıldığında işleme girer. Açılış saati Türkiye saatiyle yaz döneminde 16:30, kış döneminde 17:30'dur." }
+      ],
+      "quiz": [
+        { "question": "Kapalı piyasada verilen market alış emri hangi fiyattan gerçekleşir?", "options": ["Önceki günün kapanış fiyatından", "Seans açıldığındaki fiyattan", "Emrin verildiği andaki fiyattan"], "correctIndex": 1, "explanation": "Kapalı piyasada verilen market emir, seans açıldığında oluşan fiyattan gerçekleşir. Bu fiyat önceki kapanıştan farklı olabilir." },
+        { "question": "$50'dan kapanan hisse $47'den açılırsa, akşamdan $49'dan verilen limit alış emrine ne olur?", "options": ["$49 veya daha düşük fiyattan gerçekleşir", "Gerçekleşmeden bekler", "İptal edilir"], "correctIndex": 0, "explanation": "Limit alış emri belirlenen fiyattan veya daha düşükten gerçekleşir. Açılış fiyatı $47, limit olan $49'un altında olduğu için emir gerçekleşir." },
+        { "question": "Kapalı piyasada limit emir kullanmanın faydası nedir?", "options": ["Komisyonu düşürür", "Emrin hemen gerçekleşmesini sağlar", "Beklenmedik açılış fiyatlarına karşı korur"], "correctIndex": 2, "explanation": "Limit emir, belirlenen fiyattan daha kötü bir fiyatla işlem yapılmasını engeller. Böylece beklenmedik açılış fiyatlarına karşı koruma sağlar." }
+      ]
+    },
+    {
+      "code": "2.10",
+      "version": 1,
+      "title": "Komisyon ve toplam maliyet",
+      "durationMin": 4,
+      "objective": "%0,04 komisyonun ve makasın bir işlemin toplam maliyetine etkisini hesaplamak.",
+      "cards": [
+        { "title": "Komisyon", "body": "Komisyon, aracı kurumun her işlem için aldığı ücrettir. Genellikle işlem tutarının belirli bir yüzdesi, sabit bir ücret ya da ikisinin birleşimi olarak hesaplanır. Komisyon hem alışta hem satışta ödenir." },
+        { "title": "Komisyon hesabı", "body": "Yüzde olarak alınan komisyon, işlem tutarının oranla çarpılmasıyla bulunur. $150'lık bir hisseden 10 adet almak $1.500 tutar. %0,04 komisyon $1.500 x 0,0004 = $0,60 olur ve toplam ödenecek tutar $1.500,60'tır.", "visual": { "type": "v-2-10-2" } },
+        { "title": "Alışta ve satışta iki kez", "body": "Bir pozisyonu açıp kapatmak iki işlemdir ve komisyon iki kez ödenir. Aynı $1.500'lük pozisyonu aynı fiyattan satmak $0,60 daha komisyon gerektirir. Bu durumda hisse fiyatı hiç değişmese bile toplam $1,20 kayıp oluşur." },
+        { "title": "Görünmeyen maliyetler", "body": "Komisyon görünen maliyettir. Makas ve beklenenden farklı fiyattan gerçekleşme gibi maliyetler ise ayrıca gösterilmez, ancak sonucu etkiler. Gerçek piyasada döviz çevirme ve saklama ücretleri de toplam maliyete eklenebilir." },
+        { "title": "Küçük maliyetlerin birikimi", "body": "Tek bir işlemdeki maliyet küçük görünebilir, ancak sık işlem yapıldığında bu maliyetler birikir. Ayda 40 kez $1.500'lük işlem yapan bir yatırımcı, yalnızca komisyon olarak ayda $24 öder." },
+        { "title": "Bu uygulamada", "body": "Bu uygulamada her alış ve satış işleminde %0,04 sanal komisyon uygulanır. Emir ekranındaki Toplam ödenecek satırı, alışta hisse tutarına komisyon eklenmiş tutarı gösterir. Onaylamadan önce bu satırı kontrol etmek yararlı olur." }
+      ],
+      "quiz": [
+        { "question": "$200'lük bir hisseden 5 adet alımda %0,04 komisyon ne kadardır?", "options": ["$0,04", "$0,40", "$4,00"], "correctIndex": 1, "explanation": "Tutar 5 x $200 = $1.000'dır. Komisyon $1.000 x 0,0004 = $0,40 olur." },
+        { "question": "Komisyonla ilgili hangisi doğrudur?", "options": ["Hem alışta hem satışta ödenir", "Yalnızca satışta ödenir", "Yalnızca zararlı işlemlerde ödenir"], "correctIndex": 0, "explanation": "Komisyon her işlemde ödenir. Bir pozisyonu açıp kapatmak iki işlem olduğu için komisyon iki kez ödenir." },
+        { "question": "Aşağıdakilerden hangisi emir ekranında ayrıca gösterilmeyen bir maliyettir?", "options": ["Komisyon", "Makas", "Toplam ödenecek tutar"], "correctIndex": 1, "explanation": "Makas, alış ile satış fiyatı arasındaki farktan doğan bir maliyettir ve ayrı bir satır olarak gösterilmez." },
+        { "question": "$2.500'lük bir pozisyon aynı fiyattan alınıp satılırsa toplam komisyon ne olur?", "options": ["$1,00", "$0,50", "$2,00"], "correctIndex": 2, "explanation": "Her işlemde $2.500 x 0,0004 = $1,00 komisyon ödenir. Alış ve satış birlikte toplam $2,00 eder." }
+      ],
+      "task": { "type": "ORDER_FILLED", "text": "Takip listenizdeki bir hisseden market emirle alım yapın; onaylamadan önce Toplam ödenecek satırını inceleyin.", "target": "watchlist", "params": { "side": "BUY", "orderType": "MARKET" } }
+    },
+    {
+      "code": "2.11",
+      "version": 1,
+      "title": "Kayma (slippage)",
+      "durationMin": 3,
+      "objective": "Beklenen ve gerçekleşen fiyat arasındaki farkın nedenlerini öğrenmek.",
+      "cards": [
+        { "title": "Kayma nedir", "body": "Kayma (slippage), bir emrin beklenen fiyatı ile gerçekleştiği fiyat arasındaki farktır. Ekranda $100,00 görüp market alış emri verdiğinizde emir $100,15'ten gerçekleşirse, hisse başına $0,15 kayma yaşanmış olur." },
+        { "title": "Kaymanın nedenleri", "body": "Kayma; fiyatın emri verdiğiniz an ile gerçekleştiği an arasında değişmesinden, makasın genişliğinden ve emrin o fiyat seviyesindeki miktardan büyük olmasından kaynaklanır. Önemli haberler ve seans açılışları kaymanın arttığı anlardır." },
+        { "title": "Büyük emir ve derinlik", "body": "Satış tarafında $100,05'te 100 adet, $100,10'da 200 adet hisse beklediğini düşünün. 300 adetlik bir market alış emri iki seviyeyi de tüketir. Ortalama alış fiyatı yaklaşık $100,08 olur.", "visual": { "type": "v-2-11-3" } },
+        { "title": "Kaymanın yönü", "body": "Fiyat emri verdiğiniz anda lehinize hareket ederse beklediğinizden daha iyi bir fiyattan işlem yapabilirsiniz. Ancak hızlı ve haber yüklü piyasalarda kayma genellikle yatırımcının aleyhine sonuçlanır." },
+        { "title": "Kaymayı sınırlamak", "body": "Limit emir kullanmak, kaymayı belirlediğiniz fiyatla sınırlar. Likit hisselerde işlem yapmak ve seansın ilk dakikalarından ya da önemli haber anlarından kaçınmak da kaymayı azaltabilir. Limit emrin bedeli ise gerçekleşmeme ihtimalidir." }
+      ],
+      "quiz": [
+        { "question": "Ekranda $50,00 görülürken market alış emri $50,08'den gerçekleşti. Kayma ne kadardır?", "options": ["$0,80", "$50,08", "$0,08"], "correctIndex": 2, "explanation": "Kayma, beklenen fiyat ile gerçekleşen fiyat arasındaki farktır: $50,08 - $50,00 = $0,08." },
+        { "question": "Kaymayı belirlenen fiyatla sınırlamanın yolu hangisidir?", "options": ["Limit emir kullanmak", "Daha büyük market emir vermek", "Seans açılışında işlem yapmak"], "correctIndex": 0, "explanation": "Limit emir, belirlenen fiyattan daha kötü bir fiyatla işlem yapılmasını engeller. Bedeli, emrin gerçekleşmeyebilmesidir." },
+        { "question": "Kaymanın en çok arttığı anlar hangileridir?", "options": ["Sakin ve likit seanslar", "Önemli haberler ve seans açılışları", "Makasın en dar olduğu anlar"], "correctIndex": 1, "explanation": "Önemli haberler ve seans açılışlarında fiyat hızla değişir ve makas genişleyebilir. Bu nedenle kayma bu anlarda artar." }
+      ]
+    },
+    {
+      "code": "2.12",
+      "version": 1,
+      "title": "Satış emri",
+      "durationMin": 4,
+      "objective": "Satışta market ve limit emir seçiminin sonuca etkisini öğrenmek.",
+      "cards": [
+        { "title": "Satış emri", "body": "Satış emri, elinizdeki hisselerin bir kısmını veya tamamını satma talimatıdır. Satış gerçekleştiğinde hisselerin karşılığı, komisyon düşüldükten sonra nakit olarak hesabınıza geçer." },
+        { "title": "Market satış", "body": "Market satış emri, emir defterindeki en yüksek alış fiyatından hemen gerçekleşir. Satışın hızlı yapılması öncelikliyse uygundur, ancak az likit hisselerde ve hızlı düşüşlerde beklenenden düşük bir fiyat elde edilebilir." },
+        { "title": "Limit satış", "body": "Limit satış emri, hissenin yalnızca belirlediğiniz fiyattan veya daha yüksekten satılmasını sağlar. Örneğin $100 civarındaki bir hisse için $105'ten limit satış emri verirseniz, fiyat $105'e ulaşmadıkça satış yapılmaz.", "visual": { "type": "v-2-12-3" } },
+        { "title": "Satış tutarının hesabı", "body": "Satışta komisyon tutardan düşülür. $120'lık bir hisseden 5 adet satmak $600 eder ve %0,04 komisyon $0,24'tür. Hesabınıza geçen tutar $600 - $0,24 = $599,76 olur." },
+        { "title": "Satışla sonuç kesinleşir", "body": "Hisseyi elinizde tuttuğunuz sürece fiyattaki artış veya azalış yalnızca hesap üzerindedir. Satış yaptığınızda kâr veya zarar kesinleşir. Bu ayrım bir sonraki seviyede ayrıntılı olarak ele alınacaktır." },
+        { "title": "Bu uygulamada", "body": "Bu uygulamada satış emrini ana sayfadaki portföyünüzden bir hisseyi seçerek verebilirsiniz. Yalnızca sahip olduğunuz hisseleri satabilirsiniz; açığa satış yoktur. Satışta da market veya limit emir ile Gün veya GTC geçerlilik seçilebilir." }
+      ],
+      "quiz": [
+        { "question": "$80'lık bir hisseden 10 adet satıldığında %0,04 komisyon sonrası hesaba geçen tutar nedir?", "options": ["$800,32", "$799,68", "$799,20"], "correctIndex": 1, "explanation": "Satış tutarı 10 x $80 = $800'dır. Komisyon $800 x 0,0004 = $0,32'dir ve hesaba $800 - $0,32 = $799,68 geçer." },
+        { "question": "$45 civarındaki bir hisse için $48'den limit satış emri verildi. Fiyat $46'da kalırsa ne olur?", "options": ["Satış yapılmaz, emir bekler", "Satış $46'dan yapılır", "Satış $48'den yapılır"], "correctIndex": 0, "explanation": "Limit satış emri belirlenen fiyattan veya daha yüksekten gerçekleşir. Fiyat $48'e ulaşmadıkça satış yapılmaz." },
+        { "question": "Market satış emri hangi fiyattan gerçekleşir?", "options": ["En düşük satış fiyatından", "Önceki günün kapanış fiyatından", "En yüksek alış fiyatından"], "correctIndex": 2, "explanation": "Hemen satmak isteyen yatırımcı, bekleyen alıcıların en yüksek teklifini kabul eder. Market satış emri bu fiyattan gerçekleşir." }
+      ],
+      "task": { "type": "ORDER_PLACED", "text": "Elinizdeki hisseden 1 adet için Gün geçerlilikli, güncel fiyatın üzerinde bir limit satış emri verin.", "target": "home", "params": { "side": "SELL", "orderType": "LIMIT" } }
+    },
+    {
+      "code": "2.13",
+      "version": 1,
+      "title": "Seviye değerlendirmesi",
+      "durationMin": 5,
+      "objective": "İşlem temellerini özet ve sorularla pekiştirmek.",
+      "cards": [
+        { "title": "Özet: fiyat ve emir defteri", "body": "Fiyat, alıcı ile satıcının anlaştığı son işlemle oluşur. Alış fiyatı ile satış fiyatı arasındaki fark makastır ve görünmeyen bir maliyettir. Likit hisselerde makas dar, emir defteri derindir." },
+        { "title": "Özet: emirler ve maliyetler", "body": "Market emir hızlıdır ama fiyatı belirsizdir; limit emir fiyatı korur ama gerçekleşmeyebilir. Gün emri seans sonunda, GTC emir iptal edilene kadar geçerlidir. Komisyon alışta ve satışta ödenir; makas ve kayma ise ayrıca gösterilmez." }
+      ],
+      "quiz": [
+        { "question": "Alış $30,00 ve satış $30,06 iken makas ne kadardır?", "options": ["$0,06", "$0,03", "$60,06"], "correctIndex": 0, "explanation": "Makas, satış fiyatı ile alış fiyatı arasındaki farktır: $30,06 - $30,00 = $0,06." },
+        { "question": "$25'lık bir hisseden 40 adet alımda %0,04 komisyonla toplam ödenecek tutar nedir?", "options": ["$1.000,04", "$1.004,00", "$1.000,40"], "correctIndex": 2, "explanation": "Tutar 40 x $25 = $1.000'dır. Komisyon $1.000 x 0,0004 = $0,40 olur ve toplam $1.000,40 ödenir." },
+        { "question": "$70'ten limit alış emri verilen hisse gün boyunca $72 ile $75 arasında işlem gördü. Gün emrine ne olur?", "options": ["$72'den gerçekleşir", "Gerçekleşmez ve seans sonunda iptal edilir", "GTC emre dönüşür"], "correctIndex": 1, "explanation": "Fiyat $70'e inmediği için limit alış emri gerçekleşmez. Gün emri olduğu için seans sonunda otomatik olarak iptal edilir." },
+        { "question": "Az likit bir hissede büyük market emir vermenin riski nedir?", "options": ["Komisyonun alınmaması", "Emrin iptal edilmesi", "Beklenenden kötü fiyattan gerçekleşme"], "correctIndex": 2, "explanation": "Az likit hisselerde makas geniş ve emir defteri sığdır. Büyük bir market emir birkaç fiyat seviyesini tüketerek kötü bir ortalama fiyatla gerçekleşebilir." },
+        { "question": "$100'dan kapanan hisse $95'ten açıldı. Akşamdan verilen market satış emri yaklaşık kaçtan gerçekleşir?", "options": ["$95", "$100", "$97,50"], "correctIndex": 0, "explanation": "Kapalı piyasada verilen market emir, seans açıldığında oluşan fiyattan gerçekleşir. Bu örnekte açılış fiyatı $95'tir." },
+        { "question": "Satış tarafında $40,00'da 100, $40,10'da 100 adet varken 200 adetlik market alışın ortalaması nedir?", "options": ["$40,00", "$40,05", "$40,10"], "correctIndex": 1, "explanation": "Emir iki seviyeyi de tüketir: (100 x $40,00 + 100 x $40,10) / 200 = $40,05." },
+        { "question": "$500'lük bir pozisyon aynı fiyattan alınıp satılırsa toplam komisyon ne kadardır?", "options": ["$0,20", "$0,40", "$0,04"], "correctIndex": 1, "explanation": "Her işlemde $500 x 0,0004 = $0,20 komisyon ödenir. Alış ve satış birlikte $0,40 eder." },
+        { "question": "İşlemin yapılması fiyattan daha önemliyse hangi emir türü daha uygundur?", "options": ["Market emir", "Limit emir", "GTC limit emir"], "correctIndex": 0, "explanation": "Market emir hızla gerçekleşir ancak fiyatı belirsizdir. İşlemin yapılması öncelikliyse market emir daha uygundur." }
       ]
     }
   ]

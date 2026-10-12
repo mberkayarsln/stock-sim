@@ -52,7 +52,11 @@ export const VISUAL_TYPES = [
   'illustration',
 ] as const;
 
-export type VisualType = (typeof VISUAL_TYPES)[number];
+export type VisualType = (typeof VISUAL_TYPES)[number] | `v-${number}-${number}-${number}`;
+
+export function isVisualType(type: string): type is VisualType {
+  return (VISUAL_TYPES as readonly string[]).includes(type) || /^v-\d+-\d+-\d+$/.test(type);
+}
 
 export interface Visual {
   type: VisualType;
@@ -118,13 +122,17 @@ export interface Level {
   lessons: Lesson[];
 }
 
+interface RawCard extends Card {
+  visualBrief?: string;
+}
+
 interface RawLesson {
   code: string;
   version: number;
   title: string;
   durationMin: number;
   objective: string;
-  cards: Card[];
+  cards: RawCard[];
   quiz: { question: string; options: string[]; correctIndex: number; explanation: string }[];
   task?: { type: TaskType; text: string; target: string; params?: TaskParams };
 }
@@ -144,7 +152,7 @@ function toLesson(level: number, raw: RawLesson, file: string): Lesson {
     throw new Error(`${file}: invalid lesson ${raw.code}`);
   }
   for (const card of raw.cards) {
-    if (card.visual && !VISUAL_TYPES.includes(card.visual.type)) {
+    if (card.visual && !isVisualType(card.visual.type)) {
       throw new Error(`${file}: ${raw.code} has an unknown visual type ${String(card.visual.type)}`);
     }
     if (card.visual?.type === 'illustration' && !/^[a-z0-9-]+$/.test(String(card.visual.params?.name ?? ''))) {
@@ -163,7 +171,7 @@ function toLesson(level: number, raw: RawLesson, file: string): Lesson {
     title: raw.title,
     goal: raw.objective,
     duration: raw.durationMin,
-    cards: raw.cards,
+    cards: raw.cards.map(({ title, body, visual }) => (visual ? { title, body, visual } : { title, body })),
     quiz: raw.quiz.map((q) => ({ question: q.question, options: q.options, correct: q.correctIndex, explanation: q.explanation })),
     task: raw.task ? { type: raw.task.type, description: raw.task.text, target: raw.task.target, params: raw.task.params } : undefined,
   };
