@@ -33,7 +33,7 @@ export function RankingRow({
   const up = Number(returnPct) >= 0;
   return (
     <View style={[styles.row, me ? { backgroundColor: c.brandSubtle } : null, style]}>
-      <AppText variant="body" tabular style={{ width: 40, fontWeight: me ? '600' : '500', color: me ? c.brandText : c.muted }}>{rank}.</AppText>
+      <AppText variant="body" tabular style={{ width: 40, textAlign: 'center', fontWeight: me ? '600' : '500', color: me ? c.brandText : c.muted }}>{rank}.</AppText>
       <View style={styles.name}>
         <AppText variant="body" numberOfLines={1} style={{ flexShrink: 1, fontWeight: '500' }}>{name}</AppText>
         {me ? <MeChip /> : null}
@@ -47,7 +47,7 @@ export function RankingRow({
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56, paddingVertical: 8, paddingHorizontal: 16 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56, paddingVertical: 8, paddingHorizontal: 28 },
   name: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: 8 },
   values: { alignItems: 'flex-end', gap: 2 },
   chip: { height: 20, paddingHorizontal: 6, borderRadius: 6, borderWidth: 1, justifyContent: 'center' },

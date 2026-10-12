@@ -12,7 +12,7 @@ import { SegmentControl } from '@/components/segment-control';
 import { useAuth } from '@/auth/auth-provider';
 import { useLeaderboard, useProfile } from '@/api/hooks';
 import { LeaderboardPeriodParam, LeaderboardRow, LeaderboardView } from '@/api/types';
-import { formatClock, formatCount, formatDuration, formatMonth, formatProfit, formatReturn, formatWhen } from '@/format/leaderboard';
+import { formatDuration, formatMonth, formatProfit, formatReturn, formatWhen } from '@/format/leaderboard';
 import { MeChip, RankingRow } from '@/leaderboard/ranking-row';
 import { NicknameSheet } from '@/leaderboard/nickname-sheet';
 
@@ -37,7 +37,7 @@ export default function LeaderboardScreen() {
   const board = useLeaderboard(period);
   const data = board.data;
   const [sheetOpen, setSheetOpen] = useState(false);
-  const [meInView, setMeInView] = useState(false);
+  const [meInView, setMeInView] = useState<boolean | null>(null);
 
   const userId = session?.user.id;
   useFocusEffect(
@@ -63,7 +63,7 @@ export default function LeaderboardScreen() {
   }).current;
 
   const me = data?.me ?? null;
-  const showStrip = !!data && !!me && data.visible && me.rank > 3 && !meInView;
+  const showStrip = !!data && !!me && data.visible && me.rank > 3 && meInView === false;
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
@@ -77,7 +77,7 @@ export default function LeaderboardScreen() {
 
       <FlatList
         data={board.isLoading ? [] : listRows}
-        keyExtractor={(r) => `${r.rank}-${r.name}`}
+        keyExtractor={(r) => `${period}-${r.rank}-${r.name}`}
         onViewableItemsChanged={onViewable}
         viewabilityConfig={viewability}
         contentContainerStyle={{ paddingBottom: showStrip ? 120 : 32 }}
@@ -88,7 +88,7 @@ export default function LeaderboardScreen() {
                 height={36}
                 value={period}
                 onChange={(v) => {
-                  setMeInView(false);
+                  setMeInView(null);
                   setPeriod(v);
                 }}
                 options={[
@@ -103,7 +103,6 @@ export default function LeaderboardScreen() {
             {data && data.started && listRows.length > 0 ? (
               <View style={[styles.listHead, { borderBottomColor: c.border }]}>
                 <AppText variant="emphasis">{t('leaderboard.list')}</AppText>
-                <AppText variant="caption" color="muted" tabular>{t('leaderboard.people', { n: formatCount(data.total) })}</AppText>
               </View>
             ) : null}
             {board.isLoading ? <ListSkeleton /> : null}
@@ -127,7 +126,7 @@ export default function LeaderboardScreen() {
             returnPct={me.returnPct}
             profit={me.profit}
             me
-            style={{ borderRadius: 12, paddingHorizontal: 8 }}
+            style={{ borderRadius: 12, paddingHorizontal: 20 }}
           />
         </View>
       ) : null}
@@ -192,9 +191,6 @@ function PeriodCard({ data }: { data: LeaderboardView }) {
             </Svg>
             <AppText variant="caption" tabular style={{ fontWeight: '500' }}>{pill}</AppText>
           </View>
-          {data.updatedAt && !data.ended ? (
-            <AppText variant="caption" color="muted" tabular>{t('leaderboard.updated', { time: formatClock(data.updatedAt) })}</AppText>
-          ) : null}
         </View>
       )}
     </View>
@@ -236,8 +232,10 @@ function TopThree({ data }: { data: LeaderboardView }) {
           const [bg, fg] = medals[r.rank - 1];
           return (
             <View key={r.rank} style={[styles.topRow, { minHeight: first ? 72 : 60, borderTopWidth: i ? 1 : 0, borderTopColor: c.border }]}>
-              <View style={[styles.medal, { width: first ? 40 : 36, height: first ? 40 : 36, backgroundColor: bg }]}>
-                <AppText variant="body" tabular style={{ fontWeight: '600', color: fg }}>{r.rank}</AppText>
+              <View style={styles.medalSlot}>
+                <View style={[styles.medal, { width: first ? 40 : 36, height: first ? 40 : 36, backgroundColor: bg }]}>
+                  <AppText variant="body" tabular style={{ fontWeight: '600', color: fg }}>{r.rank}</AppText>
+                </View>
               </View>
               <View style={{ flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                 <AppText variant={first ? 'emphasis' : 'body'} numberOfLines={1} style={{ flexShrink: 1, fontWeight: '600' }}>{r.name}</AppText>
@@ -296,8 +294,9 @@ const styles = StyleSheet.create({
   secTitle: { paddingHorizontal: 16, paddingTop: 24, paddingBottom: 8 },
   topBox: { marginHorizontal: 16, borderRadius: 16, overflow: 'hidden' },
   topRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 12 },
+  medalSlot: { width: 40, alignItems: 'center' },
   medal: { borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
   listHead: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', paddingHorizontal: 16, paddingTop: 24, paddingBottom: 8, borderBottomWidth: 1 },
   strip: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingTop: 8, paddingHorizontal: 8, borderTopWidth: 1 },
-  skelRow: { flexDirection: 'row', alignItems: 'center', gap: 12, height: 56, paddingHorizontal: 16, borderBottomWidth: 1 },
+  skelRow: { flexDirection: 'row', alignItems: 'center', gap: 12, height: 56, paddingHorizontal: 28, borderBottomWidth: 1 },
 });
