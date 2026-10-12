@@ -14,4 +14,17 @@ describe('UpdateProfileDto', () => {
     expect(errors({ firstName: 'B3rkay' })).toEqual(['firstName']);
     expect(errors({ lastName: '@rslan' })).toEqual(['lastName']);
   });
+
+  it('accepts nicknames of 3 to 20 letters, digits or underscores', () => {
+    expect(errors({ nickname: 'yatirimci_ali' })).toEqual([]);
+    expect(errors({ nickname: 'boğa42' })).toEqual([]);
+    expect(errors({ nickname: null })).toEqual([]);
+  });
+
+  it('rejects short, long or symbol nicknames', () => {
+    expect(errors({ nickname: 'ab' })).toEqual(['nickname']);
+    expect(errors({ nickname: 'a'.repeat(21) })).toEqual(['nickname']);
+    expect(errors({ nickname: 'ali veli' })).toEqual(['nickname']);
+    expect(errors({ nickname: 'ali.veli' })).toEqual(['nickname']);
+  });
 });

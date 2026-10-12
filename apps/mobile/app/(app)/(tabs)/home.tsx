@@ -9,6 +9,7 @@ import { currencySymbol } from '@/format/money';
 import { useNotifications, usePortfolio, usePositions, useWatchlist } from '@/api/hooks';
 import { useDisplayName } from '@/auth/use-display-name';
 import { TipCard } from '@/components/tip-card';
+import { LeaderboardHomeCard } from '@/leaderboard/home-card';
 import { STARTING_CASH, currencyName } from '@/api/config';
 import { useSymbolSubscription } from '@/ws/use-symbol-subscription';
 import { usePriceStore } from '@/ws/price-store';
@@ -108,6 +109,8 @@ export default function HomeScreen() {
             </>
           )}
         </TourTarget>
+
+        <LeaderboardHomeCard />
 
         <View style={{ paddingHorizontal: 8, gap: 2 }}>
           {buckets.map((b, i) => (

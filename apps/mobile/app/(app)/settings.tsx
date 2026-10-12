@@ -76,8 +76,9 @@ export default function SettingsScreen() {
   const updateProfile = useUpdateProfile();
   const notifyOrders = profile.data?.notifyOrders ?? true;
   const notifyPriceAlerts = profile.data?.notifyPriceAlerts ?? true;
-  const setNotify = (input: { notifyOrders?: boolean; notifyPriceAlerts?: boolean }) =>
+  const setNotify = (input: { notifyOrders?: boolean; notifyPriceAlerts?: boolean; leaderboardVisible?: boolean }) =>
     updateProfile.mutate(input, { onError: () => toast.show(t('settings.saveFailed')) });
+  const leaderboardVisible = profile.data?.leaderboardVisible ?? true;
   const themeValue = override ?? 'system';
 
   return (
@@ -138,6 +139,24 @@ export default function SettingsScreen() {
               <AppText variant="caption" color="muted">{t('settings.priceAlertHint')}</AppText>
             </View>
             <Toggle on={notifyPriceAlerts} onToggle={() => setNotify({ notifyPriceAlerts: !notifyPriceAlerts })} />
+          </View>
+        </View>
+
+        <View>
+          <AppText variant="caption" color="muted" style={styles.secLabel}>{t('leaderboard.title')}</AppText>
+          <Pressable style={[styles.link, { borderBottomWidth: 1, borderBottomColor: c.border }]} onPress={() => router.push('/(app)/nickname')}>
+            <AppText variant="body">{t('leaderboard.nickname')}</AppText>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 1 }}>
+              <AppText variant="body" color="muted" numberOfLines={1} style={{ flexShrink: 1 }}>{profile.data?.nickname ?? t('leaderboard.notSet')}</AppText>
+              <AppText style={{ fontSize: 20, color: c.muted }}>›</AppText>
+            </View>
+          </Pressable>
+          <View style={[styles.row, { borderBottomWidth: 1, borderBottomColor: c.border }]}>
+            <View style={{ flex: 1, minWidth: 0 }}>
+              <AppText variant="body">{t('leaderboard.visible')}</AppText>
+              <AppText variant="caption" color="muted">{t('leaderboard.visibleHint')}</AppText>
+            </View>
+            <Toggle on={leaderboardVisible} onToggle={() => setNotify({ leaderboardVisible: !leaderboardVisible })} />
           </View>
         </View>
 

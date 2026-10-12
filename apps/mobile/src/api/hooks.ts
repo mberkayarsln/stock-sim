@@ -19,6 +19,9 @@ import {
   AlertDirection,
   PriceAlertView,
   TipView,
+  LeaderboardPeriodParam,
+  LeaderboardSummary,
+  LeaderboardView,
 } from './types';
 import { Timeframe, TIMEFRAMES } from '@/format/timeframe';
 import { useScreenFocused } from '@/hooks/use-screen-focused';
@@ -202,6 +205,21 @@ export function useProfile() {
   });
 }
 
+export function useLeaderboard(period: LeaderboardPeriodParam) {
+  return useQuery({
+    queryKey: ['leaderboard', period],
+    queryFn: () => apiFetch<LeaderboardView>(`/leaderboard?period=${period}`),
+    refetchInterval: 5 * 60_000,
+  });
+}
+
+export function useLeaderboardSummary() {
+  return useQuery({
+    queryKey: ['leaderboard', 'summary'],
+    queryFn: () => apiFetch<LeaderboardSummary>('/leaderboard/summary'),
+  });
+}
+
 export function useDeleteAccount() {
   return useMutation({
     mutationFn: (input: { appleAuthorizationCode?: string }) =>
@@ -222,7 +240,13 @@ export function useUpdateProfile() {
     onError: (_error, _input, context) => {
       if (context?.previous) qc.setQueryData(['profile'], context.previous);
     },
-    onSuccess: (data) => qc.setQueryData(['profile'], data),
+    onSuccess: (data, input) => {
+      qc.setQueryData(['profile'], data);
+      if (input.nickname !== undefined || input.leaderboardVisible !== undefined) {
+        qc.invalidateQueries({ queryKey: ['leaderboard'] });
+        setTimeout(() => qc.invalidateQueries({ queryKey: ['leaderboard'] }), 2000);
+      }
+    },
   });
 }
 

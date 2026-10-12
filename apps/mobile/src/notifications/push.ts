@@ -39,10 +39,11 @@ export async function unregisterPush(): Promise<void> {
   await AsyncStorage.removeItem(TOKEN_KEY).catch(() => undefined);
 }
 
-export type PushTarget = { type: 'order' } | { type: 'priceAlert'; instrumentId: string; symbol: string };
+export type PushTarget = { type: 'order' } | { type: 'leaderboard' } | { type: 'priceAlert'; instrumentId: string; symbol: string };
 
 export function pushTarget(data: Record<string, unknown> | undefined): PushTarget | null {
   if (data?.type === 'order') return { type: 'order' };
+  if (data?.type === 'leaderboard') return { type: 'leaderboard' };
   if (data?.type === 'priceAlert' && typeof data.instrumentId === 'string' && typeof data.symbol === 'string') {
     return { type: 'priceAlert', instrumentId: data.instrumentId, symbol: data.symbol };
   }

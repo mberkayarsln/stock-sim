@@ -67,6 +67,7 @@ export default function AppLayout() {
     handledResponse.current = id;
     const target = pushTarget(lastResponse.notification.request.content.data);
     if (target?.type === 'order') router.push('/(app)/notifications');
+    if (target?.type === 'leaderboard') router.push('/(app)/leaderboard');
     if (target?.type === 'priceAlert') router.push(`/(app)/instrument/${target.instrumentId}?symbol=${target.symbol}`);
   }, [lastResponse, onboarding]);
 
@@ -110,6 +111,8 @@ export default function AppLayout() {
       <Stack.Screen name="personal-info" />
       <Stack.Screen name="security" />
       <Stack.Screen name="help" />
+      <Stack.Screen name="leaderboard" />
+      <Stack.Screen name="nickname" />
     </Stack>
     <TourOverlay />
     <AppLockGate />

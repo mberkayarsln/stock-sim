@@ -20,6 +20,12 @@ enum Currency {
   EUR
 }
 
+enum LeaderboardPeriod {
+  WEEK
+  MONTH
+  YEAR
+}
+
 enum OrderSide {
   BUY
   SELL
@@ -48,6 +54,7 @@ enum NotificationKind {
   ORDER_REJECTED
   ORDER_EXPIRED
   PRICE_ALERT
+  LEADERBOARD_RESULT
 }
 
 enum AlertDirection {
@@ -56,31 +63,35 @@ enum AlertDirection {
 }
 
 model User {
-  id                String    @id @default(uuid())
-  supabaseId        String    @unique
-  email             String    @unique
-  firstName         String?
-  lastName          String?
-  phone             String?
-  birthDate         String?
-  onboardingDoneAt  DateTime?
-  tourDoneAt        DateTime?
-  notifyOrders      Boolean   @default(true)
-  notifyPriceAlerts Boolean   @default(true)
-  showTips          Boolean   @default(false)
-  createdAt         DateTime  @default(now())
-  updatedAt         DateTime  @updatedAt
+  id                 String    @id @default(uuid())
+  supabaseId         String    @unique
+  email              String    @unique
+  firstName          String?
+  lastName           String?
+  phone              String?
+  birthDate          String?
+  onboardingDoneAt   DateTime?
+  tourDoneAt         DateTime?
+  notifyOrders       Boolean   @default(true)
+  notifyPriceAlerts  Boolean   @default(true)
+  showTips           Boolean   @default(false)
+  nickname           String?   @unique
+  leaderboardVisible Boolean   @default(true)
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
 
-  wallets        Wallet[]
-  orders         Order[]
-  positions      Position[]
-  watchlist      WatchlistItem[]
-  notifications  Notification[]
-  lessonProgress LessonProgress[]
-  programDays    ProgramDay[]
-  pushTokens     PushToken[]
-  priceAlerts    PriceAlert[]
-  tipProgress    TipProgress[]
+  wallets            Wallet[]
+  orders             Order[]
+  positions          Position[]
+  watchlist          WatchlistItem[]
+  notifications      Notification[]
+  lessonProgress     LessonProgress[]
+  programDays        ProgramDay[]
+  equitySnapshots    EquitySnapshot[]
+  leaderboardEntries LeaderboardEntry[]
+  pushTokens         PushToken[]
+  priceAlerts        PriceAlert[]
+  tipProgress        TipProgress[]
 
   @@map("users")
 }
@@ -187,18 +198,22 @@ model Order {
 }
 
 model Notification {
-  id           String           @id @default(uuid())
-  userId       String
-  kind         NotificationKind
-  title        String
-  body         String
-  read         Boolean          @default(false)
-  orderId      String?
-  priceAlertId String?
-  createdAt    DateTime         @default(now())
+  id                String           @id @default(uuid())
+  userId            String
+  kind              NotificationKind
+  title             String
+  body              String
+  read              Boolean          @default(false)
+  orderId           String?
+  priceAlertId      String?
+  leaderboardKey    String?
+  leaderboardRank   Int?
+  leaderboardReturn Decimal?         @db.Decimal(14, 6)
+  createdAt         DateTime         @default(now())
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  @@unique([userId, leaderboardKey])
   @@index([userId, createdAt])
   @@map("notifications")
 }
@@ -262,4 +277,38 @@ model TipProgress {
 
   @@unique([userId, tipId])
   @@map("tip_progress")
+}
+
+model EquitySnapshot {
+  id        String   @id @default(uuid())
+  userId    String
+  day       DateTime @db.Date
+  currency  Currency
+  equity    Decimal  @db.Decimal(20, 8)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, day, currency])
+  @@index([day])
+  @@map("equity_snapshots")
+}
+
+model LeaderboardEntry {
+  id          String            @id @default(uuid())
+  period      LeaderboardPeriod
+  periodKey   String
+  userId      String
+  startEquity Decimal           @db.Decimal(20, 8)
+  equity      Decimal           @db.Decimal(20, 8)
+  profit      Decimal           @db.Decimal(20, 8)
+  returnPct   Decimal           @db.Decimal(14, 6)
+  rank        Int
+  updatedAt   DateTime          @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([period, periodKey, userId])
+  @@index([period, periodKey, rank])
+  @@map("leaderboard_entries")
 }

@@ -1,6 +1,6 @@
 import { Notification, NotificationKind } from '@prisma/client';
 
-export type NotificationClientKind = 'order' | 'alert' | 'expired' | 'info';
+export type NotificationClientKind = 'order' | 'alert' | 'expired' | 'info' | 'leaderboard';
 
 export interface NotificationView {
   id: string;
@@ -17,6 +17,7 @@ const KIND_MAP: Record<NotificationKind, NotificationClientKind> = {
   ORDER_REJECTED: 'alert',
   ORDER_EXPIRED: 'expired',
   PRICE_ALERT: 'info',
+  LEADERBOARD_RESULT: 'leaderboard',
 };
 
 export function toNotificationView(row: Notification): NotificationView {

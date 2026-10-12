@@ -1,11 +1,14 @@
 import { Injectable } from '@nestjs/common';
-import { Currency, Instrument, NotificationKind, Order, PriceAlert } from '@prisma/client';
+import { OnEvent } from '@nestjs/event-emitter';
+import { Currency, Instrument, NotificationKind, Order, Prisma, PriceAlert } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { Language } from '../common/i18n/language';
 import { NotificationView, toNotificationView } from './notification.view';
 import { PushService } from './push.service';
 import { UserEventsGateway } from './user-events.gateway';
 import { formatPrice } from './format-price';
+import { formatReturn } from './format-return';
+import { LEADERBOARD_PERIOD_CLOSED, LeaderboardPeriodClosedEvent } from '../leaderboard/leaderboard.events';
 
 const SYMBOLS: Record<Currency, string> = { USD: '$', TRY: '₺', EUR: '€' };
 
@@ -25,6 +28,8 @@ const TEXT = {
     alertAbove: (symbol: string, target: string) => `${symbol} ${target} üzerine çıktı`,
     alertBelow: (symbol: string, target: string) => `${symbol} ${target} altına indi`,
     alertBody: (price: string) => `Son fiyat ${price}`,
+    weeklyTitle: 'Haftalık sıralama',
+    weeklyBody: (rank: number, ret: string) => `${rank <= 3 ? 'Tebrikler! ' : ''}Haftayı ${rank}. sırada bitirdiniz · ${ret}`,
   },
   en: {
     filled: (symbol: string, buy: boolean) => `${symbol} ${buy ? 'buy' : 'sell'} order filled`,
@@ -35,6 +40,8 @@ const TEXT = {
     alertAbove: (symbol: string, target: string) => `${symbol} rose above ${target}`,
     alertBelow: (symbol: string, target: string) => `${symbol} fell below ${target}`,
     alertBody: (price: string) => `Last price ${price}`,
+    weeklyTitle: 'Weekly leaderboard',
+    weeklyBody: (rank: number, ret: string) => `${rank <= 3 ? 'Congratulations! ' : ''}You finished the week at #${rank} · ${ret}`,
   },
 };
 
@@ -88,6 +95,33 @@ export class NotificationsService {
     }
   }
 
+  @OnEvent(LEADERBOARD_PERIOD_CLOSED)
+  async onLeaderboardClosed(event: LeaderboardPeriodClosedEvent): Promise<void> {
+    if (event.period !== 'WEEK' || event.results.length === 0) return;
+    const existing = await this.prisma.notification.findMany({
+      where: { leaderboardKey: event.key, userId: { in: event.results.map((r) => r.userId) } },
+      select: { userId: true },
+    });
+    const notified = new Set(existing.map((n) => n.userId));
+    const fresh = event.results.filter((r) => !notified.has(r.userId));
+    if (fresh.length === 0) return;
+    await this.prisma.notification.createMany({
+      data: fresh.map((r) => ({
+        userId: r.userId,
+        kind: NotificationKind.LEADERBOARD_RESULT,
+        ...this.buildLeaderboard(r.rank, new Prisma.Decimal(r.returnPct), 'tr'),
+        leaderboardKey: event.key,
+        leaderboardRank: r.rank,
+        leaderboardReturn: new Prisma.Decimal(r.returnPct),
+      })),
+      skipDuplicates: true,
+    });
+    for (const r of fresh) {
+      this.events.notificationCreated(r.userId);
+      await this.push.sendToUser(r.userId, (lang) => this.buildLeaderboard(r.rank, new Prisma.Decimal(r.returnPct), lang), { type: 'leaderboard' });
+    }
+  }
+
   async list(userId: string, lang: Language): Promise<NotificationView[]> {
     const rows = await this.prisma.notification.findMany({
       where: { userId },
@@ -111,6 +145,9 @@ export class NotificationsService {
       if (order) return toNotificationView({ ...row, ...this.build(order, row.kind, lang) });
       const alert = row.priceAlertId ? alertById.get(row.priceAlertId) : undefined;
       if (alert) return toNotificationView({ ...row, ...this.buildAlert(alert, lang) });
+      if (row.leaderboardRank !== null && row.leaderboardReturn !== null) {
+        return toNotificationView({ ...row, ...this.buildLeaderboard(row.leaderboardRank, row.leaderboardReturn, lang) });
+      }
       return toNotificationView(row);
     });
   }
@@ -121,6 +158,11 @@ export class NotificationsService {
 
   async markAllRead(userId: string): Promise<void> {
     await this.prisma.notification.updateMany({ where: { userId, read: false }, data: { read: true } });
+  }
+
+  private buildLeaderboard(rank: number, returnPct: Prisma.Decimal, lang: Language): { title: string; body: string } {
+    const text = TEXT[lang];
+    return { title: text.weeklyTitle, body: text.weeklyBody(rank, formatReturn(returnPct, lang)) };
   }
 
   private buildAlert(alert: AlertWithInstrument, lang: Language): { title: string; body: string } {

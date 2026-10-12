@@ -99,6 +99,8 @@ export interface ProfileView {
   notifyOrders: boolean;
   notifyPriceAlerts: boolean;
   showTips: boolean;
+  nickname: string | null;
+  leaderboardVisible: boolean;
 }
 
 export interface UpdateProfileInput {
@@ -107,6 +109,44 @@ export interface UpdateProfileInput {
   notifyOrders?: boolean;
   notifyPriceAlerts?: boolean;
   showTips?: boolean;
+  nickname?: string | null;
+  leaderboardVisible?: boolean;
+}
+
+export type LeaderboardPeriodParam = 'week' | 'month' | 'year';
+
+export interface LeaderboardMe {
+  rank: number;
+  returnPct: string;
+  profit: string;
+}
+
+export interface LeaderboardRow extends LeaderboardMe {
+  name: string;
+  me: boolean;
+}
+
+export interface LeaderboardView {
+  period: 'WEEK' | 'MONTH' | 'YEAR';
+  key: string;
+  startsAt: string;
+  endsAt: string;
+  nextStartsAt: string;
+  started: boolean;
+  ended: boolean;
+  updatedAt: string | null;
+  total: number;
+  eligible: boolean;
+  visible: boolean;
+  me: LeaderboardMe | null;
+  rows: LeaderboardRow[];
+}
+
+export interface LeaderboardSummary {
+  eligible: boolean;
+  visible: boolean;
+  total: number;
+  me: LeaderboardMe | null;
 }
 
 export interface LessonVisualSpec {
@@ -200,7 +240,7 @@ export interface LessonDetail {
   taskCompleted: boolean;
 }
 
-export type NotificationKind = 'order' | 'alert' | 'expired' | 'info';
+export type NotificationKind = 'order' | 'alert' | 'expired' | 'info' | 'leaderboard';
 
 export interface NotificationView {
   id: string;

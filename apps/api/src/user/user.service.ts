@@ -1,11 +1,11 @@
-import { BadGatewayException, Injectable, Logger, NotFoundException, ServiceUnavailableException } from '@nestjs/common';
+import { BadGatewayException, ConflictException, Injectable, Logger, NotFoundException, ServiceUnavailableException } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { Currency, Prisma, User } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { AppConfig } from '../config/app-config';
 import { UpdateProfileDto } from './dto/update-profile.dto';
 import { ProfileView } from './profile.view';
-import { USER_DELETED, UserDeletedEvent } from './user.events';
+import { LEADERBOARD_VISIBILITY_CHANGED, USER_DELETED, UserDeletedEvent } from './user.events';
 import { AppleTokenRevoker } from './apple-token-revoker';
 
 type FirstRunStep = 'onboarding' | 'tour';
@@ -21,6 +21,8 @@ function toProfileView(user: User, hasPassword: boolean): ProfileView {
     notifyOrders: user.notifyOrders,
     notifyPriceAlerts: user.notifyPriceAlerts,
     showTips: user.showTips,
+    nickname: user.nickname,
+    leaderboardVisible: user.leaderboardVisible,
   };
 }
 
@@ -79,16 +81,39 @@ export class UserService {
   }
 
   async updateProfile(userId: string, dto: UpdateProfileDto): Promise<ProfileView> {
-    const user = await this.prisma.user.update({
-      where: { id: userId },
-      data: {
-        firstName: dto.firstName,
-        lastName: dto.lastName,
-        notifyOrders: dto.notifyOrders,
-        notifyPriceAlerts: dto.notifyPriceAlerts,
-        showTips: dto.showTips,
-      },
-    });
+    if (dto.nickname) {
+      const taken = await this.prisma.user.findFirst({
+        where: { nickname: { equals: dto.nickname, mode: 'insensitive' }, id: { not: userId } },
+        select: { id: true },
+      });
+      if (taken) {
+        throw new ConflictException('NICKNAME_TAKEN');
+      }
+    }
+    const before = await this.prisma.user.findUnique({ where: { id: userId }, select: { leaderboardVisible: true } });
+    let user: User;
+    try {
+      user = await this.prisma.user.update({
+        where: { id: userId },
+        data: {
+          firstName: dto.firstName,
+          lastName: dto.lastName,
+          notifyOrders: dto.notifyOrders,
+          notifyPriceAlerts: dto.notifyPriceAlerts,
+          showTips: dto.showTips,
+          nickname: dto.nickname,
+          leaderboardVisible: dto.leaderboardVisible,
+        },
+      });
+    } catch (error) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
+        throw new ConflictException('NICKNAME_TAKEN');
+      }
+      throw error;
+    }
+    if (before && before.leaderboardVisible !== user.leaderboardVisible) {
+      this.emitter.emit(LEADERBOARD_VISIBILITY_CHANGED, { userId });
+    }
     return toProfileView(user, await this.hasPassword(user.supabaseId));
   }
 

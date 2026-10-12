@@ -1,5 +1,7 @@
 import { IsBoolean, IsOptional, IsString, Matches, MaxLength } from 'class-validator';
 
+export const NICKNAME_PATTERN = /^[\p{L}\p{N}_]{3,20}$/u;
+
 const NAME_PATTERN = /^[A-Za-zÀ-ÖØ-öø-ɏ]+(?:[ '’.-][A-Za-zÀ-ÖØ-öø-ɏ]+)*\.?$/;
 
 export class UpdateProfileDto {
@@ -26,4 +28,13 @@ export class UpdateProfileDto {
   @IsOptional()
   @IsBoolean()
   showTips?: boolean;
+
+  @IsOptional()
+  @IsString()
+  @Matches(NICKNAME_PATTERN)
+  nickname?: string | null;
+
+  @IsOptional()
+  @IsBoolean()
+  leaderboardVisible?: boolean;
 }

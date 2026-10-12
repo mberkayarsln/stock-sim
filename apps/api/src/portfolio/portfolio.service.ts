@@ -6,6 +6,8 @@ import { MarketQuoteService } from '../marketdata/market-quote.service';
 import { AccountCashService } from './account/account-cash.service';
 import { CurrencyBucket, PortfolioSummary, PositionView } from './portfolio.types';
 
+const QUOTE_BATCH = 100;
+
 @Injectable()
 export class PortfolioService {
   constructor(
@@ -41,6 +43,31 @@ export class PortfolioService {
       });
     }
     return views;
+  }
+
+  async equityByUser(currency: Currency): Promise<Map<string, Prisma.Decimal>> {
+    const [wallets, positions] = await Promise.all([
+      this.prisma.wallet.findMany({ where: { currency }, select: { userId: true, balance: true } }),
+      this.prisma.position.findMany({
+        where: { quantity: { gt: 0 }, instrument: { currency } },
+        select: { userId: true, quantity: true, avgCost: true, instrument: { select: { symbol: true } } },
+      }),
+    ]);
+
+    const symbols = [...new Set(positions.map((p) => p.instrument.symbol.toUpperCase()))];
+    const priceBySymbol = new Map<string, Prisma.Decimal>();
+    for (let i = 0; i < symbols.length; i += QUOTE_BATCH) {
+      for (const quote of await this.quotes.getQuotes(symbols.slice(i, i + QUOTE_BATCH))) {
+        priceBySymbol.set(quote.symbol.toUpperCase(), quote.price);
+      }
+    }
+
+    const equity = new Map<string, Prisma.Decimal>(wallets.map((w) => [w.userId, w.balance]));
+    for (const position of positions) {
+      const price = priceBySymbol.get(position.instrument.symbol.toUpperCase()) ?? position.avgCost;
+      equity.set(position.userId, (equity.get(position.userId) ?? D(0)).plus(price.times(position.quantity)));
+    }
+    return equity;
   }
 
   async getSummary(userId: string): Promise<PortfolioSummary> {

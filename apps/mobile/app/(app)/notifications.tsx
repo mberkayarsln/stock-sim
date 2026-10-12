@@ -22,7 +22,7 @@ type Filter = (typeof FILTERS)[number]['value'];
 function matches(kind: NotificationKind, f: Filter) {
   if (f === 'all') return true;
   if (f === 'orders') return kind === 'order' || kind === 'expired';
-  return kind === 'alert' || kind === 'info';
+  return kind === 'alert' || kind === 'info' || kind === 'leaderboard';
 }
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -43,6 +43,7 @@ function Icon({ kind, color }: { kind: NotificationKind; color: string }) {
   const p = { stroke: color, strokeWidth: 1.8, fill: 'none' as const, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
   if (kind === 'order') return <Svg width={18} height={18} viewBox="0 0 20 20"><Path d="M4.5 10.5l3.5 3.5 7.5-8" {...p} /></Svg>;
   if (kind === 'alert') return <Svg width={18} height={18} viewBox="0 0 20 20"><Path d="M5 8a5 5 0 0110 0v4l1.5 2.5h-13L5 12z" {...p} /><Path d="M8 17h4" {...p} /></Svg>;
+  if (kind === 'leaderboard') return <Svg width={18} height={18} viewBox="0 0 20 20"><Path d="M4 16V10M10 16V5M16 16v-8" {...p} /></Svg>;
   if (kind === 'expired') return <Svg width={18} height={18} viewBox="0 0 20 20"><Circle cx={10} cy={10} r={7} {...p} /><Path d="M10 6v4l2.5 2" {...p} /></Svg>;
   return <Svg width={18} height={18} viewBox="0 0 20 20"><Path d="M3 15l4.5-5 3 3L17 6" {...p} /><Path d="M13 6h4v4" {...p} /></Svg>;
 }
@@ -118,7 +119,10 @@ export default function NotificationsScreen() {
               {g.items.map((n) => {
                 const ic = iconStyle(n.kind);
                 return (
-                  <Pressable key={n.id} style={styles.rowWrap} onPress={() => { if (!n.read) markOne.mutate(n.id); }}>
+                  <Pressable key={n.id} style={styles.rowWrap} onPress={() => {
+                    if (!n.read) markOne.mutate(n.id);
+                    if (n.kind === 'leaderboard') router.push('/(app)/leaderboard');
+                  }}>
                     <View style={[styles.avatar, { backgroundColor: ic.bg }]}>
                       <Icon kind={n.kind} color={ic.color} />
                     </View>

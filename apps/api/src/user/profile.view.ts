@@ -8,4 +8,6 @@ export interface ProfileView {
   notifyOrders: boolean;
   notifyPriceAlerts: boolean;
   showTips: boolean;
+  nickname: string | null;
+  leaderboardVisible: boolean;
 }
