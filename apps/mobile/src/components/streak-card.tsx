@@ -44,7 +44,7 @@ export function StreakCard({ program, onUnlock }: { program: ProgramView; onUnlo
 
   const weeks = [0, 1].map((w) => {
     const days = program.days.slice(w * WEEK, (w + 1) * WEEK);
-    return { n: w + 1, days, done: days.filter((d) => d.state === 'done').length };
+    return { n: Math.ceil(days[0].day / WEEK), days, done: days.filter((d) => d.state === 'done').length };
   });
 
   return (
@@ -86,20 +86,6 @@ export function StreakCard({ program, onUnlock }: { program: ProgramView; onUnlo
         </View>
       ) : null}
 
-      {program.milestone ? (
-        <View style={[styles.note, styles.milestone, { backgroundColor: c.brandSubtle }]}>
-          <View style={[styles.badge, { backgroundColor: c.brand }]}>
-            <Svg width={18} height={18} viewBox="0 0 20 20" fill="none" stroke="#FFFFFF" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-              <Rect x={3} y={4.5} width={14} height={12} rx={2} />
-              <Path d="M3 8.5h14M7 2.5v4M13 2.5v4" />
-            </Svg>
-          </View>
-          <View style={{ flex: 1, gap: 2 }}>
-            <AppText variant="caption" style={{ fontWeight: '600', color: c.brandText }}>{t('learn.milestoneTitle')}</AppText>
-            <AppText variant="caption" color="muted">{t('learn.milestoneBody')}</AppText>
-          </View>
-        </View>
-      ) : null}
     </View>
   );
 }
@@ -147,6 +133,4 @@ const styles = StyleSheet.create({
   circle: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   lock: { position: 'absolute', right: -3, bottom: -3, width: 16, height: 16, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
   note: { padding: 12, borderRadius: 12, gap: 2 },
-  milestone: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  badge: { width: 36, height: 36, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
 });

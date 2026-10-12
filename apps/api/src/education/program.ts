@@ -1,20 +1,19 @@
 import { addDays, currentStreak, istanbulDay } from './streak';
 
-export const PROGRAM_LENGTH = 14;
-export const PROGRAM_MILESTONE = 7;
+export const PROGRAM_WINDOW = 14;
 
 export type ProgramDayState = 'done' | 'today' | 'tomorrow' | 'locked';
 
 export interface ProgramState {
   streak: number;
   done: number;
+  finished: boolean;
   next: { day: number; available: boolean; unlocksAt: Date | null } | null;
-  days: ProgramDayState[];
+  days: { day: number; state: ProgramDayState }[];
   missed: boolean;
-  milestone: boolean;
 }
 
-export function programState(completed: { day: number; completedAt: Date }[], now: Date): ProgramState {
+export function programState(completed: { day: number; completedAt: Date }[], now: Date, finished: boolean): ProgramState {
   const sorted = [...completed].sort((a, b) => a.day - b.day);
   const done = sorted.length;
   const today = istanbulDay(now);
@@ -22,24 +21,18 @@ export function programState(completed: { day: number; completedAt: Date }[], no
   const streak = currentStreak(new Set(sorted.map((r) => istanbulDay(r.completedAt))), today).current;
 
   let next: ProgramState['next'] = null;
-  if (done < PROGRAM_LENGTH) {
+  if (!finished) {
     const available = lastDay === null || lastDay < today;
     next = { day: done + 1, available, unlocksAt: available ? null : new Date(`${addDays(today, 1)}T00:00:00+03:00`) };
   }
 
-  const days = Array.from({ length: PROGRAM_LENGTH }, (_, i): ProgramDayState => {
-    const day = i + 1;
-    if (day <= done) return 'done';
-    if (next && day === next.day) return next.available ? 'today' : 'tomorrow';
-    return 'locked';
+  const focus = next?.day ?? Math.max(done, 1);
+  const base = Math.floor((focus - 1) / PROGRAM_WINDOW) * PROGRAM_WINDOW;
+  const days = Array.from({ length: PROGRAM_WINDOW }, (_, i) => {
+    const day = base + i + 1;
+    const state: ProgramDayState = day <= done ? 'done' : next && day === next.day ? (next.available ? 'today' : 'tomorrow') : 'locked';
+    return { day, state };
   });
 
-  return {
-    streak,
-    done,
-    next,
-    days,
-    missed: done > 0 && next !== null && streak === 0,
-    milestone: done === PROGRAM_MILESTONE,
-  };
+  return { streak, done, finished, next, days, missed: done > 0 && next !== null && streak === 0 };
 }

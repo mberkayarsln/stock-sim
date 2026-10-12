@@ -1,8 +1,8 @@
 import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
-import { CONTENT, LEVELS, LESSON_BY_ID, Lesson, lessonEntry } from './content';
+import { CONTENT, LEVELS, LESSON_BY_ID, LESSON_ORDER, Lesson, lessonEntry } from './content';
 import { Language } from '../common/i18n/language';
-import { PROGRAM_LENGTH, ProgramDayState, ProgramState, programState } from './program';
+import { ProgramDayState, ProgramState, programState } from './program';
 
 export interface LessonRef {
   id: string;
@@ -45,11 +45,10 @@ export interface ContinueView {
 export interface ProgramView {
   streak: number;
   done: number;
-  total: number;
+  finished: boolean;
   next: { day: number; available: boolean; unlocksAt: string | null } | null;
   days: { day: number; state: ProgramDayState }[];
   missed: boolean;
-  milestone: boolean;
 }
 
 export interface OverviewView {
@@ -83,20 +82,20 @@ export class EducationService {
     return this.isUnlocked(id, await this.completedIds(userId), entry.level.soon);
   }
 
-  private async programState(userId: string): Promise<ProgramState> {
+  private async programState(userId: string, checkFinished = true): Promise<ProgramState> {
     const rows = await this.prisma.programDay.findMany({ where: { userId }, select: { day: true, completedAt: true } });
-    return programState(rows, new Date());
+    const finished = checkFinished && (await this.prisma.lessonProgress.count({ where: { userId } })) >= LESSON_ORDER.length;
+    return programState(rows, new Date(), finished);
   }
 
   private programView(state: ProgramState): ProgramView {
     return {
       streak: state.streak,
       done: state.done,
-      total: PROGRAM_LENGTH,
+      finished: state.finished,
       next: state.next ? { day: state.next.day, available: state.next.available, unlocksAt: state.next.unlocksAt?.toISOString() ?? null } : null,
-      days: state.days.map((dayState, i) => ({ day: i + 1, state: dayState })),
+      days: state.days,
       missed: state.missed,
-      milestone: state.milestone,
     };
   }
 
@@ -205,7 +204,7 @@ export class EducationService {
       create: { userId, lessonId: id },
     });
     if (!existing) {
-      const state = await this.programState(userId);
+      const state = await this.programState(userId, false);
       if (state.next?.available) {
         await this.prisma.programDay.createMany({ data: [{ userId, day: state.next.day, lessonId: id }], skipDuplicates: true });
       }

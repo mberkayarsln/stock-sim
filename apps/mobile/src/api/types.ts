@@ -211,11 +211,10 @@ export type ProgramDayState = 'done' | 'today' | 'tomorrow' | 'locked';
 export interface ProgramView {
   streak: number;
   done: number;
-  total: number;
+  finished: boolean;
   next: { day: number; available: boolean; unlocksAt: string | null } | null;
   days: { day: number; state: ProgramDayState }[];
   missed: boolean;
-  milestone: boolean;
 }
 
 export interface EducationOverview {
