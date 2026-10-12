@@ -10,6 +10,7 @@ import { useEducationOverview } from '@/api/hooks';
 import { LessonListItem, LevelView } from '@/api/types';
 import { useTranslation } from 'react-i18next';
 import { TipCard } from '@/components/tip-card';
+import { StreakCard } from '@/components/streak-card';
 
 export default function LearnScreen() {
   const theme = useTheme();
@@ -40,12 +41,8 @@ export default function LearnScreen() {
           <ListRowSkeleton count={5} />
         ) : data ? (
           <>
-            <View style={styles.streakRow}>
-              <View style={{ gap: 2 }}>
-                <AppText variant="emphasis" tabular>{t('learn.streak', { n: data.streak })}</AppText>
-                <AppText variant="caption" color="muted">{t('learn.completed', { done: data.completedCount, total: data.totalCount })}</AppText>
-              </View>
-            </View>
+            <StreakCard program={data.program} onUnlock={() => overview.refetch()} />
+            <AppText variant="caption" color="muted" style={styles.completed}>{t('learn.completed', { done: data.completedCount, total: data.totalCount })}</AppText>
 
             {data.continue ? (
               <View style={[styles.continueCard, { backgroundColor: c.surface }]}>
@@ -145,7 +142,7 @@ function LockIcon({ color }: { color: string }) {
 
 const styles = StyleSheet.create({
   head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 52, paddingLeft: 16, paddingRight: 8, paddingTop: 8 },
-  streakRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingTop: 12 },
+  completed: { paddingHorizontal: 16, paddingTop: 10 },
   continueCard: { marginHorizontal: 16, marginTop: 20, padding: 16, borderRadius: 16, gap: 12 },
   continueBtn: { height: 48, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   secTitle: { paddingHorizontal: 16, paddingTop: 28, paddingBottom: 8 },

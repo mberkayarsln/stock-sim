@@ -2,6 +2,7 @@ import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/commo
 import { PrismaService } from '../prisma/prisma.service';
 import { CONTENT, LEVELS, LESSON_BY_ID, Lesson, lessonEntry } from './content';
 import { Language } from '../common/i18n/language';
+import { PROGRAM_LENGTH, ProgramDayState, ProgramState, programState } from './program';
 
 export interface LessonRef {
   id: string;
@@ -41,8 +42,18 @@ export interface ContinueView {
   steps: number;
 }
 
-export interface OverviewView {
+export interface ProgramView {
   streak: number;
+  done: number;
+  total: number;
+  next: { day: number; available: boolean; unlocksAt: string | null } | null;
+  days: { day: number; state: ProgramDayState }[];
+  missed: boolean;
+  milestone: boolean;
+}
+
+export interface OverviewView {
+  program: ProgramView;
   completedCount: number;
   totalCount: number;
   continue: ContinueView | null;
@@ -72,6 +83,23 @@ export class EducationService {
     return this.isUnlocked(id, await this.completedIds(userId), entry.level.soon);
   }
 
+  private async programState(userId: string): Promise<ProgramState> {
+    const rows = await this.prisma.programDay.findMany({ where: { userId }, select: { day: true, completedAt: true } });
+    return programState(rows, new Date());
+  }
+
+  private programView(state: ProgramState): ProgramView {
+    return {
+      streak: state.streak,
+      done: state.done,
+      total: PROGRAM_LENGTH,
+      next: state.next ? { day: state.next.day, available: state.next.available, unlocksAt: state.next.unlocksAt?.toISOString() ?? null } : null,
+      days: state.days.map((dayState, i) => ({ day: i + 1, state: dayState })),
+      missed: state.missed,
+      milestone: state.milestone,
+    };
+  }
+
   private async completedIds(userId: string): Promise<Set<string>> {
     const rows = await this.prisma.lessonProgress.findMany({ where: { userId }, select: { lessonId: true } });
     return new Set(rows.map((r) => r.lessonId));
@@ -79,7 +107,7 @@ export class EducationService {
 
   async getOverview(userId: string, lang: Language): Promise<OverviewView> {
     const done = await this.completedIds(userId);
-    const streak = await this.streak(userId);
+    const program = await this.programState(userId);
     const taskRows = await this.prisma.lessonProgress.findMany({
       where: { userId, taskCompletedAt: { not: null } },
       select: { lessonId: true },
@@ -135,7 +163,7 @@ export class EducationService {
     }
 
     const totalCount = LEVELS.reduce((s, l) => s + l.lessons.length, 0);
-    return { streak, completedCount: done.size, totalCount, continue: cont, levels };
+    return { program: this.programView(program), completedCount: done.size, totalCount, continue: cont, levels };
   }
 
   async getLesson(userId: string, id: string, lang: Language) {
@@ -170,11 +198,18 @@ export class EducationService {
     if (!entry) {
       throw new NotFoundException('Lesson not found');
     }
+    const existing = await this.prisma.lessonProgress.findUnique({ where: { userId_lessonId: { userId, lessonId: id } }, select: { id: true } });
     await this.prisma.lessonProgress.upsert({
       where: { userId_lessonId: { userId, lessonId: id } },
       update: {},
       create: { userId, lessonId: id },
     });
+    if (!existing) {
+      const state = await this.programState(userId);
+      if (state.next?.available) {
+        await this.prisma.programDay.createMany({ data: [{ userId, day: state.next.day, lessonId: id }], skipDuplicates: true });
+      }
+    }
     return { completed: true };
   }
 
@@ -210,15 +245,5 @@ export class EducationService {
       previousLevelComplete = level.lessons.length > 0 && level.lessons.every((l) => done.has(l.id));
     }
     return false;
-  }
-
-  private async streak(userId: string): Promise<number> {
-    const rows = await this.prisma.lessonProgress.findMany({ where: { userId }, select: { completedAt: true } });
-    const days = new Set(
-      rows.map((r) =>
-        new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(r.completedAt),
-      ),
-    );
-    return days.size;
   }
 }
