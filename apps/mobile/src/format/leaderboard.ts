@@ -3,11 +3,17 @@ import { formatNumber, pct } from './money';
 
 const MINUS = '−';
 
+export function returnDecimals(abs: number): number {
+  if (abs === 0) return 2;
+  if (abs >= 1) return 1;
+  return Math.min(6, Math.max(2, -Math.floor(Math.log10(abs)) + 1));
+}
+
 export function formatReturn(value: string): string {
   const n = Number(value);
   if (!Number.isFinite(n)) return '—';
   const sign = n > 0 ? '+' : n < 0 ? MINUS : '';
-  return `${sign}${pct(formatNumber(Math.abs(n), 1))}`;
+  return `${sign}${pct(formatNumber(Math.abs(n), returnDecimals(Math.abs(n))))}`;
 }
 
 export function formatProfit(value: string): string {
