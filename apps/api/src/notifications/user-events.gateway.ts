@@ -4,6 +4,7 @@ import { Server, Socket } from 'socket.io';
 import { SupabaseTokenVerifier } from '../common/auth/supabase-token.verifier';
 import { UserService } from '../user/user.service';
 import { ORDER_FILLED, OrderFilledEvent } from '../matching/events';
+import { LEADERBOARD_UPDATED } from '../leaderboard/leaderboard.events';
 
 const room = (userId: string) => `user:${userId}`;
 
@@ -37,6 +38,11 @@ export class UserEventsGateway implements OnGatewayConnection {
   @OnEvent(ORDER_FILLED)
   onFilled(event: OrderFilledEvent): void {
     this.server.to(room(event.userId)).emit('order.filled', { orderId: event.orderId });
+  }
+
+  @OnEvent(LEADERBOARD_UPDATED)
+  onLeaderboardUpdated(): void {
+    this.server?.emit('leaderboard.updated');
   }
 
   notificationCreated(userId: string): void {

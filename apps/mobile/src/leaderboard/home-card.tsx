@@ -57,7 +57,7 @@ export function LeaderboardHomeCard() {
             <AppText variant="caption" color="muted" tabular>{t('leaderboard.outOf', { n: formatCount(data.total) })}</AppText>
           </>
         ) : (
-          <AppText variant="body" style={{ fontWeight: '500' }}>{t('leaderboard.emptyTitle')}</AppText>
+          <AppText variant="body" style={{ fontWeight: '500' }}>{t('leaderboard.computingTitle')}</AppText>
         )}
       </View>
       <AppText style={{ fontSize: 20, color: c.muted }}>›</AppText>

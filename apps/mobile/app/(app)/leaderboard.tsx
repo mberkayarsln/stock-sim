@@ -143,7 +143,7 @@ function PeriodCard({ data }: { data: LeaderboardView }) {
   const now = useMinuteTick();
 
   const label = data.period === 'WEEK' ? t('leaderboard.thisWeek') : data.period === 'MONTH' ? formatMonth(data.key) : data.key;
-  const empty = !data.started || (data.total === 0 && !data.me);
+  const empty = !data.started || (data.total === 0 && !data.me && !data.eligible);
   const endedTitle = data.period === 'WEEK' ? t('leaderboard.weekEnded') : data.period === 'MONTH' ? t('leaderboard.monthEnded') : t('leaderboard.yearEnded');
   const nextKey = data.period === 'WEEK' ? 'leaderboard.nextWeek' : data.period === 'MONTH' ? 'leaderboard.nextMonth' : 'leaderboard.nextYear';
   const nextWhen = formatWhen(data.nextStartsAt, data.period !== 'WEEK');
@@ -180,7 +180,7 @@ function PeriodCard({ data }: { data: LeaderboardView }) {
           {!data.visible ? <AppText variant="caption" color="muted">{t('leaderboard.hiddenNote')}</AppText> : null}
         </View>
       ) : (
-        <Message title={t('leaderboard.emptyTitle')} body={t('leaderboard.emptyBody')} />
+        <Message title={t('leaderboard.computingTitle')} body={t('leaderboard.computingBody')} />
       )}
 
       {empty && !data.ended ? null : (

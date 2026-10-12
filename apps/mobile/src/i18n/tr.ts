@@ -95,6 +95,8 @@ export const tr = {
     goDiscover: 'Keşfet\'e git',
     emptyTitle: 'Bu dönemde henüz sıralama yok',
     emptyBody: 'İlk sonuçlar seans açıldıktan sonra görünür.',
+    computingTitle: 'Sıranız hesaplanıyor…',
+    computingBody: 'İşleminiz gerçekleşti; sıranız birkaç saniye içinde burada görünecek.',
     hiddenNote: 'Listede gizlisiniz; sıranız yalnızca size görünür.',
     topThree: 'İlk üç',
     weekWinners: 'Bu haftanın kazananları',

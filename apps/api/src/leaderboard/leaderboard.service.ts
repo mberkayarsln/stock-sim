@@ -12,12 +12,12 @@ import { LEADERBOARD_VISIBILITY_CHANGED } from '../user/user.events';
 import { ORDER_FILLED } from '../matching/events';
 import { etDay, isComputable, periodInfo, PeriodInfo } from './periods';
 import { rankCandidates } from './ranking';
-import { LEADERBOARD_PERIOD_CLOSED, LeaderboardPeriodClosedEvent } from './leaderboard.events';
+import { LEADERBOARD_PERIOD_CLOSED, LEADERBOARD_UPDATED, LeaderboardPeriodClosedEvent } from './leaderboard.events';
 
 const CURRENCY = 'USD' as const;
 const PERIODS: LeaderboardPeriod[] = ['WEEK', 'MONTH', 'YEAR'];
 const TOP_LIMIT = 100;
-export const FILL_RECOMPUTE_DELAY_MS = 30_000;
+export const FILL_RECOMPUTE_DELAY_MS = 1_000;
 
 export interface LeaderboardRow {
   rank: number;
@@ -62,6 +62,7 @@ function displayName(user: NamedUser, lang: Language): string {
 export class LeaderboardService implements OnApplicationBootstrap {
   private readonly logger = new Logger(LeaderboardService.name);
   private running: Promise<void> | null = null;
+  private rerun = false;
   private pendingFill: ReturnType<typeof setTimeout> | null = null;
 
   constructor(
@@ -133,12 +134,26 @@ export class LeaderboardService implements OnApplicationBootstrap {
     this.logger.log(`Equity snapshot stored for ${equity.size} users`);
   }
 
-  async recompute(now = new Date()): Promise<void> {
-    if (this.running) return this.running;
-    this.running = this.computeAll(now).finally(() => {
+  async recompute(now?: Date): Promise<void> {
+    if (this.running) {
+      this.rerun = true;
+      return this.running;
+    }
+    this.running = this.computeUntilSettled(now).finally(() => {
       this.running = null;
     });
     return this.running;
+  }
+
+  private async computeUntilSettled(now?: Date): Promise<void> {
+    let at = now ?? new Date();
+    for (;;) {
+      this.rerun = false;
+      await this.computeAll(at);
+      this.emitter.emit(LEADERBOARD_UPDATED);
+      if (!this.rerun) return;
+      at = new Date();
+    }
   }
 
   private async computeAll(now: Date): Promise<void> {

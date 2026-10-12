@@ -97,6 +97,8 @@ export const en: Messages = {
     goDiscover: 'Go to Discover',
     emptyTitle: 'No rankings for this period yet',
     emptyBody: 'The first results appear after the session opens.',
+    computingTitle: 'Calculating your rank…',
+    computingBody: 'Your order filled; your place appears here in a few seconds.',
     hiddenNote: 'You are hidden from the list; only you can see your place.',
     topThree: 'Top three',
     weekWinners: 'This week\'s winners',
