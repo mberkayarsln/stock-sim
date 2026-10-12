@@ -95,7 +95,7 @@ export default function SignIn() {
       >
         <View style={styles.logoRow}>
           <Image source={require('../../assets/images/icon.png')} style={styles.logo} />
-          <AppText variant="emphasis">Borsa Sim</AppText>
+          <AppText variant="emphasis">Stock Market Simulator</AppText>
         </View>
 
         <View style={{ gap: 8, marginTop: 16 }}>
