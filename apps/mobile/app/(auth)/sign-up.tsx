@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleProp, StyleSheet, TextInput, View, ViewStyle } from 'react-native';
+import { ActivityIndicator, Platform, Pressable, ScrollView, StyleProp, StyleSheet, TextInput, View, ViewStyle } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { supabase } from '@/auth/supabase';
@@ -97,7 +97,7 @@ export default function SignUp() {
   }
 
   return (
-    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
       <View style={styles.nav}>
         <Pressable onPress={() => router.back()} hitSlop={6} style={styles.back}>
           <AppText variant="emphasis" color="brandText">{t('auth.backLink')}</AppText>
@@ -105,6 +105,7 @@ export default function SignUp() {
       </View>
 
       <ScrollView
+        automaticallyAdjustKeyboardInsets
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="interactive"
         contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: insets.bottom + 32, gap: 20, flexGrow: 1 }}
@@ -204,7 +205,7 @@ export default function SignUp() {
           </AppText>
         </Pressable>
       </ScrollView>
-    </KeyboardAvoidingView>
+    </View>
   );
 }
 

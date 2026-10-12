@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -59,13 +59,13 @@ export default function VerifyEmail() {
   }
 
   return (
-    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
       <View style={styles.nav}>
         <Pressable onPress={() => router.back()} hitSlop={6} style={styles.back}>
           <AppText variant="emphasis" color="brandText">{t('auth.backLink')}</AppText>
         </Pressable>
       </View>
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.body, { paddingBottom: insets.bottom + 32 }]}>
+      <ScrollView automaticallyAdjustKeyboardInsets keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.body, { paddingBottom: insets.bottom + 32 }]}>
         <MailIcon />
         <View style={{ gap: 8 }}>
           <AppText style={styles.title}>{t('verify.title')}</AppText>
@@ -98,7 +98,7 @@ export default function VerifyEmail() {
           </AppText>
         </AppText>
       </ScrollView>
-    </KeyboardAvoidingView>
+    </View>
   );
 }
 
