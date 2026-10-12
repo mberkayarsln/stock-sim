@@ -18,6 +18,8 @@ interface SocketContextValue {
   unsubscribe: (symbols: string[]) => void;
 }
 
+const LEADERBOARD_REFRESH_MS = 35_000;
+
 function invalidate(keys: string[]): void {
   for (const key of keys) {
     queryClient.invalidateQueries({ queryKey: [key] });
@@ -26,7 +28,8 @@ function invalidate(keys: string[]): void {
 
 function onOrderFilled(): void {
   successHaptic();
-  invalidate(['orders', 'portfolio', 'positions', 'insight']);
+  invalidate(['orders', 'portfolio', 'positions', 'insight', 'leaderboard']);
+  setTimeout(() => invalidate(['leaderboard']), LEADERBOARD_REFRESH_MS);
 }
 
 function onAccountChanged(): void {

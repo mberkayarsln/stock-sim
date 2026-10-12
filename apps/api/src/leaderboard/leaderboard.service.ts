@@ -9,6 +9,7 @@ import { Language } from '../common/i18n/language';
 import { PortfolioService } from '../portfolio/portfolio.service';
 import { MarketCalendar } from '../matching/calendar/market-calendar';
 import { LEADERBOARD_VISIBILITY_CHANGED } from '../user/user.events';
+import { ORDER_FILLED } from '../matching/events';
 import { etDay, isComputable, periodInfo, PeriodInfo } from './periods';
 import { rankCandidates } from './ranking';
 import { LEADERBOARD_PERIOD_CLOSED, LeaderboardPeriodClosedEvent } from './leaderboard.events';
@@ -16,6 +17,7 @@ import { LEADERBOARD_PERIOD_CLOSED, LeaderboardPeriodClosedEvent } from './leade
 const CURRENCY = 'USD' as const;
 const PERIODS: LeaderboardPeriod[] = ['WEEK', 'MONTH', 'YEAR'];
 const TOP_LIMIT = 100;
+export const FILL_RECOMPUTE_DELAY_MS = 30_000;
 
 export interface LeaderboardRow {
   rank: number;
@@ -60,6 +62,7 @@ function displayName(user: NamedUser, lang: Language): string {
 export class LeaderboardService implements OnApplicationBootstrap {
   private readonly logger = new Logger(LeaderboardService.name);
   private running: Promise<void> | null = null;
+  private pendingFill: ReturnType<typeof setTimeout> | null = null;
 
   constructor(
     private readonly prisma: PrismaService,
@@ -102,6 +105,15 @@ export class LeaderboardService implements OnApplicationBootstrap {
       results: entries.map((e) => ({ userId: e.userId, rank: e.rank, returnPct: e.returnPct.toString() })),
     };
     this.emitter.emit(LEADERBOARD_PERIOD_CLOSED, event);
+  }
+
+  @OnEvent(ORDER_FILLED)
+  onOrderFilled(): void {
+    if (this.pendingFill) return;
+    this.pendingFill = setTimeout(() => {
+      this.pendingFill = null;
+      void this.recompute().catch((error) => this.logger.warn(`Leaderboard compute after fill failed: ${String(error)}`));
+    }, FILL_RECOMPUTE_DELAY_MS);
   }
 
   @OnEvent(LEADERBOARD_VISIBILITY_CHANGED)
