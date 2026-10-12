@@ -21,10 +21,12 @@ import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { useToast } from '@/components/toast';
 import { useTranslation } from 'react-i18next';
+import { useKeyboardAnchor } from '@/hooks/use-keyboard-anchor';
 
 export default function SignIn() {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
+  const { scrollRef, onAnchorLayout } = useKeyboardAnchor();
   const toast = useToast();
   const { t } = useTranslation();
   const c = theme.colors;
@@ -85,6 +87,7 @@ export default function SignIn() {
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
       <ScrollView
+        ref={scrollRef}
         automaticallyAdjustKeyboardInsets
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="interactive"
@@ -132,7 +135,7 @@ export default function SignIn() {
           <View style={[styles.line, { backgroundColor: c.border }]} />
         </View>
 
-        <View style={{ gap: 12 }}>
+        <View style={{ gap: 12 }} onLayout={onAnchorLayout}>
           <View style={{ gap: 6 }}>
             <AppText variant="caption" color="muted">{t('auth.email')}</AppText>
             <TextInput
