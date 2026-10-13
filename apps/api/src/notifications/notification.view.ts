@@ -9,6 +9,8 @@ export interface NotificationView {
   body: string;
   read: boolean;
   orderId: string | null;
+  leaderboard: { key: string; rank: number; returnPct: string } | null;
+  priceDirection: 'up' | 'down' | null;
   createdAt: string;
 }
 
@@ -20,7 +22,7 @@ const KIND_MAP: Record<NotificationKind, NotificationClientKind> = {
   LEADERBOARD_RESULT: 'leaderboard',
 };
 
-export function toNotificationView(row: Notification): NotificationView {
+export function toNotificationView(row: Notification, priceDirection: 'up' | 'down' | null = null): NotificationView {
   return {
     id: row.id,
     kind: KIND_MAP[row.kind],
@@ -28,6 +30,11 @@ export function toNotificationView(row: Notification): NotificationView {
     body: row.body,
     read: row.read,
     orderId: row.orderId,
+    leaderboard:
+      row.leaderboardKey && row.leaderboardRank !== null && row.leaderboardReturn !== null
+        ? { key: row.leaderboardKey, rank: row.leaderboardRank, returnPct: row.leaderboardReturn.toString() }
+        : null,
+    priceDirection,
     createdAt: row.createdAt.toISOString(),
   };
 }

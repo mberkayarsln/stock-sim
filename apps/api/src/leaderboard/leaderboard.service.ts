@@ -234,7 +234,7 @@ export class LeaderboardService implements OnApplicationBootstrap {
       total,
       eligible,
       visible: user?.leaderboardVisible ?? true,
-      me: mine ? { rank: mine.rank, returnPct: mine.returnPct.toString(), profit: mine.profit.toString() } : null,
+      me: mine && user?.leaderboardVisible !== false ? { rank: mine.rank, returnPct: mine.returnPct.toString(), profit: mine.profit.toString() } : null,
       rows: rows.map((r) => ({
         rank: r.rank,
         name: displayName(r.user, lang),
@@ -258,7 +258,7 @@ export class LeaderboardService implements OnApplicationBootstrap {
       eligible,
       visible: user?.leaderboardVisible ?? true,
       total,
-      me: mine ? { rank: mine.rank, returnPct: mine.returnPct.toString(), profit: mine.profit.toString() } : null,
+      me: mine && user?.leaderboardVisible !== false ? { rank: mine.rank, returnPct: mine.returnPct.toString(), profit: mine.profit.toString() } : null,
     };
   }
 

@@ -192,7 +192,7 @@ export class EducationService {
     };
   }
 
-  async complete(userId: string, id: string): Promise<{ completed: boolean }> {
+  async complete(userId: string, id: string): Promise<{ completed: boolean; programDay: number | null }> {
     const entry = LESSON_BY_ID.get(id);
     if (!entry) {
       throw new NotFoundException('Lesson not found');
@@ -203,13 +203,15 @@ export class EducationService {
       update: {},
       create: { userId, lessonId: id },
     });
+    let programDay: number | null = null;
     if (!existing) {
       const state = await this.programState(userId, false);
       if (state.next?.available) {
-        await this.prisma.programDay.createMany({ data: [{ userId, day: state.next.day, lessonId: id }], skipDuplicates: true });
+        const created = await this.prisma.programDay.createMany({ data: [{ userId, day: state.next.day, lessonId: id }], skipDuplicates: true });
+        if (created.count > 0) programDay = state.next.day;
       }
     }
-    return { completed: true };
+    return { completed: true, programDay };
   }
 
   async completeTask(userId: string, id: string): Promise<{ taskCompleted: boolean }> {

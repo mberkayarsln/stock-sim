@@ -144,7 +144,7 @@ export class NotificationsService {
       const order = row.orderId ? byId.get(row.orderId) : undefined;
       if (order) return toNotificationView({ ...row, ...this.build(order, row.kind, lang) });
       const alert = row.priceAlertId ? alertById.get(row.priceAlertId) : undefined;
-      if (alert) return toNotificationView({ ...row, ...this.buildAlert(alert, lang) });
+      if (alert) return toNotificationView({ ...row, ...this.buildAlert(alert, lang) }, alert.direction === 'ABOVE' ? 'up' : 'down');
       if (row.leaderboardRank !== null && row.leaderboardReturn !== null) {
         return toNotificationView({ ...row, ...this.buildLeaderboard(row.leaderboardRank, row.leaderboardReturn, lang) });
       }
