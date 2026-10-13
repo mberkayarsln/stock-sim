@@ -22,6 +22,7 @@ import {
   LeaderboardPeriodParam,
   LeaderboardSummary,
   LeaderboardView,
+  MarketStatus,
 } from './types';
 import { Timeframe, TIMEFRAMES } from '@/format/timeframe';
 import { useScreenFocused } from '@/hooks/use-screen-focused';
@@ -213,6 +214,15 @@ export function useLeaderboard(period: LeaderboardPeriodParam) {
   });
 }
 
+export function useMarketStatus() {
+  return useQuery({
+    queryKey: ['market', 'status'],
+    queryFn: () => apiFetch<MarketStatus>('/market/status'),
+    staleTime: 60_000,
+    refetchInterval: 60_000,
+  });
+}
+
 export function useLeaderboardSummary() {
   return useQuery({
     queryKey: ['leaderboard', 'summary'],
@@ -269,7 +279,7 @@ export function useLesson(id: string) {
 export function useCompleteLesson() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (id: string) => apiFetch<{ completed: boolean }>(`/education/lessons/${id}/complete`, { method: 'POST' }),
+    mutationFn: (id: string) => apiFetch<{ completed: boolean; programDay: number | null }>(`/education/lessons/${id}/complete`, { method: 'POST' }),
     onSuccess: () => qc.invalidateQueries({ queryKey: ['education'] }),
   });
 }

@@ -54,9 +54,3 @@ export function formatWhen(iso: string, withDate: boolean): string {
     : new Intl.DateTimeFormat(locale(), { weekday: 'short' }).format(date);
   return `${day} ${formatClock(iso)}`;
 }
-
-export function formatMonth(key: string): string {
-  const [y, m] = key.split('-').map(Number);
-  const name = new Intl.DateTimeFormat(locale(), { month: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, 1)));
-  return name.charAt(0).toLocaleUpperCase(locale()) + name.slice(1);
-}

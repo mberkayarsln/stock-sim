@@ -5,6 +5,7 @@ import { ActivityIndicator, View } from 'react-native';
 import { useAuth } from '@/auth/auth-provider';
 import { Onboarding } from '@/onboarding/onboarding';
 import { TaskCompleteModal } from '@/guide/task-complete-modal';
+import { FirstTradeSheet } from '@/celebrations/first-trade-sheet';
 import { GuideTouchBoundary } from '@/guide/guide-target';
 import { useTaskGuide } from '@/guide/task-guide';
 import { TourOverlay } from '@/tour/tour-overlay';
@@ -98,6 +99,7 @@ export default function AppLayout() {
   return (
     <GuideTouchBoundary>
     <TaskCompleteModal />
+    {userId ? <FirstTradeSheet userId={userId} /> : null}
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name="(tabs)" />
       <Stack.Screen name="watchlist" />

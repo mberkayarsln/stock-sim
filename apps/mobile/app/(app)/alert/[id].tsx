@@ -4,6 +4,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '@/theme/theme-provider';
+import { Illustration } from '@/illustrations/themed-svg';
 import { AppText } from '@/components/app-text';
 import { useToast } from '@/components/toast';
 import { useCreatePriceAlert, useDeletePriceAlert, useInstrument, usePriceAlerts, useQuote } from '@/api/hooks';
@@ -92,7 +93,10 @@ export default function PriceAlertScreen() {
         <View style={{ gap: 8 }}>
           <AppText variant="emphasis">{t('alert.active')}</AppText>
           {(alerts.data ?? []).length === 0 ? (
-            <AppText variant="body" color="muted">{t('alert.empty')}</AppText>
+            <View style={{ alignItems: 'center', gap: 4, paddingVertical: 8 }}>
+              <Illustration name="empty-alerts" style={{ width: 88 }} />
+              <AppText variant="body" color="muted" style={{ textAlign: 'center' }}>{t('alert.empty')}</AppText>
+            </View>
           ) : (
             <View style={{ borderTopWidth: 1, borderTopColor: c.border }}>
               {(alerts.data ?? []).map((a) => (

@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Line, Path } from 'react-native-svg';
 import { useTheme } from '@/theme/theme-provider';
+import { Illustration } from '@/illustrations/themed-svg';
 import { AppText } from '@/components/app-text';
 import { COMMISSION_RATE } from '@/api/config';
 import { formatNumber, pct } from '@/format/money';
@@ -73,9 +74,10 @@ export default function HelpScreen() {
               </View>
             );
           }) : (
-            <AppText variant="body" color="muted" style={{ padding: 16, borderBottomWidth: 1, borderBottomColor: c.border }}>
-              {t('help.noResults')}
-            </AppText>
+            <View style={{ alignItems: 'center', gap: 4, padding: 16, borderBottomWidth: 1, borderBottomColor: c.border }}>
+              <Illustration name="empty-search" style={{ width: 88 }} />
+              <AppText variant="body" color="muted" style={{ textAlign: 'center' }}>{t('help.noResults')}</AppText>
+            </View>
           )}
         </View>
 

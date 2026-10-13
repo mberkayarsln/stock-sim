@@ -9,7 +9,6 @@ import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { useToast } from '@/components/toast';
 import { CODE_LENGTH, CodeInput } from '@/components/code-input';
-import { MailIcon } from '@/components/mail-icon';
 import { PrimaryButton } from '@/components/primary-button';
 import { useFocusAfterTransition } from '@/hooks/use-focus-after-transition';
 
@@ -66,7 +65,6 @@ export default function VerifyEmail() {
         </Pressable>
       </View>
       <ScrollView automaticallyAdjustKeyboardInsets keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.body, { paddingBottom: insets.bottom + 32 }]}>
-        <MailIcon />
         <View style={{ gap: 8 }}>
           <AppText style={styles.title}>{t('verify.title')}</AppText>
           <AppText variant="body" color="muted" style={{ lineHeight: 22 }}>

@@ -248,7 +248,14 @@ export interface NotificationView {
   body: string;
   read: boolean;
   orderId: string | null;
+  leaderboard: { key: string; rank: number; returnPct: string } | null;
+  priceDirection: 'up' | 'down' | null;
   createdAt: string;
+}
+
+export interface MarketStatus {
+  open: boolean;
+  nextOpen: string;
 }
 
 export interface InsightView {

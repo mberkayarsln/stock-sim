@@ -15,6 +15,7 @@ import { useSymbolSubscription } from '@/ws/use-symbol-subscription';
 import { usePriceStore } from '@/ws/price-store';
 import { Skeleton, ListRowSkeleton } from '@/components/skeleton';
 import { StockLogo } from '@/components/stock-logo';
+import { Illustration } from '@/illustrations/themed-svg';
 import { CurrencyFlag } from '@/components/currency-flag';
 import { GuideTarget } from '@/guide/guide-target';
 import { startsFromHoldings, useTaskGuide } from '@/guide/task-guide';
@@ -127,11 +128,7 @@ export default function HomeScreen() {
           ))}
           {!positionsQ.isLoading && positions.length > 0 ? (
             <View style={styles.ccyRow}>
-              <View style={[styles.holdingsIcon, { backgroundColor: c.surface, borderColor: c.border }]}>
-                <Svg width={18} height={18} viewBox="0 0 20 20" fill="none" stroke={c.brandText} strokeWidth={1.8} strokeLinecap="round">
-                  <Path d="M4 16V11M10 16V5M16 16V8" />
-                </Svg>
-              </View>
+              <Illustration name="home-holdings" style={{ width: 36 }} />
               <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
                 <AppText variant="bodyMedium" style={{ fontWeight: '500' }}>{t('home.holdings')}</AppText>
                 <AppText variant="caption" color="muted" tabular>{t('common.shares', { n: positions.length, count: positions.length })}</AppText>
@@ -146,6 +143,15 @@ export default function HomeScreen() {
         <AppText variant="emphasis" tabular style={styles.secTitle}>{t('home.myAssets')}{positionsQ.isLoading ? '' : ` · ${positions.length}`}</AppText>
         {positionsQ.isLoading ? (
           <ListRowSkeleton count={3} />
+        ) : positions.length === 0 ? (
+          <View style={styles.empty}>
+            <Illustration name="empty-portfolio" style={styles.emptyArt} />
+            <AppText variant="emphasis">{t('home.emptyTitle')}</AppText>
+            <AppText variant="body" color="muted" style={{ textAlign: 'center' }}>{t('home.emptyDesc')}</AppText>
+            <Pressable onPress={() => router.push('/(app)/(tabs)/discover')} hitSlop={8} style={styles.emptyLink}>
+              <AppText variant="bodyMedium" style={{ color: c.brandText, fontWeight: '600' }}>{t('home.emptyAction')}</AppText>
+            </Pressable>
+          </View>
         ) : (
         <View style={{ borderTopWidth: 1, borderTopColor: c.border }}>
           {positions.map((p) => {
@@ -188,11 +194,7 @@ export default function HomeScreen() {
         <AppText variant="emphasis" style={[styles.secTitle, { paddingTop: 28 }]}>{t('home.lists')}</AppText>
         <View style={{ borderTopWidth: 1, borderBottomWidth: 1, borderColor: c.border }}>
           <Pressable style={styles.listRow} onPress={() => router.push('/(app)/watchlist')}>
-            <View style={[styles.listIcon, { backgroundColor: c.surface }]}>
-              <Svg width={20} height={20} viewBox="0 0 20 20" fill="none" stroke={c.brandText} strokeWidth={1.8} strokeLinejoin="round">
-                <Path d="M10 3l2.1 4.4 4.9.6-3.6 3.3.9 4.8L10 13.8 5.7 16.1l.9-4.8L3 8l4.9-.6z" />
-              </Svg>
-            </View>
+            <Illustration name="home-watchlist" style={{ width: 40 }} />
             <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
               <AppText variant="bodyMedium" style={{ fontWeight: '500' }}>{t('home.watchlist')}</AppText>
               <AppText variant="caption" color="muted" tabular>{t('common.shares', { n: (watchlist.data ?? []).length, count: (watchlist.data ?? []).length })}</AppText>
@@ -212,10 +214,11 @@ const styles = StyleSheet.create({
   dot: { position: 'absolute', top: 11, right: 12, width: 7, height: 7, borderRadius: 4, borderWidth: 1.5 },
   equity: { paddingHorizontal: 16, paddingTop: 20, paddingBottom: 16, gap: 6 },
   big: { fontSize: 40, fontWeight: '600', letterSpacing: -0.8, lineHeight: 44 },
-  holdingsIcon: { width: 36, height: 36, borderRadius: 18, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   ccyRow: { flexDirection: 'row', alignItems: 'center', gap: 12, height: 60, paddingHorizontal: 8 },
   secTitle: { paddingHorizontal: 16, paddingTop: 24, paddingBottom: 8 },
+  empty: { alignItems: 'center', gap: 6, paddingTop: 0, paddingHorizontal: 24 },
+  emptyArt: { width: 96, marginBottom: 2 },
+  emptyLink: { height: 40, justifyContent: 'center' },
   posRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 10, borderBottomWidth: 1 },
   listRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 10 },
-  listIcon: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
 });

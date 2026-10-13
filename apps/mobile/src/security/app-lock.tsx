@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { AppState, Image, Pressable, StyleSheet, View } from 'react-native';
+import { AppState, Pressable, StyleSheet, View } from 'react-native';
 import * as LocalAuthentication from 'expo-local-authentication';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '@/theme/theme-provider';
+import { Illustration } from '@/illustrations/themed-svg';
 import { AppText } from '@/components/app-text';
 
 const STORAGE_KEY = 'app_lock_enabled';
@@ -89,7 +90,7 @@ export function AppLockGate() {
   return (
     <View style={[StyleSheet.absoluteFill, styles.overlay, { backgroundColor: c.bg }]}>
       <Pressable onPress={tryUnlock} hitSlop={16}>
-        <Image source={require('../../assets/images/icon.png')} style={styles.icon} />
+        <Illustration name="app-lock" style={styles.icon} />
       </Pressable>
       {failed ? (
         <Pressable style={[styles.button, { backgroundColor: c.brand }]} onPress={tryUnlock}>
@@ -102,6 +103,6 @@ export function AppLockGate() {
 
 const styles = StyleSheet.create({
   overlay: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: 32, zIndex: 1000 },
-  icon: { width: 96, height: 96, borderRadius: 22 },
+  icon: { width: 120 },
   button: { position: 'absolute', left: 32, right: 32, bottom: 64, height: 52, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
 });

@@ -1,3 +1,5 @@
+import { OrderRejectedSheet } from '@/orders/order-rejected-sheet';
+import { MarketClosedCard } from '@/components/market-closed-card';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -53,6 +55,7 @@ export default function OrderScreen() {
   const [side, setSide] = useState<OrderSide>(params.side === 'SELL' ? 'SELL' : 'BUY');
   const [type, setType] = useState<OrderType>('MARKET');
   const [tif, setTif] = useState<TimeInForce>('DAY');
+  const [rejection, setRejection] = useState<string | null>(null);
   const [qty, setQty] = useState(1);
   const [limitInput, setLimit] = useState('');
   const limit = limitInput.trim().replace(',', '.');
@@ -96,7 +99,7 @@ export default function OrderScreen() {
         limitPrice: type === 'LIMIT' ? limit : undefined,
       });
       if (order.status === 'REJECTED') {
-        toast.show(order.rejectReason ? t('order.rejectedReason', { reason: rejectReasonText(order.rejectReason) }) : t('order.rejected'));
+        setRejection(order.rejectReason ? rejectReasonText(order.rejectReason) : '');
         return;
       }
       const g = useTaskGuide.getState().active;
@@ -197,6 +200,8 @@ export default function OrderScreen() {
           ) : null}
         </View>
 
+        <MarketClosedCard />
+
         <View style={[styles.summary, { backgroundColor: c.surface }]}>
           <SummaryRow label={t('order.estimated')} value={money(notional)} />
           <SummaryRow label={t('order.commission', { rate: pct(formatNumber(COMMISSION_RATE * 100)) })} value={money(commission)} border />
@@ -215,6 +220,7 @@ export default function OrderScreen() {
           </Pressable>
         </GuideTarget>
       </View>
+      <OrderRejectedSheet reason={rejection} onClose={() => setRejection(null)} />
     </View>
   );
 }

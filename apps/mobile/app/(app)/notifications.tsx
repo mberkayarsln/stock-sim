@@ -2,8 +2,9 @@ import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Circle, Path } from 'react-native-svg';
+import Svg, { Path } from 'react-native-svg';
 import { useTheme } from '@/theme/theme-provider';
+import { Illustration } from '@/illustrations/themed-svg';
 import { AppText } from '@/components/app-text';
 import { useMarkAllNotificationsRead, useMarkNotificationRead, useNotifications } from '@/api/hooks';
 import { NotificationKind, NotificationView } from '@/api/types';
@@ -34,19 +35,19 @@ function groupFor(iso: string): string {
   return 'notifications.groupEarlier';
 }
 
+const BADGES: Record<NotificationKind, string> = {
+  order: 'notif-filled',
+  alert: 'notif-rejected',
+  expired: 'notif-expired',
+  info: 'notif-price',
+  leaderboard: 'notif-leaderboard',
+};
+
 function timeFor(iso: string): string {
   const d = new Date(iso);
   return Date.now() - d.getTime() < DAY ? shortTime(d) : shortDate(d);
 }
 
-function Icon({ kind, color }: { kind: NotificationKind; color: string }) {
-  const p = { stroke: color, strokeWidth: 1.8, fill: 'none' as const, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
-  if (kind === 'order') return <Svg width={18} height={18} viewBox="0 0 20 20"><Path d="M4.5 10.5l3.5 3.5 7.5-8" {...p} /></Svg>;
-  if (kind === 'alert') return <Svg width={18} height={18} viewBox="0 0 20 20"><Path d="M5 8a5 5 0 0110 0v4l1.5 2.5h-13L5 12z" {...p} /><Path d="M8 17h4" {...p} /></Svg>;
-  if (kind === 'leaderboard') return <Svg width={18} height={18} viewBox="0 0 20 20"><Path d="M4 16V10M10 16V5M16 16v-8" {...p} /></Svg>;
-  if (kind === 'expired') return <Svg width={18} height={18} viewBox="0 0 20 20"><Circle cx={10} cy={10} r={7} {...p} /><Path d="M10 6v4l2.5 2" {...p} /></Svg>;
-  return <Svg width={18} height={18} viewBox="0 0 20 20"><Path d="M3 15l4.5-5 3 3L17 6" {...p} /><Path d="M13 6h4v4" {...p} /></Svg>;
-}
 
 export default function NotificationsScreen() {
   const theme = useTheme();
@@ -72,9 +73,6 @@ export default function NotificationsScreen() {
     }
     return order.map((g) => ({ title: g, items: map.get(g)! }));
   }, [visible]);
-
-  const iconStyle = (kind: NotificationKind) =>
-    kind === 'expired' ? { bg: c.surface, color: c.muted } : { bg: c.brandSubtle, color: c.brandText };
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
@@ -117,15 +115,12 @@ export default function NotificationsScreen() {
             <View key={g.title}>
               <AppText variant="caption" color="muted" style={styles.groupTitle}>{t(g.title as never)}</AppText>
               {g.items.map((n) => {
-                const ic = iconStyle(n.kind);
                 return (
                   <Pressable key={n.id} style={styles.rowWrap} onPress={() => {
                     if (!n.read) markOne.mutate(n.id);
                     if (n.kind === 'leaderboard') router.push('/(app)/leaderboard');
                   }}>
-                    <View style={[styles.avatar, { backgroundColor: ic.bg }]}>
-                      <Icon kind={n.kind} color={ic.color} />
-                    </View>
+                    <Illustration name={n.kind === 'info' && n.priceDirection === 'down' ? 'notif-price-down' : BADGES[n.kind]} style={styles.badge} />
                     <View style={[styles.rowInner, { borderBottomColor: c.border }]}>
                       <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
                         <AppText variant="bodyMedium" style={{ fontWeight: n.read ? '500' : '600' }}>{n.title}</AppText>
@@ -143,6 +138,7 @@ export default function NotificationsScreen() {
           ))
         ) : (
           <View style={styles.empty}>
+            <Illustration name="empty-notifications" style={styles.emptyArt} />
             <AppText variant="emphasis">{t('notifications.empty')}</AppText>
             <AppText variant="body" color="muted" style={{ textAlign: 'center' }}>{t('notifications.emptyDesc')}</AppText>
           </View>
@@ -161,8 +157,9 @@ const styles = StyleSheet.create({
   segBtn: { flex: 1, alignItems: 'center', justifyContent: 'center', borderRadius: 7 },
   groupTitle: { paddingHorizontal: 16, paddingTop: 20, paddingBottom: 6, fontWeight: '500' },
   rowWrap: { flexDirection: 'row', alignItems: 'flex-start', gap: 14, paddingHorizontal: 16 },
-  avatar: { width: 40, height: 40, borderRadius: 20, marginTop: 12, alignItems: 'center', justifyContent: 'center' },
+  badge: { width: 40, marginTop: 12 },
   rowInner: { flex: 1, flexDirection: 'row', gap: 12, paddingVertical: 12, borderBottomWidth: 1 },
   dot: { width: 8, height: 8, borderRadius: 4 },
   empty: { alignItems: 'center', gap: 8, paddingVertical: 48, paddingHorizontal: 24 },
+  emptyArt: { width: 140, marginBottom: 8 },
 });

@@ -2,6 +2,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '@/theme/theme-provider';
+import { Illustration } from '@/illustrations/themed-svg';
 import { AppText } from '@/components/app-text';
 import { useLeaderboardSummary } from '@/api/hooks';
 import { formatCount, formatProfit, formatReturn } from '@/format/leaderboard';
@@ -32,6 +33,7 @@ export function LeaderboardHomeCard() {
   if (!data.visible) {
     return (
       <Pressable onPress={open} style={[styles.card, styles.row, { backgroundColor: c.surface }]}>
+        <Illustration name="leaderboard-hidden" style={{ width: 48 }} />
         <View style={{ flex: 1, minWidth: 0, gap: 4 }}>
           <AppText variant="caption" color="muted">{t('leaderboard.weekly')}</AppText>
           <AppText variant="body" style={{ fontWeight: '500' }}>{t('leaderboard.homeHidden')}</AppText>

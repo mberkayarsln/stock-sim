@@ -141,7 +141,7 @@ export default function OrdersScreen() {
             })
           )
         ) : history.length === 0 ? (
-          <Empty art="empty-history" title={t('orders.emptyHistory')} desc={t('orders.emptyHistoryDesc')} />
+          <Empty art="empty-orders" title={t('orders.emptyHistory')} desc={t('orders.emptyHistoryDesc')} />
         ) : (
           history.map((o) => {
             const done = o.status === 'FILLED';

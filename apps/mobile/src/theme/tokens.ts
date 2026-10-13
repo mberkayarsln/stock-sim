@@ -20,6 +20,10 @@ export interface ColorTokens {
   medal2Text: string;
   medal3: string;
   medal3Text: string;
+  medal1Row: string;
+  hero: string;
+  upSubtle: string;
+  downSubtle: string;
 }
 
 export const lightColors: ColorTokens = {
@@ -42,6 +46,10 @@ export const lightColors: ColorTokens = {
   medal2Text: '#4A5361',
   medal3: 'rgba(176,112,64,0.18)',
   medal3Text: '#86502A',
+  medal1Row: 'rgba(201,162,39,0.08)',
+  hero: '#00A38C',
+  upSubtle: 'rgba(22,199,132,0.12)',
+  downSubtle: 'rgba(234,57,67,0.10)',
 };
 
 export const darkColors: ColorTokens = {
@@ -64,6 +72,10 @@ export const darkColors: ColorTokens = {
   medal2Text: '#AEB6C4',
   medal3: 'rgba(201,142,98,0.18)',
   medal3Text: '#C98E62',
+  medal1Row: 'rgba(217,185,90,0.08)',
+  hero: '#00A38C',
+  upSubtle: 'rgba(31,209,144,0.14)',
+  downSubtle: 'rgba(242,84,93,0.14)',
 };
 
 export const typography = {

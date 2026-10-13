@@ -97,7 +97,8 @@ export default function SearchScreen() {
 
         {hasQuery && !search.isLoading && results.length === 0 ? (
           <View style={styles.empty}>
-            <AppText variant="emphasis">{t('search.noResults', { q })}</AppText>
+            <Illustration name="empty-search" style={styles.emptyArt} />
+            <AppText variant="emphasis" style={{ textAlign: 'center' }}>{t('search.noResults', { q })}</AppText>
             <AppText variant="body" color="muted" style={{ textAlign: 'center' }}>{t('search.noResultsDesc')}</AppText>
           </View>
         ) : null}

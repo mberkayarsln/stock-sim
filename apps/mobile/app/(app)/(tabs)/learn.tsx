@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path, Rect } from 'react-native-svg';
 import { useTheme } from '@/theme/theme-provider';
+import { Illustration } from '@/illustrations/themed-svg';
 import { AppText } from '@/components/app-text';
 import { ListRowSkeleton } from '@/components/skeleton';
 import { useEducationOverview } from '@/api/hooks';
@@ -72,6 +73,8 @@ export default function LearnScreen() {
   );
 }
 
+const LEVEL_ICONS = 16;
+
 function LevelRow({ level, open, onToggle, onLesson }: { level: LevelView; open: boolean; onToggle: () => void; onLesson: (l: LessonListItem) => void }) {
   const theme = useTheme();
   const c = theme.colors;
@@ -81,9 +84,13 @@ function LevelRow({ level, open, onToggle, onLesson }: { level: LevelView; open:
   return (
     <View style={{ borderBottomWidth: 1, borderBottomColor: c.border }}>
       <Pressable style={styles.levelRow} onPress={() => canOpen && onToggle()}>
-        <View style={[styles.levelNum, { backgroundColor: c.surface }]}>
-          <AppText variant="bodyMedium" color="muted" tabular style={{ fontWeight: '600' }}>{level.n}</AppText>
-        </View>
+        {level.n <= LEVEL_ICONS ? (
+          <Illustration name={`level-${level.n}`} style={[styles.levelIcon, canOpen ? null : styles.levelIconMuted]} />
+        ) : (
+          <View style={[styles.levelNum, { backgroundColor: c.surface }]}>
+            <AppText variant="bodyMedium" color="muted" tabular style={{ fontWeight: '600' }}>{level.n}</AppText>
+          </View>
+        )}
         <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
           <AppText variant="bodyMedium" style={{ fontWeight: '500' }}>{level.title}</AppText>
           <AppText variant="caption" color="muted">{level.soon ? level.sub : t('learn.levelProgress', { done: level.completedCount, total: level.lessonCount, sub: level.sub })}</AppText>
@@ -147,6 +154,8 @@ const styles = StyleSheet.create({
   continueBtn: { height: 48, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   secTitle: { paddingHorizontal: 16, paddingTop: 28, paddingBottom: 8 },
   levelRow: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 64, paddingHorizontal: 16, paddingVertical: 10 },
+  levelIcon: { width: 40 },
+  levelIconMuted: { opacity: 0.45 },
   levelNum: { width: 36, height: 36, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   soon: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 8 },
   lessonRow: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 52, paddingLeft: 10 },

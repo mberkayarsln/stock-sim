@@ -25,6 +25,8 @@ const TAB_ROUTE = {
   orders: '/(app)/(tabs)/orders',
 } as const;
 
+const MILESTONE_DAYS = 14;
+
 export default function LessonScreen() {
   const theme = useTheme();
   const c = theme.colors;
@@ -67,6 +69,7 @@ export default function LessonScreen() {
     const locked = lessonQ.error.message.startsWith('403 ');
     return (
       <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 32, gap: 16 }}>
+        <Illustration name={locked ? 'lesson-locked' : 'load-error'} style={{ width: 112 }} />
         <AppText variant="emphasis" style={{ textAlign: 'center' }}>{locked ? t('lesson.locked') : t('lesson.loadFailed')}</AppText>
         <AppText variant="body" color="muted" style={{ textAlign: 'center' }}>
           {locked ? t('lesson.lockedDesc') : t('lesson.loadFailedDesc')}
@@ -86,13 +89,19 @@ export default function LessonScreen() {
     );
   }
 
+  const programDay = complete.data?.programDay ?? null;
+  const milestone = programDay && programDay % MILESTONE_DAYS === 0 ? programDay : null;
+
   if (done) {
     return (
       <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
         <View style={{ flex: 1, paddingHorizontal: 24, justifyContent: 'center', gap: 24 }}>
-          <Illustration name="lesson-complete" style={styles.doneArt} />
+          <Illustration name={milestone ? 'milestone-14' : 'lesson-complete'} style={styles.doneArt} />
           <View style={{ gap: 6, alignItems: 'center' }}>
-            <AppText style={styles.doneTitle}>{t('lesson.done')}</AppText>
+            <AppText style={styles.doneTitle}>{milestone ? t('celebrate.milestoneTitle', { n: milestone }) : t('lesson.done')}</AppText>
+            {milestone ? (
+              <AppText variant="body" color="muted" style={{ textAlign: 'center' }}>{t('celebrate.milestoneBody', { n: milestone })}</AppText>
+            ) : null}
             <AppText variant="emphasis" color="muted" style={{ fontWeight: '400', textAlign: 'center' }}>{detail.code} {detail.title}</AppText>
           </View>
         </View>

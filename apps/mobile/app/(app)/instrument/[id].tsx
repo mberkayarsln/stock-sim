@@ -6,6 +6,7 @@ import Svg, { Path } from 'react-native-svg';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { PriceChart, ChartType } from '@/components/price-chart';
+import { MarketClosedCard } from '@/components/market-closed-card';
 import { formatNumber, currencySymbol, pct } from '@/format/money';
 import { i18n } from '@/i18n';
 import { useTranslation } from 'react-i18next';
@@ -223,6 +224,8 @@ export default function InstrumentDetail() {
             <Stat label={t('instrument.type')} value={item.type} />
             {positionQty > 0 ? <Stat label={t('instrument.inPortfolio')} value={t('common.units', { n: formatNumber(positionQty, 0), count: positionQty })} /> : <View style={{ width: '50%' }} />}
           </View>
+
+          <MarketClosedCard style={{ marginHorizontal: 16, marginTop: 24 }} />
 
           <TipCard screen="instrument" style={{ marginHorizontal: 16, marginTop: 24 }} />
 

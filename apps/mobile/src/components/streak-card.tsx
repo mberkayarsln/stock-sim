@@ -5,8 +5,13 @@ import { useTranslation } from 'react-i18next';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { ProgramDayState, ProgramView } from '@/api/types';
+import { Illustration } from '@/illustrations/themed-svg';
 
 const WEEK = 7;
+
+function flameFor(streak: number): string {
+  return streak >= 7 ? 'streak-flame-3' : streak >= 3 ? 'streak-flame-2' : 'streak-flame-1';
+}
 
 function useMinuteTick(): number {
   const [now, setNow] = useState(() => Date.now());
@@ -50,11 +55,14 @@ export function StreakCard({ program, onUnlock }: { program: ProgramView; onUnlo
   return (
     <View style={[styles.card, { backgroundColor: c.surface }]}>
       <View style={styles.pillRow}>
+        {program.streak > 0 ? <Illustration name={flameFor(program.streak)} style={styles.flame} /> : null}
         <View style={[styles.pill, { backgroundColor: program.streak > 0 ? c.brandSubtle : c.bg }]}>
-          <Svg width={12} height={12} viewBox="0 0 12 12" fill="none" stroke={program.streak > 0 ? c.brandText : c.muted} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
-            <Path d="M1.5 9.5 L4.5 6 L7 8 L10.5 3" />
-            <Path d="M7.5 3 L10.5 3 L10.5 6" />
-          </Svg>
+          {program.streak > 0 ? null : (
+            <Svg width={12} height={12} viewBox="0 0 12 12" fill="none" stroke={c.muted} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+              <Path d="M1.5 9.5 L4.5 6 L7 8 L10.5 3" />
+              <Path d="M7.5 3 L10.5 3 L10.5 6" />
+            </Svg>
+          )}
           <AppText variant="caption" tabular style={{ fontWeight: '600', color: program.streak > 0 ? c.brandText : c.muted }}>
             {program.streak > 0 ? t('learn.streak', { count: program.streak }) : t('learn.noStreak')}
           </AppText>
@@ -80,9 +88,12 @@ export function StreakCard({ program, onUnlock }: { program: ProgramView; onUnlo
       ))}
 
       {program.missed && next ? (
-        <View style={[styles.note, { backgroundColor: c.bg }]}>
-          <AppText variant="caption" style={{ fontWeight: '600' }}>{t('learn.missedTitle')}</AppText>
-          <AppText variant="caption" color="muted" style={{ lineHeight: 18 }}>{t('learn.missedBody', { done: program.done, next: next.day })}</AppText>
+        <View style={[styles.note, styles.missed, { backgroundColor: c.bg }]}>
+          <Illustration name="streak-broken" style={styles.missedArt} />
+          <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
+            <AppText variant="caption" style={{ fontWeight: '600' }}>{t('learn.missedTitle')}</AppText>
+            <AppText variant="caption" color="muted" style={{ lineHeight: 18 }}>{t('learn.missedBody', { done: program.done, next: next.day })}</AppText>
+          </View>
         </View>
       ) : null}
 
@@ -125,8 +136,11 @@ function DayCircle({ day, state }: { day: number; state: ProgramDayState }) {
 
 const styles = StyleSheet.create({
   card: { marginHorizontal: 16, marginTop: 12, padding: 16, borderRadius: 16, gap: 16 },
-  pillRow: { flexDirection: 'row' },
+  pillRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 2 },
   pill: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 24, paddingHorizontal: 10, borderRadius: 8 },
+  missed: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  missedArt: { width: 44 },
+  flame: { width: 32, marginLeft: -6, marginBottom: -2 },
   weekHead: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 8 },
   days: { flexDirection: 'row', gap: 4 },
   cell: { flex: 1, alignItems: 'center' },
