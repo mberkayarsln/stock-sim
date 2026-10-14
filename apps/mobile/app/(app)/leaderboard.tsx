@@ -369,7 +369,7 @@ const styles = StyleSheet.create({
   cell: { marginHorizontal: 16, borderLeftWidth: 1, borderRightWidth: 1, overflow: 'hidden' },
   cellFirst: { borderTopWidth: 1, borderTopLeftRadius: 16, borderTopRightRadius: 16 },
   cellLast: { borderBottomWidth: 1, borderBottomLeftRadius: 16, borderBottomRightRadius: 16 },
-  separator: { height: 1, marginLeft: 16 + RANK_SLOT + 12 },
+  separator: { height: 1 },
   strip: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingTop: 8, paddingHorizontal: 16, borderTopWidth: 1 },
   skelBox: { marginHorizontal: 16, marginTop: 28, borderRadius: 16, borderWidth: 1, overflow: 'hidden' },
   skelRow: { flexDirection: 'row', alignItems: 'center', gap: 12, height: 60, paddingHorizontal: 16 },
