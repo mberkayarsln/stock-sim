@@ -142,6 +142,7 @@ export default function SettingsScreen() {
           </View>
         </View>
 
+        {profile.data?.guest ? null : (
         <View>
           <AppText variant="caption" color="muted" style={styles.secLabel}>{t('leaderboard.title')}</AppText>
           <Pressable style={[styles.link, { borderBottomWidth: 1, borderBottomColor: c.border }]} onPress={() => router.push('/(app)/nickname')}>
@@ -159,6 +160,7 @@ export default function SettingsScreen() {
             <Toggle on={leaderboardVisible} onToggle={() => setNotify({ leaderboardVisible: !leaderboardVisible })} />
           </View>
         </View>
+        )}
 
         <View>
           <AppText variant="caption" color="muted" style={styles.secLabel}>{t('settings.other')}</AppText>

@@ -9,7 +9,7 @@ WebBrowser.maybeCompleteAuthSession();
 
 export type OAuthProvider = 'google' | 'apple';
 
-export async function signInWithApple(): Promise<boolean> {
+export async function signInWithApple(link = false): Promise<boolean> {
   const rawNonce = Crypto.randomUUID();
   const hashedNonce = await Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, rawNonce);
 
@@ -25,11 +25,9 @@ export async function signInWithApple(): Promise<boolean> {
     throw new Error(i18n.t('auth.appleFailed'));
   }
 
-  const { error } = await supabase.auth.signInWithIdToken({
-    provider: 'apple',
-    token: credential.identityToken,
-    nonce: rawNonce,
-  });
+  const { error } = link
+    ? await supabase.auth.linkIdentity({ provider: 'apple', token: credential.identityToken, nonce: rawNonce })
+    : await supabase.auth.signInWithIdToken({ provider: 'apple', token: credential.identityToken, nonce: rawNonce });
   if (error) throw error;
 
   const givenName = credential.fullName?.givenName ?? undefined;
@@ -42,13 +40,13 @@ export async function signInWithApple(): Promise<boolean> {
   return true;
 }
 
-export async function signInWithProvider(provider: OAuthProvider): Promise<boolean> {
+export async function signInWithProvider(provider: OAuthProvider, link = false): Promise<boolean> {
   const redirectTo = makeRedirectUri({ scheme: 'stocksim', path: 'auth-callback' });
+  const options = { redirectTo, skipBrowserRedirect: true };
 
-  const { data, error } = await supabase.auth.signInWithOAuth({
-    provider,
-    options: { redirectTo, skipBrowserRedirect: true },
-  });
+  const { data, error } = link
+    ? await supabase.auth.linkIdentity({ provider, options })
+    : await supabase.auth.signInWithOAuth({ provider, options });
   if (error) throw error;
   if (!data?.url) throw new Error(i18n.t('auth.oauthUrlFailed'));
 
@@ -89,4 +87,9 @@ export async function appleAuthorizationCode(): Promise<string | null> {
     if ((e as { code?: string }).code === 'ERR_REQUEST_CANCELED') return null;
     throw e;
   }
+}
+
+export function isIdentityTaken(error: unknown): boolean {
+  const code = (error as { code?: string } | null)?.code;
+  return code === 'identity_already_exists' || code === 'email_exists';
 }

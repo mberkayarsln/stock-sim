@@ -115,6 +115,7 @@ export default function AppLayout() {
       <Stack.Screen name="help" />
       <Stack.Screen name="leaderboard" />
       <Stack.Screen name="nickname" />
+      <Stack.Screen name="create-account" options={{ presentation: 'modal' }} />
     </Stack>
     <TourOverlay />
     <AppLockGate />

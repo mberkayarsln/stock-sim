@@ -11,6 +11,7 @@ import { supabase } from '@/auth/supabase';
 import { appleAuthorizationCode } from '@/auth/oauth';
 import { hasAppleIdentity } from '@/auth/sign-in-method';
 import { useToast } from '@/components/toast';
+import { useIsGuest } from '@/auth/guest';
 import { useTranslation } from 'react-i18next';
 
 export default function ProfileScreen() {
@@ -25,6 +26,14 @@ export default function ProfileScreen() {
   const { full: name, initials, loading: nameLoading } = useDisplayName(t('common.investor'));
   const toast = useToast();
   const deleteAccount = useDeleteAccount();
+  const guest = useIsGuest();
+
+  const confirmGuestSignOut = () => {
+    Alert.alert(t('guest.signOutTitle'), t('guest.signOutBody'), [
+      { text: t('common.cancel'), style: 'cancel' },
+      { text: t('profile.signOut'), style: 'destructive', onPress: () => signOut() },
+    ]);
+  };
 
   const runDelete = async () => {
     let appleCode: string | undefined;
@@ -59,28 +68,48 @@ export default function ProfileScreen() {
           {nameLoading ? null : <AppText variant="section" color="brandText">{initials}</AppText>}
         </View>
         <View style={{ minWidth: 0, gap: 2 }}>
-          {nameLoading ? <Skeleton width={140} height={18} /> : <AppText variant="emphasis">{name}</AppText>}
-          <AppText variant="caption" color="muted" numberOfLines={1}>{email}</AppText>
+          {guest ? (
+            <AppText variant="emphasis">{t('guest.name')}</AppText>
+          ) : nameLoading ? (
+            <Skeleton width={140} height={18} />
+          ) : (
+            <AppText variant="emphasis">{name}</AppText>
+          )}
+          <AppText variant="caption" color="muted" numberOfLines={1}>{guest ? t('guest.noAccount') : email}</AppText>
         </View>
       </View>
 
+      {guest ? (
+        <View style={[styles.guestCard, { backgroundColor: c.brandSubtle }]}>
+          <View style={{ gap: 4 }}>
+            <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>{t('guest.cardTitle')}</AppText>
+            <AppText variant="caption" color="muted" style={{ lineHeight: 18 }}>{t('guest.cardBody')}</AppText>
+          </View>
+          <Pressable style={[styles.guestButton, { backgroundColor: c.brand }]} onPress={() => router.push('/(app)/create-account')}>
+            <AppText variant="bodyMedium" style={{ color: '#FFFFFF', fontWeight: '600' }}>{t('guest.createAccount')}</AppText>
+          </Pressable>
+        </View>
+      ) : null}
+
       <View style={[styles.menuGroup, { borderColor: c.border }]}>
-        <MenuRow label={t('profile.personal')} border onPress={() => router.push('/(app)/personal-info')} />
-        <MenuRow label={t('profile.security')} border onPress={() => router.push('/(app)/security')} />
+        {guest ? null : <MenuRow label={t('profile.personal')} border onPress={() => router.push('/(app)/personal-info')} />}
+        {guest ? null : <MenuRow label={t('profile.security')} border onPress={() => router.push('/(app)/security')} />}
         <MenuRow label={t('profile.settings')} onPress={() => router.push('/(app)/settings')} />
       </View>
 
       <View style={{ flex: 1 }} />
-      <Pressable style={[styles.signOut, { borderColor: c.border }]} onPress={signOut}>
+      <Pressable style={[styles.signOut, { borderColor: c.border }]} onPress={guest ? confirmGuestSignOut : signOut}>
         <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>{t('profile.signOut')}</AppText>
       </Pressable>
-      <Pressable style={styles.deleteAccount} onPress={confirmDelete} disabled={deleteAccount.isPending} hitSlop={6}>
-        {deleteAccount.isPending ? (
-          <ActivityIndicator color={c.down} />
-        ) : (
-          <AppText variant="bodyMedium" style={{ color: c.down }}>{t('profile.deleteAccount')}</AppText>
-        )}
-      </Pressable>
+      {guest ? null : (
+        <Pressable style={styles.deleteAccount} onPress={confirmDelete} disabled={deleteAccount.isPending} hitSlop={6}>
+          {deleteAccount.isPending ? (
+            <ActivityIndicator color={c.down} />
+          ) : (
+            <AppText variant="bodyMedium" style={{ color: c.down }}>{t('profile.deleteAccount')}</AppText>
+          )}
+        </Pressable>
+      )}
     </ScrollView>
   );
 }
@@ -96,6 +125,8 @@ function MenuRow({ label, border, onPress }: { label: string; border?: boolean; 
 }
 
 const styles = StyleSheet.create({
+  guestCard: { marginHorizontal: 16, marginBottom: 16, padding: 16, borderRadius: 16, gap: 12 },
+  guestButton: { height: 44, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   avatarRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 20 },
   avatar: { width: 56, height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center' },
   menuGroup: { borderTopWidth: 1, borderBottomWidth: 1 },

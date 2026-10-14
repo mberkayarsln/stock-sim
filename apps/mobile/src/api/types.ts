@@ -90,7 +90,8 @@ export interface PositionView {
 }
 
 export interface ProfileView {
-  email: string;
+  email: string | null;
+  guest: boolean;
   hasPassword: boolean;
   firstName: string | null;
   lastName: string | null;
@@ -138,6 +139,7 @@ export interface LeaderboardView {
   total: number;
   eligible: boolean;
   visible: boolean;
+  guest: boolean;
   me: LeaderboardMe | null;
   rows: LeaderboardRow[];
 }
@@ -145,6 +147,7 @@ export interface LeaderboardView {
 export interface LeaderboardSummary {
   eligible: boolean;
   visible: boolean;
+  guest: boolean;
   total: number;
   me: LeaderboardMe | null;
 }

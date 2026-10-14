@@ -18,6 +18,7 @@ import { authErrorMessage } from '@/auth/auth-errors';
 import { AppleLogo } from '@/components/apple-logo';
 import { isValidEmail } from '@/auth/validation';
 import { useTheme } from '@/theme/theme-provider';
+import { continueAsGuest } from '@/auth/guest';
 import { AppText } from '@/components/app-text';
 import { useToast } from '@/components/toast';
 import { useTranslation } from 'react-i18next';
@@ -35,6 +36,19 @@ export default function SignIn() {
   const [password, setPassword] = useState('');
   const [showPw, setShowPw] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [guestLoading, setGuestLoading] = useState(false);
+
+  async function guest() {
+    if (guestLoading) return;
+    setGuestLoading(true);
+    try {
+      await continueAsGuest();
+    } catch (e) {
+      toast.show(authErrorMessage(e));
+    } finally {
+      setGuestLoading(false);
+    }
+  }
   const passwordRef = useRef<TextInput>(null);
   const [touched, setTouched] = useState({ email: false, password: false });
   const [submitted, setSubmitted] = useState(false);
@@ -202,11 +216,16 @@ export default function SignIn() {
         </Pressable>
 
         <View style={{ flex: 1 }} />
-        <Pressable onPress={() => router.push('/(auth)/sign-up')} style={{ alignItems: 'center' }}>
-          <AppText variant="body" color="muted">
-            {t('auth.noAccount')}<AppText color="brandText" style={{ fontWeight: '500' }}>{t('auth.signUp')}</AppText>
-          </AppText>
-        </Pressable>
+        <View style={{ gap: 16, alignItems: 'center' }}>
+          <Pressable onPress={() => router.push('/(auth)/sign-up')}>
+            <AppText variant="body" color="muted">
+              {t('auth.noAccount')}<AppText color="brandText" style={{ fontWeight: '500' }}>{t('auth.signUp')}</AppText>
+            </AppText>
+          </Pressable>
+          <Pressable onPress={guest} disabled={guestLoading} hitSlop={8} style={{ minHeight: 24, justifyContent: 'center' }}>
+            {guestLoading ? <ActivityIndicator /> : <AppText variant="bodyMedium" color="muted" style={{ textDecorationLine: 'underline' }}>{t('guest.continue')}</AppText>}
+          </Pressable>
+        </View>
       </ScrollView>
     </View>
   );

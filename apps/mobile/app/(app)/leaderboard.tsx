@@ -47,7 +47,7 @@ export default function LeaderboardScreen() {
   const userId = session?.user.id;
   useFocusEffect(
     useCallback(() => {
-      if (!userId || !profile.data || profile.data.nickname) return;
+      if (!userId || !profile.data || profile.data.nickname || profile.data.guest) return;
       AsyncStorage.getItem(PROMPT_KEY(userId))
         .then((seen) => {
           if (!seen) setSheetOpen(true);
@@ -215,6 +215,13 @@ function StatusCard({ data }: { data?: LeaderboardView }) {
       <View style={{ gap: 10 }}>
         <Skeleton width={96} height={12} color={c.border} />
         <Skeleton width={180} height={28} radius={8} color={c.border} />
+      </View>
+    );
+  } else if (data.guest) {
+    content = (
+      <View style={{ gap: 16 }}>
+        <Message art="first-trade" title={t('guest.leaderboardTitle')} body={t('guest.leaderboardBody')} />
+        <PrimaryButton label={t('guest.createAccount')} onPress={() => router.push('/(app)/create-account')} />
       </View>
     );
   } else if (!data.started || (data.total === 0 && !data.me && !data.eligible && !data.ended)) {

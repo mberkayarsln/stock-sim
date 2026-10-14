@@ -16,6 +16,19 @@ export function LeaderboardHomeCard() {
 
   const open = () => router.push('/(app)/leaderboard');
 
+  if (data.guest) {
+    return (
+      <Pressable onPress={() => router.push('/(app)/create-account')} style={[styles.card, styles.row, { backgroundColor: c.surface }]}>
+        <Illustration name="first-trade" style={{ width: 48 }} />
+        <View style={{ flex: 1, minWidth: 0, gap: 4 }}>
+          <AppText variant="caption" color="muted">{t('leaderboard.weekly')}</AppText>
+          <AppText variant="body" style={{ fontWeight: '500' }}>{t('guest.homeCard')}</AppText>
+        </View>
+        <AppText style={{ fontSize: 20, color: c.muted }}>›</AppText>
+      </Pressable>
+    );
+  }
+
   if (!data.eligible) {
     return (
       <Pressable onPress={open} style={[styles.card, { backgroundColor: c.surface, gap: 12 }]}>
