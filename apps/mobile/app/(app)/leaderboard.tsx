@@ -122,7 +122,7 @@ export default function LeaderboardScreen() {
               ]}
             >
               {first ? null : <View style={[styles.separator, { backgroundColor: c.border }]} />}
-              <RankingRow rank={item.rank} name={item.name} returnPct={item.returnPct} me={item.me} />
+              <RankingRow rank={item.rank} name={item.name} avatar={item.avatar} returnPct={item.returnPct} me={item.me} />
             </View>
           );
         }}
@@ -138,6 +138,7 @@ export default function LeaderboardScreen() {
           <RankingRow
             rank={me.rank}
             name={profile.data?.nickname ?? data!.rows.find((r) => r.me)?.name ?? t('leaderboard.you')}
+            avatar={profile.data?.avatar}
             returnPct={me.returnPct}
             me
             style={{ borderRadius: 12 }}

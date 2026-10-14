@@ -70,7 +70,7 @@ export function NicknameForm({ withVisibility, onDone, onSkip }: { withVisibilit
 
       <View style={{ gap: 6 }}>
         <AppText variant="caption" color="muted" style={{ fontWeight: '500' }}>{t('leaderboard.preview')}</AppText>
-        <RankingRow rank={12} name={preview} returnPct="4.21" me style={{ borderRadius: 12, paddingHorizontal: 12 }} />
+        <RankingRow rank={12} name={preview} avatar={profile.data?.avatar} returnPct="4.21" me style={{ borderRadius: 12, paddingHorizontal: 12 }} />
       </View>
 
       {withVisibility ? (

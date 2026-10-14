@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { formatReturn } from '@/format/leaderboard';
+import { Avatar, initialsOf } from '@/components/avatar';
 
 export const RANK_SLOT = 32;
 
@@ -59,12 +60,14 @@ export function ReturnPill({ value }: { value: string }) {
 export function RankingRow({
   rank,
   name,
+  avatar,
   returnPct,
   me,
   style,
 }: {
   rank: number;
   name: string;
+  avatar?: string | null;
   returnPct: string;
   me: boolean;
   style?: StyleProp<ViewStyle>;
@@ -74,6 +77,7 @@ export function RankingRow({
   return (
     <View style={[styles.row, tint ? { backgroundColor: tint } : null, style]}>
       <RankBadge rank={rank} />
+      <Avatar avatar={avatar} initials={initialsOf(name)} size={32} />
       <View style={styles.name}>
         <AppText variant="body" numberOfLines={1} style={{ flexShrink: 1, fontSize: 16, fontWeight: me || rank === 1 ? '600' : '500' }}>{name}</AppText>
         {me ? <MeChip /> : null}

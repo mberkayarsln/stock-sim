@@ -102,6 +102,7 @@ export interface ProfileView {
   showTips: boolean;
   nickname: string | null;
   leaderboardVisible: boolean;
+  avatar: string | null;
 }
 
 export interface UpdateProfileInput {
@@ -112,6 +113,7 @@ export interface UpdateProfileInput {
   showTips?: boolean;
   nickname?: string | null;
   leaderboardVisible?: boolean;
+  avatar?: string | null;
 }
 
 export type LeaderboardPeriodParam = 'week' | 'month' | 'year';
@@ -124,6 +126,7 @@ export interface LeaderboardMe {
 
 export interface LeaderboardRow extends LeaderboardMe {
   name: string;
+  avatar: string | null;
   me: boolean;
 }
 

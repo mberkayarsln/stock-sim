@@ -1,10 +1,14 @@
+import { useState } from 'react';
 import { ActivityIndicator, Alert, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
+import Svg, { Path } from 'react-native-svg';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAuth } from '@/auth/auth-provider';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
-import { useDeleteAccount, useProfile } from '@/api/hooks';
+import { useDeleteAccount, useProfile, useUpdateProfile } from '@/api/hooks';
+import { Avatar } from '@/components/avatar';
+import { AvatarSheet } from '@/profile/avatar-sheet';
 import { useDisplayName } from '@/auth/use-display-name';
 import { Skeleton } from '@/components/skeleton';
 import { supabase } from '@/auth/supabase';
@@ -27,6 +31,13 @@ export default function ProfileScreen() {
   const toast = useToast();
   const deleteAccount = useDeleteAccount();
   const guest = useIsGuest();
+  const updateProfile = useUpdateProfile();
+  const [avatarOpen, setAvatarOpen] = useState(false);
+
+  const chooseAvatar = (avatar: string | null) => {
+    setAvatarOpen(false);
+    updateProfile.mutate({ avatar }, { onError: () => toast.show(t('avatar.saveFailed')) });
+  };
 
   const confirmGuestSignOut = () => {
     Alert.alert(t('guest.signOutTitle'), t('guest.signOutBody'), [
@@ -64,9 +75,14 @@ export default function ProfileScreen() {
       <AppText variant="title" style={{ paddingHorizontal: 16 }}>{t('profile.title')}</AppText>
 
       <View style={styles.avatarRow}>
-        <View style={[styles.avatar, { backgroundColor: c.brandSubtle }]}>
-          {nameLoading ? null : <AppText variant="section" color="brandText">{initials}</AppText>}
-        </View>
+        <Pressable onPress={() => setAvatarOpen(true)} hitSlop={6} accessibilityLabel={t('avatar.title')}>
+          <Avatar avatar={profile.data?.avatar} initials={nameLoading ? '' : initials} size={56} />
+          <View style={[styles.editBadge, { backgroundColor: c.brand, borderColor: c.bg }]}>
+            <Svg width={11} height={11} viewBox="0 0 20 20" fill="none" stroke="#FFFFFF" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">
+              <Path d="M13.5 3.5l3 3L7 16H4v-3z" />
+            </Svg>
+          </View>
+        </Pressable>
         <View style={{ minWidth: 0, gap: 2 }}>
           {guest ? (
             <AppText variant="emphasis">{t('guest.name')}</AppText>
@@ -110,6 +126,7 @@ export default function ProfileScreen() {
           )}
         </Pressable>
       )}
+      <AvatarSheet open={avatarOpen} selected={profile.data?.avatar ?? null} onSelect={chooseAvatar} onClose={() => setAvatarOpen(false)} />
     </ScrollView>
   );
 }
@@ -128,7 +145,7 @@ const styles = StyleSheet.create({
   guestCard: { marginHorizontal: 16, marginBottom: 16, padding: 16, borderRadius: 16, gap: 12 },
   guestButton: { height: 44, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   avatarRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 20 },
-  avatar: { width: 56, height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center' },
+  editBadge: { position: 'absolute', right: -2, bottom: -2, width: 22, height: 22, borderRadius: 11, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   menuGroup: { borderTopWidth: 1, borderBottomWidth: 1 },
   menuRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', height: 52, paddingHorizontal: 16 },
   signOut: { height: 48, marginHorizontal: 16, marginTop: 24, borderRadius: 12, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
