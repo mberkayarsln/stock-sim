@@ -6,7 +6,8 @@ import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { formatNumber, pct, separators, splitDecimal } from '@/format/money';
 import { currencySymbol } from '@/format/money';
-import { useNotifications, usePortfolio, usePositions, useWatchlist } from '@/api/hooks';
+import { useNotifications, usePortfolio, usePositions, useProfile, useWatchlist } from '@/api/hooks';
+import { Avatar } from '@/components/avatar';
 import { useDisplayName } from '@/auth/use-display-name';
 import { TipCard } from '@/components/tip-card';
 import { LeaderboardHomeCard } from '@/leaderboard/home-card';
@@ -64,15 +65,16 @@ export default function HomeScreen() {
   const notifications = useNotifications();
   const hasUnread = (notifications.data ?? []).some((n) => !n.read);
   const { first: name, initials, loading: nameLoading } = useDisplayName(t('common.investor'));
+  const profile = useProfile();
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
       <ScrollView contentContainerStyle={{ paddingBottom: 24 }}>
         <View style={styles.top}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-            <View style={[styles.avatar, { backgroundColor: c.brandSubtle }]}>
-              {nameLoading ? null : <AppText variant="caption" color="brandText" style={{ fontWeight: '600' }}>{initials}</AppText>}
-            </View>
+            <Pressable onPress={() => router.push('/(app)/(tabs)/profile')} hitSlop={6}>
+              <Avatar avatar={profile.data?.avatar} initials={nameLoading ? '' : initials} size={32} />
+            </Pressable>
             {nameLoading ? <Skeleton width={120} height={18} /> : <AppText variant="emphasis">{t('home.hello', { name })}</AppText>}
           </View>
           <TourTarget id="bell">
@@ -209,7 +211,6 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 16, paddingRight: 8, paddingTop: 4 },
-  avatar: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   bell: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   dot: { position: 'absolute', top: 11, right: 12, width: 7, height: 7, borderRadius: 4, borderWidth: 1.5 },
   equity: { paddingHorizontal: 16, paddingTop: 20, paddingBottom: 16, gap: 6 },
