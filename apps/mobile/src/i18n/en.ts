@@ -309,6 +309,7 @@ export const en: Messages = {
   lock: {
     unlock: 'Unlock',
     prompt: 'Unlock Stock Market Simulator',
+    signOut: 'Sign out',
   },
   tips: {
     gotIt: 'Got it',

@@ -307,6 +307,7 @@ export const tr = {
   lock: {
     unlock: 'Kilidi aç',
     prompt: 'Stock Market Simulator kilidini açın',
+    signOut: 'Çıkış yap',
   },
   tips: {
     gotIt: 'Anladım',
