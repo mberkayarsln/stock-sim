@@ -1,6 +1,6 @@
 export const NAME = 'Borsa Sim';
 export const SITE_URL = 'https://example.app';
-export const EMAIL = 'destek@ornek.app';
+export const EMAIL = 'mberkayarslann@gmail.com';
 
 export type Lang = 'tr' | 'en';
 

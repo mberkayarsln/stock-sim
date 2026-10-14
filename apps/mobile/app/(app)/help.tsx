@@ -11,7 +11,7 @@ import { formatNumber, pct } from '@/format/money';
 import { currentLanguage } from '@/i18n';
 import { useTranslation } from 'react-i18next';
 
-const SUPPORT_EMAIL = 'destek@borsasim.app';
+const SUPPORT_EMAIL = 'mberkayarslann@gmail.com';
 
 const FAQ_COUNT = 4;
 
