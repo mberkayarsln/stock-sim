@@ -29,7 +29,7 @@
       "durationMin": 3,
       "objective": "Kaybı göze alınabilecek bir tutarla başlamanın mantığını kavramak.",
       "cards": [
-        { "title": "Küçük başlamak", "body": "Gerçek paraya geçişte ilk tutar, kaybedilmesi yaşamınızı etkilemeyecek bir büyüklükte olmalıdır. İlk aylar bir öğrenme dönemidir; hatalar kaçınılmazdır ve bu hataların bedeli küçük tutulmalıdır." },
+        { "title": "Küçük başlamak", "body": "Gerçek paraya geçişte ilk tutar, kaybedilmesi yaşamınızı etkilemeyecek bir büyüklükte olmalıdır. İlk aylar bir öğrenme dönemidir; hatalar kaçınılmazdır ve bu hataların bedeli küçük tutulmalıdır.", "visual": { "type": "illustration", "params": { "name": "lesson-8-8-real" } } },
         { "title": "Simülasyon ve gerçek tutar", "body": "Bu uygulamada $100.000 sanal bakiyeyle işlem yaptınız. Gerçek hesabınızdaki tutar bundan çok farklı olabilir. Simülasyondaki yüzdeleri ve kuralları gerçek tutarınıza uyarlamak gerekir; işlem başına %1 risk, $5.000'lık bir hesapta yalnızca $50 demektir.", "visual": { "type": "v-16-2-2" } },
         { "title": "Minimum maliyetler", "body": "Bazı aracı kurumlar işlem başına asgari bir komisyon uygular. Asgari komisyonu $5 olan bir kurumda $200'lık bir işlem %2,5 maliyet demektir. Çok küçük işlemlerde sabit ücretler getiriyi belirgin biçimde azaltabilir; bu nedenle işlem büyüklüğü ve sıklığı maliyetlere göre planlanmalıdır." },
         { "title": "Kademeli artırma", "body": "Başlangıç tutarı, birkaç ay boyunca kurallara uyulduğu ve sonuçlar değerlendirildiği sürece kademeli olarak artırılabilir. Artırma kararı kısa vadeli bir kazanca değil, sürecin ne kadar disiplinli yürütüldüğüne dayanmalıdır." },

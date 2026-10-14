@@ -11,7 +11,7 @@
       "objective": "Enflasyonun nakdin satın alma gücünü zamanla nasıl azalttığını anlamak.",
       "cards": [
         { "title": "Satın alma gücü", "body": "Paranın değeri, onunla satın alabileceğiniz mal ve hizmet miktarıyla ölçülür. Buna satın alma gücü denir. Elinizdeki tutar aynı kalsa bile fiyatlar yükseldikçe aynı parayla daha az şey alabilirsiniz." },
-        { "title": "Enflasyon nedir", "body": "Enflasyon (inflation), mal ve hizmet fiyatlarının genel düzeyinin zaman içinde sürekli artmasıdır. Türkiye'de TÜİK tarafından açıklanan tüketici fiyat endeksi (TÜFE), enflasyonun en yaygın kullanılan göstergesidir." },
+        { "title": "Enflasyon nedir", "body": "Enflasyon (inflation), mal ve hizmet fiyatlarının genel düzeyinin zaman içinde sürekli artmasıdır. Türkiye'de TÜİK tarafından açıklanan tüketici fiyat endeksi (TÜFE), enflasyonun en yaygın kullanılan göstergesidir.", "visual": { "type": "illustration", "params": { "name": "lesson-6-2-inflation" } } },
         { "title": "Enflasyonun nakde etkisi", "body": "Yıllık enflasyonun %10 olduğu bir ortamda bugün 1.000 TL'ye alınan bir sepet, bir yıl sonra 1.100 TL olur. Elinizde beklettiğiniz 1.000 TL ise bu sepetin yalnızca yaklaşık %91'ini almaya yeter." },
         { "title": "Nominal ve reel getiri", "body": "Nominal getiri, paranızın tutar olarak artışıdır. Reel getiri ise enflasyondan arındırılmış artıştır. Örneğin yıllık %8 faiz kazanırken enflasyon %10 ise, tutarınız artsa da satın alma gücünüz yaklaşık %2 azalır." },
         { "title": "Beklemenin de bir maliyeti var", "body": "Enflasyon, birikimi hiçbir şey yapmadan bekletmenin de bir maliyeti olduğunu gösterir. Yatırımın temel amaçlarından biri, en azından enflasyon kadar getiri elde ederek satın alma gücünü korumaktır." }
@@ -86,7 +86,7 @@
       "durationMin": 3,
       "objective": "Sermaye, ortaklık payı ve sınırlı sorumluluk kavramlarını öğrenmek.",
       "cards": [
-        { "title": "Şirket nedir", "body": "Şirket, kâr elde etmek amacıyla bir araya getirilen kaynaklarla kurulan ve ortaklarından ayrı bir tüzel kişiliğe sahip işletmedir. Şirket kendi adına sözleşme yapabilir, borçlanabilir ve mülk edinebilir." },
+        { "title": "Şirket nedir", "body": "Şirket, kâr elde etmek amacıyla bir araya getirilen kaynaklarla kurulan ve ortaklarından ayrı bir tüzel kişiliğe sahip işletmedir. Şirket kendi adına sözleşme yapabilir, borçlanabilir ve mülk edinebilir.", "visual": { "type": "illustration", "params": { "name": "lesson-1-1-company" } } },
         { "title": "Sermaye", "body": "Sermaye, ortakların şirkete koyduğu kaynaktır. Bir şirketi kurmak ve büyütmek için gereken para çoğu zaman tek bir kişinin karşılayabileceğinden fazladır. Bu nedenle sermaye birden fazla ortaktan toplanır." },
         { "title": "Ortaklık payı", "body": "Her ortağın şirketteki payı, koyduğu sermayeyle orantılıdır. Örneğin $100.000 sermayeli bir şirkete $25.000 koyan bir ortak şirketin %25'ine sahip olur ve kârdan da aynı oranda pay alma hakkı kazanır.", "visual": { "type": "v-1-5-3" } },
         { "title": "Sınırlı sorumluluk", "body": "Anonim şirketlerde ortakların sorumluluğu, koydukları sermayeyle sınırlıdır. Şirket zarar eder veya iflas ederse ortak, kişisel varlıklarıyla şirketin borçlarından sorumlu tutulmaz. En fazla yatırdığı tutarı kaybedebilir." },
@@ -124,7 +124,7 @@
       "durationMin": 4,
       "objective": "Borsanın alıcı ile satıcıyı kurallı bir pazarda buluşturduğunu anlamak.",
       "cards": [
-        { "title": "Borsa", "body": "Borsa (stock exchange), hisse senedi gibi menkul kıymetlerin belirli kurallar altında alınıp satıldığı organize pazardır. Alıcıları ve satıcıları bir araya getirir; işlemlerin şeffaf, kayıtlı ve denetlenen bir ortamda yapılmasını sağlar." },
+        { "title": "Borsa", "body": "Borsa (stock exchange), hisse senedi gibi menkul kıymetlerin belirli kurallar altında alınıp satıldığı organize pazardır. Alıcıları ve satıcıları bir araya getirir; işlemlerin şeffaf, kayıtlı ve denetlenen bir ortamda yapılmasını sağlar.", "visual": { "type": "illustration", "params": { "name": "lesson-1-1-exchange" } } },
         { "title": "Halka arz", "body": "Bir şirketin hisselerinin ilk kez geniş yatırımcı kitlesine satılmasına halka arz denir. Halka arzdan sonra hisseler borsada işlem görmeye başlar. Halka arz sürecinin ayrıntıları ileriki bir seviyede ele alınacaktır." },
         { "title": "Birincil ve ikincil piyasa", "body": "Halka arzda yatırımcılar hisseyi şirketten alır; buna birincil piyasa denir. Sonrasında hisseler yatırımcılar arasında el değiştirir; buna ikincil piyasa denir. Borsada bir hisse aldığınızda para şirkete değil, hisseyi satan yatırımcıya gider.", "visual": { "type": "v-1-7-3" } },
         { "title": "Borsanın sağladıkları", "body": "Borsa, yatırımcılara hisselerini istedikleri zaman satabilme imkânı verir. Sürekli oluşan fiyatlar sayesinde bir şirketin piyasa tarafından nasıl değerlendirildiği görülebilir. Borsada işlem gören şirketler de düzenli bilgi açıklama yükümlülüğü altına girer." },

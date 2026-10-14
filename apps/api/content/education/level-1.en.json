@@ -11,7 +11,7 @@
       "objective": "Understand how inflation reduces the purchasing power of cash over time.",
       "cards": [
         { "title": "Purchasing power", "body": "The value of money is measured by the amount of goods and services it can buy. This is called purchasing power. Even if the amount you hold stays the same, you can buy less with it as prices rise." },
-        { "title": "What is inflation", "body": "Inflation is the continuous rise in the general level of prices for goods and services over time. In Türkiye, the consumer price index (TÜFE) published by the Turkish Statistical Institute (TÜİK) is the most widely used measure of inflation." },
+        { "title": "What is inflation", "body": "Inflation is the continuous rise in the general level of prices for goods and services over time. In Türkiye, the consumer price index (TÜFE) published by the Turkish Statistical Institute (TÜİK) is the most widely used measure of inflation.", "visual": { "type": "illustration", "params": { "name": "lesson-6-2-inflation" } } },
         { "title": "The effect of inflation on cash", "body": "With annual inflation of 10%, a basket that costs 1,000 TL today will cost 1,100 TL a year from now. The 1,000 TL you kept aside will then buy only about 91% of that basket." },
         { "title": "Nominal and real return", "body": "Nominal return is the increase in the amount of your money. Real return is the increase after adjusting for inflation. For example, if you earn 8% interest a year while inflation is 10%, your purchasing power falls by about 2% even though the amount grows." },
         { "title": "Waiting has a cost too", "body": "Inflation shows that leaving savings idle also has a cost. One of the main goals of investing is to protect purchasing power by earning at least as much as inflation." }
@@ -86,7 +86,7 @@
       "durationMin": 3,
       "objective": "Learn the concepts of capital, ownership stake and limited liability.",
       "cards": [
-        { "title": "What is a company", "body": "A company is a business set up with pooled resources to make a profit, and it has a legal identity separate from its owners. A company can sign contracts, borrow money and own property in its own name." },
+        { "title": "What is a company", "body": "A company is a business set up with pooled resources to make a profit, and it has a legal identity separate from its owners. A company can sign contracts, borrow money and own property in its own name.", "visual": { "type": "illustration", "params": { "name": "lesson-1-1-company" } } },
         { "title": "Capital", "body": "Capital is the money the owners put into the company. The funds needed to start and grow a company are often more than one person can provide. That is why capital is raised from several owners." },
         { "title": "Ownership stake", "body": "Each owner's stake in the company is proportional to the capital they contributed. For example, an owner who puts $25,000 into a company with $100,000 of capital owns 25% of it and is entitled to the same share of the profit.", "visual": { "type": "v-1-5-3" } },
         { "title": "Limited liability", "body": "In joint-stock companies, the owners' liability is limited to the capital they contributed. If the company makes losses or goes bankrupt, the owners are not liable for its debts with their personal assets. At most, they can lose what they invested." },
@@ -124,7 +124,7 @@
       "durationMin": 4,
       "objective": "Understand that an exchange brings buyers and sellers together in a regulated market.",
       "cards": [
-        { "title": "Stock exchange", "body": "A stock exchange is an organised market where securities such as stocks are bought and sold under set rules. It brings buyers and sellers together and ensures that trades take place in a transparent, recorded and supervised environment." },
+        { "title": "Stock exchange", "body": "A stock exchange is an organised market where securities such as stocks are bought and sold under set rules. It brings buyers and sellers together and ensures that trades take place in a transparent, recorded and supervised environment.", "visual": { "type": "illustration", "params": { "name": "lesson-1-1-exchange" } } },
         { "title": "Initial public offering", "body": "The first sale of a company's shares to a wide group of investors is called an initial public offering. After the offering, the shares start trading on the exchange. The details of the offering process are covered in a later level." },
         { "title": "Primary and secondary market", "body": "In an initial public offering, investors buy shares from the company; this is the primary market. Afterwards, shares change hands between investors; this is the secondary market. When you buy a share on the exchange, your money goes to the investor selling it, not to the company.", "visual": { "type": "v-1-7-3" } },
         { "title": "What an exchange provides", "body": "An exchange lets investors sell their shares whenever they want. Continuously updated prices show how the market values a company. Companies listed on an exchange also take on an obligation to disclose information regularly." },

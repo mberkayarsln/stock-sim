@@ -145,7 +145,7 @@
       "durationMin": 4,
       "objective": "Understand how spreading across several stocks reduces company-specific risk.",
       "cards": [
-        { "title": "What is diversification", "body": "Diversification means spreading savings across several different investments instead of one. The aim is to prevent a bad result in one investment from determining the outcome of the whole portfolio." },
+        { "title": "What is diversification", "body": "Diversification means spreading savings across several different investments instead of one. The aim is to prevent a bad result in one investment from determining the outcome of the whole portfolio.", "visual": { "type": "illustration", "params": { "name": "lesson-2-4-baskets" } } },
         { "title": "An example", "body": "Imagine splitting your portfolio equally across three stocks. If one falls 30% and the other two stay the same, your portfolio loses 10%. Had the same fall happened in a single-stock portfolio, the loss would have been 30%.", "visual": { "type": "v-3-8-2" } },
         { "title": "Company-specific risk", "body": "Risk that comes from a company's own problems is called company-specific risk. Because different companies' problems usually do not happen at the same time, this risk falls considerably as the number of stocks grows." },
         { "title": "Difference matters", "body": "The effect of diversification depends not only on the number of stocks but also on how different they are. Companies in the same line of business are affected by similar conditions. Companies in different fields spread risk better." },

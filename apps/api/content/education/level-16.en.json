@@ -29,7 +29,7 @@
       "durationMin": 3,
       "objective": "Understand the logic of starting with an amount you can afford to lose.",
       "cards": [
-        { "title": "Starting small", "body": "When moving to real money, the first amount should be small enough that losing it would not affect your life. The first months are a learning period; mistakes are inevitable and their cost should be kept small." },
+        { "title": "Starting small", "body": "When moving to real money, the first amount should be small enough that losing it would not affect your life. The first months are a learning period; mistakes are inevitable and their cost should be kept small.", "visual": { "type": "illustration", "params": { "name": "lesson-8-8-real" } } },
         { "title": "Simulator vs real amount", "body": "In this app, you traded with a $100,000 virtual balance. The amount in your real account may be very different. You need to adapt the percentages and rules from the simulator to your real amount; 1% risk per trade means only $50 in a $5,000 account.", "visual": { "type": "v-16-2-2" } },
         { "title": "Minimum costs", "body": "Some brokers charge a minimum commission per trade. At a broker with a $5 minimum commission, a $200 trade costs 2.5%. In very small trades, fixed fees can noticeably reduce returns, so trade size and frequency should be planned around costs." },
         { "title": "Increasing gradually", "body": "The starting amount can be increased gradually, as long as the rules have been followed and results reviewed for a few months. The decision to increase should rest on how disciplined the process has been, not on a short-term gain." },

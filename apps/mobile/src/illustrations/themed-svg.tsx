@@ -22,12 +22,13 @@ import { ILLUSTRATION_SVGS_UI_3 } from './svgs-ui-3';
 import { ILLUSTRATION_SVGS_UI_4 } from './svgs-ui-4';
 import { ILLUSTRATION_SVGS_UI_5 } from './svgs-ui-5';
 import { ILLUSTRATION_SVGS_UI_6 } from './svgs-ui-6';
+import { ILLUSTRATION_SVGS_UI_7 } from './svgs-ui-7';
 import { diagramToEnglish } from './diagram-en';
 import { anchorMixedText } from './text-anchor';
 import { useLanguage } from '@/i18n';
 
 const DIAGRAMS: Record<string, string> = { ...DIAGRAM_SVGS, ...DIAGRAM_SVGS_2, ...DIAGRAM_SVGS_3, ...DIAGRAM_SVGS_4, ...DIAGRAM_SVGS_5, ...DIAGRAM_SVGS_6, ...DIAGRAM_SVGS_7, ...DIAGRAM_SVGS_8, ...DIAGRAM_SVGS_9, ...DIAGRAM_SVGS_10, ...DIAGRAM_SVGS_11, ...DIAGRAM_SVGS_12 };
-const ILLUSTRATIONS: Record<string, string> = { ...ILLUSTRATION_SVGS, ...ILLUSTRATION_SVGS_2, ...ILLUSTRATION_SVGS_EXTRA, ...ILLUSTRATION_SVGS_UI, ...ILLUSTRATION_SVGS_UI_2, ...ILLUSTRATION_SVGS_UI_3, ...ILLUSTRATION_SVGS_UI_4, ...ILLUSTRATION_SVGS_UI_5, ...ILLUSTRATION_SVGS_UI_6 };
+const ILLUSTRATIONS: Record<string, string> = { ...ILLUSTRATION_SVGS, ...ILLUSTRATION_SVGS_2, ...ILLUSTRATION_SVGS_EXTRA, ...ILLUSTRATION_SVGS_UI, ...ILLUSTRATION_SVGS_UI_2, ...ILLUSTRATION_SVGS_UI_3, ...ILLUSTRATION_SVGS_UI_4, ...ILLUSTRATION_SVGS_UI_5, ...ILLUSTRATION_SVGS_UI_6, ...ILLUSTRATION_SVGS_UI_7 };
 
 function aspectOf(xml: string): number {
   const m = xml.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);

@@ -145,7 +145,7 @@
       "durationMin": 4,
       "objective": "Birden çok hisseye yayılmanın şirkete özgü riski nasıl azalttığını anlamak.",
       "cards": [
-        { "title": "Çeşitlendirme nedir", "body": "Çeşitlendirme (diversification), birikimi tek bir yatırım yerine birbirinden farklı birden çok yatırıma dağıtmaktır. Amaç, tek bir yatırımdaki kötü sonucun portföyün tamamını belirlemesini önlemektir." },
+        { "title": "Çeşitlendirme nedir", "body": "Çeşitlendirme (diversification), birikimi tek bir yatırım yerine birbirinden farklı birden çok yatırıma dağıtmaktır. Amaç, tek bir yatırımdaki kötü sonucun portföyün tamamını belirlemesini önlemektir.", "visual": { "type": "illustration", "params": { "name": "lesson-2-4-baskets" } } },
         { "title": "Bir örnek", "body": "Portföyünüzü üç hisseye eşit dağıttığınızı düşünün. Hisselerden biri %30 düşer, diğer ikisi değişmezse portföyünüz %10 değer kaybeder. Aynı düşüş tek hisseli bir portföyde yaşansaydı kayıp %30 olurdu.", "visual": { "type": "v-3-8-2" } },
         { "title": "Şirkete özgü risk", "body": "Bir şirketin kendine ait sorunlarından kaynaklanan riske şirkete özgü risk denir. Farklı şirketlerin sorunları genellikle aynı anda yaşanmadığı için, bu risk hisse sayısı arttıkça büyük ölçüde azalır." },
         { "title": "Farklılık önemlidir", "body": "Çeşitlendirmenin etkisi yalnızca hisse sayısına değil, hisselerin birbirinden ne kadar farklı olduğuna da bağlıdır. Aynı tür iş yapan şirketler benzer koşullardan etkilenir. Farklı alanlarda faaliyet gösteren şirketler riski daha iyi dağıtır." },
