@@ -245,14 +245,20 @@ export function useUpdateProfile() {
       await qc.cancelQueries({ queryKey: ['profile'] });
       const previous = qc.getQueryData<ProfileView>(['profile']);
       if (previous) qc.setQueryData<ProfileView>(['profile'], { ...previous, ...input });
+      if (input.avatar !== undefined) {
+        qc.setQueriesData<LeaderboardView>({ queryKey: ['leaderboard'] }, (view) =>
+          view?.rows ? { ...view, rows: view.rows.map((r) => (r.me ? { ...r, avatar: input.avatar ?? null } : r)) } : view,
+        );
+      }
       return { previous };
     },
-    onError: (_error, _input, context) => {
+    onError: (_error, input, context) => {
       if (context?.previous) qc.setQueryData(['profile'], context.previous);
+      if (input.avatar !== undefined) qc.invalidateQueries({ queryKey: ['leaderboard'] });
     },
     onSuccess: (data, input) => {
       qc.setQueryData(['profile'], data);
-      if (input.nickname !== undefined || input.leaderboardVisible !== undefined) {
+      if (input.nickname !== undefined || input.leaderboardVisible !== undefined || input.avatar !== undefined) {
         qc.invalidateQueries({ queryKey: ['leaderboard'] });
         setTimeout(() => qc.invalidateQueries({ queryKey: ['leaderboard'] }), 2000);
       }
