@@ -160,7 +160,10 @@ export default function LessonScreen() {
       <ScrollView contentContainerStyle={{ padding: 24, gap: 20, flexGrow: 1 }}>
         {step.kind === 'card' ? (
           <>
-            <AppText variant="caption" color="muted">{t('lesson.meta', { code: detail.code, title: detail.title, minutes: t('common.minutes', { n: detail.duration }) })}</AppText>
+            <View style={styles.metaRow}>
+              <Illustration name={`level-${detail.code.split('.')[0]}`} style={styles.levelBadge} />
+              <AppText variant="caption" color="muted" style={{ flex: 1 }}>{t('lesson.meta', { code: detail.code, title: detail.title, minutes: t('common.minutes', { n: detail.duration }) })}</AppText>
+            </View>
             <View style={{ gap: 12 }}>
               <AppText style={styles.bigTitle}>{step.card.title}</AppText>
               <AppText variant="emphasis" style={{ fontWeight: '400', lineHeight: 25 }}>{step.card.body}</AppText>
@@ -298,6 +301,8 @@ function QuizStep({ step, selected, answered, onSelect }: { step: { quiz: QuizQu
 const styles = StyleSheet.create({
   top: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingLeft: 8, paddingRight: 16, height: 44 },
   close: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  metaRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  levelBadge: { width: 32 },
   progress: { flex: 1, flexDirection: 'row', gap: 4 },
   progressSeg: { flex: 1, height: 4, borderRadius: 2 },
   bigTitle: { fontSize: 28, fontWeight: '600', letterSpacing: -0.56, lineHeight: 33 },
