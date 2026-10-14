@@ -27,4 +27,11 @@ describe('UpdateProfileDto', () => {
     expect(errors({ nickname: 'ali veli' })).toEqual(['nickname']);
     expect(errors({ nickname: 'ali.veli' })).toEqual(['nickname']);
   });
+
+  it('accepts only the offered avatars and allows clearing', () => {
+    expect(errors({ avatar: 'bull' })).toEqual([]);
+    expect(errors({ avatar: null })).toEqual([]);
+    expect(errors({ avatar: 'unicorn' })).toEqual(['avatar']);
+    expect(errors({ avatar: 'https://example.com/me.png' })).toEqual(['avatar']);
+  });
 });

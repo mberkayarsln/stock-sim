@@ -23,6 +23,7 @@ export const FILL_RECOMPUTE_DELAY_MS = 1_000;
 export interface LeaderboardRow {
   rank: number;
   name: string;
+  avatar: string | null;
   returnPct: string;
   profit: string;
   me: boolean;
@@ -218,7 +219,7 @@ export class LeaderboardService implements OnApplicationBootstrap {
         where: { ...where, user: LISTED },
         orderBy: { rank: 'asc' },
         take: TOP_LIMIT,
-        include: { user: { select: { id: true, nickname: true, firstName: true, lastName: true } } },
+        include: { user: { select: { id: true, nickname: true, firstName: true, lastName: true, avatar: true } } },
       }),
       this.prisma.leaderboardEntry.findUnique({ where: { period_periodKey_userId: { ...where, userId } } }),
       this.prisma.leaderboardEntry.count({ where: { ...where, user: LISTED } }),
@@ -242,6 +243,7 @@ export class LeaderboardService implements OnApplicationBootstrap {
       rows: rows.map((r) => ({
         rank: r.rank,
         name: displayName(r.user, lang),
+        avatar: r.user.avatar,
         returnPct: r.returnPct.toString(),
         profit: r.profit.toString(),
         me: r.userId === userId,

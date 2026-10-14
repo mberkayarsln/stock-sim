@@ -77,6 +77,7 @@ model User {
   notifyPriceAlerts  Boolean   @default(true)
   showTips           Boolean   @default(false)
   nickname           String?   @unique
+  avatar             String?
   leaderboardVisible Boolean   @default(true)
   createdAt          DateTime  @default(now())
   updatedAt          DateTime  @updatedAt

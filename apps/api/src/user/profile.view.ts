@@ -10,5 +10,6 @@ export interface ProfileView {
   notifyPriceAlerts: boolean;
   showTips: boolean;
   nickname: string | null;
+  avatar: string | null;
   leaderboardVisible: boolean;
 }

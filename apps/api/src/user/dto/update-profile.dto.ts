@@ -1,4 +1,5 @@
-import { IsBoolean, IsOptional, IsString, Matches, MaxLength } from 'class-validator';
+import { IsBoolean, IsIn, IsOptional, IsString, Matches, MaxLength } from 'class-validator';
+import { AVATARS } from '../avatars';
 
 export const NICKNAME_PATTERN = /^[\p{L}\p{N}_]{3,20}$/u;
 
@@ -37,4 +38,8 @@ export class UpdateProfileDto {
   @IsOptional()
   @IsBoolean()
   leaderboardVisible?: boolean;
+
+  @IsOptional()
+  @IsIn(AVATARS)
+  avatar?: string | null;
 }

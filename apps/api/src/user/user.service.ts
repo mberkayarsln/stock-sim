@@ -23,6 +23,7 @@ function toProfileView(user: User, hasPassword: boolean): ProfileView {
     notifyPriceAlerts: user.notifyPriceAlerts,
     showTips: user.showTips,
     nickname: user.nickname,
+    avatar: user.avatar,
     leaderboardVisible: user.leaderboardVisible,
   };
 }
@@ -105,6 +106,7 @@ export class UserService {
           showTips: dto.showTips,
           nickname: dto.nickname,
           leaderboardVisible: dto.leaderboardVisible,
+          avatar: dto.avatar,
         },
       });
     } catch (error) {
