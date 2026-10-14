@@ -36,6 +36,7 @@ export class PortfolioService {
         exchange: row.instrument.exchange,
         currency: row.instrument.currency,
         quantity: row.quantity.toString(),
+        available: row.quantity.minus(row.reserved).toString(),
         avgCost: row.avgCost.toString(),
         price: price ? price.toString() : null,
         marketValue: marketValue ? marketValue.toString() : null,
