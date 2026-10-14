@@ -262,6 +262,7 @@ export const tr = {
     cashHint_one: 'Nakit {{cash}} · en fazla {{max}} adet',
     ownedHint: 'Portföyde {{qty}} adet',
     ownedHint_one: 'Portföyde {{qty}} adet',
+    sellableHint: 'Satılabilir {{available}} / {{qty}} adet · kalanı bekleyen emirde',
     dayHint: 'Gün sonunda geçersiz',
     gtcHint: 'İptal edilene dek',
     title: '{{symbol}} emri',

@@ -264,6 +264,7 @@ export const en: Messages = {
     cashHint_one: 'Cash {{cash}} · up to {{max}} share',
     ownedHint: '{{qty}} shares in portfolio',
     ownedHint_one: '{{qty}} share in portfolio',
+    sellableHint: '{{available}} of {{qty}} shares free · the rest is in pending orders',
     dayHint: 'Expires at the end of the day',
     gtcHint: 'Until cancelled',
     title: '{{symbol}} order',

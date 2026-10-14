@@ -83,6 +83,7 @@ export interface PositionView {
   exchange: string;
   currency: Currency;
   quantity: string;
+  available?: string;
   avgCost: string;
   price: string | null;
   marketValue: string | null;
