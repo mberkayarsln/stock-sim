@@ -6,22 +6,12 @@ import Svg, { Path } from 'react-native-svg';
 import { supabase } from '@/auth/supabase';
 import { useAuth } from '@/auth/auth-provider';
 import { authErrorMessage } from '@/auth/auth-errors';
-import { authenticate, biometricsAvailable, useAppLock } from '@/security/app-lock';
 import { useTheme } from '@/theme/theme-provider';
 import { useProfile } from '@/api/hooks';
 import { useQueryClient } from '@tanstack/react-query';
 import { AppText } from '@/components/app-text';
 import { useToast } from '@/components/toast';
 import { useTranslation } from 'react-i18next';
-
-function Toggle({ on, onToggle }: { on: boolean; onToggle: () => void }) {
-  const theme = useTheme();
-  return (
-    <Pressable onPress={onToggle} style={[styles.switch, { backgroundColor: on ? theme.colors.brand : theme.colors.border }]}>
-      <View style={[styles.knob, { left: on ? 22 : 2 }]} />
-    </Pressable>
-  );
-}
 
 export default function SecurityScreen() {
   const theme = useTheme();
@@ -42,20 +32,6 @@ export default function SecurityScreen() {
   const [confirm, setConfirm] = useState('');
   const [show, setShow] = useState(false);
   const [pending, setPending] = useState(false);
-  const lockEnabled = useAppLock((s) => s.enabled);
-  const setLockEnabled = useAppLock((s) => s.setEnabled);
-
-  async function toggleLock() {
-    if (lockEnabled) {
-      setLockEnabled(false);
-      return;
-    }
-    if (!(await biometricsAvailable())) {
-      toast.show(t('security.biometricsUnavailable'));
-      return;
-    }
-    if (await authenticate(t('lock.prompt'), t('common.cancel'))) setLockEnabled(true);
-  }
 
   const rules = [
     { label: t('security.ruleLength'), ok: next.length >= 8 },
@@ -173,24 +149,7 @@ export default function SecurityScreen() {
           </Pressable>
         </View>
 
-        <AppText variant="caption" color="muted" style={styles.groupHead}>{t('security.signInSecurity')}</AppText>
-        <View style={{ borderTopWidth: 1, borderTopColor: c.border }}>
-          <ToggleRow label={t('security.faceId')} hint={t('security.faceIdHint')} on={lockEnabled} onToggle={toggleLock} border />
-        </View>
       </ScrollView>
-    </View>
-  );
-}
-
-function ToggleRow({ label, hint, on, onToggle, border }: { label: string; hint: string; on: boolean; onToggle: () => void; border?: boolean }) {
-  const theme = useTheme();
-  return (
-    <View style={[styles.toggleRow, border ? { borderBottomWidth: 1, borderBottomColor: theme.colors.border } : null]}>
-      <View style={{ gap: 2, minWidth: 0, flex: 1 }}>
-        <AppText variant="body">{label}</AppText>
-        <AppText variant="caption" color="muted">{hint}</AppText>
-      </View>
-      <Toggle on={on} onToggle={onToggle} />
     </View>
   );
 }
@@ -205,8 +164,4 @@ const styles = StyleSheet.create({
   rule: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   check: { width: 16, height: 16, borderRadius: 8, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
   submit: { height: 48, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
-  groupHead: { paddingHorizontal: 16, paddingTop: 32, paddingBottom: 8, fontWeight: '500' },
-  toggleRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 10 },
-  switch: { width: 51, height: 31, borderRadius: 16, justifyContent: 'center' },
-  knob: { position: 'absolute', top: 2, width: 27, height: 27, borderRadius: 14, backgroundColor: '#FFFFFF' },
 });

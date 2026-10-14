@@ -326,11 +326,6 @@ export const tr = {
     requiredTitle: 'Hesap gerekli',
     requiredBody: 'Bu özelliği kullanmak için hesap oluşturun. Mevcut ilerlemeniz korunur.',
   },
-  lock: {
-    unlock: 'Kilidi aç',
-    prompt: 'Stock Market Simulator kilidini açın',
-    signOut: 'Çıkış yap',
-  },
   tips: {
     gotIt: 'Anladım',
   },
@@ -487,10 +482,6 @@ export const tr = {
     hide: 'Gizle',
     show: 'Göster',
     submit: 'Şifreyi güncelle',
-    signInSecurity: 'Uygulama güvenliği',
-    faceId: 'Biyometrik kilit',
-    faceIdHint: 'Uygulamayı açarken Face ID veya parmak izi iste',
-    biometricsUnavailable: 'Bu cihazda Face ID veya parmak izi tanımlı değil.',
   },
   personal: {
     title: 'Kişisel bilgiler',

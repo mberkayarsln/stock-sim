@@ -13,7 +13,6 @@ import { isTourDone, useTour } from '@/tour/tour-store';
 import { isFirstRunDone, markFirstRunDone } from '@/onboarding/first-run';
 import { pushTarget, registerForPush } from '@/notifications/push';
 import { useLanguage } from '@/i18n';
-import { AppLockGate } from '@/security/app-lock';
 
 export default function AppLayout() {
   const { session, loading } = useAuth();
@@ -118,7 +117,6 @@ export default function AppLayout() {
       <Stack.Screen name="create-account" options={{ presentation: 'modal' }} />
     </Stack>
     <TourOverlay />
-    <AppLockGate />
     </GuideTouchBoundary>
   );
 }

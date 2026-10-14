@@ -328,11 +328,6 @@ export const en: Messages = {
     requiredTitle: 'Account required',
     requiredBody: 'Create an account to use this feature. Your progress is kept.',
   },
-  lock: {
-    unlock: 'Unlock',
-    prompt: 'Unlock Stock Market Simulator',
-    signOut: 'Sign out',
-  },
   tips: {
     gotIt: 'Got it',
   },
@@ -489,10 +484,6 @@ export const en: Messages = {
     hide: 'Hide',
     show: 'Show',
     submit: 'Update password',
-    signInSecurity: 'App security',
-    faceId: 'Biometric lock',
-    faceIdHint: 'Require Face ID or fingerprint to open the app',
-    biometricsUnavailable: 'Face ID or fingerprint is not set up on this device.',
   },
   personal: {
     title: 'Personal information',
