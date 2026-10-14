@@ -42,9 +42,15 @@ export class SupabaseTokenVerifier {
       );
     });
 
-    if (!payload.sub || !payload.email) {
+    const guest = payload.is_anonymous === true;
+    if (!payload.sub || (!payload.email && !guest)) {
       throw new UnauthorizedException('Invalid token payload');
     }
-    return identityFromClaims(payload.sub, payload.email as string, payload.user_metadata as SupabaseUserMetadata | undefined);
+    return identityFromClaims(
+      payload.sub,
+      (payload.email as string | undefined) || null,
+      payload.user_metadata as SupabaseUserMetadata | undefined,
+      guest,
+    );
   }
 }

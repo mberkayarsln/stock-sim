@@ -9,6 +9,7 @@ import { identityFromClaims, SupabaseUserMetadata } from './identity';
 interface SupabaseJwtPayload {
   sub: string;
   email?: string;
+  is_anonymous?: boolean;
   user_metadata?: SupabaseUserMetadata;
 }
 
@@ -29,9 +30,10 @@ export class SupabaseStrategy extends PassportStrategy(Strategy, 'supabase') {
   }
 
   validate(payload: SupabaseJwtPayload): AuthenticatedUser {
-    if (!payload.sub || !payload.email) {
+    const guest = payload.is_anonymous === true;
+    if (!payload.sub || (!payload.email && !guest)) {
       throw new UnauthorizedException('Invalid token payload');
     }
-    return identityFromClaims(payload.sub, payload.email, payload.user_metadata);
+    return identityFromClaims(payload.sub, payload.email || null, payload.user_metadata, guest);
   }
 }

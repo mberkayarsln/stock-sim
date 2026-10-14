@@ -1,5 +1,6 @@
 export interface ProfileView {
-  email: string;
+  email: string | null;
+  guest: boolean;
   hasPassword: boolean;
   firstName: string | null;
   lastName: string | null;

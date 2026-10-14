@@ -14,7 +14,7 @@ export class UserContextInterceptor implements NestInterceptor {
       const { id } = await this.users.ensureUser(user.supabaseId, user.email, {
         firstName: user.firstName,
         lastName: user.lastName,
-      });
+      }, user.guest);
       user.id = id;
     }
     return next.handle();

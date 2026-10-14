@@ -31,8 +31,8 @@ describe('UserService', () => {
     expect(result).toEqual({ id: 'u1' });
     expect(prisma.user.upsert).toHaveBeenCalledWith({
       where: { supabaseId: 'sub-1' },
-      update: { email: 'ece@example.com' },
-      create: { supabaseId: 'sub-1', email: 'ece@example.com' },
+      update: { email: 'ece@example.com', isGuest: false },
+      create: { supabaseId: 'sub-1', email: 'ece@example.com', isGuest: false, firstName: undefined, lastName: undefined },
     });
     const walletCall = prisma.wallet.upsert.mock.calls[0][0];
     expect(walletCall.where).toEqual({ userId_currency: { userId: 'u1', currency: Currency.USD } });
@@ -48,12 +48,24 @@ describe('UserService', () => {
     await service.ensureUser('sub-1', 'ece@example.com', { firstName: 'Ece', lastName: 'Yılmaz' });
 
     expect(prisma.user.upsert).toHaveBeenLastCalledWith(
-      expect.objectContaining({ update: { email: 'ece@example.com', firstName: 'Ece', lastName: 'Yılmaz' } }),
+      expect.objectContaining({ update: { email: 'ece@example.com', isGuest: false, firstName: 'Ece', lastName: 'Yılmaz' } }),
     );
 
     prisma.user.upsert.mockClear();
     await service.ensureUser('sub-1', 'ece@example.com', { firstName: 'Ece', lastName: 'Yılmaz' });
     expect(prisma.user.upsert).not.toHaveBeenCalled();
+  });
+
+  it('updates a guest when the same user upgrades to an account', async () => {
+    await service.ensureUser('sub-1', null, undefined, true);
+    expect(prisma.user.upsert).toHaveBeenLastCalledWith(expect.objectContaining({ update: { email: null, isGuest: true } }));
+
+    await service.ensureUser('sub-1', null, undefined, true);
+    expect(prisma.user.upsert).toHaveBeenCalledTimes(1);
+
+    await service.ensureUser('sub-1', 'ece@example.com', undefined, false);
+    expect(prisma.user.upsert).toHaveBeenCalledTimes(2);
+    expect(prisma.user.upsert).toHaveBeenLastCalledWith(expect.objectContaining({ update: { email: 'ece@example.com', isGuest: false } }));
   });
 
   it('marks a first-run step only once', async () => {

@@ -17,6 +17,7 @@ import { LEADERBOARD_PERIOD_CLOSED, LEADERBOARD_UPDATED, LeaderboardPeriodClosed
 const CURRENCY = 'USD' as const;
 const PERIODS: LeaderboardPeriod[] = ['WEEK', 'MONTH', 'YEAR'];
 const TOP_LIMIT = 100;
+const LISTED = { leaderboardVisible: true, isGuest: false };
 export const FILL_RECOMPUTE_DELAY_MS = 1_000;
 
 export interface LeaderboardRow {
@@ -39,6 +40,7 @@ export interface LeaderboardView {
   total: number;
   eligible: boolean;
   visible: boolean;
+  guest: boolean;
   me: { rank: number; returnPct: string; profit: string } | null;
   rows: LeaderboardRow[];
 }
@@ -46,6 +48,7 @@ export interface LeaderboardView {
 export interface LeaderboardSummary {
   eligible: boolean;
   visible: boolean;
+  guest: boolean;
   total: number;
   me: { rank: number; returnPct: string; profit: string } | null;
 }
@@ -96,7 +99,7 @@ export class LeaderboardService implements OnApplicationBootstrap {
     const info = periodInfo('WEEK', now);
     if (now < info.endsAt) return;
     const entries = await this.prisma.leaderboardEntry.findMany({
-      where: { period: 'WEEK', periodKey: info.key, user: { leaderboardVisible: true } },
+      where: { period: 'WEEK', periodKey: info.key, user: LISTED },
       select: { userId: true, rank: true, returnPct: true },
     });
     if (entries.length === 0) return;
@@ -158,7 +161,7 @@ export class LeaderboardService implements OnApplicationBootstrap {
 
   private async computeAll(now: Date): Promise<void> {
     const users = await this.prisma.user.findMany({
-      where: { orders: { some: { status: 'FILLED' } } },
+      where: { isGuest: false, orders: { some: { status: 'FILLED' } } },
       select: { id: true, leaderboardVisible: true },
     });
     const equity = await this.portfolio.equityByUser(CURRENCY);
@@ -209,16 +212,16 @@ export class LeaderboardService implements OnApplicationBootstrap {
     const info = periodInfo(period, now);
     const where = { period, periodKey: info.key };
     const [user, eligible, rows, mine, total, latest] = await Promise.all([
-      this.prisma.user.findUnique({ where: { id: userId }, select: { leaderboardVisible: true } }),
+      this.prisma.user.findUnique({ where: { id: userId }, select: { leaderboardVisible: true, isGuest: true } }),
       this.isEligible(userId),
       this.prisma.leaderboardEntry.findMany({
-        where: { ...where, user: { leaderboardVisible: true } },
+        where: { ...where, user: LISTED },
         orderBy: { rank: 'asc' },
         take: TOP_LIMIT,
         include: { user: { select: { id: true, nickname: true, firstName: true, lastName: true } } },
       }),
       this.prisma.leaderboardEntry.findUnique({ where: { period_periodKey_userId: { ...where, userId } } }),
-      this.prisma.leaderboardEntry.count({ where: { ...where, user: { leaderboardVisible: true } } }),
+      this.prisma.leaderboardEntry.count({ where: { ...where, user: LISTED } }),
       this.prisma.leaderboardEntry.findFirst({ where, orderBy: { updatedAt: 'desc' }, select: { updatedAt: true } }),
     ]);
 
@@ -232,9 +235,10 @@ export class LeaderboardService implements OnApplicationBootstrap {
       ended: now >= info.endsAt,
       updatedAt: latest?.updatedAt.toISOString() ?? null,
       total,
-      eligible,
+      eligible: eligible && !user?.isGuest,
       visible: user?.leaderboardVisible ?? true,
-      me: mine && user?.leaderboardVisible !== false ? { rank: mine.rank, returnPct: mine.returnPct.toString(), profit: mine.profit.toString() } : null,
+      guest: user?.isGuest ?? false,
+      me: mine && user?.leaderboardVisible !== false && !user?.isGuest ? { rank: mine.rank, returnPct: mine.returnPct.toString(), profit: mine.profit.toString() } : null,
       rows: rows.map((r) => ({
         rank: r.rank,
         name: displayName(r.user, lang),
@@ -249,16 +253,17 @@ export class LeaderboardService implements OnApplicationBootstrap {
     const info = periodInfo('WEEK', now);
     const where = { period: 'WEEK' as const, periodKey: info.key };
     const [user, eligible, mine, total] = await Promise.all([
-      this.prisma.user.findUnique({ where: { id: userId }, select: { leaderboardVisible: true } }),
+      this.prisma.user.findUnique({ where: { id: userId }, select: { leaderboardVisible: true, isGuest: true } }),
       this.isEligible(userId),
       this.prisma.leaderboardEntry.findUnique({ where: { period_periodKey_userId: { ...where, userId } } }),
-      this.prisma.leaderboardEntry.count({ where: { ...where, user: { leaderboardVisible: true } } }),
+      this.prisma.leaderboardEntry.count({ where: { ...where, user: LISTED } }),
     ]);
     return {
-      eligible,
+      eligible: eligible && !user?.isGuest,
       visible: user?.leaderboardVisible ?? true,
+      guest: user?.isGuest ?? false,
       total,
-      me: mine && user?.leaderboardVisible !== false ? { rank: mine.rank, returnPct: mine.returnPct.toString(), profit: mine.profit.toString() } : null,
+      me: mine && user?.leaderboardVisible !== false && !user?.isGuest ? { rank: mine.rank, returnPct: mine.returnPct.toString(), profit: mine.profit.toString() } : null,
     };
   }
 

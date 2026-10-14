@@ -13,6 +13,7 @@ type FirstRunStep = 'onboarding' | 'tour';
 function toProfileView(user: User, hasPassword: boolean): ProfileView {
   return {
     email: user.email,
+    guest: user.isGuest,
     hasPassword,
     firstName: user.firstName,
     lastName: user.lastName,
@@ -29,7 +30,7 @@ function toProfileView(user: User, hasPassword: boolean): ProfileView {
 @Injectable()
 export class UserService {
   private readonly logger = new Logger(UserService.name);
-  private readonly ensured = new Map<string, { id: string; named: boolean }>();
+  private readonly ensured = new Map<string, { id: string; named: boolean; email: string | null; guest: boolean }>();
 
   constructor(
     private readonly prisma: PrismaService,
@@ -40,11 +41,12 @@ export class UserService {
 
   async ensureUser(
     supabaseId: string,
-    email: string,
+    email: string | null,
     meta?: { firstName?: string; lastName?: string },
+    guest = false,
   ): Promise<{ id: string }> {
     const cached = this.ensured.get(supabaseId);
-    if (cached && (cached.named || !meta?.firstName)) {
+    if (cached && (cached.named || !meta?.firstName) && cached.email === email && cached.guest === guest) {
       return { id: cached.id };
     }
     const existing = await this.prisma.user.findUnique({ where: { supabaseId } });
@@ -54,8 +56,8 @@ export class UserService {
         : {};
     const user = await this.prisma.user.upsert({
       where: { supabaseId },
-      update: { email, ...backfill },
-      create: { supabaseId, email, firstName: meta?.firstName, lastName: meta?.lastName },
+      update: { email, isGuest: guest, ...backfill },
+      create: { supabaseId, email, isGuest: guest, firstName: meta?.firstName, lastName: meta?.lastName },
     });
 
     await this.prisma.wallet.upsert({
@@ -68,7 +70,7 @@ export class UserService {
       },
     });
 
-    this.ensured.set(supabaseId, { id: user.id, named: !!user.firstName });
+    this.ensured.set(supabaseId, { id: user.id, named: !!user.firstName, email, guest });
     return { id: user.id };
   }
 

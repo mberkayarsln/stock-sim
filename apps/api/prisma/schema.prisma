@@ -65,7 +65,8 @@ enum AlertDirection {
 model User {
   id                 String    @id @default(uuid())
   supabaseId         String    @unique
-  email              String    @unique
+  email              String?   @unique
+  isGuest            Boolean   @default(false)
   firstName          String?
   lastName           String?
   phone              String?
