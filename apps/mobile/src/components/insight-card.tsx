@@ -2,6 +2,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 import Svg, { Path, Rect } from 'react-native-svg';
 import { useTheme } from '@/theme/theme-provider';
+import { Illustration } from '@/illustrations/themed-svg';
 import { AppText } from '@/components/app-text';
 import { Skeleton } from '@/components/skeleton';
 import { useInsight } from '@/api/hooks';
@@ -32,7 +33,7 @@ export function InsightCard({ symbol }: { symbol: string | undefined }) {
       <View style={[styles.card, { backgroundColor: c.surface }]}>
         <View style={styles.header}>
           <View style={styles.headerLeft}>
-            <Skeleton width={28} height={28} radius={8} color={bone} />
+            <Skeleton width={30} height={30} radius={15} color={bone} />
             <Skeleton width={96} height={17} color={bone} />
           </View>
           <Skeleton width={72} height={13} color={bone} />
@@ -74,11 +75,7 @@ export function InsightCard({ symbol }: { symbol: string | undefined }) {
     <View style={[styles.card, { backgroundColor: c.surface }]}>
       <View style={styles.header}>
         <View style={styles.headerLeft}>
-          <View style={[styles.icon, { backgroundColor: c.brandSubtle }]}>
-            <Svg width={16} height={16} viewBox="0 0 20 20" fill="none" stroke={c.brandText} strokeWidth={1.8} strokeLinejoin="round">
-              <Path d="M10 2.5l1.8 4.7 4.7 1.8-4.7 1.8L10 15.5l-1.8-4.7L3.5 9l4.7-1.8z" />
-            </Svg>
-          </View>
+          <Illustration name={data.source === 'ai' ? 'insight-ai' : 'insight-rules'} style={styles.icon} />
           <AppText variant="emphasis">{t(TITLE[data.source])}</AppText>
         </View>
         <AppText variant="caption" color="muted" tabular>{formatGeneratedAt(data.generatedAt)}</AppText>
@@ -133,7 +130,7 @@ const styles = StyleSheet.create({
   card: { marginTop: 32, marginHorizontal: 16, marginBottom: 24, padding: 16, borderRadius: 16, gap: 14 },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   headerLeft: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  icon: { width: 28, height: 28, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
+  icon: { width: 30 },
   para: { lineHeight: 22 },
   point: { flexDirection: 'row', gap: 10 },
   bullet: { width: 4, height: 4, borderRadius: 2, marginTop: 9 },
