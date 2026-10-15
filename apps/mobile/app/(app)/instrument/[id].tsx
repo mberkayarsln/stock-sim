@@ -7,6 +7,8 @@ import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { PriceChart, ChartType } from '@/components/price-chart';
 import { MarketClosedCard } from '@/components/market-closed-card';
+import { OptionsToggleBar } from '@/options/options-toggle-bar';
+import { isOccSymbol } from '@/format/option';
 import { formatNumber, currencySymbol, pct } from '@/format/money';
 import { i18n } from '@/i18n';
 import { useTranslation } from 'react-i18next';
@@ -44,16 +46,22 @@ export default function InstrumentDetail() {
   const instrumentQ = useInstrument(id);
   const item = instrumentQ.data;
   const symbol = item?.symbol ?? params.symbol;
+  const isOption = item?.type === 'OPTION' || isOccSymbol(symbol);
+  const marketSymbol = isOption ? undefined : symbol;
   const currency = item?.currency ?? 'USD';
   const sym = currencySymbol(currency);
 
   const [timeframe, setTimeframe] = useState<Timeframe>('1G');
   const [chartType, setChartType] = useState<ChartType>('line');
-  const candlesQ = useCandles(symbol, timeframe);
-  usePrefetchCandles(symbol, candlesQ.isSuccess);
-  const quote = useQuote(symbol);
-  const live = useLivePrice(symbol);
-  useSymbolSubscription(symbol ? [symbol] : []);
+  const candlesQ = useCandles(marketSymbol, timeframe);
+  usePrefetchCandles(marketSymbol, candlesQ.isSuccess);
+  const quote = useQuote(marketSymbol);
+  const live = useLivePrice(marketSymbol);
+  useSymbolSubscription(marketSymbol ? [marketSymbol] : []);
+
+  useEffect(() => {
+    if (isOption && symbol) router.replace(`/(app)/options/contract/${symbol}`);
+  }, [isOption, symbol]);
 
   const watchlist = useWatchlist();
   const add = useAddWatchlist();
@@ -135,6 +143,25 @@ export default function InstrumentDetail() {
   const periodLow = candles.length ? Math.min(...candles.map((k) => Number(k.l))) : null;
   const periodHigh = candles.length ? Math.max(...candles.map((k) => Number(k.h))) : null;
   const volume = candles.reduce((s, k) => s + Number(k.v) * Number(k.c), 0);
+
+  const tradeButtons = (
+    <>
+      <GuideTarget step="tradeButton" when={guide?.side === 'SELL'} style={{ flex: 1 }}>
+        <Pressable
+          style={[styles.actionBtn, { borderColor: c.border, opacity: positionQty <= 0 ? 0.4 : 1 }]}
+          disabled={positionQty <= 0}
+          onPress={() => openOrder('SELL')}
+        >
+          <AppText variant="emphasis">{t('common.sell')}</AppText>
+        </Pressable>
+      </GuideTarget>
+      <GuideTarget step="tradeButton" when={guide?.side === 'BUY'} tint="light" style={{ flex: 1 }}>
+        <Pressable style={[styles.actionBtn, { backgroundColor: c.brand, borderColor: c.brand }]} onPress={() => openOrder('BUY')}>
+          <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>{t('common.buy')}</AppText>
+        </Pressable>
+      </GuideTarget>
+    </>
+  );
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
@@ -235,20 +262,7 @@ export default function InstrumentDetail() {
 
       {item ? (
         <View style={[styles.actions, { borderTopColor: c.border }]}>
-          <GuideTarget step="tradeButton" when={guide?.side === 'SELL'} style={{ flex: 1 }}>
-            <Pressable
-              style={[styles.actionBtn, { borderColor: c.border, opacity: positionQty <= 0 ? 0.4 : 1 }]}
-              disabled={positionQty <= 0}
-              onPress={() => openOrder('SELL')}
-            >
-              <AppText variant="emphasis">{t('common.sell')}</AppText>
-            </Pressable>
-          </GuideTarget>
-          <GuideTarget step="tradeButton" when={guide?.side === 'BUY'} tint="light" style={{ flex: 1 }}>
-            <Pressable style={[styles.actionBtn, { backgroundColor: c.brand, borderColor: c.brand }]} onPress={() => openOrder('BUY')}>
-              <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>{t('common.buy')}</AppText>
-            </Pressable>
-          </GuideTarget>
+          {item.type === 'STOCK' || item.type === 'ETF' ? <OptionsToggleBar symbol={item.symbol}>{tradeButtons}</OptionsToggleBar> : tradeButtons}
         </View>
       ) : null}
     </View>

@@ -1,5 +1,7 @@
 import { OrderRejectedSheet } from '@/orders/order-rejected-sheet';
 import { MarketClosedCard } from '@/components/market-closed-card';
+import { OptionBuyRiskBox, OptionCloseResultBox } from '@/options/option-risk-box';
+import { breakEven, optionTitle } from '@/format/option';
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleProp, StyleSheet, TextInput, View, ViewStyle } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -11,8 +13,8 @@ import { formatNumber, currencySymbol, pct } from '@/format/money';
 import { useTranslation } from 'react-i18next';
 import { TipCard } from '@/components/tip-card';
 import { i18n } from '@/i18n';
-import { useInstrument, usePlaceOrder, usePortfolio, usePositions, useQuote } from '@/api/hooks';
-import { COMMISSION_RATE } from '@/api/config';
+import { useInstrument, useOptionDetail, usePlaceOrder, usePortfolio, usePositions, useQuote } from '@/api/hooks';
+import { COMMISSION_RATE, OPTION_COMMISSION } from '@/api/config';
 import { useLivePrice } from '@/ws/price-store';
 import { OrderSide, OrderType, TimeInForce } from '@/api/types';
 import { GuideSafe, GuideTarget } from '@/guide/guide-target';
@@ -83,7 +85,9 @@ export default function OrderScreen() {
   const currency = item?.currency ?? 'USD';
   const sym = currencySymbol(currency);
 
-  const quote = useQuote(symbol);
+  const option = item?.option ?? null;
+  const optionQ = useOptionDetail(option ? symbol : undefined);
+  const quote = useQuote(option ? undefined : symbol);
   const live = useLivePrice(symbol);
   const portfolio = usePortfolio();
   const positions = usePositions();
@@ -104,17 +108,20 @@ export default function OrderScreen() {
     return <View style={{ flex: 1, backgroundColor: c.bg }} />;
   }
 
-  const lastPrice = Number(live?.price ?? quote.data?.price ?? 0);
+  const multiplier = item.multiplier ?? 1;
+  const optionPrice = Number((side === 'BUY' ? optionQ.data?.ask : optionQ.data?.bid) ?? 0);
+  const lastPrice = option ? optionPrice : Number(live?.price ?? quote.data?.price ?? 0);
   const refPrice = type === 'LIMIT' && Number(limit) > 0 ? Number(limit) : lastPrice;
   const bucket = (portfolio.data?.byCurrency ?? []).find((b) => b.currency === currency);
   const cash = Number(bucket?.cash ?? 0) - Number(bucket?.reserved ?? 0);
   const position = (positions.data ?? []).find((p) => p.instrumentId === id);
   const owned = Number(position?.quantity ?? '0');
   const sellable = Number(position?.available ?? position?.quantity ?? '0');
-  const maxQty = side === 'BUY' ? (refPrice > 0 ? Math.floor(cash / (refPrice * (1 + COMMISSION_RATE))) : 0) : sellable;
+  const unitCost = option ? refPrice * multiplier + OPTION_COMMISSION : refPrice * (1 + COMMISSION_RATE);
+  const maxQty = side === 'BUY' ? (refPrice > 0 ? Math.floor(cash / unitCost) : 0) : sellable;
 
-  const notional = refPrice * qty;
-  const commission = notional * COMMISSION_RATE;
+  const notional = refPrice * qty * multiplier;
+  const commission = option ? OPTION_COMMISSION * qty : notional * COMMISSION_RATE;
   const total = side === 'BUY' ? notional + commission : notional - commission;
 
   const limitInvalid = type === 'LIMIT' && !(Number(limit) > 0);
@@ -169,26 +176,38 @@ export default function OrderScreen() {
         }
       }
       if (order.status === 'FILLED') {
-        toast.show(t(side === 'BUY' ? 'order.buyFilled' : 'order.sellFilled', { qty, count: Number(qty) }));
+        toast.show(t(option ? (side === 'BUY' ? 'options.buyFilled' : 'options.sellFilled') : side === 'BUY' ? 'order.buyFilled' : 'order.sellFilled', { qty, count: Number(qty) }));
       } else {
         toast.show(t('order.submitted'));
       }
       router.back();
     } catch (e) {
-      const rateLimited = e instanceof Error && e.message.startsWith('429 ');
-      toast.show(rateLimited ? t('order.rateLimited') : t('order.error', { message: String(e) }));
+      const message = e instanceof Error ? e.message : String(e);
+      if (message.startsWith('429 ')) toast.show(t('order.rateLimited'));
+      else if (message.includes('Option has expired')) toast.show(t('options.expired'));
+      else toast.show(t('order.error', { message }));
     }
   }
 
-  const qtyHint = side === 'BUY' ? t('order.cashHint', { cash: money(cash), max: maxQty, count: Number(maxQty) }) : sellable < owned ? t('order.sellableHint', { available: formatNumber(sellable, 0), qty: formatNumber(owned, 0) }) : t('order.ownedHint', { qty: formatNumber(owned, 0), count: Number(owned) });
+  const qtyHint = option
+    ? side === 'BUY'
+      ? t('options.cashHint', { cash: `${sym}${formatNumber(cash, 0)}`, max: formatNumber(maxQty, 0) })
+      : t('options.ownedHint', { count: sellable })
+    : side === 'BUY' ? t('order.cashHint', { cash: money(cash), max: maxQty, count: Number(maxQty) }) : sellable < owned ? t('order.sellableHint', { available: formatNumber(sellable, 0), qty: formatNumber(owned, 0) }) : t('order.ownedHint', { qty: formatNumber(owned, 0), count: Number(owned) });
   const tifHint = tif === 'DAY' ? t('order.dayHint') : t('order.gtcHint');
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
       <View style={styles.header}>
         <View>
-          <AppText variant="section">{t('order.title', { symbol: item.symbol })}</AppText>
-          <AppText variant="caption" color="muted" tabular>{t('order.lastPrice', { price: lastPrice > 0 ? money(lastPrice) : '—' })}</AppText>
+          <AppText variant="section" numberOfLines={1}>
+            {option ? (side === 'SELL' ? t('options.closeTitle', { title: optionTitle(option) }) : optionTitle(option)) : t('order.title', { symbol: item.symbol })}
+          </AppText>
+          <AppText variant="caption" color="muted" tabular>
+            {option
+              ? t(side === 'BUY' ? 'options.askPrice' : 'options.bidPrice', { price: optionPrice > 0 ? money(optionPrice) : '—' })
+              : t('order.lastPrice', { price: lastPrice > 0 ? money(lastPrice) : '—' })}
+          </AppText>
         </View>
         <Pressable onPress={() => router.back()} hitSlop={12} style={styles.close}>
           <AppText style={{ fontSize: 26, color: c.muted, lineHeight: 28 }}>×</AppText>
@@ -196,7 +215,8 @@ export default function OrderScreen() {
       </View>
 
       <ScrollView keyboardDismissMode="on-drag" contentContainerStyle={{ padding: 16, paddingTop: 0, gap: 16 }}>
-        <TipCard screen="order" />
+        {option ? null : <TipCard screen="order" />}
+        {option ? null : (
         <View style={[styles.sides, { backgroundColor: c.surface }]}>
           {(['BUY', 'SELL'] as const).map((s) => {
             const selected = s === side;
@@ -211,6 +231,7 @@ export default function OrderScreen() {
             );
           })}
         </View>
+        )}
 
         <View>
           <Row border label={t('order.orderType')}>
@@ -221,7 +242,7 @@ export default function OrderScreen() {
           <Row border label={t('order.duration')} hint={tifHint}>
             <MiniSeg options={[{ v: 'DAY', l: t('order.day') }, { v: 'GTC', l: 'GTC' }]} value={tif} onChange={(v) => setTif(v as TimeInForce)} />
           </Row>
-          <Row border label={t('order.quantity')} hint={qtyHint} hintError={overLimit}>
+          <Row border label={option ? t('options.contractsLabel') : t('order.quantity')} hint={qtyHint} hintError={overLimit}>
             <View style={styles.stepper}>
               <RepeatButton onStep={() => stepQty(-1)} onFastStep={() => stepQty(-10)} style={[styles.stepBtn, { borderColor: c.border }]}>
                 <AppText style={{ fontSize: 20, color: c.text }}>−</AppText>
@@ -242,7 +263,7 @@ export default function OrderScreen() {
           </Row>
           {type === 'LIMIT' ? (
             <GuideSafe>
-              <Row border label={t('order.limitPrice')} hint={t('order.last', { price: lastPrice > 0 ? money(lastPrice) : '—' })}>
+              <Row border label={option ? t('options.limitPremium') : t('order.limitPrice')} hint={option ? t('options.perShare') : t('order.last', { price: lastPrice > 0 ? money(lastPrice) : '—' })}>
                 <View style={[styles.limitBox, { borderColor: c.border, backgroundColor: c.surface }]}>
                   <AppText style={{ fontSize: 17, color: c.muted }}>{sym}</AppText>
                   <TextInput value={limitInput} onChangeText={setLimit} keyboardType="decimal-pad" placeholder="0" placeholderTextColor={c.muted} style={[styles.limitInput, { color: c.text }]} />
@@ -254,14 +275,39 @@ export default function OrderScreen() {
 
         <MarketClosedCard />
 
-        <View style={[styles.summary, { backgroundColor: c.surface }]}>
-          <SummaryRow label={t('order.estimated')} value={money(notional)} />
-          <SummaryRow label={t('order.commission', { rate: pct(formatNumber(COMMISSION_RATE * 100)) })} value={money(commission)} border />
-          <SummaryRow label={side === 'BUY' ? t('order.totalPay') : t('order.netProceeds')} value={money(total)} strong />
-        </View>
+        {option ? (
+          <View style={[styles.summary, { backgroundColor: c.surface }]}>
+            <SummaryRow label={t('options.premiumLine', { price: money(refPrice), qty: formatNumber(qty, 0) })} value={money(notional)} />
+            <SummaryRow label={t('options.commissionLine', { qty: formatNumber(qty, 0) })} value={side === 'BUY' ? money(commission) : `−${money(commission)}`} border />
+            <SummaryRow label={side === 'BUY' ? t('order.totalPay') : t('options.estimatedProceeds')} value={money(total)} strong />
+          </View>
+        ) : (
+          <View style={[styles.summary, { backgroundColor: c.surface }]}>
+            <SummaryRow label={t('order.estimated')} value={money(notional)} />
+            <SummaryRow label={t('order.commission', { rate: pct(formatNumber(COMMISSION_RATE * 100)) })} value={money(commission)} border />
+            <SummaryRow label={side === 'BUY' ? t('order.totalPay') : t('order.netProceeds')} value={money(total)} strong />
+          </View>
+        )}
+
+        {option && side === 'BUY' ? (
+          <OptionBuyRiskBox underlying={option.underlying} isCall={option.type === 'CALL'} breakEven={money(breakEven(option, refPrice))} maxLoss={money(total)} />
+        ) : null}
+        {option && side === 'SELL' && position ? (
+          <OptionCloseResultBox
+            paid={money(Number(position.avgCost) * multiplier * qty + OPTION_COMMISSION * qty)}
+            result={total - (Number(position.avgCost) * multiplier * qty + OPTION_COMMISSION * qty)}
+            quantity={qty}
+          />
+        ) : null}
 
         <AppText variant="caption" color="muted">
-          {type === 'MARKET' ? t('order.marketNote') : side === 'BUY' ? t('order.limitBuyNote') : t('order.limitSellNote')}
+          {option
+            ? side === 'SELL'
+              ? t('options.indicativeLong')
+              : type === 'LIMIT'
+                ? t('options.limitBuyNote', { price: money(refPrice) })
+                : t('options.marketNote')
+            : type === 'MARKET' ? t('order.marketNote') : side === 'BUY' ? t('order.limitBuyNote') : t('order.limitSellNote')}
         </AppText>
       </ScrollView>
 

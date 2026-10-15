@@ -16,7 +16,7 @@ export function shortDateTime(d: Date): string {
   return `${shortDate(d)} ${shortTime(d)}`;
 }
 
-const MONTHS = {
+export const MONTHS = {
   tr: ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'],
   en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
 };

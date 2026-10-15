@@ -13,6 +13,7 @@ import { i18n } from '@/i18n';
 import { shortDateTime } from '@/format/date';
 import { useTranslation } from 'react-i18next';
 import { TipCard } from '@/components/tip-card';
+import { optionTitle } from '@/format/option';
 
 type Tab = 'pending' | 'history';
 
@@ -20,7 +21,24 @@ function meta(o: OrderView): string {
   const sym = currencySymbol(o.currency);
   const type = i18n.t(o.type === 'LIMIT' ? 'orders.typeLimit' : 'orders.typeMarket');
   const price = o.type === 'LIMIT' && o.limitPrice ? ` @ ${sym}${formatNumber(o.limitPrice)}` : '';
-  return i18n.t('orders.meta', { type, qty: formatNumber(o.quantity, 0), count: Number(o.quantity), price });
+  return i18n.t(o.option ? 'orders.optionMeta' : 'orders.meta', { type, qty: formatNumber(o.quantity, 0), count: Number(o.quantity), price });
+}
+
+function titleOf(o: OrderView): string {
+  return o.option ? optionTitle(o.option) : o.symbol;
+}
+
+function OrderTitle({ o }: { o: OrderView }) {
+  const { colors: c } = useTheme();
+  const { t } = useTranslation();
+  return (
+    <View style={styles.sideRow}>
+      <AppText variant="bodyMedium" tabular numberOfLines={1} style={{ fontWeight: '600', flexShrink: 1 }}>{titleOf(o)}</AppText>
+      <View style={[styles.badge, { backgroundColor: c.surface }]}>
+        <AppText variant="micro" color="muted" style={{ fontWeight: '600', letterSpacing: 0.4 }}>{t(o.side === 'BUY' ? 'orders.sideBUY' : 'orders.sideSELL')}</AppText>
+      </View>
+    </View>
+  );
 }
 
 function orderTime(iso: string): string {
@@ -43,7 +61,7 @@ export default function OrdersScreen() {
     if (cancelling.has(o.id)) return;
     setCancelling((prev) => new Set(prev).add(o.id));
     cancel.mutate(o.id, {
-      onSuccess: () => toast.show(t('orders.cancelled', { symbol: o.symbol })),
+      onSuccess: () => toast.show(t('orders.cancelled', { symbol: titleOf(o) })),
       onError: () => {
         toast.show(t('orders.cancelFailed'));
         setCancelling((prev) => {
@@ -63,16 +81,17 @@ export default function OrdersScreen() {
 
   const all = orders.data ?? [];
   const pending = all.filter((o) => o.status === 'PENDING' || o.status === 'NEW');
-  const marketSymbols = [...new Set(pending.filter((o) => o.type === 'MARKET').map((o) => o.symbol))];
+  const marketSymbols = [...new Set(pending.filter((o) => o.type === 'MARKET' && !o.option).map((o) => o.symbol))];
   const quotes = useQuotes(marketSymbols);
   const lastPrice = new Map((quotes.data ?? []).map((q) => [q.symbol.toUpperCase(), q.price]));
 
   function pendingAmount(o: OrderView): string {
     const sym = currencySymbol(o.currency);
+    const m = o.multiplier ?? 1;
     if (o.type === 'LIMIT' && o.limitPrice) {
-      return `${sym}${formatNumber(Number(o.limitPrice) * Number(o.quantity))}`;
+      return `${sym}${formatNumber(Number(o.limitPrice) * Number(o.quantity) * m)}`;
     }
-    const price = lastPrice.get(o.symbol.toUpperCase());
+    const price = o.option ? null : lastPrice.get(o.symbol.toUpperCase());
     return price ? `≈ ${sym}${formatNumber(Number(price) * Number(o.quantity))}` : t('orders.marketPrice');
   }
   const history = all.filter((o) => o.status !== 'PENDING' && o.status !== 'NEW');
@@ -112,12 +131,7 @@ export default function OrdersScreen() {
               return (
                 <View key={o.id} style={[styles.row, { borderBottomColor: c.border }]}>
                   <View style={[styles.left, { opacity: busy ? 0.5 : 1 }]}>
-                    <View style={styles.sideRow}>
-                      <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>{o.symbol}</AppText>
-                      <View style={[styles.badge, { backgroundColor: c.surface }]}>
-                        <AppText variant="micro" color="muted" style={{ fontWeight: '600', letterSpacing: 0.4 }}>{t(o.side === 'BUY' ? 'orders.sideBUY' : 'orders.sideSELL')}</AppText>
-                      </View>
-                    </View>
+                    <OrderTitle o={o} />
                     <AppText variant="caption" color="muted" tabular>{meta(o)}</AppText>
                     <AppText variant="caption" color="muted" tabular>{orderTime(o.createdAt)}</AppText>
                   </View>
@@ -151,12 +165,7 @@ export default function OrdersScreen() {
             return (
               <View key={o.id} style={[styles.row, { borderBottomColor: c.border }]}>
                 <View style={styles.left}>
-                  <View style={styles.sideRow}>
-                    <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>{o.symbol}</AppText>
-                    <View style={[styles.badge, { backgroundColor: c.surface }]}>
-                      <AppText variant="micro" color="muted" style={{ fontWeight: '600', letterSpacing: 0.4 }}>{t(o.side === 'BUY' ? 'orders.sideBUY' : 'orders.sideSELL')}</AppText>
-                    </View>
-                  </View>
+                  <OrderTitle o={o} />
                   <AppText variant="caption" color="muted" tabular>{meta(o)}</AppText>
                   <View style={styles.statusRow}>
                     <View style={[styles.dot, { backgroundColor: done ? c.brand : c.muted }]} />
@@ -166,7 +175,7 @@ export default function OrdersScreen() {
                 </View>
                 <View style={[styles.right, { alignItems: 'flex-end', gap: 4 }]}>
                   <AppText variant="bodyMedium" tabular style={{ fontWeight: '500', color: done ? c.text : c.muted }}>
-                    {done && o.filledPrice ? `${currencySymbol(o.currency)}${formatNumber(Number(o.filledPrice) * Number(o.filledQuantity ?? o.quantity))}` : '—'}
+                    {done && o.filledPrice ? `${currencySymbol(o.currency)}${formatNumber(Number(o.filledPrice) * Number(o.filledQuantity ?? o.quantity) * (o.multiplier ?? 1))}` : '—'}
                   </AppText>
                   {hasPnl ? (
                     <AppText variant="caption" tabular style={{ fontWeight: '500', color: pnl >= 0 ? c.up : c.down }}>

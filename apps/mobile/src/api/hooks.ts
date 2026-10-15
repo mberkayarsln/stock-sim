@@ -23,6 +23,9 @@ import {
   LeaderboardSummary,
   LeaderboardView,
   MarketStatus,
+  OptionChainView,
+  OptionDetailView,
+  OptionKind,
 } from './types';
 import { Timeframe, TIMEFRAMES } from '@/format/timeframe';
 import { useScreenFocused } from '@/hooks/use-screen-focused';
@@ -211,6 +214,41 @@ export function useLeaderboard(period: LeaderboardPeriodParam) {
     queryKey: ['leaderboard', period],
     queryFn: () => apiFetch<LeaderboardView>(`/leaderboard?period=${period}`),
     refetchInterval: 5 * 60_000,
+  });
+}
+
+export function useOptionExpirations(underlying: string | undefined) {
+  return useQuery({
+    queryKey: ['options', 'expirations', underlying?.toUpperCase()],
+    queryFn: () => apiFetch<string[]>(`/options/${encodeURIComponent(underlying!)}/expirations`),
+    enabled: !!underlying,
+    staleTime: 10 * 60_000,
+  });
+}
+
+export function useOptionChain(underlying: string | undefined, expiration: string | undefined, type: OptionKind) {
+  return useQuery({
+    queryKey: ['options', 'chain', underlying?.toUpperCase(), expiration, type],
+    queryFn: () => apiFetch<OptionChainView>(`/options/${encodeURIComponent(underlying!)}/chain?expiration=${expiration}&type=${type.toLowerCase()}`),
+    enabled: !!underlying && !!expiration,
+    staleTime: 15_000,
+    refetchInterval: 30_000,
+  });
+}
+
+export function useOptionDetail(symbol: string | undefined) {
+  return useQuery({
+    queryKey: ['options', 'detail', symbol?.toUpperCase()],
+    queryFn: () => apiFetch<OptionDetailView>(`/options/contracts/${encodeURIComponent(symbol!)}`),
+    enabled: !!symbol,
+    staleTime: 10_000,
+    refetchInterval: 20_000,
+  });
+}
+
+export function useResolveOption() {
+  return useMutation({
+    mutationFn: (symbol: string) => apiFetch<InstrumentView>(`/options/contracts/${encodeURIComponent(symbol)}`, { method: 'POST' }),
   });
 }
 

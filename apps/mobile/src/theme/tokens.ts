@@ -24,6 +24,9 @@ export interface ColorTokens {
   hero: string;
   upSubtle: string;
   downSubtle: string;
+  itm: string;
+  info: string;
+  infoLine: string;
 }
 
 export const lightColors: ColorTokens = {
@@ -50,6 +53,9 @@ export const lightColors: ColorTokens = {
   hero: '#00A38C',
   upSubtle: 'rgba(22,199,132,0.12)',
   downSubtle: 'rgba(234,57,67,0.10)',
+  itm: 'rgba(0,196,167,0.06)',
+  info: 'rgba(0,196,167,0.08)',
+  infoLine: 'rgba(0,196,167,0.16)',
 };
 
 export const darkColors: ColorTokens = {
@@ -76,6 +82,9 @@ export const darkColors: ColorTokens = {
   hero: '#00A38C',
   upSubtle: 'rgba(31,209,144,0.14)',
   downSubtle: 'rgba(242,84,93,0.14)',
+  itm: 'rgba(0,196,167,0.07)',
+  info: 'rgba(0,196,167,0.10)',
+  infoLine: 'rgba(0,196,167,0.18)',
 };
 
 export const typography = {

@@ -22,6 +22,8 @@ import { GuideTarget } from '@/guide/guide-target';
 import { startsFromHoldings, useTaskGuide } from '@/guide/task-guide';
 import { TourTarget } from '@/tour/tour-target';
 import { useTranslation } from 'react-i18next';
+import { OptionKindBadge } from '@/options/option-kind-badge';
+import { optionTitle } from '@/format/option';
 
 export default function HomeScreen() {
   const theme = useTheme();
@@ -34,26 +36,36 @@ export default function HomeScreen() {
   const watchlist = useWatchlist();
   const positions = positionsQ.data ?? [];
 
-  useSymbolSubscription(positions.map((p) => p.symbol));
+  useSymbolSubscription(positions.filter((p) => !p.option).map((p) => p.symbol));
   const prices = usePriceStore((s) => s.prices);
   const priceOf = (symbol: string, fallback: string | null) =>
     prices[symbol.toUpperCase()]?.price ?? fallback;
+  const positionPrice = (p: (typeof positions)[number]) => (p.option ? p.price : priceOf(p.symbol, p.price));
 
   const guide = useTaskGuide((s) => s.active);
   const homePulseId =
     guide?.stepId === 'pickStock' && startsFromHoldings(guide)
-      ? positions.find((p) => guide.type !== 'PARTIAL_SELL' || Number(p.quantity) >= 2)?.instrumentId
+      ? positions.find((p) => !p.option && (guide.type !== 'PARTIAL_SELL' || Number(p.quantity) >= 2))?.instrumentId
       : undefined;
 
   const buckets = portfolio.data?.byCurrency ?? [];
   const usd = buckets.find((b) => b.currency === 'USD');
 
-  let positionsValueUSD = 0;
+  let stocksValueUSD = 0;
+  let optionsValueUSD = 0;
+  let stockCount = 0;
+  let contractCount = 0;
   for (const p of positions) {
+    if (p.option) contractCount += Number(p.quantity);
+    else stockCount += 1;
     if (p.currency !== 'USD') continue;
-    const price = priceOf(p.symbol, p.price);
-    if (price) positionsValueUSD += Number(price) * Number(p.quantity);
+    const price = positionPrice(p);
+    if (!price) continue;
+    const value = Number(price) * Number(p.quantity) * (p.multiplier ?? 1);
+    if (p.option) optionsValueUSD += value;
+    else stocksValueUSD += value;
   }
+  const positionsValueUSD = stocksValueUSD + optionsValueUSD;
   const cashUSD = Number(usd?.cash ?? 0);
   const equity = cashUSD + positionsValueUSD;
   const pnl = equity - STARTING_CASH;
@@ -128,15 +140,27 @@ export default function HomeScreen() {
               </AppText>
             </TourTarget>
           ))}
-          {!positionsQ.isLoading && positions.length > 0 ? (
+          {!positionsQ.isLoading && stockCount > 0 ? (
             <View style={styles.ccyRow}>
               <Illustration name="home-holdings" style={{ width: 36 }} />
               <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
                 <AppText variant="bodyMedium" style={{ fontWeight: '500' }}>{t('home.holdings')}</AppText>
-                <AppText variant="caption" color="muted" tabular>{t('common.shares', { n: positions.length, count: positions.length })}</AppText>
+                <AppText variant="caption" color="muted" tabular>{t('common.shares', { n: stockCount, count: stockCount })}</AppText>
               </View>
               <AppText variant="bodyMedium" tabular style={{ fontWeight: '500' }}>
-                ${formatNumber(positionsValueUSD)}
+                ${formatNumber(stocksValueUSD)}
+              </AppText>
+            </View>
+          ) : null}
+          {!positionsQ.isLoading && contractCount > 0 ? (
+            <View style={styles.ccyRow}>
+              <Illustration name="home-options" style={{ width: 36 }} />
+              <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
+                <AppText variant="bodyMedium" style={{ fontWeight: '500' }}>{t('options.title')}</AppText>
+                <AppText variant="caption" color="muted" tabular>{t('options.contracts', { n: formatNumber(contractCount, 0) })}</AppText>
+              </View>
+              <AppText variant="bodyMedium" tabular style={{ fontWeight: '500' }}>
+                ${formatNumber(optionsValueUSD)}
               </AppText>
             </View>
           ) : null}
@@ -157,22 +181,30 @@ export default function HomeScreen() {
         ) : (
         <View style={{ borderTopWidth: 1, borderTopColor: c.border }}>
           {positions.map((p) => {
-            const price = priceOf(p.symbol, p.price);
-            const value = price ? Number(price) * Number(p.quantity) : null;
-            const pPnl = price ? (Number(price) - Number(p.avgCost)) * Number(p.quantity) : null;
-            const cost = Number(p.avgCost) * Number(p.quantity);
+            const m = p.multiplier ?? 1;
+            const price = positionPrice(p);
+            const value = price ? Number(price) * Number(p.quantity) * m : null;
+            const pPnl = price ? (Number(price) - Number(p.avgCost)) * Number(p.quantity) * m : null;
+            const cost = Number(p.avgCost) * Number(p.quantity) * m;
             const pPct = pPnl != null && cost > 0 ? (pPnl / cost) * 100 : null;
             return (
               <GuideTarget key={p.instrumentId} step="pickStock" when={p.instrumentId === homePulseId} radius={0}>
               <Pressable
                 style={[styles.posRow, { borderBottomColor: c.border }]}
-                onPress={() => router.push(`/(app)/instrument/${p.instrumentId}?symbol=${p.symbol}`)}
+                onPress={() =>
+                  p.option
+                    ? router.push(`/(app)/options/contract/${p.symbol}`)
+                    : router.push(`/(app)/instrument/${p.instrumentId}?symbol=${p.symbol}`)
+                }
               >
-                <StockLogo symbol={p.symbol} size={36} />
+                <View>
+                  <StockLogo symbol={p.option?.underlying ?? p.symbol} size={36} />
+                  {p.option ? <OptionKindBadge kind={p.option.type} /> : null}
+                </View>
                 <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
-                  <AppText variant="bodyMedium" style={{ fontWeight: '600' }}>{p.symbol}</AppText>
+                  <AppText variant="bodyMedium" tabular numberOfLines={1} style={{ fontWeight: '600' }}>{p.option ? optionTitle(p.option) : p.symbol}</AppText>
                   <AppText variant="caption" color="muted" tabular numberOfLines={1}>
-                    {t('home.positionMeta', { qty: formatNumber(p.quantity, 0), count: Number(p.quantity), avg: `${currencySymbol(p.currency)}${formatNumber(p.avgCost)}` })}
+                    {t(p.option ? 'options.positionMeta' : 'home.positionMeta', { qty: formatNumber(p.quantity, 0), count: Number(p.quantity), avg: `${currencySymbol(p.currency)}${formatNumber(p.avgCost)}` })}
                   </AppText>
                 </View>
                 <View style={{ alignItems: 'flex-end', gap: 2 }}>

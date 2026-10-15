@@ -1,5 +1,54 @@
 export type Currency = 'USD' | 'TRY' | 'EUR';
-export type InstrumentType = 'STOCK' | 'ETF' | 'FUND';
+export type InstrumentType = 'STOCK' | 'ETF' | 'FUND' | 'OPTION';
+
+export type OptionKind = 'CALL' | 'PUT';
+
+export interface OptionTerms {
+  underlying: string;
+  expiration: string;
+  strike: string;
+  type: OptionKind;
+}
+
+export interface OptionChainRowView {
+  symbol: string;
+  strike: string;
+  bid: string | null;
+  ask: string | null;
+  mark: string | null;
+  last: string | null;
+  previousClose: string | null;
+  delta: number | null;
+  impliedVolatility: number | null;
+  quoteAt: string | null;
+}
+
+export interface OptionChainView {
+  underlying: string;
+  expiration: string;
+  type: OptionKind;
+  underlyingPrice: string | null;
+  feed: 'indicative' | 'opra';
+  rows: OptionChainRowView[];
+}
+
+export interface OptionDetailView extends OptionChainRowView {
+  underlying: string;
+  expiration: string;
+  type: OptionKind;
+  multiplier: number;
+  bidSize: number | null;
+  askSize: number | null;
+  high: string | null;
+  low: string | null;
+  volume: number | null;
+  openInterest: number | null;
+  gamma: number | null;
+  theta: number | null;
+  vega: number | null;
+  underlyingPrice: string | null;
+  feed: 'indicative' | 'opra';
+}
 
 export interface InstrumentView {
   id: string;
@@ -9,6 +58,8 @@ export interface InstrumentView {
   type: InstrumentType;
   currency: Currency;
   name: string;
+  multiplier?: number;
+  option?: OptionTerms | null;
 }
 
 export type WatchlistItemView = InstrumentView;
@@ -39,6 +90,9 @@ export interface OrderView {
   symbol: string;
   exchange: string;
   currency: Currency;
+  instrumentType?: InstrumentType;
+  multiplier?: number;
+  option?: OptionTerms | null;
   side: OrderSide;
   type: OrderType;
   timeInForce: TimeInForce;
@@ -88,6 +142,9 @@ export interface PositionView {
   price: string | null;
   marketValue: string | null;
   unrealizedPnl: string | null;
+  instrumentType?: InstrumentType;
+  multiplier?: number;
+  option?: OptionTerms | null;
 }
 
 export interface ProfileView {
