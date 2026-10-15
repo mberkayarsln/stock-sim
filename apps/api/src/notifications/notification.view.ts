@@ -20,6 +20,7 @@ const KIND_MAP: Record<NotificationKind, NotificationClientKind> = {
   ORDER_EXPIRED: 'expired',
   PRICE_ALERT: 'info',
   LEADERBOARD_RESULT: 'leaderboard',
+  OPTION_EXPIRED: 'expired',
 };
 
 export function toNotificationView(row: Notification, priceDirection: 'up' | 'down' | null = null): NotificationView {

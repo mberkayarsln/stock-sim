@@ -30,6 +30,10 @@ const TEXT = {
     alertBody: (price: string) => `Son fiyat ${price}`,
     weeklyTitle: 'Haftalık sıralama',
     weeklyBody: (rank: number, ret: string) => `${rank <= 3 ? 'Tebrikler! ' : ''}Haftayı ${rank}. sırada bitirdiniz · ${ret}`,
+    contracts: (qty: string) => `${qty} kontrat`,
+    optionExpired: (label: string) => `${label} vadesi doldu`,
+    optionPaid: (qty: string, amount: string) => `${qty} · ${amount} hesabınıza eklendi`,
+    optionWorthless: (qty: string) => `${qty} değersiz sona erdi`,
   },
   en: {
     filled: (symbol: string, buy: boolean) => `${symbol} ${buy ? 'buy' : 'sell'} order filled`,
@@ -42,10 +46,22 @@ const TEXT = {
     alertBody: (price: string) => `Last price ${price}`,
     weeklyTitle: 'Weekly leaderboard',
     weeklyBody: (rank: number, ret: string) => `${rank <= 3 ? 'Congratulations! ' : ''}You finished the week at #${rank} · ${ret}`,
+    contracts: (qty: string) => `${qty} ${qty === '1' ? 'contract' : 'contracts'}`,
+    optionExpired: (label: string) => `${label} expired`,
+    optionPaid: (qty: string, amount: string) => `${qty} · ${amount} added to your cash`,
+    optionWorthless: (qty: string) => `${qty} expired worthless`,
   },
 };
 
 type OrderWithInstrument = Order & { instrument: Instrument };
+
+const MONTH = { tr: new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'short', timeZone: 'UTC' }), en: new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }) };
+
+export function optionLabel(instrument: Pick<Instrument, 'symbol' | 'underlyingSymbol' | 'expiration' | 'strike' | 'optionType'>, lang: Language): string {
+  if (!instrument.underlyingSymbol || !instrument.expiration || !instrument.strike || !instrument.optionType) return instrument.symbol;
+  const side = instrument.optionType === 'CALL' ? 'Call' : 'Put';
+  return `${instrument.underlyingSymbol} ${MONTH[lang].format(instrument.expiration)} ${instrument.strike.toString()} ${side}`;
+}
 type AlertWithInstrument = PriceAlert & { instrument: Instrument };
 
 @Injectable()
@@ -179,8 +195,17 @@ export class NotificationsService {
   private build(order: OrderWithInstrument, kind: NotificationKind, lang: Language): { title: string; body: string } {
     const text = TEXT[lang];
     const sym = SYMBOLS[order.instrument.currency];
-    const symbol = order.instrument.symbol;
-    const qty = text.quantity(order.quantity.toString());
+    const option = order.instrument.type === 'OPTION';
+    const symbol = option ? optionLabel(order.instrument, lang) : order.instrument.symbol;
+    const qty = option ? text.contracts(order.quantity.toString()) : text.quantity(order.quantity.toString());
+
+    if (kind === NotificationKind.OPTION_EXPIRED) {
+      const payout = (order.filledPrice ?? new Prisma.Decimal(0)).times(order.quantity).times(order.instrument.multiplier);
+      return {
+        title: text.optionExpired(symbol),
+        body: payout.greaterThan(0) ? text.optionPaid(qty, `+${sym}${formatPrice(payout, lang)}`) : text.optionWorthless(qty),
+      };
+    }
 
     if (kind === NotificationKind.ORDER_FILLED) {
       const price = order.filledPrice ? `${sym}${formatPrice(order.filledPrice, lang)}` : '';

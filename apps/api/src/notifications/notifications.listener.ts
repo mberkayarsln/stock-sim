@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { NotificationKind } from '@prisma/client';
-import { ORDER_EXPIRED, ORDER_FILLED, ORDER_REJECTED, OrderEvent } from '../matching/events';
+import { OPTION_EXPIRED, ORDER_EXPIRED, ORDER_FILLED, ORDER_REJECTED, OrderEvent, OrderFilledEvent } from '../matching/events';
 import { NotificationsService } from './notifications.service';
 import { PRICE_ALERT_TRIGGERED, PriceAlertTriggeredEvent } from '../alerts/events';
 
@@ -10,8 +10,14 @@ export class NotificationsListener {
   constructor(private readonly notifications: NotificationsService) {}
 
   @OnEvent(ORDER_FILLED)
-  onFilled(event: OrderEvent): Promise<void> {
-    return this.notifications.createForOrder(event.orderId, NotificationKind.ORDER_FILLED);
+  async onFilled(event: OrderFilledEvent): Promise<void> {
+    if (event.settlement) return;
+    await this.notifications.createForOrder(event.orderId, NotificationKind.ORDER_FILLED);
+  }
+
+  @OnEvent(OPTION_EXPIRED)
+  onOptionExpired(event: OrderEvent): Promise<void> {
+    return this.notifications.createForOrder(event.orderId, NotificationKind.OPTION_EXPIRED);
   }
 
   @OnEvent(ORDER_REJECTED)

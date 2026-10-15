@@ -94,6 +94,17 @@ describe('FillExecutor', () => {
     expect((updated?.realizedPnl as { toString(): string }).toString()).toBe('298.7');
   });
 
+  it('settles an expiring option without a fee and flags the fill as a settlement', async () => {
+    const filled = jest.fn();
+    emitter.on('order.filled', filled);
+    tx.position.findUnique.mockResolvedValueOnce({ avgCost: D('3.5') });
+    await executor.fillSell(tx as unknown as PrismaTx, order({ side: 'SELL', quantity: D('2') }), D('12.5'), OPTIONS, { settlement: true });
+    expect((cash.credit as jest.Mock).mock.calls[0][3].toString()).toBe('2500');
+    expect((updated?.commission as { toString(): string }).toString()).toBe('0');
+    expect((updated?.realizedPnl as { toString(): string }).toString()).toBe('1800');
+    expect(filled).toHaveBeenCalledWith({ orderId: 'o1', userId: 'u1', settlement: true });
+  });
+
   it('only fills an order that is still open', async () => {
     tx.order.updateMany.mockResolvedValueOnce({ count: 0 });
     const filled = jest.fn();

@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { Currency, Prisma } from '@prisma/client';
+import { Currency, InstrumentType, Prisma } from '@prisma/client';
+import { OptionMarketService } from '../marketdata/options/option-market.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { D } from '../common/prisma/decimal';
 import { notionalOf } from '../common/money/notional';
@@ -15,7 +16,25 @@ export class PortfolioService {
     private readonly prisma: PrismaService,
     private readonly wallets: AccountCashService,
     private readonly quotes: MarketQuoteService,
+    private readonly options: OptionMarketService,
   ) {}
+
+  private async pricesFor(instruments: { symbol: string; type: InstrumentType }[]): Promise<Map<string, Prisma.Decimal>> {
+    const prices = new Map<string, Prisma.Decimal>();
+    const stocks = [...new Set(instruments.filter((i) => i.type !== InstrumentType.OPTION).map((i) => i.symbol.toUpperCase()))];
+    const options = [...new Set(instruments.filter((i) => i.type === InstrumentType.OPTION).map((i) => i.symbol.toUpperCase()))];
+    for (let i = 0; i < stocks.length; i += QUOTE_BATCH) {
+      for (const quote of await this.quotes.getQuotes(stocks.slice(i, i + QUOTE_BATCH))) {
+        prices.set(quote.symbol.toUpperCase(), quote.price);
+      }
+    }
+    if (options.length > 0) {
+      for (const quote of await this.options.quotes(options)) {
+        if (quote.mark) prices.set(quote.symbol.toUpperCase(), quote.mark);
+      }
+    }
+    return prices;
+  }
 
   async listPositionViews(userId: string): Promise<PositionView[]> {
     const rows = await this.prisma.position.findMany({
@@ -23,8 +42,7 @@ export class PortfolioService {
       include: { instrument: true },
     });
 
-    const quotes = await this.quotes.getQuotes(rows.map((r) => r.instrument.symbol));
-    const priceBySymbol = new Map(quotes.map((q) => [q.symbol.toUpperCase(), q.price]));
+    const priceBySymbol = await this.pricesFor(rows.map((r) => r.instrument));
 
     const views: PositionView[] = [];
     for (const row of rows) {
@@ -53,17 +71,11 @@ export class PortfolioService {
       this.prisma.wallet.findMany({ where: { currency }, select: { userId: true, balance: true } }),
       this.prisma.position.findMany({
         where: { quantity: { gt: 0 }, instrument: { currency } },
-        select: { userId: true, quantity: true, avgCost: true, instrument: { select: { symbol: true, multiplier: true } } },
+        select: { userId: true, quantity: true, avgCost: true, instrument: { select: { symbol: true, type: true, multiplier: true } } },
       }),
     ]);
 
-    const symbols = [...new Set(positions.map((p) => p.instrument.symbol.toUpperCase()))];
-    const priceBySymbol = new Map<string, Prisma.Decimal>();
-    for (let i = 0; i < symbols.length; i += QUOTE_BATCH) {
-      for (const quote of await this.quotes.getQuotes(symbols.slice(i, i + QUOTE_BATCH))) {
-        priceBySymbol.set(quote.symbol.toUpperCase(), quote.price);
-      }
-    }
+    const priceBySymbol = await this.pricesFor(positions.map((p) => p.instrument));
 
     const equity = new Map<string, Prisma.Decimal>(wallets.map((w) => [w.userId, w.balance]));
     for (const position of positions) {
@@ -89,8 +101,7 @@ export class PortfolioService {
       return entry;
     };
 
-    const quotes = await this.quotes.getQuotes(positions.map((p) => p.instrument.symbol));
-    const priceBySymbol = new Map(quotes.map((q) => [q.symbol.toUpperCase(), q.price]));
+    const priceBySymbol = await this.pricesFor(positions.map((p) => p.instrument));
 
     for (const position of positions) {
       const price = priceBySymbol.get(position.instrument.symbol.toUpperCase());

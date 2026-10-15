@@ -61,6 +61,7 @@ enum NotificationKind {
   ORDER_EXPIRED
   PRICE_ALERT
   LEADERBOARD_RESULT
+  OPTION_EXPIRED
 }
 
 enum AlertDirection {

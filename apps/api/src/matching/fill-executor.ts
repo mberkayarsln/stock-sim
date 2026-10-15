@@ -16,6 +16,7 @@ interface BuyOptions {
 
 interface SellOptions {
   releaseReservedQuantity?: Prisma.Decimal;
+  settlement?: boolean;
 }
 
 @Injectable()
@@ -61,7 +62,7 @@ export class FillExecutor {
     });
     const avgCost = position?.avgCost ?? new Prisma.Decimal(0);
     const notional = notionalOf(fillPrice, order.quantity, multiplier);
-    const commission = this.costs.commission(contract, notional, order.quantity);
+    const commission = options.settlement ? new Prisma.Decimal(0) : this.costs.commission(contract, notional, order.quantity);
     const net = notional.minus(commission);
     const realized = notionalOf(fillPrice.minus(avgCost), order.quantity, multiplier).minus(commission);
 
@@ -71,7 +72,7 @@ export class FillExecutor {
     await this.positions.applySell(tx, order.userId, order.instrumentId, order.quantity);
     await this.cash.credit(tx, order.userId, currency, net);
 
-    return this.markFilled(tx, order, fillPrice, commission, realized);
+    return this.markFilled(tx, order, fillPrice, commission, realized, options.settlement === true);
   }
 
   private async markFilled(
@@ -80,6 +81,7 @@ export class FillExecutor {
     fillPrice: Prisma.Decimal,
     commission: Prisma.Decimal,
     realizedPnl: Prisma.Decimal | null,
+    settlement = false,
   ): Promise<Order> {
     const updated = await transitionOpenOrder(tx, order.id, {
       status: 'FILLED',
@@ -89,7 +91,7 @@ export class FillExecutor {
       realizedPnl,
       filledAt: new Date(),
     });
-    this.emitter.emit(ORDER_FILLED, { orderId: order.id, userId: order.userId });
+    this.emitter.emit(ORDER_FILLED, { orderId: order.id, userId: order.userId, ...(settlement ? { settlement } : {}) });
     return updated;
   }
 }

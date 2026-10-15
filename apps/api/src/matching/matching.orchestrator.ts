@@ -147,7 +147,7 @@ export class MatchingOrchestrator {
     }
   }
 
-  private async cancelWithReserves(tx: PrismaTx, order: Order, contract: Contract): Promise<void> {
+  async cancelWithReserves(tx: PrismaTx, order: Order, contract: Contract): Promise<void> {
     const { currency } = contract;
     if (order.type === OrderType.LIMIT && order.limitPrice) {
       if (order.side === OrderSide.BUY) {

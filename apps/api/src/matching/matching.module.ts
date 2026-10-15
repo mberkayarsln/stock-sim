@@ -12,11 +12,12 @@ import { PendingOrderBook } from './pending-order-book';
 import { TradeCosts } from './trade-costs';
 import { OptionPricer } from './option-pricer';
 import { OptionOrderPoller } from './option-order-poller';
+import { OptionExpiryService } from './option-expiry.service';
 
 @Module({
   imports: [InstrumentModule, MarketDataModule, PortfolioModule],
   controllers: [OrderController, MarketStatusController],
-  providers: [MarketCalendar, FillExecutor, OrderService, MatchingOrchestrator, PendingOrderBook, TradeCosts, OptionPricer, OptionOrderPoller],
+  providers: [MarketCalendar, FillExecutor, OrderService, MatchingOrchestrator, PendingOrderBook, TradeCosts, OptionPricer, OptionOrderPoller, OptionExpiryService],
   exports: [OrderService, FillExecutor, MarketCalendar],
 })
 export class MatchingModule {}
