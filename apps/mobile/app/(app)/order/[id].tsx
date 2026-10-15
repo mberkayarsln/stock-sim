@@ -38,7 +38,7 @@ const HOLD_DELAY_MS = 400;
 const HOLD_INTERVAL_MS = 90;
 const FAST_AFTER_STEPS = 15;
 
-function RepeatButton({ onStep, onFastStep, style, children }: { onStep: () => void; onFastStep: () => void; style: StyleProp<ViewStyle>; children: React.ReactNode }) {
+function RepeatButton({ onStep, onFastStep, disabled, style, children }: { onStep: () => void; onFastStep: () => void; disabled?: boolean; style: StyleProp<ViewStyle>; children: React.ReactNode }) {
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const steps = useRef(0);
 
@@ -55,10 +55,14 @@ function RepeatButton({ onStep, onFastStep, style, children }: { onStep: () => v
   };
 
   useEffect(() => stop, []);
+  useEffect(() => {
+    if (disabled) stop();
+  }, [disabled]);
 
   return (
     <Pressable
-      style={style}
+      disabled={disabled}
+      style={[style, disabled ? { opacity: 0.4 } : null]}
       onPressIn={() => {
         stop();
         steps.current = 0;
@@ -104,8 +108,10 @@ export default function OrderScreen() {
   const [tif, setTif] = useState<TimeInForce>('DAY');
   const [rejection, setRejection] = useState<string | null>(null);
   const [qtyText, setQtyText] = useState('1');
-  const qty = Number.parseInt(qtyText, 10) || 0;
-  const stepQty = (delta: number) => setQtyText((text) => String(Math.max(1, (Number.parseInt(text, 10) || 0) + delta)));
+  const rawQty = Number.parseInt(qtyText, 10) || 0;
+  const qtyCap = useRef(Number.POSITIVE_INFINITY);
+  const stepQty = (delta: number) =>
+    setQtyText((text) => String(Math.min(qtyCap.current, Math.max(1, (Number.parseInt(text, 10) || 0) + delta))));
   const [limitInput, setLimit] = useState('');
   const limit = limitInput.trim().replace(',', '.');
 
@@ -124,13 +130,17 @@ export default function OrderScreen() {
   const sellable = Number(position?.available ?? position?.quantity ?? '0');
   const unitCost = option ? refPrice * multiplier + OPTION_COMMISSION : refPrice * (1 + COMMISSION_RATE);
   const maxQty = side === 'BUY' ? (refPrice > 0 ? Math.floor(cash / unitCost) : 0) : sellable;
+  const limitKnown = side === 'SELL' || refPrice > 0;
+  const cap = limitKnown ? Math.max(1, maxQty) : Number.POSITIVE_INFINITY;
+  qtyCap.current = cap;
+  const qty = Math.min(rawQty, cap);
+  const qtyShown = rawQty > cap ? String(cap) : qtyText;
 
   const notional = refPrice * qty * multiplier;
   const commission = option ? OPTION_COMMISSION * qty : notional * COMMISSION_RATE;
   const total = side === 'BUY' ? notional + commission : notional - commission;
 
   const limitInvalid = type === 'LIMIT' && !(Number(limit) > 0);
-  const limitKnown = side === 'SELL' || refPrice > 0;
   const overLimit = limitKnown && qty > maxQty;
   const canSubmit = qty >= 1 && !overLimit && !limitInvalid && !place.isPending;
 
@@ -249,19 +259,22 @@ export default function OrderScreen() {
           </Row>
           <Row border label={option ? t('options.contractsLabel') : t('order.quantity')} hint={qtyHint} hintError={overLimit}>
             <View style={styles.stepper}>
-              <RepeatButton onStep={() => stepQty(-1)} onFastStep={() => stepQty(-10)} style={[styles.stepBtn, { borderColor: c.border }]}>
+              <RepeatButton onStep={() => stepQty(-1)} onFastStep={() => stepQty(-10)} disabled={qty <= 1} style={[styles.stepBtn, { borderColor: c.border }]}>
                 <AppText style={{ fontSize: 20, color: c.text }}>−</AppText>
               </RepeatButton>
               <TextInput
-                value={qtyText}
-                onChangeText={(text) => setQtyText(text.replace(/\D/g, '').replace(/^0+(?=\d)/, '').slice(0, 7))}
+                value={qtyShown}
+                onChangeText={(text) => {
+                  const digits = text.replace(/\D/g, '').replace(/^0+(?=\d)/, '').slice(0, 7);
+                  setQtyText(digits && Number(digits) > cap ? String(cap) : digits);
+                }}
                 onBlur={() => setQtyText((text) => String(Math.max(1, Number.parseInt(text, 10) || 0)))}
                 keyboardType="number-pad"
                 returnKeyType="done"
                 selectTextOnFocus
                 style={[styles.qtyInput, { color: c.text }]}
               />
-              <RepeatButton onStep={() => stepQty(1)} onFastStep={() => stepQty(10)} style={[styles.stepBtn, { borderColor: c.border }]}>
+              <RepeatButton onStep={() => stepQty(1)} onFastStep={() => stepQty(10)} disabled={qty >= cap} style={[styles.stepBtn, { borderColor: c.border }]}>
                 <AppText style={{ fontSize: 20, color: c.text }}>+</AppText>
               </RepeatButton>
             </View>
