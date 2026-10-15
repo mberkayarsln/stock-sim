@@ -1,6 +1,7 @@
 import { Injectable, Logger, OnApplicationBootstrap } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
-import { Currency, Order } from '@prisma/client';
+import { Order } from '@prisma/client';
+import { Contract, contractOf } from './contract';
 import { PrismaService } from '../prisma/prisma.service';
 import { MarketSubscriptions } from '../marketdata/market-subscriptions.service';
 import { USER_DELETED, UserDeletedEvent } from '../user/user.events';
@@ -8,7 +9,7 @@ import { USER_DELETED, UserDeletedEvent } from '../user/user.events';
 export interface PendingEntry {
   order: Order;
   symbol: string;
-  currency: Currency;
+  contract: Contract;
 }
 
 @Injectable()
@@ -25,14 +26,14 @@ export class PendingOrderBook implements OnApplicationBootstrap {
   async onApplicationBootstrap(): Promise<void> {
     const orders = await this.prisma.order.findMany({ where: { status: 'PENDING' }, include: { instrument: true } });
     for (const order of orders) {
-      this.add(order, order.instrument.symbol, order.instrument.currency);
+      this.add(order, order.instrument.symbol, contractOf(order.instrument));
     }
     if (orders.length > 0) {
       this.logger.log(`Tracking ${orders.length} pending orders across ${this.bySymbol.size} symbols`);
     }
   }
 
-  add(order: Order, symbol: string, currency: Currency): void {
+  add(order: Order, symbol: string, contract: Contract): void {
     if (this.symbolOf.has(order.id)) {
       return;
     }
@@ -43,7 +44,7 @@ export class PendingOrderBook implements OnApplicationBootstrap {
       this.bySymbol.set(key, entries);
       this.subscriptions.hold(key);
     }
-    entries.set(order.id, { order, symbol: key, currency });
+    entries.set(order.id, { order, symbol: key, contract });
     this.symbolOf.set(order.id, key);
   }
 

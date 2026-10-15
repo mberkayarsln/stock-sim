@@ -1,11 +1,13 @@
 import { Injectable } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { Currency, Order, Prisma } from '@prisma/client';
+import { Order, Prisma } from '@prisma/client';
 import { AppConfig } from '../config/app-config';
 import { PrismaTx } from '../common/prisma/transaction';
 import { AccountCashService } from '../portfolio/account/account-cash.service';
 import { PositionService } from '../portfolio/position/position.service';
 import { commissionFor } from './commission';
+import { Contract } from './contract';
+import { notionalOf } from '../common/money/notional';
 import { ORDER_FILLED } from './events';
 import { transitionOpenOrder } from './order-transition';
 
@@ -34,10 +36,11 @@ export class FillExecutor {
     tx: PrismaTx,
     order: Order,
     fillPrice: Prisma.Decimal,
-    currency: Currency,
+    contract: Contract,
     options: BuyOptions = {},
   ): Promise<Order> {
-    const notional = fillPrice.times(order.quantity);
+    const { currency, multiplier } = contract;
+    const notional = notionalOf(fillPrice, order.quantity, multiplier);
     const commission = commissionFor(notional, this.rate());
     const total = notional.plus(commission);
 
@@ -54,17 +57,18 @@ export class FillExecutor {
     tx: PrismaTx,
     order: Order,
     fillPrice: Prisma.Decimal,
-    currency: Currency,
+    contract: Contract,
     options: SellOptions = {},
   ): Promise<Order> {
+    const { currency, multiplier } = contract;
     const position = await tx.position.findUnique({
       where: { userId_instrumentId: { userId: order.userId, instrumentId: order.instrumentId } },
     });
     const avgCost = position?.avgCost ?? new Prisma.Decimal(0);
-    const notional = fillPrice.times(order.quantity);
+    const notional = notionalOf(fillPrice, order.quantity, multiplier);
     const commission = commissionFor(notional, this.rate());
     const net = notional.minus(commission);
-    const realized = fillPrice.minus(avgCost).times(order.quantity).minus(commission);
+    const realized = notionalOf(fillPrice.minus(avgCost), order.quantity, multiplier).minus(commission);
 
     if (options.releaseReservedQuantity) {
       await this.positions.release(tx, order.userId, order.instrumentId, options.releaseReservedQuantity);

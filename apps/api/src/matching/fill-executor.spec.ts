@@ -7,6 +7,10 @@ import { PositionService } from '../portfolio/position/position.service';
 import { PrismaTx } from '../common/prisma/transaction';
 import { D } from '../common/prisma/decimal';
 import { OrderNoLongerOpenError } from './order-transition';
+import { Contract } from './contract';
+
+const SHARES: Contract = { currency: Currency.USD, multiplier: 1 };
+const OPTIONS: Contract = { currency: Currency.USD, multiplier: 100 };
 
 function order(overrides: Partial<Order> = {}): Order {
   return {
@@ -57,7 +61,7 @@ describe('FillExecutor', () => {
   });
 
   it('debits cash with notional + commission on buy', async () => {
-    await executor.fillBuy(tx as unknown as PrismaTx, order(), D('120'), Currency.USD);
+    await executor.fillBuy(tx as unknown as PrismaTx, order(), D('120'), SHARES);
     expect(cash.debit).toHaveBeenCalledWith(tx, 'u1', Currency.USD, expect.anything());
     const debited = (cash.debit as jest.Mock).mock.calls[0][3];
     expect(debited.toString()).toBe('1200.48');
@@ -67,22 +71,33 @@ describe('FillExecutor', () => {
   });
 
   it('credits net proceeds and records realized PnL on sell', async () => {
-    await executor.fillSell(tx as unknown as PrismaTx, order({ side: 'SELL' }), D('120'), Currency.USD);
+    await executor.fillSell(tx as unknown as PrismaTx, order({ side: 'SELL' }), D('120'), SHARES);
     const credited = (cash.credit as jest.Mock).mock.calls[0][3];
     expect(credited.toString()).toBe('1199.52');
     expect((updated?.realizedPnl as { toString(): string }).toString()).toBe('199.52');
   });
 
   it('releases reserved cash before debiting on a limit buy fill', async () => {
-    await executor.fillBuy(tx as unknown as PrismaTx, order(), D('110'), Currency.USD, { releaseReservedCash: D('1200') });
+    await executor.fillBuy(tx as unknown as PrismaTx, order(), D('110'), SHARES, { releaseReservedCash: D('1200') });
     expect(cash.release).toHaveBeenCalledWith(tx, 'u1', Currency.USD, D('1200'));
+  });
+
+  it('scales cash and realized PnL by the contract multiplier', async () => {
+    await executor.fillBuy(tx as unknown as PrismaTx, order({ quantity: D('2') }), D('3.5'), OPTIONS);
+    expect((cash.debit as jest.Mock).mock.calls[0][3].toString()).toBe('700.28');
+    expect(positions.applyBuy).toHaveBeenCalledWith(tx, 'u1', 'i1', D('2'), D('3.5'));
+
+    tx.position.findUnique.mockResolvedValueOnce({ avgCost: D('3.5') });
+    await executor.fillSell(tx as unknown as PrismaTx, order({ side: 'SELL', quantity: D('2') }), D('5'), OPTIONS);
+    expect((cash.credit as jest.Mock).mock.calls[0][3].toString()).toBe('999.6');
+    expect((updated?.realizedPnl as { toString(): string }).toString()).toBe('299.6');
   });
 
   it('only fills an order that is still open', async () => {
     tx.order.updateMany.mockResolvedValueOnce({ count: 0 });
     const filled = jest.fn();
     emitter.on('order.filled', filled);
-    await expect(executor.fillBuy(tx as unknown as PrismaTx, order({ status: 'PENDING' }), D('120'), Currency.USD)).rejects.toBeInstanceOf(
+    await expect(executor.fillBuy(tx as unknown as PrismaTx, order({ status: 'PENDING' }), D('120'), SHARES)).rejects.toBeInstanceOf(
       OrderNoLongerOpenError,
     );
     expect(tx.order.updateMany).toHaveBeenCalledWith(expect.objectContaining({ where: { id: 'o1', status: { in: ['NEW', 'PENDING'] } } }));

@@ -23,5 +23,6 @@ export function toView(row: InstrumentRow): InstrumentView {
     type: row.type,
     currency: row.currency,
     name: row.name,
+    multiplier: row.multiplier,
   };
 }

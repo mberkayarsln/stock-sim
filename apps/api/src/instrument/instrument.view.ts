@@ -8,4 +8,5 @@ export interface InstrumentView {
   type: InstrumentType;
   currency: Currency;
   name: string;
+  multiplier: number;
 }

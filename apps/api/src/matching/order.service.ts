@@ -1,3 +1,5 @@
+import { contractOf } from './contract';
+import { notionalOf } from '../common/money/notional';
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { Currency, OrderSide, OrderType, Prisma } from '@prisma/client';
@@ -41,6 +43,7 @@ export class OrderService {
   async place(userId: string, dto: PlaceOrderDto): Promise<OrderView> {
     const instrument = await this.instruments.findById(dto.instrumentId);
     const currency = instrument.currency;
+    const contract = contractOf(instrument);
     const quantity = behaviorFor(instrument.type).normalizeQuantity(D(dto.quantity));
     if (!quantity.greaterThan(0)) {
       throw new BadRequestException('Quantity must be positive');
@@ -82,27 +85,27 @@ export class OrderService {
           return order.id;
         }
         if (dto.side === OrderSide.BUY) {
-          const notional = marketFillPrice.times(quantity);
+          const notional = notionalOf(marketFillPrice, quantity, contract.multiplier);
           const total = notional.plus(notional.times(this.rate()));
           const available = await this.cash.availableWithin(tx, userId, currency);
           if (available.lessThan(total)) {
             await this.reject(tx, order.id, 'Insufficient funds');
             return order.id;
           }
-          await this.fills.fillBuy(tx, order, marketFillPrice, currency);
+          await this.fills.fillBuy(tx, order, marketFillPrice, contract);
         } else {
           const availableQty = await this.positions.availableWithin(tx, userId, dto.instrumentId);
           if (availableQty.lessThan(quantity)) {
             await this.reject(tx, order.id, 'Insufficient position');
             return order.id;
           }
-          await this.fills.fillSell(tx, order, marketFillPrice, currency);
+          await this.fills.fillSell(tx, order, marketFillPrice, contract);
         }
         return order.id;
       }
 
       if (dto.side === OrderSide.BUY) {
-        const notional = limit!.times(quantity);
+        const notional = notionalOf(limit!, quantity, contract.multiplier);
         const blocked = notional.plus(notional.times(this.rate()));
         const available = await this.cash.availableWithin(tx, userId, currency);
         if (available.lessThan(blocked)) {
@@ -128,7 +131,7 @@ export class OrderService {
     }
     if (view.status === 'PENDING') {
       const pending = await this.prisma.order.findUniqueOrThrow({ where: { id: orderId } });
-      this.book.add(pending, instrument.symbol, currency);
+      this.book.add(pending, instrument.symbol, contract);
     }
     return view;
   }
@@ -143,12 +146,13 @@ export class OrderService {
     }
     const instrument = await this.instruments.findById(order.instrumentId);
     const currency = instrument.currency;
+    const multiplier = instrument.multiplier;
 
     try {
       await this.prisma.$transaction(async (tx) => {
         if (order.type === OrderType.LIMIT && order.limitPrice) {
           if (order.side === OrderSide.BUY) {
-            const notional = order.limitPrice.times(order.quantity);
+            const notional = notionalOf(order.limitPrice, order.quantity, multiplier);
             const blocked = notional.plus(notional.times(this.rate()));
             await this.cash.release(tx, userId, currency, blocked);
           } else {

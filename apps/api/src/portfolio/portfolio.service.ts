@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { Currency, Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { D } from '../common/prisma/decimal';
+import { notionalOf } from '../common/money/notional';
 import { MarketQuoteService } from '../marketdata/market-quote.service';
 import { AccountCashService } from './account/account-cash.service';
 import { CurrencyBucket, PortfolioSummary, PositionView } from './portfolio.types';
@@ -28,8 +29,9 @@ export class PortfolioService {
     const views: PositionView[] = [];
     for (const row of rows) {
       const price = priceBySymbol.get(row.instrument.symbol.toUpperCase()) ?? null;
-      const marketValue = price ? price.times(row.quantity) : null;
-      const unrealized = price ? price.minus(row.avgCost).times(row.quantity) : null;
+      const multiplier = row.instrument.multiplier;
+      const marketValue = price ? notionalOf(price, row.quantity, multiplier) : null;
+      const unrealized = price ? notionalOf(price.minus(row.avgCost), row.quantity, multiplier) : null;
       views.push({
         instrumentId: row.instrumentId,
         symbol: row.instrument.symbol,
@@ -51,7 +53,7 @@ export class PortfolioService {
       this.prisma.wallet.findMany({ where: { currency }, select: { userId: true, balance: true } }),
       this.prisma.position.findMany({
         where: { quantity: { gt: 0 }, instrument: { currency } },
-        select: { userId: true, quantity: true, avgCost: true, instrument: { select: { symbol: true } } },
+        select: { userId: true, quantity: true, avgCost: true, instrument: { select: { symbol: true, multiplier: true } } },
       }),
     ]);
 
@@ -66,7 +68,7 @@ export class PortfolioService {
     const equity = new Map<string, Prisma.Decimal>(wallets.map((w) => [w.userId, w.balance]));
     for (const position of positions) {
       const price = priceBySymbol.get(position.instrument.symbol.toUpperCase()) ?? position.avgCost;
-      equity.set(position.userId, (equity.get(position.userId) ?? D(0)).plus(price.times(position.quantity)));
+      equity.set(position.userId, (equity.get(position.userId) ?? D(0)).plus(notionalOf(price, position.quantity, position.instrument.multiplier)));
     }
     return equity;
   }
@@ -96,8 +98,9 @@ export class PortfolioService {
         continue;
       }
       const entry = bucket(position.instrument.currency);
-      entry.positionsValue = entry.positionsValue.plus(price.times(position.quantity));
-      entry.unrealized = entry.unrealized.plus(price.minus(position.avgCost).times(position.quantity));
+      const multiplier = position.instrument.multiplier;
+      entry.positionsValue = entry.positionsValue.plus(notionalOf(price, position.quantity, multiplier));
+      entry.unrealized = entry.unrealized.plus(notionalOf(price.minus(position.avgCost), position.quantity, multiplier));
     }
 
     const currencies = new Set<Currency>([...wallets.map((w) => w.currency), ...values.keys()]);

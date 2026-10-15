@@ -82,7 +82,7 @@ function setup(order: Order) {
   const calendar = { isOpen: () => true } as unknown as MarketCalendar;
   const subscriptions = { hold: jest.fn(), release: jest.fn() };
   const book = new PendingOrderBook(prisma as unknown as PrismaService, subscriptions as unknown as MarketSubscriptions);
-  book.add(order, 'abc', Currency.USD);
+  book.add(order, 'abc', { currency: Currency.USD, multiplier: 1 });
   const fills = new FillExecutor(cash, positions, config, emitter);
   const orchestrator = new MatchingOrchestrator(prisma as unknown as PrismaService, config, calendar, fills, cash, positions, emitter, book);
   return { db, prisma, filled, subscriptions, book, orchestrator };
@@ -118,7 +118,7 @@ describe('MatchingOrchestrator', () => {
     const { subscriptions, book } = setup(pendingLimitBuy());
     expect(subscriptions.hold).toHaveBeenCalledWith('ABC');
 
-    book.add({ ...pendingLimitBuy(), id: 'o2' }, 'ABC', Currency.USD);
+    book.add({ ...pendingLimitBuy(), id: 'o2' }, 'ABC', { currency: Currency.USD, multiplier: 1 });
     book.remove('o1');
     expect(subscriptions.release).not.toHaveBeenCalled();
     book.remove('o2');
@@ -128,7 +128,7 @@ describe('MatchingOrchestrator', () => {
 
   it('drops the pending orders of a deleted user', () => {
     const { subscriptions, book } = setup(pendingLimitBuy());
-    book.add({ ...pendingLimitBuy(), id: 'o2', userId: 'u2' }, 'XYZ', Currency.USD);
+    book.add({ ...pendingLimitBuy(), id: 'o2', userId: 'u2' }, 'XYZ', { currency: Currency.USD, multiplier: 1 });
 
     book.removeUser({ userId: 'u1' });
 
