@@ -36,7 +36,7 @@ export class InstrumentService {
       return [];
     }
     const rows = await this.prisma.instrument.findMany({
-      where: { symbol: { in: upper } },
+      where: { symbol: { in: upper }, type: { not: 'OPTION' } },
       distinct: ['symbol'],
       orderBy: [{ symbol: 'asc' }, { exchange: 'asc' }],
     });
@@ -47,6 +47,7 @@ export class InstrumentService {
     const q = query.trim();
     const rows = await this.prisma.instrument.findMany({
       where: {
+        type: { not: 'OPTION' },
         OR: [
           { symbol: { contains: q, mode: 'insensitive' } },
           { name: { contains: q, mode: 'insensitive' } },

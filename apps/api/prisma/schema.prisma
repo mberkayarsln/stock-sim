@@ -12,6 +12,12 @@ enum InstrumentType {
   STOCK
   ETF
   FUND
+  OPTION
+}
+
+enum OptionType {
+  CALL
+  PUT
 }
 
 enum Currency {
@@ -149,12 +155,19 @@ model Instrument {
   createdAt DateTime       @default(now())
   updatedAt DateTime       @updatedAt
 
+  underlyingSymbol String?
+  expiration       DateTime?   @db.Date
+  strike           Decimal?    @db.Decimal(20, 8)
+  optionType       OptionType?
+  multiplier       Int         @default(1)
+
   orders         Order[]
   positions      Position[]
   watchlistItems WatchlistItem[]
   priceAlerts    PriceAlert[]
 
   @@unique([exchange, symbol])
+  @@index([underlyingSymbol, expiration])
   @@map("instruments")
 }
 

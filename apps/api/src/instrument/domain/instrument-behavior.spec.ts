@@ -7,6 +7,7 @@ describe('instrument behavior', () => {
     expect(behaviorFor(InstrumentType.STOCK).type).toBe(InstrumentType.STOCK);
     expect(behaviorFor(InstrumentType.ETF).type).toBe(InstrumentType.ETF);
     expect(behaviorFor(InstrumentType.FUND).type).toBe(InstrumentType.FUND);
+    expect(behaviorFor(InstrumentType.OPTION).type).toBe(InstrumentType.OPTION);
   });
 
   it('uses whole-share steps for stocks', () => {

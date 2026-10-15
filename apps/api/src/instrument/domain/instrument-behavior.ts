@@ -38,10 +38,15 @@ class FundBehavior extends BaseBehavior {
   readonly type = InstrumentType.FUND;
 }
 
+class OptionBehavior extends BaseBehavior {
+  readonly type = InstrumentType.OPTION;
+}
+
 const BEHAVIORS: Record<InstrumentType, InstrumentBehavior> = {
   [InstrumentType.STOCK]: new StockBehavior(),
   [InstrumentType.ETF]: new EtfBehavior(),
   [InstrumentType.FUND]: new FundBehavior(),
+  [InstrumentType.OPTION]: new OptionBehavior(),
 };
 
 export function behaviorFor(type: InstrumentType): InstrumentBehavior {
