@@ -24,4 +24,8 @@ export class SubscriptionRegistry {
     this.counts.set(key, current - 1);
     return false;
   }
+
+  symbols(): string[] {
+    return [...this.counts.keys()];
+  }
 }

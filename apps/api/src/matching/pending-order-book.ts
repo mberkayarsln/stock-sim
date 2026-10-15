@@ -44,7 +44,7 @@ export class PendingOrderBook implements OnApplicationBootstrap {
     if (!entries) {
       entries = new Map();
       this.bySymbol.set(key, entries);
-      if (!isOption(contract)) this.subscriptions.hold(key);
+      this.subscriptions.hold(key);
     }
     entries.set(order.id, { order, symbol: key, contract });
     this.symbolOf.set(order.id, key);
@@ -57,11 +57,10 @@ export class PendingOrderBook implements OnApplicationBootstrap {
     }
     this.symbolOf.delete(orderId);
     const entries = this.bySymbol.get(key);
-    const removed = entries?.get(orderId);
     entries?.delete(orderId);
     if (entries && entries.size === 0) {
       this.bySymbol.delete(key);
-      if (!removed || !isOption(removed.contract)) this.subscriptions.release(key);
+      this.subscriptions.release(key);
     }
   }
 

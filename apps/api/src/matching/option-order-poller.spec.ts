@@ -46,19 +46,43 @@ describe('optionFillPrice', () => {
 });
 
 describe('OptionOrderPoller', () => {
-  function setup(q: OptionQuote, pending: Order) {
+  function setup(q: OptionQuote, pending: Order, open = true) {
     const subscriptions = { hold: jest.fn(), release: jest.fn() };
     const book = new PendingOrderBook({} as PrismaService, subscriptions as unknown as MarketSubscriptions);
     book.add(pending, OCC, OPTION);
     const pricer = new OptionPricer({ quotes: jest.fn().mockResolvedValue([q]) } as never, { OPTION_QUOTE_MAX_AGE_MS: MAX_AGE } as never);
     const orchestrator = { tryFill: jest.fn() } as unknown as MatchingOrchestrator;
-    const poller = new OptionOrderPoller({ isOpen: () => true } as unknown as MarketCalendar, book, pricer, orchestrator);
-    return { poller, orchestrator, subscriptions };
+    const poller = new OptionOrderPoller({ isOpen: () => open } as unknown as MarketCalendar, book, pricer, orchestrator);
+    return { poller, orchestrator, subscriptions, book };
   }
 
-  it('never subscribes option symbols to the stock stream', () => {
-    const { subscriptions } = setup(quote('1', '2', now), order({}));
-    expect(subscriptions.hold).not.toHaveBeenCalled();
+  it('holds the contract for streaming while an order waits on it', () => {
+    const { subscriptions, book } = setup(quote('1', '2', now), order({}));
+    expect(subscriptions.hold).toHaveBeenCalledWith(OCC);
+    book.remove('o1');
+    expect(subscriptions.release).toHaveBeenCalledWith(OCC);
+  });
+
+  it('fills as soon as a streamed quote arrives after the order', async () => {
+    const { poller, orchestrator } = setup(quote('0', '0', now), order({}));
+    await poller.onQuote(quote('12.02', '12.24', now), now);
+    expect(orchestrator.tryFill).toHaveBeenCalledWith(expect.objectContaining({ id: 'o1' }), OPTION, D('12.24'));
+  });
+
+  it('ignores streamed quotes from before the order and while the market is closed', async () => {
+    const early = setup(quote('0', '0', now), order({}));
+    await early.poller.onQuote(quote('12.02', '12.24', new Date('2026-10-15T15:40:00Z')), now);
+    expect(early.orchestrator.tryFill).not.toHaveBeenCalled();
+
+    const closed = setup(quote('0', '0', now), order({}), false);
+    await closed.poller.onQuote(quote('12.02', '12.24', now), now);
+    expect(closed.orchestrator.tryFill).not.toHaveBeenCalled();
+  });
+
+  it('ignores streamed quotes for other contracts', async () => {
+    const { poller, orchestrator } = setup(quote('0', '0', now), order({}));
+    await poller.onQuote({ ...quote('12.02', '12.24', now), symbol: 'AAPL261120C00345000' }, now);
+    expect(orchestrator.tryFill).not.toHaveBeenCalled();
   });
 
   it('fills a pending market buy at the ask of a quote that came after the order', async () => {
