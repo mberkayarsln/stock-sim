@@ -113,6 +113,7 @@ export function usePositions() {
   return useQuery({
     queryKey: ['positions'],
     queryFn: () => apiFetch<PositionView[]>('/portfolio/positions'),
+    refetchInterval: (query) => ((query.state.data ?? []).some((p) => p.option) ? 10_000 : false),
   });
 }
 
@@ -231,8 +232,8 @@ export function useOptionChain(underlying: string | undefined, expiration: strin
     queryKey: ['options', 'chain', underlying?.toUpperCase(), expiration, type],
     queryFn: () => apiFetch<OptionChainView>(`/options/${encodeURIComponent(underlying!)}/chain?expiration=${expiration}&type=${type.toLowerCase()}`),
     enabled: !!underlying && !!expiration,
-    staleTime: 15_000,
-    refetchInterval: 30_000,
+    staleTime: 5_000,
+    refetchInterval: 10_000,
   });
 }
 
@@ -241,8 +242,8 @@ export function useOptionDetail(symbol: string | undefined) {
     queryKey: ['options', 'detail', symbol?.toUpperCase()],
     queryFn: () => apiFetch<OptionDetailView>(`/options/contracts/${encodeURIComponent(symbol!)}`),
     enabled: !!symbol,
-    staleTime: 10_000,
-    refetchInterval: 20_000,
+    staleTime: 3_000,
+    refetchInterval: 5_000,
   });
 }
 

@@ -7,10 +7,10 @@ import { OptionChain, OptionChainRow, OptionContractInfo, OptionDetail, OptionQu
 
 export const STRIKES_EACH_SIDE = 10;
 const EXPIRATIONS_TTL_MS = 10 * 60_000;
-const CHAIN_TTL_MS = 30_000;
-const QUOTE_TTL_MS = 15_000;
+const CHAIN_TTL_MS = 8_000;
+const QUOTE_TTL_MS = 5_000;
 const CONTRACT_TTL_MS = 60 * 60_000;
-const DETAIL_TTL_MS = 15_000;
+const DETAIL_TTL_MS = 4_000;
 
 interface Cached<T> {
   value: T;
