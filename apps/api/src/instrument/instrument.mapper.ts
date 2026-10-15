@@ -1,7 +1,7 @@
 import { Instrument as InstrumentRow } from '@prisma/client';
 import { Instrument } from './domain/instrument';
 import { SymbolId } from './domain/symbol-id';
-import { InstrumentView } from './instrument.view';
+import { InstrumentView, OptionTerms } from './instrument.view';
 
 export function toDomain(row: InstrumentRow): Instrument {
   return new Instrument({
@@ -24,9 +24,12 @@ export function toView(row: InstrumentRow): InstrumentView {
     currency: row.currency,
     name: row.name,
     multiplier: row.multiplier,
-    option:
-      row.type === 'OPTION' && row.underlyingSymbol && row.expiration && row.strike && row.optionType
-        ? { underlying: row.underlyingSymbol, expiration: row.expiration.toISOString().slice(0, 10), strike: row.strike.toString(), type: row.optionType }
-        : null,
+    option: optionTermsOf(row),
   };
+}
+
+export function optionTermsOf(row: Pick<InstrumentRow, 'type' | 'underlyingSymbol' | 'expiration' | 'strike' | 'optionType'>): OptionTerms | null {
+  return row.type === 'OPTION' && row.underlyingSymbol && row.expiration && row.strike && row.optionType
+    ? { underlying: row.underlyingSymbol, expiration: row.expiration.toISOString().slice(0, 10), strike: row.strike.toString(), type: row.optionType }
+    : null;
 }

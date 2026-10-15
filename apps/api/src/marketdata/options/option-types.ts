@@ -7,6 +7,7 @@ export interface OptionContractInfo {
   type: OptionType;
   strike: Prisma.Decimal;
   multiplier: number;
+  openInterest?: number | null;
 }
 
 export interface OptionQuote {
@@ -30,6 +31,21 @@ export interface OptionChainRow {
   delta: number | null;
   impliedVolatility: number | null;
   quoteAt: Date | null;
+}
+
+export interface OptionDetail extends OptionChainRow {
+  underlying: string;
+  multiplier: number;
+  bidSize: number | null;
+  askSize: number | null;
+  high: Prisma.Decimal | null;
+  low: Prisma.Decimal | null;
+  volume: number | null;
+  openInterest: number | null;
+  gamma: number | null;
+  theta: number | null;
+  vega: number | null;
+  underlyingPrice: Prisma.Decimal | null;
 }
 
 export interface OptionChain {

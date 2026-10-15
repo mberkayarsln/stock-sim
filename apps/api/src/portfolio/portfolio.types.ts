@@ -1,10 +1,14 @@
-import { Currency } from '@prisma/client';
+import { Currency, InstrumentType } from '@prisma/client';
+import { OptionTerms } from '../instrument/instrument.view';
 
 export interface PositionView {
   instrumentId: string;
   symbol: string;
   exchange: string;
   currency: Currency;
+  instrumentType: InstrumentType;
+  multiplier: number;
+  option: OptionTerms | null;
   quantity: string;
   available: string;
   avgCost: string;

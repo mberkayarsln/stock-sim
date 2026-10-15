@@ -3,13 +3,14 @@ import { OptionType, Prisma } from '@prisma/client';
 import { MarketQuoteService } from '../market-quote.service';
 import { AlpacaOptionsClient, toChainRow } from './alpaca-options.client';
 import { parseOcc } from './occ-symbol';
-import { OptionChain, OptionChainRow, OptionContractInfo, OptionQuote } from './option-types';
+import { OptionChain, OptionChainRow, OptionContractInfo, OptionDetail, OptionQuote } from './option-types';
 
 export const STRIKES_EACH_SIDE = 10;
 const EXPIRATIONS_TTL_MS = 10 * 60_000;
 const CHAIN_TTL_MS = 30_000;
 const QUOTE_TTL_MS = 15_000;
 const CONTRACT_TTL_MS = 60 * 60_000;
+const DETAIL_TTL_MS = 15_000;
 
 interface Cached<T> {
   value: T;
@@ -72,6 +73,35 @@ export class OptionMarketService {
     const symbol = occ.toUpperCase();
     if (!parseOcc(symbol)) return null;
     return this.cached(`contract:${symbol}`, CONTRACT_TTL_MS, () => this.client.getContract(symbol));
+  }
+
+  async detail(occ: string): Promise<OptionDetail | null> {
+    const symbol = occ.toUpperCase();
+    const parts = parseOcc(symbol);
+    if (!parts) return null;
+    const [contract, snapshot, quote] = await Promise.all([
+      this.contract(symbol),
+      this.cached(`detail:${symbol}`, DETAIL_TTL_MS, () => this.client.getSnapshot(symbol)),
+      this.stocks.getQuote(parts.underlying),
+    ]);
+    if (!contract) return null;
+    const row = toChainRow(symbol, { strike: parts.strike, type: parts.type, expiration: parts.expiration }, snapshot ?? {});
+    const decimal = (value: number | undefined) => (value === undefined ? null : new Prisma.Decimal(String(value)));
+    return {
+      ...row,
+      underlying: parts.underlying,
+      multiplier: contract.multiplier,
+      bidSize: snapshot?.latestQuote?.bs ?? null,
+      askSize: snapshot?.latestQuote?.as ?? null,
+      high: decimal(snapshot?.dailyBar?.h),
+      low: decimal(snapshot?.dailyBar?.l),
+      volume: snapshot?.dailyBar?.v ?? null,
+      openInterest: contract.openInterest ?? null,
+      gamma: snapshot?.greeks?.gamma ?? null,
+      theta: snapshot?.greeks?.theta ?? null,
+      vega: snapshot?.greeks?.vega ?? null,
+      underlyingPrice: quote?.price ?? null,
+    };
   }
 
   async quotes(symbols: string[]): Promise<OptionQuote[]> {

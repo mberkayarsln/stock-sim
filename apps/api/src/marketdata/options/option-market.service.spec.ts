@@ -80,4 +80,36 @@ describe('option market data', () => {
     const service = new OptionMarketService(client, {} as MarketQuoteService);
     expect(await service.expirations('AAPL', '2026-10-15')).toEqual(['2026-11-20', '2026-12-18']);
   });
+
+  it('combines snapshot, contract and underlying price into a contract detail', async () => {
+    const client = {
+      getContract: jest.fn().mockResolvedValue({ symbol: 'SOFI261016C00015000', underlying: 'SOFI', expiration: '2026-10-16', type: OptionType.CALL, strike: D('15'), multiplier: 100, openInterest: 14816 }),
+      getSnapshot: jest.fn().mockResolvedValue({
+        latestQuote: { bp: 0.08, ap: 0.09, bs: 712, as: 665, t: '2026-10-15T18:00:00Z' },
+        latestTrade: { p: 0.09 },
+        dailyBar: { h: 0.09, l: 0.01, v: 24599 },
+        prevDailyBar: { c: 0.04 },
+        greeks: { delta: 0.3091, gamma: 0.8252, theta: -0.0613, vega: 0.0041 },
+        impliedVolatility: 0.4964,
+      }),
+    } as unknown as AlpacaOptionsClient;
+    const stocks = { getQuote: jest.fn().mockResolvedValue({ symbol: 'SOFI', price: D('14.78'), at: new Date() }) } as unknown as MarketQuoteService;
+    const detail = await new OptionMarketService(client, stocks).detail('sofi261016c00015000');
+    expect(detail).toMatchObject({
+      underlying: 'SOFI',
+      strike: D('15'),
+      bid: D('0.08'),
+      ask: D('0.09'),
+      bidSize: 712,
+      askSize: 665,
+      mark: D('0.085'),
+      high: D('0.09'),
+      low: D('0.01'),
+      volume: 24599,
+      openInterest: 14816,
+      gamma: 0.8252,
+      underlyingPrice: D('14.78'),
+    });
+    expect(await new OptionMarketService(client, stocks).detail('not-an-option')).toBeNull();
+  });
 });

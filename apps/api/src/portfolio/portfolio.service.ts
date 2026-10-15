@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { Currency, InstrumentType, Prisma } from '@prisma/client';
 import { OptionMarketService } from '../marketdata/options/option-market.service';
+import { optionTermsOf } from '../instrument/instrument.mapper';
 import { PrismaService } from '../prisma/prisma.service';
 import { D } from '../common/prisma/decimal';
 import { notionalOf } from '../common/money/notional';
@@ -55,6 +56,9 @@ export class PortfolioService {
         symbol: row.instrument.symbol,
         exchange: row.instrument.exchange,
         currency: row.instrument.currency,
+        instrumentType: row.instrument.type,
+        multiplier,
+        option: optionTermsOf(row.instrument),
         quantity: row.quantity.toString(),
         available: row.quantity.minus(row.reserved).toString(),
         avgCost: row.avgCost.toString(),

@@ -19,6 +19,7 @@ import { EducationModule } from './education/education.module';
 import { InsightModule } from './insight/insight.module';
 import { AlertsModule } from './alerts/alerts.module';
 import { LeaderboardModule } from './leaderboard/leaderboard.module';
+import { OptionsModule } from './options/options.module';
 import { DEFAULT_LIMIT } from './common/throttle/rate-limits';
 import { UserThrottlerGuard } from './common/throttle/user-throttler.guard';
 
@@ -46,6 +47,7 @@ import { UserThrottlerGuard } from './common/throttle/user-throttler.guard';
     InsightModule,
     AlertsModule,
     LeaderboardModule,
+    OptionsModule,
     HealthModule,
   ],
   providers: [{ provide: APP_GUARD, useClass: UserThrottlerGuard }],

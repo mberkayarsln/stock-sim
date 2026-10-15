@@ -1,4 +1,5 @@
-import { Currency, OrderSide, OrderStatus, OrderType, TimeInForce } from '@prisma/client';
+import { Currency, InstrumentType, OrderSide, OrderStatus, OrderType, TimeInForce } from '@prisma/client';
+import { OptionTerms } from '../instrument/instrument.view';
 
 export interface OrderView {
   id: string;
@@ -6,6 +7,9 @@ export interface OrderView {
   symbol: string;
   exchange: string;
   currency: Currency;
+  instrumentType: InstrumentType;
+  multiplier: number;
+  option: OptionTerms | null;
   side: OrderSide;
   type: OrderType;
   timeInForce: TimeInForce;

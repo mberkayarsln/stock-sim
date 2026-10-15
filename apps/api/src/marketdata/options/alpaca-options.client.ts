@@ -10,14 +10,17 @@ const CONTRACT_PAGE = 10000;
 interface RawQuote {
   ap?: number;
   bp?: number;
+  as?: number;
+  bs?: number;
   t?: string;
 }
 
-interface RawSnapshot {
+export interface RawSnapshot {
   latestQuote?: RawQuote;
   latestTrade?: { p?: number };
+  dailyBar?: { h?: number; l?: number; v?: number };
   prevDailyBar?: { c?: number };
-  greeks?: { delta?: number };
+  greeks?: { delta?: number; gamma?: number; theta?: number; vega?: number };
   impliedVolatility?: number;
 }
 
@@ -28,6 +31,7 @@ interface RawContract {
   type: 'call' | 'put';
   strike_price: string;
   multiplier: string;
+  open_interest?: string | null;
 }
 
 const decimalOrNull = (value: number | undefined): Prisma.Decimal | null =>
@@ -58,6 +62,7 @@ export function toContract(raw: RawContract): OptionContractInfo {
     type: raw.type === 'call' ? OptionType.CALL : OptionType.PUT,
     strike: new Prisma.Decimal(raw.strike_price),
     multiplier: Number(raw.multiplier) || 100,
+    openInterest: raw.open_interest ? Number(raw.open_interest) : null,
   };
 }
 
@@ -120,6 +125,12 @@ export class AlpacaOptionsClient {
       pageToken = body.next_page_token ?? undefined;
     } while (pageToken);
     return snapshots;
+  }
+
+  async getSnapshot(symbol: string): Promise<RawSnapshot | null> {
+    const params = new URLSearchParams({ symbols: symbol, feed: this.config.ALPACA_OPTIONS_FEED });
+    const body = await this.get<{ snapshots?: Record<string, RawSnapshot> }>(`${this.config.ALPACA_DATA_URL}/v1beta1/options/snapshots?${params.toString()}`);
+    return body?.snapshots?.[symbol] ?? null;
   }
 
   async getLatestQuotes(symbols: string[]): Promise<OptionQuote[]> {

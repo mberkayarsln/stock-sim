@@ -1,5 +1,6 @@
 import { Instrument, Order } from '@prisma/client';
 import { OrderView } from './order-view';
+import { optionTermsOf } from '../instrument/instrument.mapper';
 
 type OrderWithInstrument = Order & { instrument: Instrument };
 
@@ -10,6 +11,9 @@ export function toOrderView(order: OrderWithInstrument): OrderView {
     symbol: order.instrument.symbol,
     exchange: order.instrument.exchange,
     currency: order.instrument.currency,
+    instrumentType: order.instrument.type,
+    multiplier: order.instrument.multiplier,
+    option: optionTermsOf(order.instrument),
     side: order.side,
     type: order.type,
     timeInForce: order.timeInForce,
