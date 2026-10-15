@@ -13,7 +13,10 @@ import { Server, Socket } from 'socket.io';
 import { SupabaseTokenVerifier } from '../../common/auth/supabase-token.verifier';
 import { Quote } from '../domain/quote';
 import { PriceCache } from '../price-cache';
-import { PRICE_TICK } from '../events';
+import { OPTION_QUOTE, PRICE_TICK } from '../events';
+import { parseOcc } from '../options/occ-symbol';
+import { OptionQuoteCache } from '../options/option-quote-cache';
+import { OptionQuote } from '../options/option-types';
 import { MarketSubscriptions } from '../market-subscriptions.service';
 
 interface QuoteMessage {
@@ -22,10 +25,35 @@ interface QuoteMessage {
   at: string;
 }
 
+interface OptionQuoteMessage {
+  symbol: string;
+  bid: string;
+  ask: string;
+  mark: string | null;
+  bidSize: number | null;
+  askSize: number | null;
+  at: string;
+}
+
 const MAX_SYMBOLS_PER_CLIENT = 50;
+export const MAX_OPTIONS_PER_CLIENT = 30;
+
+const isOption = (symbol: string): boolean => parseOcc(symbol) !== null;
 
 function toMessage(quote: Quote): QuoteMessage {
   return { symbol: quote.symbol, price: quote.price.toString(), at: quote.at.toISOString() };
+}
+
+function toOptionMessage(quote: OptionQuote): OptionQuoteMessage {
+  return {
+    symbol: quote.symbol,
+    bid: quote.bid.toString(),
+    ask: quote.ask.toString(),
+    mark: quote.mark?.toString() ?? null,
+    bidSize: quote.bidSize ?? null,
+    askSize: quote.askSize ?? null,
+    at: quote.at.toISOString(),
+  };
 }
 
 @WebSocketGateway({ namespace: 'prices', cors: { origin: '*' } })
@@ -37,6 +65,7 @@ export class PriceGateway implements OnGatewayConnection, OnGatewayDisconnect {
     private readonly verifier: SupabaseTokenVerifier,
     private readonly subscriptions: MarketSubscriptions,
     private readonly cache: PriceCache,
+    private readonly optionQuotes: OptionQuoteCache,
   ) {}
 
   async handleConnection(client: Socket): Promise<void> {
@@ -73,12 +102,19 @@ export class PriceGateway implements OnGatewayConnection, OnGatewayDisconnect {
       if (symbols.has(symbol)) {
         continue;
       }
-      if (symbols.size >= MAX_SYMBOLS_PER_CLIENT) {
-        break;
+      const option = isOption(symbol);
+      const sameKind = [...symbols].filter((s) => isOption(s) === option).length;
+      if (sameKind >= (option ? MAX_OPTIONS_PER_CLIENT : MAX_SYMBOLS_PER_CLIENT)) {
+        continue;
       }
       symbols.add(symbol);
       void client.join(symbol);
       this.subscriptions.hold(symbol);
+      if (option) {
+        const cachedOption = this.optionQuotes.get(symbol);
+        if (cachedOption) client.emit('option', toOptionMessage(cachedOption));
+        continue;
+      }
       const cached = this.cache.get(symbol);
       if (cached) {
         client.emit('price', toMessage(cached));
@@ -108,5 +144,13 @@ export class PriceGateway implements OnGatewayConnection, OnGatewayDisconnect {
       return;
     }
     this.server.to(quote.symbol.toUpperCase()).emit('price', toMessage(quote));
+  }
+
+  @OnEvent(OPTION_QUOTE)
+  onOptionQuote(quote: OptionQuote): void {
+    if (!this.server) {
+      return;
+    }
+    this.server.to(quote.symbol.toUpperCase()).emit('option', toOptionMessage(quote));
   }
 }
