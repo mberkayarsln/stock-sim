@@ -7,6 +7,7 @@ import { AccountCashService } from '../portfolio/account/account-cash.service';
 import { PositionService } from '../portfolio/position/position.service';
 import { MarketCalendar } from './calendar/market-calendar';
 import { FillExecutor } from './fill-executor';
+import { TradeCosts } from './trade-costs';
 import { MatchingOrchestrator } from './matching.orchestrator';
 import { ORDER_FILLED } from './events';
 import { PendingOrderBook } from './pending-order-book';
@@ -82,9 +83,10 @@ function setup(order: Order) {
   const calendar = { isOpen: () => true } as unknown as MarketCalendar;
   const subscriptions = { hold: jest.fn(), release: jest.fn() };
   const book = new PendingOrderBook(prisma as unknown as PrismaService, subscriptions as unknown as MarketSubscriptions);
-  book.add(order, 'abc', { currency: Currency.USD, multiplier: 1 });
-  const fills = new FillExecutor(cash, positions, config, emitter);
-  const orchestrator = new MatchingOrchestrator(prisma as unknown as PrismaService, config, calendar, fills, cash, positions, emitter, book);
+  book.add(order, 'abc', { type: 'STOCK', currency: Currency.USD, multiplier: 1 });
+  const costs = new TradeCosts(config);
+  const fills = new FillExecutor(cash, positions, costs, emitter);
+  const orchestrator = new MatchingOrchestrator(prisma as unknown as PrismaService, calendar, fills, cash, positions, emitter, book, costs);
   return { db, prisma, filled, subscriptions, book, orchestrator };
 }
 
@@ -118,7 +120,7 @@ describe('MatchingOrchestrator', () => {
     const { subscriptions, book } = setup(pendingLimitBuy());
     expect(subscriptions.hold).toHaveBeenCalledWith('ABC');
 
-    book.add({ ...pendingLimitBuy(), id: 'o2' }, 'ABC', { currency: Currency.USD, multiplier: 1 });
+    book.add({ ...pendingLimitBuy(), id: 'o2' }, 'ABC', { type: 'STOCK', currency: Currency.USD, multiplier: 1 });
     book.remove('o1');
     expect(subscriptions.release).not.toHaveBeenCalled();
     book.remove('o2');
@@ -128,7 +130,7 @@ describe('MatchingOrchestrator', () => {
 
   it('drops the pending orders of a deleted user', () => {
     const { subscriptions, book } = setup(pendingLimitBuy());
-    book.add({ ...pendingLimitBuy(), id: 'o2', userId: 'u2' }, 'XYZ', { currency: Currency.USD, multiplier: 1 });
+    book.add({ ...pendingLimitBuy(), id: 'o2', userId: 'u2' }, 'XYZ', { type: 'STOCK', currency: Currency.USD, multiplier: 1 });
 
     book.removeUser({ userId: 'u1' });
 

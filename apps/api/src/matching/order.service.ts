@@ -1,12 +1,13 @@
 import { contractOf } from './contract';
-import { notionalOf } from '../common/money/notional';
+import { TradeCosts } from './trade-costs';
+import { OptionPricer } from './option-pricer';
+import { etDate } from './calendar/et-date';
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { Currency, OrderSide, OrderType, Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { PrismaTx } from '../common/prisma/transaction';
 import { D } from '../common/prisma/decimal';
-import { AppConfig } from '../config/app-config';
 import { InstrumentService } from '../instrument/instrument.service';
 import { behaviorFor } from '../instrument/domain/instrument-behavior';
 import { AccountCashService } from '../portfolio/account/account-cash.service';
@@ -25,7 +26,6 @@ import { toOrderView } from './order.mapper';
 export class OrderService {
   constructor(
     private readonly prisma: PrismaService,
-    private readonly config: AppConfig,
     private readonly instruments: InstrumentService,
     private readonly quotes: MarketQuoteService,
     private readonly calendar: MarketCalendar,
@@ -34,11 +34,9 @@ export class OrderService {
     private readonly fills: FillExecutor,
     private readonly emitter: EventEmitter2,
     private readonly book: PendingOrderBook,
+    private readonly costs: TradeCosts,
+    private readonly optionPricer: OptionPricer,
   ) {}
-
-  private rate(): Prisma.Decimal {
-    return new Prisma.Decimal(this.config.COMMISSION_RATE);
-  }
 
   async place(userId: string, dto: PlaceOrderDto): Promise<OrderView> {
     const instrument = await this.instruments.findById(dto.instrumentId);
@@ -54,11 +52,20 @@ export class OrderService {
       throw new BadRequestException('limitPrice is required for limit orders');
     }
 
-    const sessionOpen = this.calendar.isOpen(new Date());
+    const now = new Date();
+    if (instrument.option && instrument.option.expiration < etDate(now)) {
+      throw new BadRequestException('Option has expired');
+    }
+
+    const sessionOpen = this.calendar.isOpen(now);
     let marketFillPrice: Prisma.Decimal | null = null;
     if (dto.type === OrderType.MARKET && sessionOpen) {
-      const quote = await this.quotes.getQuote(instrument.symbol);
-      marketFillPrice = quote?.price ?? null;
+      if (instrument.option) {
+        marketFillPrice = await this.optionPricer.marketPrice(instrument.symbol, dto.side, now);
+      } else {
+        const quote = await this.quotes.getQuote(instrument.symbol);
+        marketFillPrice = quote?.price ?? null;
+      }
     }
 
     const orderId = await this.prisma.$transaction(async (tx) => {
@@ -85,8 +92,7 @@ export class OrderService {
           return order.id;
         }
         if (dto.side === OrderSide.BUY) {
-          const notional = notionalOf(marketFillPrice, quantity, contract.multiplier);
-          const total = notional.plus(notional.times(this.rate()));
+          const total = this.costs.buyTotal(contract, marketFillPrice, quantity);
           const available = await this.cash.availableWithin(tx, userId, currency);
           if (available.lessThan(total)) {
             await this.reject(tx, order.id, 'Insufficient funds');
@@ -105,8 +111,7 @@ export class OrderService {
       }
 
       if (dto.side === OrderSide.BUY) {
-        const notional = notionalOf(limit!, quantity, contract.multiplier);
-        const blocked = notional.plus(notional.times(this.rate()));
+        const blocked = this.costs.buyTotal(contract, limit!, quantity);
         const available = await this.cash.availableWithin(tx, userId, currency);
         if (available.lessThan(blocked)) {
           await this.reject(tx, order.id, 'Insufficient funds');
@@ -146,14 +151,12 @@ export class OrderService {
     }
     const instrument = await this.instruments.findById(order.instrumentId);
     const currency = instrument.currency;
-    const multiplier = instrument.multiplier;
 
     try {
       await this.prisma.$transaction(async (tx) => {
         if (order.type === OrderType.LIMIT && order.limitPrice) {
           if (order.side === OrderSide.BUY) {
-            const notional = notionalOf(order.limitPrice, order.quantity, multiplier);
-            const blocked = notional.plus(notional.times(this.rate()));
+            const blocked = this.costs.buyTotal(contractOf(instrument), order.limitPrice, order.quantity);
             await this.cash.release(tx, userId, currency, blocked);
           } else {
             await this.positions.release(tx, userId, order.instrumentId, order.quantity);

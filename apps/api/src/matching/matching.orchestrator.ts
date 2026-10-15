@@ -3,10 +3,9 @@ import { EventEmitter2, OnEvent } from '@nestjs/event-emitter';
 import { Cron } from '@nestjs/schedule';
 import { Order, OrderSide, OrderType, Prisma } from '@prisma/client';
 import { Contract, contractOf } from './contract';
-import { notionalOf } from '../common/money/notional';
+import { TradeCosts } from './trade-costs';
 import { PrismaService } from '../prisma/prisma.service';
 import { PrismaTx } from '../common/prisma/transaction';
-import { AppConfig } from '../config/app-config';
 import { AccountCashService } from '../portfolio/account/account-cash.service';
 import { PositionService } from '../portfolio/position/position.service';
 import { PRICE_TICK } from '../marketdata/events';
@@ -25,18 +24,14 @@ export class MatchingOrchestrator {
 
   constructor(
     private readonly prisma: PrismaService,
-    private readonly config: AppConfig,
     private readonly calendar: MarketCalendar,
     private readonly fills: FillExecutor,
     private readonly cash: AccountCashService,
     private readonly positions: PositionService,
     private readonly emitter: EventEmitter2,
     private readonly book: PendingOrderBook,
+    private readonly costs: TradeCosts,
   ) {}
-
-  private rate(): Prisma.Decimal {
-    return new Prisma.Decimal(this.config.COMMISSION_RATE);
-  }
 
   @OnEvent(PRICE_TICK)
   async onTick(quote: Quote): Promise<void> {
@@ -50,12 +45,17 @@ export class MatchingOrchestrator {
       if (order.type === OrderType.LIMIT && !limitFillPrice(order.side, quote.price, order.limitPrice!)) {
         continue;
       }
-      this.inFlight.add(order.id);
-      try {
-        await this.evaluate(order, contract, quote.price);
-      } finally {
-        this.inFlight.delete(order.id);
-      }
+      await this.tryFill(order, contract, quote.price);
+    }
+  }
+
+  async tryFill(order: Order, contract: Contract, price: Prisma.Decimal): Promise<void> {
+    if (this.inFlight.has(order.id)) return;
+    this.inFlight.add(order.id);
+    try {
+      await this.evaluate(order, contract, price);
+    } finally {
+      this.inFlight.delete(order.id);
     }
   }
 
@@ -111,8 +111,7 @@ export class MatchingOrchestrator {
         return false;
       }
       if (order.side === OrderSide.BUY) {
-        const notional = notionalOf(order.limitPrice!, order.quantity, contract.multiplier);
-        const blocked = notional.plus(notional.times(this.rate()));
+        const blocked = this.costs.buyTotal(contract, order.limitPrice!, order.quantity);
         await this.fills.fillBuy(tx, order, fillPrice, contract, { releaseReservedCash: blocked });
       } else {
         await this.fills.fillSell(tx, order, fillPrice, contract, { releaseReservedQuantity: order.quantity });
@@ -129,8 +128,7 @@ export class MatchingOrchestrator {
   ): Promise<void> {
     const { currency } = contract;
     if (order.side === OrderSide.BUY) {
-      const notional = notionalOf(price, order.quantity, contract.multiplier);
-      const total = notional.plus(notional.times(this.rate()));
+      const total = this.costs.buyTotal(contract, price, order.quantity);
       const available = await this.cash.availableWithin(tx, order.userId, currency);
       if (available.lessThan(total)) {
         await transitionOpenOrder(tx, order.id, { status: 'REJECTED', rejectReason: 'Insufficient funds' });
@@ -153,8 +151,7 @@ export class MatchingOrchestrator {
     const { currency } = contract;
     if (order.type === OrderType.LIMIT && order.limitPrice) {
       if (order.side === OrderSide.BUY) {
-        const notional = notionalOf(order.limitPrice, order.quantity, contract.multiplier);
-        const blocked = notional.plus(notional.times(this.rate()));
+        const blocked = this.costs.buyTotal(contract, order.limitPrice, order.quantity);
         await this.cash.release(tx, order.userId, currency, blocked);
       } else {
         await this.positions.release(tx, order.userId, order.instrumentId, order.quantity);

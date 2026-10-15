@@ -2,6 +2,8 @@ import { Injectable, Logger, OnApplicationBootstrap } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { Order } from '@prisma/client';
 import { Contract, contractOf } from './contract';
+
+const isOption = (contract: Contract): boolean => contract.type === 'OPTION';
 import { PrismaService } from '../prisma/prisma.service';
 import { MarketSubscriptions } from '../marketdata/market-subscriptions.service';
 import { USER_DELETED, UserDeletedEvent } from '../user/user.events';
@@ -42,7 +44,7 @@ export class PendingOrderBook implements OnApplicationBootstrap {
     if (!entries) {
       entries = new Map();
       this.bySymbol.set(key, entries);
-      this.subscriptions.hold(key);
+      if (!isOption(contract)) this.subscriptions.hold(key);
     }
     entries.set(order.id, { order, symbol: key, contract });
     this.symbolOf.set(order.id, key);
@@ -55,10 +57,11 @@ export class PendingOrderBook implements OnApplicationBootstrap {
     }
     this.symbolOf.delete(orderId);
     const entries = this.bySymbol.get(key);
+    const removed = entries?.get(orderId);
     entries?.delete(orderId);
     if (entries && entries.size === 0) {
       this.bySymbol.delete(key);
-      this.subscriptions.release(key);
+      if (!removed || !isOption(removed.contract)) this.subscriptions.release(key);
     }
   }
 
@@ -68,6 +71,10 @@ export class PendingOrderBook implements OnApplicationBootstrap {
       [...entries.values()].filter((e) => e.order.userId === event.userId).map((e) => e.order.id),
     );
     ids.forEach((id) => this.remove(id));
+  }
+
+  options(): PendingEntry[] {
+    return [...this.bySymbol.values()].flatMap((entries) => [...entries.values()]).filter((entry) => isOption(entry.contract));
   }
 
   forSymbol(symbol: string): PendingEntry[] {

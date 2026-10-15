@@ -1,11 +1,36 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
+import { OptionType, Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { InstrumentView } from './instrument.view';
 import { toView } from './instrument.mapper';
 
+export const OPTION_EXCHANGE = 'OPRA';
+
 @Injectable()
 export class InstrumentService {
   constructor(private readonly prisma: PrismaService) {}
+
+  async ensureOption(contract: { symbol: string; underlying: string; expiration: string; type: OptionType; strike: Prisma.Decimal; multiplier: number }): Promise<InstrumentView> {
+    const symbol = contract.symbol.toUpperCase();
+    const side = contract.type === OptionType.CALL ? 'Call' : 'Put';
+    const row = await this.prisma.instrument.upsert({
+      where: { exchange_symbol: { exchange: OPTION_EXCHANGE, symbol } },
+      update: {},
+      create: {
+        exchange: OPTION_EXCHANGE,
+        symbol,
+        type: 'OPTION',
+        currency: 'USD',
+        name: `${contract.underlying.toUpperCase()} ${contract.expiration} ${contract.strike.toString()} ${side}`,
+        underlyingSymbol: contract.underlying.toUpperCase(),
+        expiration: new Date(`${contract.expiration}T00:00:00Z`),
+        strike: contract.strike,
+        optionType: contract.type,
+        multiplier: contract.multiplier,
+      },
+    });
+    return toView(row);
+  }
 
   async findById(id: string): Promise<InstrumentView> {
     const row = await this.prisma.instrument.findUnique({ where: { id } });

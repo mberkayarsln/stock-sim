@@ -9,11 +9,14 @@ import { OrderController } from './order.controller';
 import { MarketStatusController } from './market-status.controller';
 import { MatchingOrchestrator } from './matching.orchestrator';
 import { PendingOrderBook } from './pending-order-book';
+import { TradeCosts } from './trade-costs';
+import { OptionPricer } from './option-pricer';
+import { OptionOrderPoller } from './option-order-poller';
 
 @Module({
   imports: [InstrumentModule, MarketDataModule, PortfolioModule],
   controllers: [OrderController, MarketStatusController],
-  providers: [MarketCalendar, FillExecutor, OrderService, MatchingOrchestrator, PendingOrderBook],
+  providers: [MarketCalendar, FillExecutor, OrderService, MatchingOrchestrator, PendingOrderBook, TradeCosts, OptionPricer, OptionOrderPoller],
   exports: [OrderService, FillExecutor, MarketCalendar],
 })
 export class MatchingModule {}

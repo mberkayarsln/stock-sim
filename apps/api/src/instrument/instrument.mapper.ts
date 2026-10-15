@@ -24,5 +24,9 @@ export function toView(row: InstrumentRow): InstrumentView {
     currency: row.currency,
     name: row.name,
     multiplier: row.multiplier,
+    option:
+      row.type === 'OPTION' && row.underlyingSymbol && row.expiration && row.strike && row.optionType
+        ? { underlying: row.underlyingSymbol, expiration: row.expiration.toISOString().slice(0, 10), strike: row.strike.toString(), type: row.optionType }
+        : null,
   };
 }

@@ -1,11 +1,10 @@
 import { Injectable } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { Order, Prisma } from '@prisma/client';
-import { AppConfig } from '../config/app-config';
 import { PrismaTx } from '../common/prisma/transaction';
 import { AccountCashService } from '../portfolio/account/account-cash.service';
 import { PositionService } from '../portfolio/position/position.service';
-import { commissionFor } from './commission';
+import { TradeCosts } from './trade-costs';
 import { Contract } from './contract';
 import { notionalOf } from '../common/money/notional';
 import { ORDER_FILLED } from './events';
@@ -24,13 +23,9 @@ export class FillExecutor {
   constructor(
     private readonly cash: AccountCashService,
     private readonly positions: PositionService,
-    private readonly config: AppConfig,
+    private readonly costs: TradeCosts,
     private readonly emitter: EventEmitter2,
   ) {}
-
-  private rate(): Prisma.Decimal {
-    return new Prisma.Decimal(this.config.COMMISSION_RATE);
-  }
 
   async fillBuy(
     tx: PrismaTx,
@@ -41,7 +36,7 @@ export class FillExecutor {
   ): Promise<Order> {
     const { currency, multiplier } = contract;
     const notional = notionalOf(fillPrice, order.quantity, multiplier);
-    const commission = commissionFor(notional, this.rate());
+    const commission = this.costs.commission(contract, notional, order.quantity);
     const total = notional.plus(commission);
 
     if (options.releaseReservedCash) {
@@ -66,7 +61,7 @@ export class FillExecutor {
     });
     const avgCost = position?.avgCost ?? new Prisma.Decimal(0);
     const notional = notionalOf(fillPrice, order.quantity, multiplier);
-    const commission = commissionFor(notional, this.rate());
+    const commission = this.costs.commission(contract, notional, order.quantity);
     const net = notional.minus(commission);
     const realized = notionalOf(fillPrice.minus(avgCost), order.quantity, multiplier).minus(commission);
 

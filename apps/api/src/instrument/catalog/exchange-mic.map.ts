@@ -9,6 +9,7 @@ const EXCHANGE_TO_MIC: Record<string, string> = {
   CBOE: 'XCBO',
   IEX: 'IEXG',
   OTC: 'OTCM',
+  OPRA: 'OPRA',
 };
 
 export const UNKNOWN_MIC = 'XXXX';

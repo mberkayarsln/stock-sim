@@ -1,4 +1,11 @@
-import { Currency, InstrumentType } from '@prisma/client';
+import { Currency, InstrumentType, OptionType } from '@prisma/client';
+
+export interface OptionTerms {
+  underlying: string;
+  expiration: string;
+  strike: string;
+  type: OptionType;
+}
 
 export interface InstrumentView {
   id: string;
@@ -9,4 +16,5 @@ export interface InstrumentView {
   currency: Currency;
   name: string;
   multiplier: number;
+  option: OptionTerms | null;
 }

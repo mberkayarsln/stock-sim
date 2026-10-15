@@ -27,6 +27,8 @@ export class AppConfig implements Env {
   ALPACA_STREAM_URL!: string;
 
   COMMISSION_RATE!: number;
+  OPTION_COMMISSION_PER_CONTRACT!: number;
+  OPTION_QUOTE_MAX_AGE_MS!: number;
   STARTING_CASH!: number;
 
   GEMINI_API_KEY?: string;

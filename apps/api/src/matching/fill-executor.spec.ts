@@ -7,10 +7,11 @@ import { PositionService } from '../portfolio/position/position.service';
 import { PrismaTx } from '../common/prisma/transaction';
 import { D } from '../common/prisma/decimal';
 import { OrderNoLongerOpenError } from './order-transition';
+import { TradeCosts } from './trade-costs';
 import { Contract } from './contract';
 
-const SHARES: Contract = { currency: Currency.USD, multiplier: 1 };
-const OPTIONS: Contract = { currency: Currency.USD, multiplier: 100 };
+const SHARES: Contract = { type: 'STOCK', currency: Currency.USD, multiplier: 1 };
+const OPTIONS: Contract = { type: 'OPTION', currency: Currency.USD, multiplier: 100 };
 
 function order(overrides: Partial<Order> = {}): Order {
   return {
@@ -55,9 +56,9 @@ describe('FillExecutor', () => {
     };
     cash = { debit: jest.fn(), credit: jest.fn(), reserve: jest.fn(), release: jest.fn() } as unknown as jest.Mocked<AccountCashService>;
     positions = { applyBuy: jest.fn(), applySell: jest.fn(), release: jest.fn() } as unknown as jest.Mocked<PositionService>;
-    const config = Object.assign(new AppConfig(), { COMMISSION_RATE: 0.0004 });
+    const config = Object.assign(new AppConfig(), { COMMISSION_RATE: 0.0004, OPTION_COMMISSION_PER_CONTRACT: 0.65 });
     emitter = new EventEmitter2();
-    executor = new FillExecutor(cash, positions, config, emitter);
+    executor = new FillExecutor(cash, positions, new TradeCosts(config), emitter);
   });
 
   it('debits cash with notional + commission on buy', async () => {
@@ -82,15 +83,15 @@ describe('FillExecutor', () => {
     expect(cash.release).toHaveBeenCalledWith(tx, 'u1', Currency.USD, D('1200'));
   });
 
-  it('scales cash and realized PnL by the contract multiplier', async () => {
+  it('scales option amounts by the multiplier and charges a fee per contract', async () => {
     await executor.fillBuy(tx as unknown as PrismaTx, order({ quantity: D('2') }), D('3.5'), OPTIONS);
-    expect((cash.debit as jest.Mock).mock.calls[0][3].toString()).toBe('700.28');
+    expect((cash.debit as jest.Mock).mock.calls[0][3].toString()).toBe('701.3');
     expect(positions.applyBuy).toHaveBeenCalledWith(tx, 'u1', 'i1', D('2'), D('3.5'));
 
     tx.position.findUnique.mockResolvedValueOnce({ avgCost: D('3.5') });
     await executor.fillSell(tx as unknown as PrismaTx, order({ side: 'SELL', quantity: D('2') }), D('5'), OPTIONS);
-    expect((cash.credit as jest.Mock).mock.calls[0][3].toString()).toBe('999.6');
-    expect((updated?.realizedPnl as { toString(): string }).toString()).toBe('299.6');
+    expect((cash.credit as jest.Mock).mock.calls[0][3].toString()).toBe('998.7');
+    expect((updated?.realizedPnl as { toString(): string }).toString()).toBe('298.7');
   });
 
   it('only fills an order that is still open', async () => {
