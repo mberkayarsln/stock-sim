@@ -9,6 +9,9 @@ import { AppText } from '@/components/app-text';
 import { Skeleton } from '@/components/skeleton';
 import { useOptionDetail, usePositions, useResolveOption } from '@/api/hooks';
 import { useToast } from '@/components/toast';
+import { useSymbolSubscription } from '@/ws/use-symbol-subscription';
+import { useLiveOptionQuote } from '@/ws/price-store';
+import { withLiveQuote } from '@/options/live-quote';
 import { formatNumber } from '@/format/money';
 import { daysToExpiration, optionTitle } from '@/format/option';
 
@@ -24,6 +27,7 @@ export default function OptionContractScreen() {
   const insets = useSafeAreaInsets();
   const { occ } = useLocalSearchParams<{ occ: string }>();
   const detail = useOptionDetail(occ);
+  useSymbolSubscription(occ ? [occ] : []);
   const [openGreek, setOpenGreek] = useState<string | null>(null);
   const resolve = useResolveOption();
   const toast = useToast();
@@ -45,7 +49,8 @@ export default function OptionContractScreen() {
       onError: () => toast.show(t('options.resolveFailed')),
     });
   };
-  const d = detail.data;
+  const live = useLiveOptionQuote(occ);
+  const d = detail.data ? withLiveQuote(detail.data, live) : undefined;
 
   const terms = d ? { underlying: d.underlying, expiration: d.expiration, strike: d.strike, type: d.type } : null;
   const days = d ? daysToExpiration(d.expiration) : 0;

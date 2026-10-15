@@ -15,7 +15,9 @@ import { TipCard } from '@/components/tip-card';
 import { i18n } from '@/i18n';
 import { useInstrument, useOptionDetail, usePlaceOrder, usePortfolio, usePositions, useQuote } from '@/api/hooks';
 import { COMMISSION_RATE, OPTION_COMMISSION } from '@/api/config';
-import { useLivePrice } from '@/ws/price-store';
+import { useLiveOptionQuote, useLivePrice } from '@/ws/price-store';
+import { useSymbolSubscription } from '@/ws/use-symbol-subscription';
+import { withLiveQuote } from '@/options/live-quote';
 import { OrderSide, OrderType, TimeInForce } from '@/api/types';
 import { GuideSafe, GuideTarget } from '@/guide/guide-target';
 import { useTaskGuide } from '@/guide/task-guide';
@@ -87,6 +89,9 @@ export default function OrderScreen() {
 
   const option = item?.option ?? null;
   const optionQ = useOptionDetail(option ? symbol : undefined);
+  const liveOption = useLiveOptionQuote(option ? symbol : undefined);
+  useSymbolSubscription(option && symbol ? [symbol] : []);
+  const optionData = optionQ.data ? withLiveQuote(optionQ.data, liveOption) : undefined;
   const quote = useQuote(option ? undefined : symbol);
   const live = useLivePrice(symbol);
   const portfolio = usePortfolio();
@@ -109,7 +114,7 @@ export default function OrderScreen() {
   }
 
   const multiplier = item.multiplier ?? 1;
-  const optionPrice = Number((side === 'BUY' ? optionQ.data?.ask : optionQ.data?.bid) ?? 0);
+  const optionPrice = Number((side === 'BUY' ? optionData?.ask : optionData?.bid) ?? 0);
   const lastPrice = option ? optionPrice : Number(live?.price ?? quote.data?.price ?? 0);
   const refPrice = type === 'LIMIT' && Number(limit) > 0 ? Number(limit) : lastPrice;
   const bucket = (portfolio.data?.byCurrency ?? []).find((b) => b.currency === currency);

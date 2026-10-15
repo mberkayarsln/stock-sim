@@ -36,11 +36,13 @@ export default function HomeScreen() {
   const watchlist = useWatchlist();
   const positions = positionsQ.data ?? [];
 
-  useSymbolSubscription(positions.filter((p) => !p.option).map((p) => p.symbol));
+  useSymbolSubscription(positions.map((p) => p.symbol));
+  const liveOptions = usePriceStore((s) => s.options);
   const prices = usePriceStore((s) => s.prices);
   const priceOf = (symbol: string, fallback: string | null) =>
     prices[symbol.toUpperCase()]?.price ?? fallback;
-  const positionPrice = (p: (typeof positions)[number]) => (p.option ? p.price : priceOf(p.symbol, p.price));
+  const positionPrice = (p: (typeof positions)[number]) =>
+    p.option ? (liveOptions[p.symbol.toUpperCase()]?.mark ?? p.price) : priceOf(p.symbol, p.price);
 
   const guide = useTaskGuide((s) => s.active);
   const homePulseId =

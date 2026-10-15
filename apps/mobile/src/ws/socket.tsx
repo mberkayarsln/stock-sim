@@ -5,12 +5,16 @@ import { queryClient } from '@/api/query-client';
 import { supabase } from '@/auth/supabase';
 import { useAuth } from '@/auth/auth-provider';
 import { env } from '@/config/env';
-import { usePriceStore } from './price-store';
+import { LiveOptionQuote, usePriceStore } from './price-store';
 
 interface PriceMessage {
   symbol: string;
   price: string;
   at: string;
+}
+
+interface OptionMessage extends LiveOptionQuote {
+  symbol: string;
 }
 
 interface SocketContextValue {
@@ -43,7 +47,9 @@ export function SocketProvider({ children }: { children: React.ReactNode }) {
   const { session } = useAuth();
   const socketRef = useRef<Socket | null>(null);
   const eventsRef = useRef<Socket | null>(null);
+  const counts = useRef(new Map<string, number>());
   const setPrice = usePriceStore((s) => s.setPrice);
+  const setOption = usePriceStore((s) => s.setOption);
 
   useEffect(() => {
     if (!session || !env.wsUrl) {
@@ -65,6 +71,11 @@ export function SocketProvider({ children }: { children: React.ReactNode }) {
         auth: { token },
       });
       socket.on('price', (msg: PriceMessage) => setPrice(msg.symbol, msg.price, msg.at));
+      socket.on('option', ({ symbol, ...quote }: OptionMessage) => setOption(symbol, quote));
+      socket.on('connect', () => {
+        const symbols = [...counts.current.keys()];
+        if (symbols.length > 0) socket.emit('subscribe', { symbols });
+      });
       socketRef.current = socket;
 
       const events = io(`${env.wsUrl}/events`, {
@@ -85,12 +96,30 @@ export function SocketProvider({ children }: { children: React.ReactNode }) {
       eventsRef.current?.disconnect();
       eventsRef.current = null;
     };
-  }, [session, setPrice]);
+  }, [session, setPrice, setOption]);
 
   const value = useMemo<SocketContextValue>(
     () => ({
-      subscribe: (symbols) => socketRef.current?.emit('subscribe', { symbols }),
-      unsubscribe: (symbols) => socketRef.current?.emit('unsubscribe', { symbols }),
+      subscribe: (symbols) => {
+        const fresh = symbols.filter((symbol) => {
+          const next = (counts.current.get(symbol) ?? 0) + 1;
+          counts.current.set(symbol, next);
+          return next === 1;
+        });
+        if (fresh.length > 0 && socketRef.current?.connected) socketRef.current.emit('subscribe', { symbols: fresh });
+      },
+      unsubscribe: (symbols) => {
+        const gone = symbols.filter((symbol) => {
+          const next = (counts.current.get(symbol) ?? 0) - 1;
+          if (next > 0) {
+            counts.current.set(symbol, next);
+            return false;
+          }
+          counts.current.delete(symbol);
+          return true;
+        });
+        if (gone.length > 0 && socketRef.current?.connected) socketRef.current.emit('unsubscribe', { symbols: gone });
+      },
     }),
     [],
   );

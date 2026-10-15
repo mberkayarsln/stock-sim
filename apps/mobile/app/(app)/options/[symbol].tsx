@@ -13,6 +13,9 @@ import { useOptionChain, useOptionExpirations } from '@/api/hooks';
 import { OptionChainRowView, OptionKind } from '@/api/types';
 import { formatNumber } from '@/format/money';
 import { expirationLabel } from '@/format/option';
+import { useSymbolSubscription } from '@/ws/use-symbol-subscription';
+import { useLivePrice, usePriceStore } from '@/ws/price-store';
+import { withLiveQuote } from '@/options/live-quote';
 
 type ChainItem = { kind: 'row'; row: OptionChainRowView; itm: boolean } | { kind: 'price'; price: string };
 
@@ -33,26 +36,30 @@ export default function OptionChainScreen() {
   }, [expiration, expirations.data]);
 
   const chain = useOptionChain(symbol, expiration, side);
+  const liveUnderlying = useLivePrice(symbol);
+  const liveOptions = usePriceStore((s) => s.options);
+  useSymbolSubscription(symbol ? [symbol, ...(chain.data?.rows ?? []).map((r) => r.symbol)] : []);
 
   const items = useMemo<ChainItem[]>(() => {
     const data = chain.data;
     if (!data) return [];
-    const price = data.underlyingPrice ? Number(data.underlyingPrice) : null;
-    const rows = [...data.rows].sort((a, b) => Number(b.strike) - Number(a.strike));
+    const underlyingPrice = liveUnderlying?.price ?? data.underlyingPrice;
+    const price = underlyingPrice ? Number(underlyingPrice) : null;
+    const rows = data.rows.map((r) => withLiveQuote(r, liveOptions[r.symbol.toUpperCase()])).sort((a, b) => Number(b.strike) - Number(a.strike));
     const out: ChainItem[] = [];
     let placed = price === null;
     for (const row of rows) {
       const strike = Number(row.strike);
       if (!placed && price !== null && strike < price) {
-        out.push({ kind: 'price', price: data.underlyingPrice! });
+        out.push({ kind: 'price', price: underlyingPrice! });
         placed = true;
       }
       const itm = price !== null && (side === 'CALL' ? strike < price : strike > price);
       out.push({ kind: 'row', row, itm });
     }
-    if (!placed && data.underlyingPrice) out.push({ kind: 'price', price: data.underlyingPrice });
+    if (!placed && underlyingPrice) out.push({ kind: 'price', price: underlyingPrice });
     return out;
-  }, [chain.data, side]);
+  }, [chain.data, side, liveUnderlying, liveOptions]);
 
   const noExpirations = expirations.isSuccess && expirations.data.length === 0;
   const loading = expirations.isLoading || (!!expiration && chain.isLoading);
