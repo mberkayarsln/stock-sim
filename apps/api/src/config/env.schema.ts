@@ -22,6 +22,7 @@ export const envSchema = z.object({
   ALPACA_DATA_URL: z.string().url(),
   ALPACA_TRADING_URL: z.string().url(),
   ALPACA_FEED: z.string().min(1).default('iex'),
+  ALPACA_OPTIONS_FEED: z.enum(['indicative', 'opra']).default('indicative'),
   ALPACA_STREAM_URL: z.string().url().default('wss://stream.data.alpaca.markets/v2/iex'),
 
   COMMISSION_RATE: z.coerce.number().nonnegative().default(0.0004),

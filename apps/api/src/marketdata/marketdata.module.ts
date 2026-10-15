@@ -10,6 +10,8 @@ import { SubscriptionRegistry } from './gateway/subscription.registry';
 import { LogoService } from './logo/logo.service';
 import { MarketSubscriptions } from './market-subscriptions.service';
 import { LogoController } from './logo/logo.controller';
+import { AlpacaOptionsClient } from './options/alpaca-options.client';
+import { OptionMarketService } from './options/option-market.service';
 
 @Module({
   controllers: [MarketController, LogoController],
@@ -22,8 +24,10 @@ import { LogoController } from './logo/logo.controller';
     MarketSubscriptions,
     PriceGateway,
     AlpacaRealtimeProvider,
+    AlpacaOptionsClient,
+    OptionMarketService,
     { provide: MARKET_DATA_PROVIDER, useExisting: AlpacaRealtimeProvider },
   ],
-  exports: [PriceCache, MarketQuoteService, MarketCandlesService, MarketSubscriptions, MARKET_DATA_PROVIDER],
+  exports: [PriceCache, MarketQuoteService, MarketCandlesService, MarketSubscriptions, MARKET_DATA_PROVIDER, OptionMarketService],
 })
 export class MarketDataModule {}

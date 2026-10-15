@@ -23,6 +23,7 @@ export class AppConfig implements Env {
   ALPACA_DATA_URL!: string;
   ALPACA_TRADING_URL!: string;
   ALPACA_FEED!: string;
+  ALPACA_OPTIONS_FEED!: 'indicative' | 'opra';
   ALPACA_STREAM_URL!: string;
 
   COMMISSION_RATE!: number;
