@@ -12,6 +12,8 @@ import { MarketSubscriptions } from './market-subscriptions.service';
 import { LogoController } from './logo/logo.controller';
 import { AlpacaOptionsClient } from './options/alpaca-options.client';
 import { OptionMarketService } from './options/option-market.service';
+import { OptionQuoteCache } from './options/option-quote-cache';
+import { AlpacaOptionsStream } from './options/alpaca-options.stream';
 
 @Module({
   controllers: [MarketController, LogoController],
@@ -26,8 +28,10 @@ import { OptionMarketService } from './options/option-market.service';
     AlpacaRealtimeProvider,
     AlpacaOptionsClient,
     OptionMarketService,
+    OptionQuoteCache,
+    AlpacaOptionsStream,
     { provide: MARKET_DATA_PROVIDER, useExisting: AlpacaRealtimeProvider },
   ],
-  exports: [PriceCache, MarketQuoteService, MarketCandlesService, MarketSubscriptions, MARKET_DATA_PROVIDER, OptionMarketService],
+  exports: [PriceCache, OptionQuoteCache, MarketQuoteService, MarketCandlesService, MarketSubscriptions, MARKET_DATA_PROVIDER, OptionMarketService],
 })
 export class MarketDataModule {}

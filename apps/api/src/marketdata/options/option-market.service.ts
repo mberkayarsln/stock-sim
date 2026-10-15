@@ -3,6 +3,7 @@ import { OptionType, Prisma } from '@prisma/client';
 import { MarketQuoteService } from '../market-quote.service';
 import { AlpacaOptionsClient, toChainRow } from './alpaca-options.client';
 import { parseOcc } from './occ-symbol';
+import { OptionQuoteCache } from './option-quote-cache';
 import { OptionChain, OptionChainRow, OptionContractInfo, OptionDetail, OptionQuote } from './option-types';
 
 export const STRIKES_EACH_SIDE = 10;
@@ -35,7 +36,14 @@ export class OptionMarketService {
   constructor(
     private readonly client: AlpacaOptionsClient,
     private readonly stocks: MarketQuoteService,
+    private readonly live: OptionQuoteCache,
   ) {}
+
+  private withLive<T extends OptionChainRow>(row: T): T {
+    const quote = this.live.get(row.symbol);
+    if (!quote || (row.quoteAt && row.quoteAt.getTime() >= quote.at.getTime())) return row;
+    return { ...row, bid: quote.bid, ask: quote.ask, mark: quote.mark, quoteAt: quote.at };
+  }
 
   private async cached<T>(key: string, ttlMs: number, load: () => Promise<T>, now = Date.now()): Promise<T> {
     const hit = this.cache.get(key) as Cached<T> | undefined;
@@ -63,7 +71,7 @@ export class OptionMarketService {
     for (const [occ, raw] of snapshots) {
       const parts = parseOcc(occ);
       if (!parts || parts.expiration !== expiration || parts.type !== type) continue;
-      rows.push(toChainRow(occ, { strike: parts.strike, type: parts.type, expiration: parts.expiration }, raw));
+      rows.push(this.withLive(toChainRow(occ, { strike: parts.strike, type: parts.type, expiration: parts.expiration }, raw)));
     }
     const underlyingPrice = quote?.price ?? null;
     return { underlying: symbol, expiration, type, underlyingPrice, rows: windowAround(rows, underlyingPrice) };
@@ -85,14 +93,16 @@ export class OptionMarketService {
       this.stocks.getQuote(parts.underlying),
     ]);
     if (!contract) return null;
-    const row = toChainRow(symbol, { strike: parts.strike, type: parts.type, expiration: parts.expiration }, snapshot ?? {});
+    const snapshotRow = toChainRow(symbol, { strike: parts.strike, type: parts.type, expiration: parts.expiration }, snapshot ?? {});
+    const row = this.withLive(snapshotRow);
+    const liveQuote = row === snapshotRow ? null : this.live.get(symbol);
     const decimal = (value: number | undefined) => (value === undefined ? null : new Prisma.Decimal(String(value)));
     return {
       ...row,
       underlying: parts.underlying,
       multiplier: contract.multiplier,
-      bidSize: snapshot?.latestQuote?.bs ?? null,
-      askSize: snapshot?.latestQuote?.as ?? null,
+      bidSize: liveQuote?.bidSize ?? snapshot?.latestQuote?.bs ?? null,
+      askSize: liveQuote?.askSize ?? snapshot?.latestQuote?.as ?? null,
       high: decimal(snapshot?.dailyBar?.h),
       low: decimal(snapshot?.dailyBar?.l),
       volume: snapshot?.dailyBar?.v ?? null,
@@ -107,6 +117,15 @@ export class OptionMarketService {
   async quotes(symbols: string[]): Promise<OptionQuote[]> {
     const unique = [...new Set(symbols.map((s) => s.toUpperCase()))].sort();
     if (unique.length === 0) return [];
-    return this.cached(`quotes:${unique.join(',')}`, QUOTE_TTL_MS, () => this.client.getLatestQuotes(unique));
+    const live: OptionQuote[] = [];
+    const missing: string[] = [];
+    for (const symbol of unique) {
+      const quote = this.live.get(symbol);
+      if (quote) live.push(quote);
+      else missing.push(symbol);
+    }
+    if (missing.length === 0) return live;
+    const fetched = await this.cached(`quotes:${missing.join(',')}`, QUOTE_TTL_MS, () => this.client.getLatestQuotes(missing));
+    return [...live, ...fetched];
   }
 }

@@ -16,6 +16,8 @@ export interface OptionQuote {
   ask: Prisma.Decimal;
   mark: Prisma.Decimal | null;
   at: Date;
+  bidSize?: number;
+  askSize?: number;
 }
 
 export interface OptionChainRow {
