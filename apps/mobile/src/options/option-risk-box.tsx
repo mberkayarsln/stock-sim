@@ -11,7 +11,7 @@ function Line({ label, hint, value, valueColor }: { label: string; hint: string;
         <AppText variant="body">{label}</AppText>
         <AppText variant="caption" color="muted" style={{ lineHeight: 18 }}>{hint}</AppText>
       </View>
-      <AppText variant="body" tabular style={{ fontWeight: '600', color: valueColor }}>{value}</AppText>
+      <AppText variant="body" tabular style={[{ fontWeight: '600' }, valueColor ? { color: valueColor } : null]}>{value}</AppText>
     </View>
   );
 }
