@@ -10,7 +10,7 @@ import { PortfolioService } from '../portfolio/portfolio.service';
 import { MarketCalendar } from '../matching/calendar/market-calendar';
 import { LEADERBOARD_VISIBILITY_CHANGED } from '../user/user.events';
 import { ORDER_FILLED } from '../matching/events';
-import { etDay, isComputable, periodInfo, PeriodInfo } from './periods';
+import { etDay, isComputable, monthStartDay, periodInfo, PeriodInfo, weekStartDay } from './periods';
 import { rankCandidates } from './ranking';
 import { LEADERBOARD_PERIOD_CLOSED, LEADERBOARD_UPDATED, LeaderboardPeriodClosedEvent } from './leaderboard.events';
 
@@ -44,6 +44,13 @@ export interface LeaderboardView {
   guest: boolean;
   me: { rank: number; returnPct: string; profit: string } | null;
   rows: LeaderboardRow[];
+}
+
+export interface EquityBaselines {
+  start: string;
+  day: string;
+  week: string;
+  month: string;
 }
 
 export interface LeaderboardSummary {
@@ -267,6 +274,20 @@ export class LeaderboardService implements OnApplicationBootstrap {
       total,
       me: mine && user?.leaderboardVisible !== false && !user?.isGuest ? { rank: mine.rank, returnPct: mine.returnPct.toString(), profit: mine.profit.toString() } : null,
     };
+  }
+
+  async equityBaselines(userId: string, now = new Date()): Promise<EquityBaselines> {
+    const start = D(this.config.STARTING_CASH);
+    const before = async (day: string) => {
+      const row = await this.prisma.equitySnapshot.findFirst({
+        where: { userId, currency: CURRENCY, day: { lt: new Date(`${day}T00:00:00Z`) } },
+        orderBy: { day: 'desc' },
+        select: { equity: true },
+      });
+      return (row?.equity ?? start).toString();
+    };
+    const [day, week, month] = await Promise.all([before(etDay(now)), before(weekStartDay(now)), before(monthStartDay(now))]);
+    return { start: start.toString(), day, week, month };
   }
 
   private async isEligible(userId: string): Promise<boolean> {

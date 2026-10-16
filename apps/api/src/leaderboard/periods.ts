@@ -65,6 +65,15 @@ function lastWeekdayBefore(dayExclusive: string): string {
   return cursor;
 }
 
+export function weekStartDay(now: Date): string {
+  const today = etDay(now);
+  return addDays(today, -weekdayIndex(today));
+}
+
+export function monthStartDay(now: Date): string {
+  return `${etDay(now).slice(0, 7)}-01`;
+}
+
 function isoWeekKey(monday: string): string {
   const thursday = addDays(monday, 3);
   const year = Number(thursday.slice(0, 4));
