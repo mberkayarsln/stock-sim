@@ -81,7 +81,7 @@ export class LeaderboardService implements OnApplicationBootstrap {
     void this.recompute().catch((error) => this.logger.warn(`Initial leaderboard compute failed: ${String(error)}`));
   }
 
-  @Cron('*/15 9-15 * * 1-5', { timeZone: 'America/New_York' })
+  @Cron('* 9-15 * * 1-5', { timeZone: 'America/New_York' })
   async duringSession(): Promise<void> {
     if (this.calendar.isOpen(new Date())) {
       await this.recompute();
