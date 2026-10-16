@@ -17,6 +17,7 @@ interface AlpacaMessage {
 
 const MAX_RECONNECT_DELAY_MS = 30000;
 const INITIAL_RECONNECT_DELAY_MS = 1000;
+const SYMBOL_LIMIT_EXCEEDED = 405;
 
 @Injectable()
 export class AlpacaRealtimeProvider implements MarketDataProvider, OnModuleDestroy {
@@ -26,7 +27,8 @@ export class AlpacaRealtimeProvider implements MarketDataProvider, OnModuleDestr
   private stopped = false;
   private reconnectDelay = INITIAL_RECONNECT_DELAY_MS;
   private reconnectTimer?: NodeJS.Timeout;
-  private readonly subscribed = new Set<string>();
+  private readonly wanted = new Set<string>();
+  private readonly streaming = new Set<string>();
 
   constructor(
     private readonly config: AppConfig,
@@ -34,23 +36,30 @@ export class AlpacaRealtimeProvider implements MarketDataProvider, OnModuleDestr
   ) {}
 
   subscribe(symbols: string[]): void {
-    const fresh = symbols.map((s) => s.toUpperCase()).filter((s) => !this.subscribed.has(s));
-    fresh.forEach((s) => this.subscribed.add(s));
-    if (fresh.length === 0) {
+    symbols.forEach((s) => this.wanted.add(s.toUpperCase()));
+    if (this.wanted.size === 0) {
       return;
     }
     this.ensureConnection();
-    if (this.authenticated) {
-      this.send({ action: 'subscribe', trades: fresh });
-    }
+    this.fillStream();
   }
 
   unsubscribe(symbols: string[]): void {
-    const drop = symbols.map((s) => s.toUpperCase()).filter((s) => this.subscribed.has(s));
-    drop.forEach((s) => this.subscribed.delete(s));
+    const keys = symbols.map((s) => s.toUpperCase());
+    keys.forEach((s) => this.wanted.delete(s));
+    const drop = keys.filter((s) => this.streaming.delete(s));
     if (drop.length > 0 && this.authenticated) {
       this.send({ action: 'unsubscribe', trades: drop });
     }
+    this.fillStream();
+  }
+
+  overflow(): string[] {
+    return [...this.wanted].filter((s) => !this.streaming.has(s));
+  }
+
+  streamed(): string[] {
+    return [...this.streaming];
   }
 
   async getSnapshot(symbol: string): Promise<Quote | null> {
@@ -216,7 +225,7 @@ export class AlpacaRealtimeProvider implements MarketDataProvider, OnModuleDestr
       case 'subscription':
         return;
       case 'error':
-        this.logger.warn(`Alpaca error ${message.code}: ${message.msg}`);
+        this.logger.warn(`Alpaca error ${message.code}: ${message.msg}${message.code === SYMBOL_LIMIT_EXCEEDED ? ` (streaming ${this.streaming.size}/${this.config.ALPACA_STREAM_MAX_SYMBOLS})` : ''}`);
         return;
       case 't':
         if (message.S && message.p !== undefined && message.t) {
@@ -233,10 +242,25 @@ export class AlpacaRealtimeProvider implements MarketDataProvider, OnModuleDestr
   }
 
   private resubscribeAll(): void {
-    if (this.subscribed.size === 0) {
+    if (this.streaming.size === 0) {
+      this.fillStream();
       return;
     }
-    this.send({ action: 'subscribe', trades: [...this.subscribed] });
+    this.send({ action: 'subscribe', trades: [...this.streaming] });
+    this.fillStream();
+  }
+
+  private fillStream(): void {
+    const fresh: string[] = [];
+    for (const symbol of this.wanted) {
+      if (this.streaming.size >= this.config.ALPACA_STREAM_MAX_SYMBOLS) break;
+      if (this.streaming.has(symbol)) continue;
+      this.streaming.add(symbol);
+      fresh.push(symbol);
+    }
+    if (fresh.length > 0 && this.authenticated) {
+      this.send({ action: 'subscribe', trades: fresh });
+    }
   }
 
   private send(payload: Record<string, unknown>): void {

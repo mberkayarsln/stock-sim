@@ -25,6 +25,7 @@ export class AppConfig implements Env {
   ALPACA_FEED!: string;
   ALPACA_OPTIONS_FEED!: 'indicative' | 'opra';
   ALPACA_STREAM_URL!: string;
+  ALPACA_STREAM_MAX_SYMBOLS!: number;
   ALPACA_OPTIONS_STREAM_URL!: string;
   OPTIONS_STREAM_ENABLED!: boolean;
 
