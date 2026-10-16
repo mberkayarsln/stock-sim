@@ -2,7 +2,8 @@ import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
-import { formatNumber } from '@/format/money';
+import { direction, formatNumber } from '@/format/money';
+import { trendColor } from '@/theme/trend';
 
 function Line({ label, hint, value, valueColor }: { label: string; hint: string; value: string; valueColor?: string }) {
   return (
@@ -32,14 +33,14 @@ export function OptionBuyRiskBox({ underlying, isCall, breakEven, maxLoss }: { u
 export function OptionCloseResultBox({ paid, result, quantity }: { paid: string; result: number; quantity: number }) {
   const { colors: c } = useTheme();
   const { t } = useTranslation();
-  const up = result >= 0;
+  const dir = direction(result, 2);
   return (
     <View style={[styles.box, { backgroundColor: c.info }]}>
       <Line
         label={t('options.estimatedResult')}
         hint={t('options.estimatedResultHint', { paid })}
-        value={`${up ? '▲ +' : '▼ −'}$${formatNumber(Math.abs(result))}`}
-        valueColor={up ? c.up : c.down}
+        value={`${dir === 'up' ? '▲ +' : dir === 'down' ? '▼ −' : ''}$${formatNumber(Math.abs(result))}`}
+        valueColor={trendColor(dir, c)}
       />
       <View style={[styles.rule, { backgroundColor: c.infoLine }]} />
       <AppText variant="caption" color="muted" style={{ lineHeight: 18 }}>{t('options.closeNote', { count: quantity })}</AppText>

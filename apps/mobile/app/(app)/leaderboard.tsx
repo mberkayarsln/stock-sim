@@ -21,6 +21,8 @@ import { RefreshCountdown } from '@/leaderboard/refresh-countdown';
 import { WeekResultCard } from '@/leaderboard/week-result-card';
 import { PrimaryButton } from '@/components/primary-button';
 import { NicknameSheet } from '@/leaderboard/nickname-sheet';
+import { direction } from '@/format/money';
+import { trendColor } from '@/theme/trend';
 
 const PROMPT_KEY = (userId: string) => `leaderboard_nickname_prompt:${userId}`;
 
@@ -269,7 +271,7 @@ function StatusCard({ data, updatedAt }: { data?: LeaderboardView; updatedAt: nu
             <AppText tabular style={[styles.bigRank, { color: c.text }]}>{data.me.rank}.</AppText>
             <AppText variant="body" color="muted">{t('leaderboard.rankWord')}</AppText>
           </View>
-          <AppText variant="emphasis" tabular style={{ color: Number(data.me.returnPct) >= 0 ? c.up : c.down }}>{formatReturn(data.me.returnPct)}</AppText>
+          <AppText variant="emphasis" tabular style={{ color: trendColor(direction(data.me.returnPct), c) }}>{formatReturn(data.me.returnPct)}</AppText>
           <AppText variant="body" color="muted" tabular>{formatProfit(data.me.profit)}</AppText>
         </View>
       </View>

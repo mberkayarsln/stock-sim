@@ -7,6 +7,8 @@ import { AppText } from '@/components/app-text';
 import { Illustration } from '@/illustrations/themed-svg';
 import { useNotifications } from '@/api/hooks';
 import { formatReturn } from '@/format/leaderboard';
+import { direction } from '@/format/money';
+import { trendColor } from '@/theme/trend';
 
 const SHOW_FOR_MS = 7 * 86_400_000;
 const SEEN_KEY = (userId: string, key: string) => `leaderboard_result_seen:${userId}:${key}`;
@@ -39,7 +41,7 @@ export function WeekResultCard({ userId }: { userId: string }) {
   }
 
   const podium = result.rank <= 3;
-  const up = Number(result.returnPct) >= 0;
+  const tone = trendColor(direction(Number(result.returnPct)), c);
   return (
     <View style={[styles.card, { backgroundColor: podium ? c.medal1Row : c.brandSubtle }]}>
       <Illustration name={podium ? 'week-podium' : 'week-rising'} style={styles.art} />
@@ -47,7 +49,7 @@ export function WeekResultCard({ userId }: { userId: string }) {
         <AppText variant="bodyMedium" style={{ fontWeight: '700', lineHeight: 20 }}>{t('leaderboard.resultTitle', { rank: result.rank })}</AppText>
         <AppText variant="caption" color="muted" style={{ lineHeight: 18 }}>
           {podium ? t('leaderboard.resultPodium') : t('leaderboard.resultRising')}{' '}
-          <AppText variant="caption" tabular style={{ fontWeight: '600', color: up ? c.up : c.down }}>{formatReturn(result.returnPct)}</AppText>
+          <AppText variant="caption" tabular style={{ fontWeight: '600', color: tone }}>{formatReturn(result.returnPct)}</AppText>
         </AppText>
       </View>
       <Pressable onPress={dismiss} hitSlop={10} style={styles.close} accessibilityLabel={t('leaderboard.resultClose')}>

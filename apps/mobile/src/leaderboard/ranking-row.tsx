@@ -5,6 +5,8 @@ import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { formatReturn } from '@/format/leaderboard';
 import { Avatar, initialsOf } from '@/components/avatar';
+import { direction } from '@/format/money';
+import { trendColor } from '@/theme/trend';
 
 export const RANK_SLOT = 32;
 
@@ -49,10 +51,11 @@ export function RankBadge({ rank }: { rank: number }) {
 
 export function ReturnPill({ value }: { value: string }) {
   const { colors: c } = useTheme();
-  const up = Number(value) >= 0;
+  const dir = direction(Number(value));
+  const tone = trendColor(dir, c);
   return (
-    <View style={[styles.pill, { backgroundColor: up ? c.upSubtle : c.downSubtle }]}>
-      <AppText variant="bodyMedium" tabular style={{ fontWeight: '600', color: up ? c.up : c.down }}>{formatReturn(value)}</AppText>
+    <View style={[styles.pill, { backgroundColor: dir === 'up' ? c.upSubtle : dir === 'down' ? c.downSubtle : c.surface }]}>
+      <AppText variant="bodyMedium" tabular style={{ fontWeight: '600', color: tone }}>{formatReturn(value)}</AppText>
     </View>
   );
 }

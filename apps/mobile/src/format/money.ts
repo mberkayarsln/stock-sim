@@ -75,8 +75,9 @@ export function formatPercent(
 
 export type Direction = 'up' | 'down' | 'flat';
 
-export function direction(value: string | number): Direction {
-  const n = typeof value === 'string' ? Number(value) : value;
+export function direction(value: string | number, decimals?: number): Direction {
+  const raw = typeof value === 'string' ? Number(value) : value;
+  const n = decimals === undefined ? raw : Number(raw.toFixed(decimals));
   if (!Number.isFinite(n) || n === 0) {
     return 'flat';
   }
@@ -90,4 +91,8 @@ function signPrefix(n: number, signed?: boolean): string {
     return '';
   }
   return n < 0 ? MINUS : '';
+}
+
+export function directionSign(dir: Direction): string {
+  return dir === 'up' ? '+' : dir === 'down' ? '−' : '';
 }

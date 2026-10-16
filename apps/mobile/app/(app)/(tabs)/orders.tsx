@@ -14,6 +14,8 @@ import { shortDateTime } from '@/format/date';
 import { useTranslation } from 'react-i18next';
 import { TipCard } from '@/components/tip-card';
 import { optionTitle } from '@/format/option';
+import { direction, directionSign } from '@/format/money';
+import { trendColor } from '@/theme/trend';
 
 type Tab = 'pending' | 'history';
 
@@ -178,8 +180,8 @@ export default function OrdersScreen() {
                     {done && o.filledPrice ? `${currencySymbol(o.currency)}${formatNumber(Number(o.filledPrice) * Number(o.filledQuantity ?? o.quantity) * (o.multiplier ?? 1))}` : '—'}
                   </AppText>
                   {hasPnl ? (
-                    <AppText variant="caption" tabular style={{ fontWeight: '500', color: pnl >= 0 ? c.up : c.down }}>
-                      {pnl >= 0 ? '+' : '−'}{currencySymbol(o.currency)}{formatNumber(Math.abs(pnl))}
+                    <AppText variant="caption" tabular style={{ fontWeight: '500', color: trendColor(direction(pnl, 2), c) }}>
+                      {directionSign(direction(pnl, 2))}{currencySymbol(o.currency)}{formatNumber(Math.abs(pnl))}
                     </AppText>
                   ) : null}
                 </View>

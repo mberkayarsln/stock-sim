@@ -6,6 +6,8 @@ import { Illustration } from '@/illustrations/themed-svg';
 import { AppText } from '@/components/app-text';
 import { useLeaderboardSummary } from '@/api/hooks';
 import { formatCount, formatProfit, formatReturn } from '@/format/leaderboard';
+import { direction } from '@/format/money';
+import { trendColor } from '@/theme/trend';
 
 function trophyFor(rank: number): string {
   return rank >= 1 && rank <= 3 ? `home-leaderboard-${rank}` : 'home-leaderboard';
@@ -71,7 +73,7 @@ export function LeaderboardHomeCard() {
           <>
             <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 10 }}>
               <AppText tabular style={[styles.rank, { color: c.text }]}>{data.me.rank}.</AppText>
-              <AppText variant="body" tabular style={{ fontWeight: '600', color: Number(data.me.returnPct) >= 0 ? c.up : c.down }}>{formatReturn(data.me.returnPct)}</AppText>
+              <AppText variant="body" tabular style={{ fontWeight: '600', color: trendColor(direction(data.me.returnPct), c) }}>{formatReturn(data.me.returnPct)}</AppText>
               <AppText variant="caption" color="muted" tabular>{formatProfit(data.me.profit)}</AppText>
             </View>
             <AppText variant="caption" color="muted" tabular>{t('leaderboard.outOf', { n: formatCount(data.total) })}</AppText>
