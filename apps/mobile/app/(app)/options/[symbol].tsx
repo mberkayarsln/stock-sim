@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -16,6 +16,9 @@ import { expirationLabel } from '@/format/option';
 import { useSymbolSubscription } from '@/ws/use-symbol-subscription';
 import { useLivePrice, usePriceStore } from '@/ws/price-store';
 import { withLiveQuote } from '@/options/live-quote';
+
+const ROW_HEIGHT = 56;
+const PRICE_ROW_HEIGHT = 36;
 
 type ChainItem = { kind: 'row'; row: OptionChainRowView; itm: boolean } | { kind: 'price'; price: string };
 
@@ -61,6 +64,27 @@ export default function OptionChainScreen() {
     return out;
   }, [chain.data, side, liveUnderlying, liveOptions]);
 
+  const listRef = useRef<FlatList<ChainItem>>(null);
+  const [headerHeight, setHeaderHeight] = useState(0);
+  const [viewportHeight, setViewportHeight] = useState(0);
+  const [contentHeight, setContentHeight] = useState(0);
+  const scrollKey = `${expiration}:${side}`;
+  const dragged = useRef<string | null>(null);
+  const applied = useRef<{ key: string; offset: number } | null>(null);
+
+  useEffect(() => {
+    if (!chain.data || items.length === 0 || !headerHeight || !viewportHeight || !contentHeight) return;
+    if (dragged.current === scrollKey) return;
+    const index = items.findIndex((item) => item.kind === 'price');
+    if (index < 0) return;
+    const visible = viewportHeight - headerHeight;
+    const target = index * ROW_HEIGHT + PRICE_ROW_HEIGHT / 2 - visible / 2;
+    const offset = Math.round(Math.max(0, Math.min(target, contentHeight - viewportHeight)));
+    if (applied.current?.key === scrollKey && applied.current.offset === offset) return;
+    applied.current = { key: scrollKey, offset };
+    listRef.current?.scrollToOffset({ offset, animated: false });
+  }, [chain.data, items, scrollKey, headerHeight, viewportHeight, contentHeight]);
+
   const noExpirations = expirations.isSuccess && expirations.data.length === 0;
   const loading = expirations.isLoading || (!!expiration && chain.isLoading);
 
@@ -86,12 +110,20 @@ export default function OptionChainScreen() {
         </View>
       ) : (
         <FlatList
+          ref={listRef}
+          onLayout={(e) => setViewportHeight(e.nativeEvent.layout.height)}
+          onContentSizeChange={(_, height) => setContentHeight(height)}
+          onScrollBeginDrag={() => {
+            dragged.current = scrollKey;
+          }}
+          initialNumToRender={40}
           data={loading ? [] : items}
           keyExtractor={(item) => (item.kind === 'row' ? item.row.symbol : 'price')}
           contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}
           stickyHeaderIndices={[0]}
           ListHeaderComponent={
             <View style={{ backgroundColor: c.bg }}>
+              <View onLayout={(e) => setHeaderHeight(e.nativeEvent.layout.height)}>
               <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
                 {expirations.isLoading
                   ? [0, 1, 2, 3].map((i) => <Skeleton key={i} width={72} height={36} radius={8} />)
@@ -131,6 +163,7 @@ export default function OptionChainScreen() {
                 <AppText variant="caption" color="muted" style={styles.col}>{t('options.ask')}</AppText>
                 <AppText variant="caption" color="muted" style={styles.col}>{t('options.last')}</AppText>
                 <View style={styles.colChevron} />
+              </View>
               </View>
               {loading ? <ChainSkeleton /> : null}
             </View>
@@ -190,12 +223,12 @@ const styles = StyleSheet.create({
   chip: { height: 36, paddingHorizontal: 14, borderRadius: 8, borderWidth: 1, justifyContent: 'center' },
   noteRow: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 16, paddingTop: 12, paddingBottom: 8 },
   swatch: { width: 12, height: 12, borderRadius: 3, borderWidth: 1 },
-  row: { flexDirection: 'row', alignItems: 'center', height: 56, paddingHorizontal: 16, borderBottomWidth: 1 },
+  row: { flexDirection: 'row', alignItems: 'center', height: ROW_HEIGHT, paddingHorizontal: 16, borderBottomWidth: 1 },
   headRow: { height: 36 },
   colStrike: { flex: 1.15 },
   col: { flex: 1, textAlign: 'right' },
   colChevron: { width: 20, alignItems: 'flex-end' },
-  priceRow: { height: 36, alignItems: 'center', justifyContent: 'center' },
+  priceRow: { height: PRICE_ROW_HEIGHT, alignItems: 'center', justifyContent: 'center' },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 10, paddingHorizontal: 32 },
   outline: { height: 44, paddingHorizontal: 20, borderRadius: 12, borderWidth: 1, justifyContent: 'center', marginTop: 8 },
 });
