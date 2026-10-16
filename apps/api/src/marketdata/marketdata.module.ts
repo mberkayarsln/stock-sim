@@ -9,6 +9,7 @@ import { PriceGateway } from './gateway/price.gateway';
 import { SubscriptionRegistry } from './gateway/subscription.registry';
 import { LogoService } from './logo/logo.service';
 import { MarketSubscriptions } from './market-subscriptions.service';
+import { StockOverflowPoller } from './stock-overflow.poller';
 import { LogoController } from './logo/logo.controller';
 import { AlpacaOptionsClient } from './options/alpaca-options.client';
 import { OptionMarketService } from './options/option-market.service';
@@ -24,6 +25,7 @@ import { AlpacaOptionsStream } from './options/alpaca-options.stream';
     MarketCandlesService,
     SubscriptionRegistry,
     MarketSubscriptions,
+    StockOverflowPoller,
     PriceGateway,
     AlpacaRealtimeProvider,
     AlpacaOptionsClient,
