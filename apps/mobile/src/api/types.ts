@@ -205,6 +205,13 @@ export interface LeaderboardView {
   rows: LeaderboardRow[];
 }
 
+export interface EquityBaselines {
+  start: string;
+  day: string;
+  week: string;
+  month: string;
+}
+
 export interface LeaderboardSummary {
   eligible: boolean;
   visible: boolean;

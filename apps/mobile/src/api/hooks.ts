@@ -20,7 +20,7 @@ import {
   PriceAlertView,
   TipView,
   LeaderboardPeriodParam,
-  LeaderboardSummary,
+  EquityBaselines, LeaderboardSummary,
   LeaderboardView,
   MarketStatus,
   OptionChainView,
@@ -260,6 +260,15 @@ export function useMarketStatus() {
     queryFn: () => apiFetch<MarketStatus>('/market/status'),
     staleTime: 60_000,
     refetchInterval: 60_000,
+  });
+}
+
+export function useEquityBaselines() {
+  return useQuery({
+    queryKey: ['equity', 'baselines'],
+    queryFn: () => apiFetch<EquityBaselines>('/leaderboard/baselines'),
+    staleTime: 5 * 60_000,
+    refetchInterval: 10 * 60_000,
   });
 }
 

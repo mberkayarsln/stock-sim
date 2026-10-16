@@ -159,7 +159,10 @@ export const en: Messages = {
   home: {
     hello: 'Hello, {{name}}',
     accountValue: 'Virtual account value',
-    sinceStart: '· Since start',
+    rangeStart: 'Since start',
+    rangeDay: 'Today',
+    rangeWeek: 'This week',
+    rangeMonth: 'This month',
     cash: 'Cash',
     holdings: 'Stocks',
     myAssets: 'My holdings',

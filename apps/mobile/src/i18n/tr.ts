@@ -157,7 +157,10 @@ export const tr = {
   home: {
     hello: 'Merhaba, {{name}}',
     accountValue: 'Sanal hesap değeri',
-    sinceStart: '· Başlangıçtan beri',
+    rangeStart: 'Başlangıçtan beri',
+    rangeDay: 'Bugün',
+    rangeWeek: 'Bu hafta',
+    rangeMonth: 'Bu ay',
     cash: 'Nakit',
     holdings: 'Hisseler',
     myAssets: 'Varlıklarım',

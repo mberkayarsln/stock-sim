@@ -6,7 +6,9 @@ import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { formatNumber, pct, separators, splitDecimal } from '@/format/money';
 import { currencySymbol } from '@/format/money';
-import { useNotifications, usePortfolio, usePositions, useProfile, useWatchlist } from '@/api/hooks';
+import { useEquityBaselines, useNotifications, usePortfolio, usePositions, useProfile, useWatchlist } from '@/api/hooks';
+import { useEffect, useState } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Avatar } from '@/components/avatar';
 import { useDisplayName } from '@/auth/use-display-name';
 import { TipCard } from '@/components/tip-card';
@@ -24,6 +26,19 @@ import { TourTarget } from '@/tour/tour-target';
 import { useTranslation } from 'react-i18next';
 import { OptionKindBadge } from '@/options/option-kind-badge';
 import { optionTitle } from '@/format/option';
+import { direction, directionSign } from '@/format/money';
+import { trendColor } from '@/theme/trend';
+
+type ChangeRange = 'start' | 'day' | 'week' | 'month';
+
+const RANGES: ChangeRange[] = ['start', 'day', 'week', 'month'];
+const RANGE_KEY = 'home.changeRange';
+const RANGE_LABELS: Record<ChangeRange, string> = {
+  start: 'home.rangeStart',
+  day: 'home.rangeDay',
+  week: 'home.rangeWeek',
+  month: 'home.rangeMonth',
+};
 
 export default function HomeScreen() {
   const theme = useTheme();
@@ -70,8 +85,23 @@ export default function HomeScreen() {
   const positionsValueUSD = stocksValueUSD + optionsValueUSD;
   const cashUSD = Number(usd?.cash ?? 0);
   const equity = cashUSD + positionsValueUSD;
-  const pnl = equity - STARTING_CASH;
-  const pnlPct = (pnl / STARTING_CASH) * 100;
+  const baselines = useEquityBaselines();
+  const [range, setRange] = useState<ChangeRange>('start');
+  useEffect(() => {
+    AsyncStorage.getItem(RANGE_KEY)
+      .then((saved) => {
+        if (saved && (RANGES as string[]).includes(saved)) setRange(saved as ChangeRange);
+      })
+      .catch(() => undefined);
+  }, []);
+  const cycleRange = () => {
+    const next = RANGES[(RANGES.indexOf(range) + 1) % RANGES.length];
+    setRange(next);
+    AsyncStorage.setItem(RANGE_KEY, next).catch(() => undefined);
+  };
+  const base = range === 'start' ? STARTING_CASH : baselines.data ? Number(baselines.data[range]) : null;
+  const pnl = base != null ? equity - base : null;
+  const pnlPct = pnl != null && base ? (pnl / base) * 100 : 0;
 
   const full = formatNumber(equity);
   const [intPart, decPart] = splitDecimal(full);
@@ -117,12 +147,19 @@ export default function HomeScreen() {
                 <AppText style={[styles.big, { color: c.text }]} tabular>${intPart}</AppText>
                 <AppText style={[styles.big, { color: c.muted }]} tabular>{separators().decimal}{decPart}</AppText>
               </View>
-              <View style={{ flexDirection: 'row', gap: 6 }}>
-                <AppText variant="caption" tabular style={{ fontWeight: '500', color: pnl >= 0 ? c.up : c.down }}>
-                  {pnl >= 0 ? '+' : '−'}${formatNumber(Math.abs(pnl))} ({pct(formatNumber(Math.abs(pnlPct)))})
-                </AppText>
-                <AppText variant="caption" color="muted">{t('home.sinceStart')}</AppText>
-              </View>
+              <Pressable onPress={cycleRange} hitSlop={8} style={styles.changeRow} accessibilityRole="button">
+                {pnl != null ? (
+                  <AppText variant="caption" tabular style={{ fontWeight: '500', color: trendColor(direction(pnl, 2), c) }}>
+                    {directionSign(direction(pnl, 2))}${formatNumber(Math.abs(pnl))} ({pct(formatNumber(Math.abs(pnlPct)))})
+                  </AppText>
+                ) : (
+                  <Skeleton width={110} height={13} />
+                )}
+                <AppText variant="caption" color="muted">· {t(RANGE_LABELS[range])}</AppText>
+                <Svg width={12} height={12} viewBox="0 0 12 12" fill="none" stroke={c.muted} strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+                  <Path d="M3.5 4.5L6 2l2.5 2.5M3.5 7.5L6 10l2.5-2.5" />
+                </Svg>
+              </Pressable>
             </>
           )}
         </TourTarget>
@@ -214,8 +251,8 @@ export default function HomeScreen() {
                     {value != null ? `${currencySymbol(p.currency)}${formatNumber(value)}` : '—'}
                   </AppText>
                   {pPnl != null ? (
-                    <AppText variant="caption" tabular style={{ fontWeight: '500', color: pPnl >= 0 ? c.up : c.down }}>
-                      {pPnl >= 0 ? '+' : '−'}{currencySymbol(p.currency)}{formatNumber(Math.abs(pPnl))}
+                    <AppText variant="caption" tabular style={{ fontWeight: '500', color: trendColor(direction(pPnl, 2), c) }}>
+                      {directionSign(direction(pPnl, 2))}{currencySymbol(p.currency)}{formatNumber(Math.abs(pPnl))}
                       {pPct != null ? ` (${pct(formatNumber(Math.abs(pPct)))})` : ''}
                     </AppText>
                   ) : null}
@@ -244,6 +281,7 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
+  changeRow: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start' },
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 16, paddingRight: 8, paddingTop: 4 },
   bell: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   dot: { position: 'absolute', top: 11, right: 12, width: 7, height: 7, borderRadius: 4, borderWidth: 1.5 },
