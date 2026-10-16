@@ -84,6 +84,7 @@ export function useCandles(symbol: string | undefined, timeframe: Timeframe) {
     queryKey: ['candles', symbol, timeframe],
     queryFn: () => apiFetch<CandleView[]>(`/market/candles/${symbol}?timeframe=${timeframe}`),
     enabled: !!symbol,
+    refetchInterval: timeframe === '1G' ? 5 * 60_000 : false,
   });
 }
 

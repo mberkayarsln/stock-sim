@@ -8,6 +8,8 @@ import { AppText } from '@/components/app-text';
 import { PriceChart, ChartType } from '@/components/price-chart';
 import { MarketClosedCard } from '@/components/market-closed-card';
 import { OptionsToggleBar } from '@/options/options-toggle-bar';
+import { applyTick } from '@/format/live-candles';
+import { CandleView } from '@/api/types';
 import { isOccSymbol } from '@/format/option';
 import { formatNumber, currencySymbol, pct } from '@/format/money';
 import { i18n } from '@/i18n';
@@ -58,6 +60,13 @@ export default function InstrumentDetail() {
   const quote = useQuote(marketSymbol);
   const live = useLivePrice(marketSymbol);
   useSymbolSubscription(marketSymbol ? [marketSymbol] : []);
+  const [liveCandles, setLiveCandles] = useState<{ base?: CandleView[]; candles: CandleView[] }>({ candles: [] });
+
+  useEffect(() => {
+    const base = candlesQ.data;
+    if (!live || !base) return;
+    setLiveCandles((prev) => ({ base, candles: applyTick(prev.base === base ? prev.candles : base, live.price, live.at, timeframe) }));
+  }, [live, timeframe, candlesQ.data]);
 
   useEffect(() => {
     if (isOption && symbol) router.replace(`/(app)/options/contract/${symbol}`);
@@ -129,7 +138,7 @@ export default function InstrumentDetail() {
     router.push(`/(app)/order/${id}?side=${side}`);
   }
 
-  const candles = candlesQ.data ?? [];
+  const candles = candlesQ.data ? (liveCandles.base === candlesQ.data ? liveCandles.candles : candlesQ.data) : [];
   const candlesLoading = candlesQ.isLoading;
   const first = candles[0];
   const lastCandle = candles[candles.length - 1];
