@@ -7,6 +7,10 @@ import { AppText } from '@/components/app-text';
 import { useLeaderboardSummary } from '@/api/hooks';
 import { formatCount, formatProfit, formatReturn } from '@/format/leaderboard';
 
+function trophyFor(rank: number): string {
+  return rank >= 1 && rank <= 3 ? `home-leaderboard-${rank}` : 'home-leaderboard';
+}
+
 export function LeaderboardHomeCard() {
   const { colors: c } = useTheme();
   const { t } = useTranslation();
@@ -59,7 +63,8 @@ export function LeaderboardHomeCard() {
   }
 
   return (
-    <Pressable onPress={open} style={[styles.card, styles.row, { backgroundColor: c.surface }]}>
+    <Pressable onPress={open} style={[styles.card, styles.row, { backgroundColor: c.surface }, data.me ? styles.ranked : null]}>
+      {data.me ? <Illustration name={trophyFor(data.me.rank)} style={{ width: 44 }} /> : null}
       <View style={{ flex: 1, minWidth: 0, gap: 4 }}>
         <AppText variant="caption" color="muted">{t('leaderboard.weekly')}</AppText>
         {data.me ? (
@@ -83,6 +88,7 @@ export function LeaderboardHomeCard() {
 const styles = StyleSheet.create({
   card: { marginHorizontal: 16, marginBottom: 8, padding: 16, borderRadius: 16 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 44 },
+  ranked: { paddingRight: 12 },
   rank: { fontSize: 28, fontWeight: '600', letterSpacing: -0.56, lineHeight: 32 },
   outline: { height: 44, borderRadius: 12, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   link: { height: 44, justifyContent: 'center' },

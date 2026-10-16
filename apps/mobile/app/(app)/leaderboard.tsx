@@ -17,6 +17,7 @@ import { formatCount, formatDuration, formatProfit, formatReturn, formatWhen } f
 import { RANK_SLOT, RankingRow } from '@/leaderboard/ranking-row';
 import { Illustration } from '@/illustrations/themed-svg';
 import { Trophy } from '@/leaderboard/trophy';
+import { RefreshCountdown } from '@/leaderboard/refresh-countdown';
 import { WeekResultCard } from '@/leaderboard/week-result-card';
 import { PrimaryButton } from '@/components/primary-button';
 import { NicknameSheet } from '@/leaderboard/nickname-sheet';
@@ -105,7 +106,7 @@ export default function LeaderboardScreen() {
             </View>
             {period === 'week' && userId ? <WeekResultCard userId={userId} /> : null}
             <Hero period={period} data={board.isLoading ? undefined : data} />
-            <StatusCard data={board.isLoading ? undefined : data} />
+            <StatusCard data={board.isLoading ? undefined : data} updatedAt={board.dataUpdatedAt} />
             {board.isLoading ? <ListSkeleton /> : data && data.started && rows.length > 0 ? <AppText variant="section" style={styles.secTitle}>{listTitle(data, t)}</AppText> : null}
           </View>
         }
@@ -206,7 +207,7 @@ function Stat({ label, icon, value }: { label: string; icon: React.ReactNode; va
   );
 }
 
-function StatusCard({ data }: { data?: LeaderboardView }) {
+function StatusCard({ data, updatedAt }: { data?: LeaderboardView; updatedAt: number }) {
   const { colors: c } = useTheme();
   const { t } = useTranslation();
 
@@ -259,7 +260,10 @@ function StatusCard({ data }: { data?: LeaderboardView }) {
   } else if (data.me) {
     content = (
       <View style={{ gap: 6 }}>
-        <AppText variant="caption" color="muted">{data.ended ? endedTitle(data, t) : t('leaderboard.yourRank')}</AppText>
+        <View style={styles.meHeader}>
+          <AppText variant="caption" color="muted">{data.ended ? endedTitle(data, t) : t('leaderboard.yourRank')}</AppText>
+          {data.ended ? null : <RefreshCountdown updatedAt={updatedAt} />}
+        </View>
         <View style={styles.meLine}>
           <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 6 }}>
             <AppText tabular style={[styles.bigRank, { color: c.text }]}>{data.me.rank}.</AppText>
@@ -363,6 +367,7 @@ const styles = StyleSheet.create({
   outlineBtn: { height: 44, borderRadius: 12, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   rule: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   check: { width: 28, height: 28, borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
+  meHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, minHeight: 24 },
   meLine: { flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', gap: 12 },
   bigRank: { fontSize: 32, fontWeight: '600', letterSpacing: -0.64, lineHeight: 36 },
   secTitle: { paddingHorizontal: 16, paddingTop: 28, paddingBottom: 12 },
