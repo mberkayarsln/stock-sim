@@ -7,13 +7,13 @@ import { useTranslation } from 'react-i18next';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { Skeleton } from '@/components/skeleton';
-import { useOptionDetail, usePositions, useResolveOption } from '@/api/hooks';
+import { useInstrumentsBySymbols, useOptionDetail, usePositions, useResolveOption } from '@/api/hooks';
 import { useToast } from '@/components/toast';
 import { useSymbolSubscription } from '@/ws/use-symbol-subscription';
 import { useLiveOptionQuote } from '@/ws/price-store';
 import { withLiveQuote } from '@/options/live-quote';
 import { formatNumber } from '@/format/money';
-import { daysToExpiration, optionTitle } from '@/format/option';
+import { contractLabel, daysToExpiration } from '@/format/option';
 
 const OPTION_LESSON = 'l-15-6';
 
@@ -54,6 +54,13 @@ export default function OptionContractScreen() {
 
   const terms = d ? { underlying: d.underlying, expiration: d.expiration, strike: d.strike, type: d.type } : null;
   const days = d ? daysToExpiration(d.expiration) : 0;
+  const underlying = useInstrumentsBySymbols(terms ? [terms.underlying] : []);
+
+  const openUnderlying = () => {
+    const stock = underlying.data?.find((i) => i.symbol.toUpperCase() === terms?.underlying.toUpperCase());
+    if (!stock) return;
+    router.push(`/(app)/instrument/${stock.id}?symbol=${stock.symbol}`);
+  };
   const bidSize = d?.bidSize ?? 0;
   const askSize = d?.askSize ?? 0;
   const bidShare = bidSize + askSize > 0 ? bidSize / (bidSize + askSize) : 0.5;
@@ -85,7 +92,16 @@ export default function OptionContractScreen() {
     <View style={{ flex: 1, backgroundColor: c.bg }}>
       <View style={styles.top}>
         <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
-          {terms ? <AppText variant="section" numberOfLines={1}>{optionTitle(terms)}</AppText> : <Skeleton width={220} height={22} />}
+          {terms ? (
+            <AppText variant="section" numberOfLines={1}>
+              <AppText variant="section" onPress={openUnderlying} accessibilityRole="link" style={{ textDecorationLine: 'underline' }}>
+                {terms.underlying}
+              </AppText>
+              {` ${contractLabel(terms)}`}
+            </AppText>
+          ) : (
+            <Skeleton width={220} height={22} />
+          )}
           {d ? <AppText variant="caption" color="muted">{t('options.daysLeft', { count: days })}</AppText> : null}
         </View>
         <Pressable onPress={() => router.back()} hitSlop={10} style={styles.close} accessibilityLabel={t('common.close')}>

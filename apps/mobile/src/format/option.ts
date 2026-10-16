@@ -20,8 +20,12 @@ export function strikeLabel(strike: string | number): string {
   return `$${formatNumber(n, Number.isInteger(n) ? 0 : 2)}`;
 }
 
+export function contractLabel(terms: OptionTerms): string {
+  return `${strikeLabel(terms.strike)} ${terms.type === 'CALL' ? 'Call' : 'Put'} · ${expirationLabel(terms.expiration)}`;
+}
+
 export function optionTitle(terms: OptionTerms): string {
-  return `${terms.underlying} ${strikeLabel(terms.strike)} ${terms.type === 'CALL' ? 'Call' : 'Put'} · ${expirationLabel(terms.expiration)}`;
+  return `${terms.underlying} ${contractLabel(terms)}`;
 }
 
 export function daysToExpiration(expiration: string, now = new Date()): number {
