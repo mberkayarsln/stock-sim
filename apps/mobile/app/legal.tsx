@@ -8,7 +8,7 @@ import { localeTag } from '@/i18n';
 import { useTranslation } from 'react-i18next';
 
 const UPDATED = new Date(2026, 8, 1);
-const LEGAL_EMAIL = 'mberkayarslann@gmail.com';
+const LEGAL_EMAIL = 'support@stockmarketsimulator.app';
 
 const SECTION_COUNT = 4;
 

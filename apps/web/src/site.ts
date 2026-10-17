@@ -1,6 +1,6 @@
-export const NAME = 'Borsa Sim';
-export const SITE_URL = 'https://example.app';
-export const EMAIL = 'mberkayarslann@gmail.com';
+export const NAME = 'Stock Sim';
+export const SITE_URL = 'https://stockmarketsimulator.app';
+export const EMAIL = 'support@stockmarketsimulator.app';
 
 export type Lang = 'tr' | 'en';
 
