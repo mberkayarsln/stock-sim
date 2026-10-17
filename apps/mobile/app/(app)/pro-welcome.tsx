@@ -32,7 +32,7 @@ export default function ProWelcomeScreen() {
       </View>
       <ScrollView contentContainerStyle={styles.content}>
         <View style={{ gap: 8 }}>
-          <ProBadge size="M" />
+          <ProBadge size="M" style={{ alignSelf: 'flex-start' }} />
           <AppText style={styles.title}>{t('pro.welcome.title')}</AppText>
           <AppText variant="body" color="muted" style={{ lineHeight: 22 }}>
             {pro?.trial ? t('pro.welcome.trial', { date }) : t('pro.welcome.active', { date })}
