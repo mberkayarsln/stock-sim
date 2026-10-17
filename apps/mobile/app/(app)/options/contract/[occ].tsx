@@ -7,7 +7,8 @@ import { useTranslation } from 'react-i18next';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { Skeleton } from '@/components/skeleton';
-import { useInstrumentsBySymbols, useOptionDetail, usePositions, useResolveOption } from '@/api/hooks';
+import { useEntitlements, useInstrumentsBySymbols, useOptionDetail, usePositions, useResolveOption } from '@/api/hooks';
+import { useProGate } from '@/pro/pro-gate';
 import { useToast } from '@/components/toast';
 import { useSymbolSubscription } from '@/ws/use-symbol-subscription';
 import { useLiveOptionQuote } from '@/ws/price-store';
@@ -33,6 +34,8 @@ export default function OptionContractScreen() {
   const toast = useToast();
 
   const positions = usePositions();
+  const entitlements = useEntitlements();
+  const openProGate = useProGate((s) => s.open);
   const held = (positions.data ?? []).find((p) => p.symbol === occ && Number(p.quantity) > 0);
 
   const sell = () => {
@@ -192,7 +195,11 @@ export default function OptionContractScreen() {
         </View>
 
         <View style={{ gap: 8 }}>
-          <Pressable onPress={() => router.push(`/(app)/lesson/${OPTION_LESSON}`)} hitSlop={6} style={{ alignSelf: 'flex-start' }}>
+          <Pressable
+            onPress={() => (entitlements.data?.limited ? openProGate('LESSONS', { optionLesson: true }) : router.push(`/(app)/lesson/${OPTION_LESSON}`))}
+            hitSlop={6}
+            style={{ alignSelf: 'flex-start' }}
+          >
             <AppText variant="bodyMedium" color="brandText" style={{ fontWeight: '600' }}>{t('options.whatIsOption')}</AppText>
           </Pressable>
           <AppText variant="caption" color="muted">{t('options.indicativeLong')}</AppText>

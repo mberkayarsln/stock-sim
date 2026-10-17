@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { ActivityIndicator, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -7,36 +6,13 @@ import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { AppleLogo } from '@/components/apple-logo';
 import { Illustration } from '@/illustrations/themed-svg';
-import { useToast } from '@/components/toast';
-import { isIdentityTaken, signInWithApple, signInWithProvider } from '@/auth/oauth';
-import { authErrorMessage } from '@/auth/auth-errors';
-import { finishUpgrade } from '@/auth/guest';
-
-type Provider = 'apple' | 'google';
+import { useLinkAccount } from '@/auth/use-link-account';
 
 export default function CreateAccountScreen() {
   const { colors: c } = useTheme();
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const toast = useToast();
-  const [busy, setBusy] = useState<Provider | null>(null);
-
-  async function link(provider: Provider) {
-    if (busy) return;
-    setBusy(provider);
-    try {
-      const linked = provider === 'apple' && Platform.OS === 'ios' ? await signInWithApple(true) : await signInWithProvider(provider, true);
-      if (!linked) return;
-      await finishUpgrade();
-      toast.show(t('guest.upgraded'));
-      router.back();
-    } catch (e) {
-      if ((e as { code?: string }).code === 'ERR_REQUEST_CANCELED') return;
-      toast.show(isIdentityTaken(e) ? t('guest.identityTaken') : authErrorMessage(e));
-    } finally {
-      setBusy(null);
-    }
-  }
+  const { busy, link } = useLinkAccount(() => router.back());
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>

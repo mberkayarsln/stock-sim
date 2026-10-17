@@ -254,6 +254,7 @@ export interface LessonListItem {
   hasTask: boolean;
   taskCompleted: boolean;
   locked: boolean;
+  pro?: boolean;
   current: boolean;
 }
 
@@ -263,6 +264,7 @@ export interface LevelView {
   sub: string;
   soon: boolean;
   locked: boolean;
+  pro?: boolean;
   lessonCount: number;
   completedCount: number;
   lessons: LessonListItem[];
@@ -275,6 +277,7 @@ export interface ContinueView {
   title: string;
   goal: string;
   steps: number;
+  pro?: boolean;
 }
 
 export type ProgramDayState = 'done' | 'today' | 'tomorrow' | 'locked';
@@ -352,4 +355,27 @@ export interface TipView {
   id: string;
   title: string;
   body: string;
+}
+
+export type ProFeature = 'OPTIONS' | 'AI' | 'ALERTS' | 'LESSONS' | 'RESET';
+
+export interface ProStatus {
+  active: boolean;
+  trial: boolean;
+  willRenew: boolean;
+  expiresAt: string | null;
+}
+
+export interface Quota {
+  used: number;
+  limit: number | null;
+}
+
+export interface EntitlementsView {
+  pro: ProStatus;
+  limited: boolean;
+  options: Quota;
+  insights: Quota;
+  alerts: Quota;
+  freeLessonLevels: number | null;
 }

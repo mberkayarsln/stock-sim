@@ -27,6 +27,7 @@ export interface ColorTokens {
   itm: string;
   info: string;
   infoLine: string;
+  overlay: string;
 }
 
 export const lightColors: ColorTokens = {
@@ -56,6 +57,7 @@ export const lightColors: ColorTokens = {
   itm: 'rgba(0,196,167,0.06)',
   info: 'rgba(0,196,167,0.08)',
   infoLine: 'rgba(0,196,167,0.16)',
+  overlay: 'rgba(13,20,33,0.40)',
 };
 
 export const darkColors: ColorTokens = {
@@ -85,6 +87,7 @@ export const darkColors: ColorTokens = {
   itm: 'rgba(0,196,167,0.07)',
   info: 'rgba(0,196,167,0.10)',
   infoLine: 'rgba(0,196,167,0.18)',
+  overlay: 'rgba(0,0,0,0.55)',
 };
 
 export const typography = {

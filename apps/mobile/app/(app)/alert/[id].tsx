@@ -7,7 +7,11 @@ import { useTheme } from '@/theme/theme-provider';
 import { Illustration } from '@/illustrations/themed-svg';
 import { AppText } from '@/components/app-text';
 import { useToast } from '@/components/toast';
-import { useCreatePriceAlert, useDeletePriceAlert, useInstrument, usePriceAlerts, useQuote } from '@/api/hooks';
+import { useCreatePriceAlert, useDeletePriceAlert, useEntitlements, useInstrument, usePriceAlerts, useQuote } from '@/api/hooks';
+import { ProBadge } from '@/pro/pro-badge';
+import { QuotaPips } from '@/pro/quota-pips';
+import { proFeatureOf } from '@/pro/pro-error';
+import { useProGate } from '@/pro/pro-gate';
 import { useLivePrice } from '@/ws/price-store';
 import { useSymbolSubscription } from '@/ws/use-symbol-subscription';
 import { currencySymbol, formatNumber } from '@/format/money';
@@ -35,6 +39,10 @@ export default function PriceAlertScreen() {
   const create = useCreatePriceAlert();
   const remove = useDeletePriceAlert(params.id);
   const [target, setTarget] = useState('');
+  const entitlements = useEntitlements();
+  const openProGate = useProGate((s) => s.open);
+  const alertQuota = entitlements.data?.alerts;
+  const alertsFull = alertQuota?.limit != null && alertQuota.used >= alertQuota.limit;
 
   const value = parseAmount(target);
   const valid = value > 0 && price > 0 && value !== price;
@@ -50,7 +58,15 @@ export default function PriceAlertScreen() {
           setTarget('');
           toast.show(t('alert.created'));
         },
-        onError: () => toast.show(t('alert.createFailed')),
+        onError: (error) => {
+          const feature = proFeatureOf(error);
+          if (feature) {
+            entitlements.refetch();
+            openProGate(feature);
+          } else {
+            toast.show(t('alert.createFailed'));
+          }
+        },
       },
     );
   };
@@ -85,9 +101,22 @@ export default function PriceAlertScreen() {
           <AppText variant="body" color="muted" style={{ lineHeight: 21 }}>
             {valid ? t(direction === 'ABOVE' ? 'alert.hintAbove' : 'alert.hintBelow', { price: money(value) }) : t('alert.hint')}
           </AppText>
-          <Pressable style={[styles.submit, { backgroundColor: c.brand, opacity: valid && !create.isPending ? 1 : 0.4 }]} disabled={!valid || create.isPending} onPress={submit}>
-            {create.isPending ? <ActivityIndicator color="#FFFFFF" /> : <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>{t('alert.create')}</AppText>}
-          </Pressable>
+          {alertsFull ? (
+            <Pressable style={[styles.submit, styles.lockedSubmit, { borderColor: c.border, backgroundColor: c.bg }]} onPress={() => openProGate('ALERTS')}>
+              <AppText variant="emphasis" color="muted">{t('alert.create')}</AppText>
+              <ProBadge />
+            </Pressable>
+          ) : (
+            <Pressable style={[styles.submit, { backgroundColor: c.brand, opacity: valid && !create.isPending ? 1 : 0.4 }]} disabled={!valid || create.isPending} onPress={submit}>
+              {create.isPending ? <ActivityIndicator color="#FFFFFF" /> : <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>{t('alert.create')}</AppText>}
+            </Pressable>
+          )}
+          {alertQuota?.limit != null ? (
+            <View style={{ gap: 6 }}>
+              <QuotaPips left={Math.min(alertQuota.used, alertQuota.limit)} total={alertQuota.limit} label={t('pro.quota.alertsUsage', { used: alertQuota.used, total: alertQuota.limit })} />
+              {alertsFull ? <AppText variant="caption" color="muted">{t('pro.quota.alertsHint')}</AppText> : null}
+            </View>
+          ) : null}
         </View>
 
         <View style={{ gap: 8 }}>
@@ -125,5 +154,6 @@ const styles = StyleSheet.create({
   inputBox: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 52, paddingHorizontal: 14, borderRadius: 12, borderWidth: 1 },
   input: { flex: 1, minWidth: 0, fontSize: 20, fontWeight: '600' },
   submit: { height: 52, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  lockedSubmit: { flexDirection: 'row', gap: 8, borderWidth: 1 },
   alertRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12, borderBottomWidth: 1 },
 });

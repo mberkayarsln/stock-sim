@@ -6,7 +6,11 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAuth } from '@/auth/auth-provider';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
-import { useDeleteAccount, useProfile, useUpdateProfile } from '@/api/hooks';
+import { useDeleteAccount, useEntitlements, useProfile, useUpdateProfile } from '@/api/hooks';
+import { Illustration } from '@/illustrations/themed-svg';
+import { ProBadge } from '@/pro/pro-badge';
+import { proDate } from '@/pro/pro-dates';
+import { useProGate } from '@/pro/pro-gate';
 import { Avatar } from '@/components/avatar';
 import { AvatarSheet } from '@/profile/avatar-sheet';
 import { useDisplayName } from '@/auth/use-display-name';
@@ -33,6 +37,18 @@ export default function ProfileScreen() {
   const guest = useIsGuest();
   const updateProfile = useUpdateProfile();
   const [avatarOpen, setAvatarOpen] = useState(false);
+  const entitlements = useEntitlements();
+  const openProGate = useProGate((s) => s.open);
+  const pro = entitlements.data?.pro;
+  const limited = entitlements.data?.limited === true;
+  const showPro = !!entitlements.data && (limited || !!pro?.active);
+  const proSub = !pro?.active
+    ? t('pro.profile.freeSub')
+    : pro.trial
+      ? t('pro.profile.trialSub', { date: proDate(pro.expiresAt) })
+      : pro.willRenew
+        ? t('pro.profile.renewSub', { date: proDate(pro.expiresAt, true) })
+        : t('pro.profile.endsSub', { date: proDate(pro.expiresAt, true) });
 
   const chooseAvatar = (avatar: string | null) => {
     setAvatarOpen(false);
@@ -89,7 +105,10 @@ export default function ProfileScreen() {
           ) : nameLoading ? (
             <Skeleton width={140} height={18} />
           ) : (
-            <AppText variant="emphasis">{name}</AppText>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              <AppText variant="emphasis">{name}</AppText>
+              {pro?.active ? <ProBadge /> : null}
+            </View>
           )}
           <AppText variant="caption" color="muted" numberOfLines={1}>{guest ? t('guest.noAccount') : email}</AppText>
         </View>
@@ -105,6 +124,33 @@ export default function ProfileScreen() {
             <AppText variant="bodyMedium" style={{ color: '#FFFFFF', fontWeight: '600' }}>{t('guest.createAccount')}</AppText>
           </Pressable>
         </View>
+      ) : null}
+
+      {showPro ? (
+        <Pressable
+          style={[styles.proCard, { backgroundColor: c.surface }]}
+          onPress={() => router.push(pro?.active ? '/(app)/subscription' : '/(app)/pro')}
+        >
+          <Illustration name="pro-badge" style={{ width: 44 }} />
+          <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
+            <AppText variant="body" style={{ fontWeight: '600' }}>{pro?.active ? t('pro.profile.active') : t('pro.profile.upgrade')}</AppText>
+            <AppText variant="caption" color="muted">{proSub}</AppText>
+          </View>
+          <AppText style={{ fontSize: 20, color: c.muted }}>›</AppText>
+        </Pressable>
+      ) : null}
+
+      {entitlements.data ? (
+        <>
+          <AppText variant="caption" color="muted" style={styles.groupTitle}>{t('pro.profile.portfolio')}</AppText>
+          <View style={[styles.menuGroup, { borderColor: c.border, marginBottom: 24 }]}>
+            <MenuRow
+              label={t('pro.reset.title')}
+              right={limited ? <ProBadge /> : null}
+              onPress={() => (limited ? openProGate('RESET') : router.push('/(app)/reset-portfolio'))}
+            />
+          </View>
+        </>
       ) : null}
 
       <View style={[styles.menuGroup, { borderColor: c.border }]}>
@@ -131,11 +177,12 @@ export default function ProfileScreen() {
   );
 }
 
-function MenuRow({ label, border, onPress }: { label: string; border?: boolean; onPress: () => void }) {
+function MenuRow({ label, border, right, onPress }: { label: string; border?: boolean; right?: React.ReactNode; onPress: () => void }) {
   const theme = useTheme();
   return (
     <Pressable style={[styles.menuRow, border ? { borderBottomWidth: 1, borderBottomColor: theme.colors.border } : null]} onPress={onPress}>
-      <AppText variant="body">{label}</AppText>
+      <AppText variant="body" style={{ flex: 1 }}>{label}</AppText>
+      {right}
       <AppText style={{ fontSize: 20, color: theme.colors.muted }}>›</AppText>
     </Pressable>
   );
@@ -147,7 +194,9 @@ const styles = StyleSheet.create({
   avatarRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 20 },
   editBadge: { position: 'absolute', right: -2, bottom: -2, width: 22, height: 22, borderRadius: 11, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   menuGroup: { borderTopWidth: 1, borderBottomWidth: 1 },
-  menuRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', height: 52, paddingHorizontal: 16 },
+  menuRow: { flexDirection: 'row', alignItems: 'center', gap: 8, height: 52, paddingHorizontal: 16 },
+  proCard: { flexDirection: 'row', alignItems: 'center', gap: 12, marginHorizontal: 16, marginBottom: 8, paddingVertical: 12, paddingLeft: 12, paddingRight: 16, borderRadius: 16 },
+  groupTitle: { paddingHorizontal: 16, paddingTop: 16, paddingBottom: 8, fontWeight: '500' },
   signOut: { height: 48, marginHorizontal: 16, marginTop: 24, borderRadius: 12, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   deleteAccount: { height: 44, marginHorizontal: 16, marginTop: 8, marginBottom: 16, alignItems: 'center', justifyContent: 'center' },
 });

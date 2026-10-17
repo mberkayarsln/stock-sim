@@ -117,6 +117,12 @@ export default function AppLayout() {
       <Stack.Screen name="create-account" options={{ presentation: 'modal' }} />
       <Stack.Screen name="options/[symbol]" />
       <Stack.Screen name="options/contract/[occ]" options={{ presentation: 'modal' }} />
+      <Stack.Screen name="pro" options={{ presentation: 'fullScreenModal' }} />
+      <Stack.Screen name="pro-lock" options={{ presentation: 'transparentModal', animation: 'fade' }} />
+      <Stack.Screen name="pro-account" options={{ presentation: 'transparentModal', animation: 'fade' }} />
+      <Stack.Screen name="reset-portfolio" options={{ presentation: 'transparentModal', animation: 'fade' }} />
+      <Stack.Screen name="pro-welcome" options={{ presentation: 'fullScreenModal' }} />
+      <Stack.Screen name="subscription" />
     </Stack>
     <TourOverlay />
     </GuideTouchBoundary>

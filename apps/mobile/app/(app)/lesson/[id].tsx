@@ -6,6 +6,7 @@ import Svg, { Path } from 'react-native-svg';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { useCompleteLesson, useLesson, useWatchlist } from '@/api/hooks';
+import { proFeatureOf } from '@/pro/pro-error';
 import { errorHaptic } from '@/haptics';
 import { resetAndPush, resetTo } from '@/navigation';
 import { LessonCard, QuizQuestion, LessonTask } from '@/api/types';
@@ -64,6 +65,22 @@ export default function LessonScreen() {
   const selected =
     review && current?.kind === 'quiz' ? current.quiz.correct : pick?.step === stepIndex ? pick.option : null;
   const answered = selected !== null;
+
+  if (!detail && lessonQ.isError && proFeatureOf(lessonQ.error) === 'LESSONS') {
+    return (
+      <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 32, gap: 16 }}>
+        <Illustration name="pro-locked-lessons" style={{ width: 112 }} />
+        <AppText variant="emphasis" style={{ textAlign: 'center' }}>{t('pro.lock.lessonsTitle')}</AppText>
+        <AppText variant="body" color="muted" style={{ textAlign: 'center' }}>{t('pro.lock.lessonsBody')}</AppText>
+        <Pressable style={[styles.primary, { backgroundColor: c.brand, alignSelf: 'stretch' }]} onPress={() => router.replace('/(app)/pro')}>
+          <AppText variant="bodyMedium" style={{ color: '#fff', fontWeight: '600' }}>{t('pro.explore')}</AppText>
+        </Pressable>
+        <Pressable onPress={() => router.back()} hitSlop={8}>
+          <AppText variant="bodyMedium" color="brandText">{t('lesson.goBack')}</AppText>
+        </Pressable>
+      </View>
+    );
+  }
 
   if (!detail && lessonQ.isError) {
     const locked = lessonQ.error.message.startsWith('403 ');

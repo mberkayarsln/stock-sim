@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -12,6 +13,11 @@ import { LessonListItem, LevelView } from '@/api/types';
 import { useTranslation } from 'react-i18next';
 import { TipCard } from '@/components/tip-card';
 import { StreakCard } from '@/components/streak-card';
+import { ProBadge } from '@/pro/pro-badge';
+import { ProMilestone } from '@/pro/pro-milestone';
+import { useProGate } from '@/pro/pro-gate';
+
+const MILESTONE_KEY = 'pro.milestoneSeen';
 
 export default function LearnScreen() {
   const theme = useTheme();
@@ -22,8 +28,34 @@ export default function LearnScreen() {
   const { t } = useTranslation();
 
   const data = overview.data;
+  const openProGate = useProGate((s) => s.open);
+  const [milestone, setMilestone] = useState(false);
+  const proLevels = (data?.levels ?? []).filter((lv) => lv.pro);
+  const invite = !!data?.continue?.pro;
 
-  function openLesson(l: LessonListItem) {
+  useEffect(() => {
+    if (!invite) return;
+    AsyncStorage.getItem(MILESTONE_KEY)
+      .then((seen) => {
+        if (!seen) setMilestone(true);
+      })
+      .catch(() => undefined);
+  }, [invite]);
+
+  const closeMilestone = () => {
+    setMilestone(false);
+    AsyncStorage.setItem(MILESTONE_KEY, '1').catch(() => undefined);
+  };
+
+  function openProLevel(level: LevelView) {
+    openProGate('LESSONS', { level: { n: level.n, title: level.title, lessons: level.lessonCount } });
+  }
+
+  function openLesson(l: LessonListItem, level: LevelView) {
+    if (l.pro) {
+      openProLevel(level);
+      return;
+    }
     if (l.locked) return;
     const taskPending = l.completed && l.hasTask && !l.taskCompleted;
     router.push(taskPending ? `/(app)/lesson/${l.id}?step=task` : `/(app)/lesson/${l.id}`);
@@ -45,7 +77,22 @@ export default function LearnScreen() {
             <StreakCard program={data.program} onUnlock={() => overview.refetch()} />
             <AppText variant="caption" color="muted" style={styles.completed}>{t('learn.completed', { done: data.completedCount, total: data.totalCount })}</AppText>
 
-            {data.continue ? (
+            {data.continue?.pro ? (
+              <View style={[styles.continueCard, { backgroundColor: c.surface }]}>
+                <View style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
+                  <Illustration name="pro-milestone" style={{ width: 56 }} />
+                  <View style={{ flex: 1, minWidth: 0, gap: 4 }}>
+                    <AppText variant="emphasis">{t('pro.milestone.title')}</AppText>
+                    <AppText variant="body" color="muted" style={{ lineHeight: 21 }}>
+                      {t('pro.milestone.invite', { n: proLevels[0]?.n ?? 6, title: proLevels[0]?.title ?? '' })}
+                    </AppText>
+                  </View>
+                </View>
+                <Pressable style={[styles.continueBtn, { backgroundColor: c.brand }]} onPress={() => router.push('/(app)/pro')}>
+                  <AppText variant="bodyMedium" style={{ fontWeight: '600', color: '#FFFFFF' }}>{t('pro.explore')}</AppText>
+                </Pressable>
+              </View>
+            ) : data.continue ? (
               <View style={[styles.continueCard, { backgroundColor: c.surface }]}>
                 <View style={{ gap: 4 }}>
                   <AppText variant="caption" color="muted">{t('learn.continueMeta', { level: data.continue.levelTitle, code: data.continue.code })}</AppText>
@@ -61,7 +108,13 @@ export default function LearnScreen() {
             <AppText variant="emphasis" style={styles.secTitle}>{t('learn.levels')}</AppText>
             <View style={{ borderTopWidth: 1, borderTopColor: c.border }}>
               {data.levels.map((lv) => (
-                <LevelRow key={lv.n} level={lv} open={expanded === lv.n} onToggle={() => setExpanded(expanded === lv.n ? null : lv.n)} onLesson={openLesson} />
+                <LevelRow
+                  key={lv.n}
+                  level={lv}
+                  open={expanded === lv.n}
+                  onToggle={() => (lv.pro && lv.locked ? openProLevel(lv) : setExpanded(expanded === lv.n ? null : lv.n))}
+                  onLesson={(l) => openLesson(l, lv)}
+                />
               ))}
             </View>
 
@@ -69,6 +122,7 @@ export default function LearnScreen() {
           </>
         ) : null}
       </ScrollView>
+      <ProMilestone visible={milestone} next={proLevels.slice(0, 3)} remaining={Math.max(0, proLevels.length - 3)} onClose={closeMilestone} />
     </View>
   );
 }
@@ -78,7 +132,7 @@ const LEVEL_ICONS = 16;
 function LevelRow({ level, open, onToggle, onLesson }: { level: LevelView; open: boolean; onToggle: () => void; onLesson: (l: LessonListItem) => void }) {
   const theme = useTheme();
   const c = theme.colors;
-  const canOpen = !level.locked && !level.soon;
+  const canOpen = !level.soon && (!level.locked || !!level.pro);
   const { t } = useTranslation();
 
   return (
@@ -99,6 +153,8 @@ function LevelRow({ level, open, onToggle, onLesson }: { level: LevelView; open:
           <View style={[styles.soon, { backgroundColor: c.surface }]}>
             <AppText variant="micro" color="muted">{t('learn.soon')}</AppText>
           </View>
+        ) : level.pro ? (
+          <ProBadge />
         ) : level.locked ? (
           <LockIcon color={c.muted} />
         ) : (
@@ -106,13 +162,13 @@ function LevelRow({ level, open, onToggle, onLesson }: { level: LevelView; open:
         )}
       </Pressable>
 
-      {open && canOpen ? (
+      {open && canOpen && !(level.pro && level.locked) ? (
         <View style={{ paddingHorizontal: 16, paddingBottom: 8 }}>
           {level.lessons.map((l) => {
             const taskPending = l.completed && l.hasTask && !l.taskCompleted;
             const fullyDone = l.completed && !taskPending;
             return (
-              <Pressable key={l.id} style={styles.lessonRow} onPress={() => onLesson(l)} disabled={l.locked}>
+              <Pressable key={l.id} style={styles.lessonRow} onPress={() => onLesson(l)} disabled={l.locked && !l.pro}>
                 <View style={[styles.lessonDot, { borderColor: l.completed || l.current ? c.brand : c.border, backgroundColor: fullyDone ? c.brand : 'transparent' }]}>
                   {fullyDone ? (
                     <Svg width={10} height={10} viewBox="0 0 20 20" fill="none" stroke="#fff" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round"><Path d="M4.5 10.5l3.5 3.5 7.5-8" /></Svg>
@@ -128,7 +184,7 @@ function LevelRow({ level, open, onToggle, onLesson }: { level: LevelView; open:
                   </AppText>
                   <AppText variant="caption" color="muted" tabular>{t('common.minutes', { n: l.duration })}</AppText>
                 </View>
-                {l.locked ? <LockIcon color={c.muted} /> : null}
+                {l.pro ? <ProBadge /> : l.locked ? <LockIcon color={c.muted} /> : null}
               </Pressable>
             );
           })}

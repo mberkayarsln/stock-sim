@@ -20,7 +20,7 @@ import {
   PriceAlertView,
   TipView,
   LeaderboardPeriodParam,
-  EquityBaselines, LeaderboardSummary,
+  EntitlementsView, EquityBaselines, LeaderboardSummary,
   LeaderboardView,
   MarketStatus,
   OptionChainView,
@@ -135,6 +135,7 @@ export function usePlaceOrder() {
       qc.invalidateQueries({ queryKey: ['portfolio'] });
       qc.invalidateQueries({ queryKey: ['positions'] });
       qc.invalidateQueries({ queryKey: ['insight'] });
+      qc.invalidateQueries({ queryKey: ['entitlements'] });
     },
   });
 }
@@ -260,6 +261,26 @@ export function useMarketStatus() {
     queryFn: () => apiFetch<MarketStatus>('/market/status'),
     staleTime: 60_000,
     refetchInterval: 60_000,
+  });
+}
+
+export function useResetPortfolio() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => apiFetch<void>('/orders/reset', { method: 'POST' }),
+    onSuccess: () => {
+      for (const key of ['orders', 'portfolio', 'positions', 'leaderboard', 'equity', 'entitlements', 'insight']) {
+        qc.invalidateQueries({ queryKey: [key] });
+      }
+    },
+  });
+}
+
+export function useEntitlements() {
+  return useQuery({
+    queryKey: ['entitlements'],
+    queryFn: () => apiFetch<EntitlementsView>('/entitlements'),
+    staleTime: 30_000,
   });
 }
 
@@ -401,11 +422,11 @@ export function useMarkNotificationRead() {
   );
 }
 
-export function useInsight(symbol: string | undefined) {
+export function useInsight(symbol: string | undefined, enabled = true) {
   return useQuery({
     queryKey: ['insight', symbol?.toUpperCase()],
     queryFn: async () => (await apiFetch<InsightView | undefined>(`/insight/${encodeURIComponent(symbol!)}`)) ?? null,
-    enabled: !!symbol,
+    enabled: !!symbol && enabled,
     staleTime: 5 * 60 * 1000,
     retry: 1,
   });
@@ -426,6 +447,7 @@ export function useCreatePriceAlert() {
       apiFetch<PriceAlertView>('/alerts', { method: 'POST', body: JSON.stringify(input) }),
     onSuccess: (alert) => {
       qc.setQueryData<PriceAlertView[]>(['alerts', alert.instrumentId], (list) => [alert, ...(list ?? [])]);
+      qc.invalidateQueries({ queryKey: ['entitlements'] });
     },
   });
 }
@@ -444,6 +466,7 @@ export function useDeletePriceAlert(instrumentId: string | undefined) {
     onError: (_error, _id, context) => {
       if (context) qc.setQueryData(key, context.previous);
     },
+    onSettled: () => qc.invalidateQueries({ queryKey: ['entitlements'] }),
   });
 }
 

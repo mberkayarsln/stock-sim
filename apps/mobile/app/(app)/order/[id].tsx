@@ -13,7 +13,10 @@ import { formatNumber, currencySymbol, pct } from '@/format/money';
 import { useTranslation } from 'react-i18next';
 import { TipCard } from '@/components/tip-card';
 import { i18n } from '@/i18n';
-import { useInstrument, useOptionDetail, usePlaceOrder, usePortfolio, usePositions, useQuote } from '@/api/hooks';
+import { useEntitlements, useInstrument, useOptionDetail, usePlaceOrder, usePortfolio, usePositions, useQuote } from '@/api/hooks';
+import { QuotaPips } from '@/pro/quota-pips';
+import { proFeatureOf } from '@/pro/pro-error';
+import { useProGate } from '@/pro/pro-gate';
 import { COMMISSION_RATE, OPTION_COMMISSION } from '@/api/config';
 import { useLiveOptionQuote, useLivePrice } from '@/ws/price-store';
 import { useSymbolSubscription } from '@/ws/use-symbol-subscription';
@@ -96,6 +99,8 @@ export default function OrderScreen() {
   const liveOption = useLiveOptionQuote(option ? symbol : undefined);
   useSymbolSubscription(option && symbol ? [symbol] : []);
   const optionData = optionQ.data ? withLiveQuote(optionQ.data, liveOption) : undefined;
+  const entitlements = useEntitlements();
+  const openProGate = useProGate((s) => s.open);
   const quote = useQuote(option ? undefined : symbol);
   const live = useLivePrice(symbol);
   const portfolio = usePortfolio();
@@ -143,6 +148,11 @@ export default function OrderScreen() {
   const limitInvalid = type === 'LIMIT' && !(Number(limit) > 0);
   const overLimit = limitKnown && qty > maxQty;
   const canSubmit = qty >= 1 && !overLimit && !limitInvalid && !place.isPending;
+  const optionLimit = entitlements.data?.options.limit ?? null;
+  const optionQuota =
+    option && side === 'BUY' && optionLimit !== null
+      ? { left: Math.max(0, optionLimit - (entitlements.data?.options.used ?? 0)), total: optionLimit }
+      : null;
 
   const money = (n: number) => `${sym}${formatNumber(n)}`;
 
@@ -198,7 +208,11 @@ export default function OrderScreen() {
       router.back();
     } catch (e) {
       const message = e instanceof Error ? e.message : String(e);
-      if (message.startsWith('429 ')) toast.show(t('order.rateLimited'));
+      const proFeature = proFeatureOf(e);
+      if (proFeature) {
+        entitlements.refetch();
+        openProGate(proFeature);
+      } else if (message.startsWith('429 ')) toast.show(t('order.rateLimited'));
       else if (message.includes('Option has expired')) toast.show(t('options.expired'));
       else toast.show(t('order.error', { message }));
     }
@@ -330,11 +344,26 @@ export default function OrderScreen() {
       </ScrollView>
 
       <View style={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: insets.bottom + 16 }}>
-        <GuideTarget step="orderSubmit" tint="light">
-          <Pressable style={[styles.submit, { backgroundColor: c.brand, opacity: canSubmit ? 1 : 0.4 }]} disabled={!canSubmit} onPress={submit}>
-            <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>{side === 'BUY' ? t('order.submitBuy') : t('order.submitSell')}</AppText>
+        {optionQuota ? (
+          <View style={styles.quota}>
+            <QuotaPips
+              left={optionQuota.left}
+              total={optionQuota.total}
+              label={optionQuota.left > 0 ? t('pro.quota.optionsLeft', { count: optionQuota.left }) : t('pro.quota.optionsUsed', { total: optionQuota.total })}
+            />
+          </View>
+        ) : null}
+        {optionQuota && optionQuota.left === 0 ? (
+          <Pressable style={[styles.submit, { backgroundColor: c.brand }]} onPress={() => router.push('/(app)/pro')}>
+            <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>{t('pro.quota.optionsUnlimited')}</AppText>
           </Pressable>
-        </GuideTarget>
+        ) : (
+          <GuideTarget step="orderSubmit" tint="light">
+            <Pressable style={[styles.submit, { backgroundColor: c.brand, opacity: canSubmit ? 1 : 0.4 }]} disabled={!canSubmit} onPress={submit}>
+              <AppText variant="emphasis" style={{ color: '#FFFFFF' }}>{side === 'BUY' ? t('order.submitBuy') : t('order.submitSell')}</AppText>
+            </Pressable>
+          </GuideTarget>
+        )}
       </View>
       <OrderRejectedSheet reason={rejection} onClose={() => setRejection(null)} />
     </View>
@@ -386,6 +415,7 @@ function SummaryRow({ label, value, strong, border }: { label: string; value: st
 }
 
 const styles = StyleSheet.create({
+  quota: { alignItems: 'center', marginBottom: 12 },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingLeft: 16, paddingRight: 8 },
   close: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   sides: { flexDirection: 'row', borderRadius: 12, padding: 4, gap: 4 },
