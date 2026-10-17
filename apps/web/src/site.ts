@@ -6,10 +6,10 @@ export type Lang = 'tr' | 'en';
 
 export const ROUTES = {
   home: { tr: '/', en: '/en/' },
-  privacy: { tr: '/gizlilik/', en: '/en/privacy/' },
-  terms: { tr: '/kosullar/', en: '/en/terms/' },
-  support: { tr: '/destek/', en: '/en/support/' },
-  deleteAccount: { tr: '/hesap-silme/', en: '/en/delete-account/' },
+  privacy: { tr: '/privacy/', en: '/en/privacy/' },
+  terms: { tr: '/terms/', en: '/en/terms/' },
+  support: { tr: '/support/', en: '/en/support/' },
+  deleteAccount: { tr: '/delete-account/', en: '/en/delete-account/' },
 } as const;
 
 export type PageKey = keyof typeof ROUTES;
