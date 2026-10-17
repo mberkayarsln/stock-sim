@@ -45,7 +45,7 @@ export default function ProfileScreen() {
   const proSub = !pro?.active
     ? t('pro.profile.freeSub')
     : pro.trial
-      ? t('pro.profile.trialSub', { date: proDate(pro.expiresAt) })
+      ? t(pro.willRenew ? 'pro.profile.trialSub' : 'pro.profile.trialEndsSub', { date: proDate(pro.expiresAt) })
       : pro.willRenew
         ? t('pro.profile.renewSub', { date: proDate(pro.expiresAt, true) })
         : t('pro.profile.endsSub', { date: proDate(pro.expiresAt, true) });

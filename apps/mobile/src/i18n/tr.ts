@@ -398,6 +398,7 @@ export const tr = {
       freeSub: '7 gün ücretsiz dene',
       active: 'Pro · aktif',
       trialSub: 'Deneme · bitiş {{date}}',
+      trialEndsSub: 'Deneme · bitiş {{date}} · yenilenmeyecek',
       renewSub: 'Yenilenme: {{date}}',
       endsSub: 'Bitiş: {{date}} · yenilenmeyecek',
       portfolio: 'Portföy',
@@ -416,6 +417,10 @@ export const tr = {
       activeSub: 'Ödeme App Store üzerinden alınır.',
       canceledMain: 'Pro {{date}} tarihine kadar aktif, yenilenmeyecek',
       canceledSub: 'Bu tarihten sonra ücretsiz plana geçersin. Portföyün ve ders ilerlemen korunur.',
+      trialCanceledPlan: '7 gün ücretsiz deneme · iptal edildi',
+      trialCanceledMain: 'Deneme {{date}} tarihinde bitiyor, ücretlendirilmeyeceksin',
+      trialCanceledSub: 'İptal ettin. Bu tarihe kadar Pro açık kalır, sonra ücretsiz plana geçersin. Fikrini değiştirirsen Aboneliği yönet’ten yeniden başlatabilirsin.',
+      canceledToast: 'Aboneliğin iptal edildi. Pro {{date}} tarihine kadar açık.',
       onFree: 'Ücretsiz planda',
       included: "Pro'da açık olanlar",
       limit: {

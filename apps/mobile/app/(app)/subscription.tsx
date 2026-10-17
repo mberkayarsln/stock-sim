@@ -12,7 +12,7 @@ import { useToast } from '@/components/toast';
 import { useEntitlements } from '@/api/hooks';
 import { ProBadge } from '@/pro/pro-badge';
 import { proDate } from '@/pro/pro-dates';
-import { manageSubscription, purchasesAvailable, restore } from '@/pro/purchases';
+import { manageSubscription, purchasesAvailable, refreshPro, restore } from '@/pro/purchases';
 
 const MANAGE_URL = 'https://apps.apple.com/account/subscriptions';
 const LIMITS = ['options', 'ai', 'alerts', 'lessons', 'reset'] as const;
@@ -25,12 +25,27 @@ export default function SubscriptionScreen() {
   const entitlements = useEntitlements();
   const pro = entitlements.data?.pro;
   const active = !!pro?.active;
-  const state = !active ? 'free' : pro?.trial ? 'trial' : pro?.willRenew ? 'active' : 'canceled';
+  const state = !active ? 'free' : pro?.trial ? (pro.willRenew ? 'trial' : 'trialCanceled') : pro?.willRenew ? 'active' : 'canceled';
+  const stopped = state === 'canceled' || state === 'trialCanceled';
   const date = proDate(pro?.expiresAt ?? null, true);
 
   const openManage = async () => {
+    const renewedBefore = !!pro?.willRenew;
     const shown = await manageSubscription().catch(() => false);
-    if (!shown) Linking.openURL(MANAGE_URL);
+    if (!shown) {
+      Linking.openURL(MANAGE_URL);
+      return;
+    }
+    for (const wait of [0, 4000, 12000]) {
+      if (wait) await new Promise((resolve) => setTimeout(resolve, wait));
+      const status = await refreshPro().catch(() => null);
+      if (!status) continue;
+      if (renewedBefore && status.active && !status.willRenew) {
+        toast.show(t('pro.sub.canceledToast', { date: proDate(status.expiresAt, !status.trial) }));
+        return;
+      }
+      if (status.willRenew !== renewedBefore || !status.active) return;
+    }
   };
 
   const restorePurchases = async () => {
@@ -79,7 +94,7 @@ export default function SubscriptionScreen() {
             {active ? (
               <View style={[styles.status, { borderTopColor: c.border }]}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                  <View style={[styles.dot, { backgroundColor: state === 'canceled' ? c.muted : c.brand }]} />
+                  <View style={[styles.dot, { backgroundColor: stopped ? c.muted : c.brand }]} />
                   <AppText variant="body" style={{ fontWeight: '600', flexShrink: 1 }}>{t(`pro.sub.${state}Main`, { date })}</AppText>
                 </View>
                 <AppText variant="caption" color="muted" style={{ paddingLeft: 16, lineHeight: 18 }}>{t(`pro.sub.${state}Sub`, { date })}</AppText>

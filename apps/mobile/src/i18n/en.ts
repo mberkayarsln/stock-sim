@@ -400,6 +400,7 @@ export const en: Messages = {
       freeSub: 'Try 7 days free',
       active: 'Pro · active',
       trialSub: 'Trial · ends {{date}}',
+      trialEndsSub: 'Trial · ends {{date}} · will not renew',
       renewSub: 'Renews {{date}}',
       endsSub: 'Ends {{date}} · will not renew',
       portfolio: 'Portfolio',
@@ -418,6 +419,10 @@ export const en: Messages = {
       activeSub: 'Payment is taken through the App Store.',
       canceledMain: 'Pro stays active until {{date}} and will not renew',
       canceledSub: 'After that you move to the free plan. Your portfolio and lesson progress are kept.',
+      trialCanceledPlan: '7-day free trial · cancelled',
+      trialCanceledMain: 'Trial ends on {{date}}, you will not be charged',
+      trialCanceledSub: 'You cancelled. Pro stays on until then, after which you move to the free plan. Changed your mind? Restart it from Manage subscription.',
+      canceledToast: 'Your subscription was cancelled. Pro stays on until {{date}}.',
       onFree: 'On the free plan',
       included: 'Included in Pro',
       limit: {
