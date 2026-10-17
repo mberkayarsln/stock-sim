@@ -34,6 +34,10 @@ export class AppConfig implements Env {
   OPTION_QUOTE_MAX_AGE_MS!: number;
   PRO_LIMITS_ENABLED!: boolean;
   PRO_LIMITS_TEST_USERS!: string[];
+  REVENUECAT_API_URL!: string;
+  REVENUECAT_SECRET_KEY?: string;
+  REVENUECAT_WEBHOOK_AUTH?: string;
+  REVENUECAT_ENTITLEMENT!: string;
   STARTING_CASH!: number;
 
   GEMINI_API_KEY?: string;

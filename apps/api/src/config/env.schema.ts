@@ -36,6 +36,10 @@ export const envSchema = z.object({
     .string()
     .default('')
     .transform((value) => value.split(',').map((email) => email.trim().toLowerCase()).filter(Boolean)),
+  REVENUECAT_API_URL: z.string().url().default('https://api.revenuecat.com/v1'),
+  REVENUECAT_SECRET_KEY: z.string().optional(),
+  REVENUECAT_WEBHOOK_AUTH: z.string().optional(),
+  REVENUECAT_ENTITLEMENT: z.string().min(1).default('pro'),
   STARTING_CASH: z.coerce.number().nonnegative().default(100000),
 
   GEMINI_API_KEY: z.string().optional(),
