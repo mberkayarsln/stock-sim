@@ -13,6 +13,7 @@ import { isTourDone, useTour } from '@/tour/tour-store';
 import { isFirstRunDone, markFirstRunDone } from '@/onboarding/first-run';
 import { pushTarget, registerForPush } from '@/notifications/push';
 import { useLanguage } from '@/i18n';
+import { identifyPurchaser } from '@/pro/purchases';
 
 export default function AppLayout() {
   const { session, loading } = useAuth();
@@ -29,6 +30,10 @@ export default function AppLayout() {
     return () => {
       active = false;
     };
+  }, [userId]);
+
+  useEffect(() => {
+    identifyPurchaser(userId ?? null).catch(() => undefined);
   }, [userId]);
 
   const tourChecked = useRef<string | null>(null);

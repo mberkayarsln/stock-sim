@@ -11,6 +11,7 @@ import { queryClient } from '@/api/query-client';
 import { useTaskGuide } from '@/guide/task-guide';
 import { unregisterPush } from '@/notifications/push';
 import { supabase } from './supabase';
+import { identifyPurchaser } from '@/pro/purchases';
 
 function clearUserData(): void {
   queryClient.clear();
@@ -59,6 +60,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       loading,
       signOut: async () => {
         await unregisterPush();
+        await identifyPurchaser(null).catch(() => undefined);
         await supabase.auth.signOut();
       },
     }),

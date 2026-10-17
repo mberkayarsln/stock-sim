@@ -12,6 +12,7 @@ import { useToast } from '@/components/toast';
 import { useEntitlements } from '@/api/hooks';
 import { ProBadge } from '@/pro/pro-badge';
 import { proDate } from '@/pro/pro-dates';
+import { purchasesAvailable, restore } from '@/pro/purchases';
 
 const MANAGE_URL = 'https://apps.apple.com/account/subscriptions';
 const LIMITS = ['options', 'ai', 'alerts', 'lessons', 'reset'] as const;
@@ -26,6 +27,18 @@ export default function SubscriptionScreen() {
   const active = !!pro?.active;
   const state = !active ? 'free' : pro?.trial ? 'trial' : pro?.willRenew ? 'active' : 'canceled';
   const date = proDate(pro?.expiresAt ?? null, true);
+
+  const restorePurchases = async () => {
+    if (!purchasesAvailable()) {
+      toast.show(t('pro.comingSoon'));
+      return;
+    }
+    try {
+      toast.show(t(await restore() ? 'pro.restoreDone' : 'pro.restoreNone'));
+    } catch {
+      toast.show(t('pro.restoreFailed'));
+    }
+  };
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
@@ -102,7 +115,7 @@ export default function SubscriptionScreen() {
                 </Svg>
               </Pressable>
             ) : null}
-            <Pressable style={[styles.linkRow, { borderBottomColor: c.border }]} onPress={() => toast.show(t('pro.comingSoon'))}>
+            <Pressable style={[styles.linkRow, { borderBottomColor: c.border }]} onPress={restorePurchases}>
               <AppText variant="body" color="brandText" style={{ fontWeight: '500' }}>{t('pro.restore')}</AppText>
             </Pressable>
           </View>

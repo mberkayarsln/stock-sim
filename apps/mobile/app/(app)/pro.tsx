@@ -10,12 +10,22 @@ import { PrimaryButton } from '@/components/primary-button';
 import { Illustration } from '@/illustrations/themed-svg';
 import { useToast } from '@/components/toast';
 import { useProfile } from '@/api/hooks';
+import { useQuery } from '@tanstack/react-query';
+import { buy, loadPlans, PlanOffer, purchasesAvailable, restore } from '@/pro/purchases';
 
 type Plan = 'yearly' | 'monthly';
 
+function savingsPct(plans: PlanOffer[]): number | null {
+  const yearly = plans.find((p) => p.id === 'yearly')?.pkg.product.price;
+  const monthly = plans.find((p) => p.id === 'monthly')?.pkg.product.price;
+  if (!yearly || !monthly) return null;
+  const pct = Math.round((1 - yearly / (monthly * 12)) * 100);
+  return pct > 0 ? pct : null;
+}
+
 const PERKS = [
   { art: 'pro-perk-options', key: 'options' },
-  { art: 'pro-perk-ai', key: 'ai' },
+  { art: 'insight-ai', key: 'ai' },
   { art: 'pro-perk-alerts', key: 'alerts' },
   { art: 'pro-perk-lessons', key: 'lessons' },
   { art: 'pro-perk-reset', key: 'reset' },
@@ -30,19 +40,67 @@ export default function ProScreen() {
   const toast = useToast();
   const profile = useProfile();
   const [plan, setPlan] = useState<Plan>('yearly');
+  const [busy, setBusy] = useState<'buy' | 'restore' | null>(null);
+  const [failed, setFailed] = useState(false);
+  const available = purchasesAvailable();
+  const offers = useQuery({ queryKey: ['pro', 'plans'], queryFn: loadPlans, enabled: available, staleTime: 10 * 60_000 });
+  const live = offers.data ?? [];
+  const offerOf = (id: Plan) => live.find((o) => o.id === id);
+  const selected = offerOf(plan);
+  const save = savingsPct(live);
+  const trial = selected ? selected.trial : true;
 
-  const start = () => {
+  const start = async () => {
     if (profile.data?.guest) {
       router.push('/(app)/pro-account');
       return;
     }
-    toast.show(t('pro.comingSoon'));
+    if (!selected) {
+      toast.show(t('pro.comingSoon'));
+      return;
+    }
+    setFailed(false);
+    setBusy('buy');
+    try {
+      if ((await buy(selected)) === 'done') router.replace('/(app)/pro-welcome');
+    } catch {
+      setFailed(true);
+    } finally {
+      setBusy(null);
+    }
   };
 
+  const restorePurchases = async () => {
+    if (!available) {
+      toast.show(t('pro.comingSoon'));
+      return;
+    }
+    setBusy('restore');
+    try {
+      if (await restore()) router.replace('/(app)/pro-welcome');
+      else toast.show(t('pro.restoreNone'));
+    } catch {
+      toast.show(t('pro.restoreFailed'));
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const yearlyOffer = offerOf('yearly');
+  const monthlyOffer = offerOf('monthly');
   const plans: { id: Plan; title: string; sub: string; price: string; per: string; tag: boolean }[] = [
-    { id: 'yearly', title: t('pro.yearly'), sub: t('pro.yearlySub', { monthly: t('pro.priceMonthly') }), price: t('pro.priceYearly'), per: t('pro.perYear'), tag: true },
-    { id: 'monthly', title: t('pro.monthly'), sub: t('pro.monthlySub'), price: t('pro.priceMonthly'), per: t('pro.perMonth'), tag: false },
+    {
+      id: 'yearly',
+      title: t('pro.yearly'),
+      sub: t('pro.yearlySub', { monthly: yearlyOffer?.monthlyPrice ?? t('pro.priceMonthly') }),
+      price: yearlyOffer?.price ?? t('pro.priceYearly'),
+      per: t('pro.perYear'),
+      tag: !yearlyOffer || save !== null,
+    },
+    { id: 'monthly', title: t('pro.monthly'), sub: t('pro.monthlySub'), price: monthlyOffer?.price ?? t('pro.priceMonthly'), per: t('pro.perMonth'), tag: false },
   ];
+  const price = plans.find((p) => p.id === plan)!.price;
+  const dim = busy !== null ? 0.4 : 1;
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
@@ -79,24 +137,25 @@ export default function ProScreen() {
 
         <View style={styles.plans}>
           {plans.map((p) => {
-            const selected = p.id === plan;
+            const chosen = p.id === plan;
             return (
               <Pressable
                 key={p.id}
                 onPress={() => setPlan(p.id)}
-                style={[styles.plan, { borderColor: selected ? c.brand : c.border, backgroundColor: selected ? c.brandSubtle : 'transparent' }]}
+                disabled={busy !== null}
+                style={[styles.plan, { opacity: dim, borderColor: chosen ? c.brand : c.border, backgroundColor: chosen ? c.brandSubtle : 'transparent' }]}
                 accessibilityRole="radio"
-                accessibilityState={{ selected }}
+                accessibilityState={{ selected: chosen }}
               >
-                <View style={[styles.radio, { borderColor: selected ? c.brand : c.border }]}>
-                  {selected ? <View style={[styles.radioDot, { backgroundColor: c.brand }]} /> : null}
+                <View style={[styles.radio, { borderColor: chosen ? c.brand : c.border }]}>
+                  {chosen ? <View style={[styles.radioDot, { backgroundColor: c.brand }]} /> : null}
                 </View>
                 <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                     <AppText variant="emphasis">{p.title}</AppText>
                     {p.tag ? (
                       <View style={styles.saveTag}>
-                        <AppText style={styles.saveText}>{t('pro.save')}</AppText>
+                        <AppText style={styles.saveText}>{save !== null ? t('pro.saveValue', { pct: save }) : t('pro.save')}</AppText>
                       </View>
                     ) : null}
                   </View>
@@ -111,16 +170,23 @@ export default function ProScreen() {
           })}
         </View>
 
-        <AppText variant="caption" color="muted" style={styles.renewal}>{t('pro.renewal')}</AppText>
       </ScrollView>
 
       <View style={[styles.footer, { borderTopColor: c.border, backgroundColor: c.bg, paddingBottom: insets.bottom + 12 }]}>
-        <PrimaryButton label={t('pro.startTrial')} onPress={start} />
+        {failed ? (
+          <View style={[styles.error, { backgroundColor: c.downSubtle }]}>
+            <View style={[styles.errorDot, { backgroundColor: c.down }]}>
+              <AppText style={styles.errorMark}>!</AppText>
+            </View>
+            <AppText variant="caption" style={{ flex: 1, fontWeight: '500', lineHeight: 18 }}>{t('pro.purchaseFailed')}</AppText>
+          </View>
+        ) : null}
+        <PrimaryButton label={trial ? t('pro.startTrial') : t('pro.subscribe')} onPress={start} loading={busy === 'buy'} disabled={busy !== null} />
         <AppText variant="caption" color="muted" style={{ textAlign: 'center', lineHeight: 18 }}>
-          {t(plan === 'yearly' ? 'pro.fineYearly' : 'pro.fineMonthly', { price: plan === 'yearly' ? t('pro.priceYearly') : t('pro.priceMonthly') })}
+          {t(`pro.${trial ? 'fine' : 'fineNoTrial'}${plan === 'yearly' ? 'Yearly' : 'Monthly'}`, { price })}
         </AppText>
-        <View style={styles.links}>
-          <Pressable onPress={() => toast.show(t('pro.comingSoon'))} hitSlop={6}>
+        <View style={[styles.links, { opacity: dim }]}>
+          <Pressable onPress={restorePurchases} hitSlop={6} disabled={busy !== null}>
             <AppText variant="caption" color="brandText" style={{ fontWeight: '500' }}>{t('pro.restore')}</AppText>
           </Pressable>
           <Pressable onPress={() => router.push('/legal?tab=terms')} hitSlop={6}>
@@ -150,7 +216,9 @@ const styles = StyleSheet.create({
   radioDot: { width: 10, height: 10, borderRadius: 5 },
   saveTag: { height: 20, paddingHorizontal: 6, borderRadius: 6, backgroundColor: '#00C4A7', justifyContent: 'center' },
   saveText: { fontSize: 11, fontWeight: '700', color: HERO_INK },
-  renewal: { paddingHorizontal: 16, paddingTop: 16, lineHeight: 18 },
   footer: { paddingHorizontal: 16, paddingTop: 12, borderTopWidth: 1, gap: 10 },
+  error: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 10, paddingHorizontal: 12, borderRadius: 12 },
+  errorDot: { width: 20, height: 20, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+  errorMark: { color: '#FFFFFF', fontSize: 13, fontWeight: '700', lineHeight: 15 },
   links: { flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', columnGap: 16, rowGap: 4 },
 });
