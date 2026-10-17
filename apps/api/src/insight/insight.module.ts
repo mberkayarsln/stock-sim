@@ -8,10 +8,12 @@ import { RuleBasedInsightGenerator } from './generator/rule-based.generator';
 import { INSIGHT_GENERATOR, InsightGenerator } from './generator/insight-generator.interface';
 import { GeminiInsightGenerator } from './generator/gemini.generator';
 import { AppConfig } from '../config/app-config';
+import { BillingModule } from '../billing/billing.module';
 
 @Module({
-  imports: [MarketDataModule, PortfolioModule, EducationModule],
+  imports: [MarketDataModule, PortfolioModule, EducationModule, BillingModule],
   controllers: [InsightController],
+  exports: [InsightService],
   providers: [
     InsightService,
     RuleBasedInsightGenerator,

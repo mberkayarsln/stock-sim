@@ -31,6 +31,7 @@ export const envSchema = z.object({
   COMMISSION_RATE: z.coerce.number().nonnegative().default(0.0004),
   OPTION_COMMISSION_PER_CONTRACT: z.coerce.number().nonnegative().default(0.65),
   OPTION_QUOTE_MAX_AGE_MS: z.coerce.number().int().positive().default(30 * 60_000),
+  PRO_LIMITS_ENABLED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
   STARTING_CASH: z.coerce.number().nonnegative().default(100000),
 
   GEMINI_API_KEY: z.string().optional(),

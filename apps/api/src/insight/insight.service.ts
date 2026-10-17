@@ -4,6 +4,11 @@ import { MarketCandlesService } from '../marketdata/market-candles.service';
 import { PortfolioService } from '../portfolio/portfolio.service';
 import { EducationService } from '../education/education.service';
 import { D } from '../common/prisma/decimal';
+import { PrismaService } from '../prisma/prisma.service';
+import { etDate } from '../common/time/et-date';
+import { EntitlementService } from '../billing/entitlement.service';
+import { ProRequiredException } from '../billing/pro-required.exception';
+import { FREE_INSIGHTS_PER_DAY } from '../billing/pro-limits';
 import { Language } from '../common/i18n/language';
 import { computeMarketFacts } from './market-facts';
 import { formatPct } from './format';
@@ -60,7 +65,22 @@ export class InsightService {
     private readonly candles: MarketCandlesService,
     private readonly portfolio: PortfolioService,
     private readonly education: EducationService,
+    private readonly prisma: PrismaService,
+    private readonly entitlements: EntitlementService,
   ) {}
+
+  usedToday(userId: string, now = new Date()): Promise<number> {
+    return this.prisma.insightUsage.count({ where: { userId, day: new Date(`${etDate(now)}T00:00:00Z`) } });
+  }
+
+  private async consume(userId: string, symbol: string, now = new Date()): Promise<void> {
+    if (!(await this.entitlements.limited(userId, now))) return;
+    const day = new Date(`${etDate(now)}T00:00:00Z`);
+    const seen = await this.prisma.insightUsage.findUnique({ where: { userId_day_symbol: { userId, day, symbol } } });
+    if (seen) return;
+    if ((await this.usedToday(userId, now)) >= FREE_INSIGHTS_PER_DAY) throw new ProRequiredException('AI');
+    await this.prisma.insightUsage.upsert({ where: { userId_day_symbol: { userId, day, symbol } }, update: {}, create: { userId, day, symbol } });
+  }
 
   async getInsight(userId: string, symbol: string, lang: Language): Promise<InsightView | null> {
     const key = symbol.toUpperCase();
@@ -68,6 +88,7 @@ export class InsightService {
     if (!market) {
       return null;
     }
+    await this.consume(userId, key);
 
     const holding = await this.holdingPoint(userId, key, lang);
     const lessonId = holding.concentrated ? DIVERSIFY_LESSON : market.content.relatedLessonId;

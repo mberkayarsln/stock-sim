@@ -9,7 +9,7 @@ import { Language } from '../common/i18n/language';
 import { PortfolioService } from '../portfolio/portfolio.service';
 import { MarketCalendar } from '../matching/calendar/market-calendar';
 import { LEADERBOARD_VISIBILITY_CHANGED } from '../user/user.events';
-import { ORDER_FILLED } from '../matching/events';
+import { ACCOUNT_RESET, AccountResetEvent, ORDER_FILLED } from '../matching/events';
 import { etDay, isComputable, monthStartDay, periodInfo, PeriodInfo, weekStartDay } from './periods';
 import { rankCandidates } from './ranking';
 import { LEADERBOARD_PERIOD_CLOSED, LEADERBOARD_UPDATED, LeaderboardPeriodClosedEvent } from './leaderboard.events';
@@ -126,6 +126,15 @@ export class LeaderboardService implements OnApplicationBootstrap {
       this.pendingFill = null;
       void this.recompute().catch((error) => this.logger.warn(`Leaderboard compute after fill failed: ${String(error)}`));
     }, FILL_RECOMPUTE_DELAY_MS);
+  }
+
+  @OnEvent(ACCOUNT_RESET)
+  async onAccountReset(event: AccountResetEvent): Promise<void> {
+    await this.prisma.$transaction([
+      this.prisma.equitySnapshot.deleteMany({ where: { userId: event.userId } }),
+      this.prisma.leaderboardEntry.deleteMany({ where: { userId: event.userId } }),
+    ]);
+    await this.recompute();
   }
 
   @OnEvent(LEADERBOARD_VISIBILITY_CHANGED)

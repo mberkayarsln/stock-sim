@@ -86,4 +86,8 @@ export class PositionService {
       data: { reserved: { decrement: quantity } },
     });
   }
+
+  async clearWithin(tx: PrismaTx, userId: string): Promise<void> {
+    await tx.position.deleteMany({ where: { userId } });
+  }
 }

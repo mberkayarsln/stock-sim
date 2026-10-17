@@ -1,7 +1,10 @@
 import { contractOf } from './contract';
 import { TradeCosts } from './trade-costs';
 import { OptionPricer } from './option-pricer';
-import { etDate } from '../common/time/et-date';
+import { etDate, etDayStart } from '../common/time/et-date';
+import { EntitlementService } from '../billing/entitlement.service';
+import { ProRequiredException } from '../billing/pro-required.exception';
+import { FREE_OPTION_BUYS_PER_DAY } from '../billing/pro-limits';
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { Currency, OrderSide, OrderType, Prisma } from '@prisma/client';
@@ -36,7 +39,19 @@ export class OrderService {
     private readonly book: PendingOrderBook,
     private readonly costs: TradeCosts,
     private readonly optionPricer: OptionPricer,
+    private readonly entitlements: EntitlementService,
   ) {}
+
+  async assertOptionQuota(userId: string, now = new Date()): Promise<void> {
+    if (!(await this.entitlements.limited(userId, now))) return;
+    if ((await this.optionBuysToday(userId, now)) >= FREE_OPTION_BUYS_PER_DAY) throw new ProRequiredException('OPTIONS');
+  }
+
+  optionBuysToday(userId: string, now = new Date()): Promise<number> {
+    return this.prisma.order.count({
+      where: { userId, side: OrderSide.BUY, status: { not: 'REJECTED' }, createdAt: { gte: etDayStart(now) }, instrument: { type: 'OPTION' } },
+    });
+  }
 
   async place(userId: string, dto: PlaceOrderDto): Promise<OrderView> {
     const instrument = await this.instruments.findById(dto.instrumentId);
@@ -56,6 +71,7 @@ export class OrderService {
     if (instrument.option && instrument.option.expiration < etDate(now)) {
       throw new BadRequestException('Option has expired');
     }
+    if (instrument.option && dto.side === OrderSide.BUY) await this.assertOptionQuota(userId, now);
 
     const sessionOpen = this.calendar.isOpen(now);
     let marketFillPrice: Prisma.Decimal | null = null;

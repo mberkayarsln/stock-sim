@@ -3,6 +3,9 @@ import { PrismaService } from '../prisma/prisma.service';
 import { CONTENT, LEVELS, LESSON_BY_ID, LESSON_ORDER, Lesson, lessonEntry } from './content';
 import { Language } from '../common/i18n/language';
 import { ProgramDayState, ProgramState, programState } from './program';
+import { EntitlementService } from '../billing/entitlement.service';
+import { ProRequiredException } from '../billing/pro-required.exception';
+import { FREE_LESSON_LEVELS } from '../billing/pro-limits';
 
 export interface LessonRef {
   id: string;
@@ -19,6 +22,7 @@ export interface LessonListItem {
   hasTask: boolean;
   taskCompleted: boolean;
   locked: boolean;
+  pro: boolean;
   current: boolean;
 }
 
@@ -28,6 +32,7 @@ export interface LevelView {
   sub: string;
   soon: boolean;
   locked: boolean;
+  pro: boolean;
   lessonCount: number;
   completedCount: number;
   lessons: LessonListItem[];
@@ -40,6 +45,7 @@ export interface ContinueView {
   title: string;
   goal: string;
   steps: number;
+  pro: boolean;
 }
 
 export interface ProgramView {
@@ -69,7 +75,14 @@ function lessonSteps(lesson: Lesson): number {
 
 @Injectable()
 export class EducationService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly entitlements: EntitlementService,
+  ) {}
+
+  private proLocked(levelN: number, lessonId: string, done: Set<string>, limited: boolean): boolean {
+    return limited && levelN > FREE_LESSON_LEVELS && !done.has(lessonId);
+  }
 
   lessonRef(id: string, lang: Language): LessonRef | null {
     const entry = lessonEntry(id, lang);
@@ -79,7 +92,9 @@ export class EducationService {
   async canOpen(userId: string, id: string): Promise<boolean> {
     const entry = LESSON_BY_ID.get(id);
     if (!entry) return false;
-    return this.isUnlocked(id, await this.completedIds(userId), entry.level.soon);
+    const done = await this.completedIds(userId);
+    if (this.proLocked(entry.level.n, id, done, await this.entitlements.limited(userId))) return false;
+    return this.isUnlocked(id, done, entry.level.soon);
   }
 
   private async programState(userId: string, checkFinished = true): Promise<ProgramState> {
@@ -112,6 +127,7 @@ export class EducationService {
       select: { lessonId: true },
     });
     const tasksDone = new Set(taskRows.map((r) => r.lessonId));
+    const limited = await this.entitlements.limited(userId);
 
     let previousLevelComplete = true;
     let currentAssigned = false;
@@ -135,6 +151,7 @@ export class EducationService {
           hasTask: !!lesson.task,
           taskCompleted: tasksDone.has(lesson.id),
           locked,
+          pro: this.proLocked(level.n, lesson.id, done, limited),
           current,
         };
       });
@@ -145,6 +162,7 @@ export class EducationService {
         sub: level.sub,
         soon: level.soon,
         locked: levelLocked,
+        pro: limited && level.n > FREE_LESSON_LEVELS,
         lessonCount: level.lessons.length,
         completedCount,
         lessons,
@@ -156,7 +174,7 @@ export class EducationService {
     for (const level of CONTENT[lang]) {
       const target = level.lessons.find((l) => !done.has(l.id));
       if (target && !level.soon) {
-        cont = { lessonId: target.id, levelTitle: levelTitle(level.n, lang), code: target.code, title: target.title, goal: target.goal, steps: lessonSteps(target) };
+        cont = { lessonId: target.id, levelTitle: levelTitle(level.n, lang), code: target.code, title: target.title, goal: target.goal, steps: lessonSteps(target), pro: this.proLocked(level.n, target.id, done, limited) };
         break;
       }
     }
@@ -173,6 +191,9 @@ export class EducationService {
     const done = await this.completedIds(userId);
     if (!this.isUnlocked(entry.lesson.id, done, entry.level.soon)) {
       throw new ForbiddenException('Lesson is locked');
+    }
+    if (this.proLocked(entry.level.n, entry.lesson.id, done, await this.entitlements.limited(userId))) {
+      throw new ProRequiredException('LESSONS');
     }
     const progress = await this.prisma.lessonProgress.findUnique({
       where: { userId_lessonId: { userId, lessonId: id } },
@@ -196,6 +217,9 @@ export class EducationService {
     const entry = LESSON_BY_ID.get(id);
     if (!entry) {
       throw new NotFoundException('Lesson not found');
+    }
+    if (entry.level.n > FREE_LESSON_LEVELS && (await this.entitlements.limited(userId)) && !(await this.completedIds(userId)).has(id)) {
+      throw new ProRequiredException('LESSONS');
     }
     const existing = await this.prisma.lessonProgress.findUnique({ where: { userId_lessonId: { userId, lessonId: id } }, select: { id: true } });
     await this.prisma.lessonProgress.upsert({

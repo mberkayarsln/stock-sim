@@ -101,6 +101,8 @@ model User {
   pushTokens         PushToken[]
   priceAlerts        PriceAlert[]
   tipProgress        TipProgress[]
+  subscription       Subscription?
+  insightUsage       InsightUsage[]
 
   @@map("users")
 }
@@ -327,4 +329,31 @@ model LeaderboardEntry {
   @@unique([period, periodKey, userId])
   @@index([period, periodKey, rank])
   @@map("leaderboard_entries")
+}
+
+model Subscription {
+  userId    String   @id
+  productId String?
+  isTrial   Boolean  @default(false)
+  willRenew Boolean  @default(true)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("subscriptions")
+}
+
+model InsightUsage {
+  id        String   @id @default(uuid())
+  userId    String
+  day       DateTime @db.Date
+  symbol    String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, day, symbol])
+  @@map("insight_usage")
 }

@@ -61,4 +61,12 @@ export class AccountCashService {
       data: { reserved: { decrement: amount } },
     });
   }
+
+  async resetWithin(tx: PrismaTx, userId: string, currency: Currency, balance: Prisma.Decimal): Promise<void> {
+    await tx.wallet.upsert({
+      where: { userId_currency: { userId, currency } },
+      update: { balance, reserved: new Prisma.Decimal(0) },
+      create: { userId, currency, balance },
+    });
+  }
 }
