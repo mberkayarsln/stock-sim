@@ -119,7 +119,6 @@ export default function SubscriptionScreen() {
               <AppText variant="body" color="brandText" style={{ fontWeight: '500' }}>{t('pro.restore')}</AppText>
             </Pressable>
           </View>
-          <AppText variant="caption" color="muted" style={{ paddingHorizontal: 16, paddingTop: 12, lineHeight: 18 }}>{t('pro.sub.note')}</AppText>
         </ScrollView>
       )}
     </View>

@@ -436,7 +436,6 @@ export const en: Messages = {
       },
       manage: 'Manage subscription',
       manageHint: 'Opens in App Store settings',
-      note: 'Payment and cancellation happen in the App Store. The subscription is tied to your Apple ID.',
     },
     welcome: {
       title: 'Welcome to Pro',

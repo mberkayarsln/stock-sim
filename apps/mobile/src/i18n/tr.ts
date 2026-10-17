@@ -434,7 +434,6 @@ export const tr = {
       },
       manage: 'Aboneliği yönet',
       manageHint: 'App Store ayarlarında açılır',
-      note: 'Ödeme ve iptal App Store üzerinden yapılır. Abonelik Apple Kimliğine bağlıdır.',
     },
     welcome: {
       title: "Pro'ya hoş geldin",
