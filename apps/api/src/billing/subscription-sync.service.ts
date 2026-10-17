@@ -37,10 +37,11 @@ export class SubscriptionSyncService {
     private readonly config: AppConfig,
   ) {}
 
-  async sync(userId: string): Promise<SubscriptionState | null> {
-    const user = await this.prisma.user.findUnique({ where: { id: userId }, select: { id: true } });
+  async sync(appUserId: string): Promise<SubscriptionState | null> {
+    const user = await this.prisma.user.findFirst({ where: { OR: [{ id: appUserId }, { supabaseId: appUserId }] }, select: { id: true, supabaseId: true } });
     if (!user) return null;
-    const state = toSubscriptionState(await this.client.subscriber(userId), this.config.REVENUECAT_ENTITLEMENT);
+    const userId = user.id;
+    const state = toSubscriptionState(await this.client.subscriber(user.supabaseId), this.config.REVENUECAT_ENTITLEMENT);
     if (!state) {
       await this.prisma.subscription.deleteMany({ where: { userId, productId: { not: 'manual' } } });
       return null;

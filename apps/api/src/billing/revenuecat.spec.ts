@@ -48,7 +48,7 @@ describe('toSubscriptionState', () => {
 describe('SubscriptionSyncService', () => {
   function setup(raw: RawSubscriber, exists = true) {
     const prisma = {
-      user: { findUnique: jest.fn().mockResolvedValue(exists ? { id: USER } : null) },
+      user: { findFirst: jest.fn().mockResolvedValue(exists ? { id: USER, supabaseId: OTHER } : null) },
       subscription: { upsert: jest.fn(), deleteMany: jest.fn() },
     };
     const client = { subscriber: jest.fn().mockResolvedValue(raw) } as unknown as RevenueCatClient;
@@ -56,9 +56,10 @@ describe('SubscriptionSyncService', () => {
     return { service, prisma, client };
   }
 
-  it('stores the current RevenueCat state', async () => {
-    const { service, prisma } = setup(subscriber());
-    await service.sync(USER);
+  it('stores the current RevenueCat state under our user, asking RevenueCat by the Supabase id', async () => {
+    const { service, prisma, client } = setup(subscriber());
+    await service.sync(OTHER);
+    expect(client.subscriber).toHaveBeenCalledWith(OTHER);
     expect(prisma.subscription.upsert).toHaveBeenCalledWith(expect.objectContaining({ where: { userId: USER }, create: expect.objectContaining({ userId: USER, isTrial: true }) }));
   });
 
