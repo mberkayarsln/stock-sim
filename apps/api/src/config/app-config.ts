@@ -33,6 +33,7 @@ export class AppConfig implements Env {
   OPTION_COMMISSION_PER_CONTRACT!: number;
   OPTION_QUOTE_MAX_AGE_MS!: number;
   PRO_LIMITS_ENABLED!: boolean;
+  PRO_LIMITS_TEST_USERS!: string[];
   STARTING_CASH!: number;
 
   GEMINI_API_KEY?: string;

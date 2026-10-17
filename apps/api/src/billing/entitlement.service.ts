@@ -31,7 +31,14 @@ export class EntitlementService {
   }
 
   async limited(userId: string, now = new Date()): Promise<boolean> {
-    if (!this.limitsEnabled) return false;
+    if (!this.limitsEnabled && !(await this.isTestUser(userId))) return false;
     return !(await this.isPro(userId, now));
+  }
+
+  private async isTestUser(userId: string): Promise<boolean> {
+    const testers = this.config.PRO_LIMITS_TEST_USERS ?? [];
+    if (testers.length === 0) return false;
+    const user = await this.prisma.user.findUnique({ where: { id: userId }, select: { email: true } });
+    return !!user?.email && testers.includes(user.email.toLowerCase());
   }
 }

@@ -37,6 +37,16 @@ describe('EntitlementService', () => {
     expect(await entitlements(true, new Date('2026-10-15T00:00:00Z')).limited('u1', now)).toBe(true);
   });
 
+  it('limits listed test accounts even while the switch is off', async () => {
+    const prisma = {
+      subscription: { findUnique: jest.fn().mockResolvedValue(null) },
+      user: { findUnique: jest.fn().mockImplementation(({ where }) => Promise.resolve({ email: where.id === 'tester' ? 'Tester@Example.com' : 'other@example.com' })) },
+    };
+    const service = new EntitlementService(prisma as unknown as PrismaService, { PRO_LIMITS_ENABLED: false, PRO_LIMITS_TEST_USERS: ['tester@example.com'] } as AppConfig);
+    expect(await service.limited('tester', now)).toBe(true);
+    expect(await service.limited('someone', now)).toBe(false);
+  });
+
   it('reports the subscription status', async () => {
     const status = await entitlements(true, new Date('2026-10-20T00:00:00Z')).status('u1', now);
     expect(status).toEqual({ active: true, trial: false, willRenew: true, expiresAt: '2026-10-20T00:00:00.000Z' });
