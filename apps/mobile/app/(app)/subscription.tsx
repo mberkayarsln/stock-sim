@@ -12,7 +12,7 @@ import { useToast } from '@/components/toast';
 import { useEntitlements } from '@/api/hooks';
 import { ProBadge } from '@/pro/pro-badge';
 import { proDate } from '@/pro/pro-dates';
-import { purchasesAvailable, restore } from '@/pro/purchases';
+import { manageSubscription, purchasesAvailable, restore } from '@/pro/purchases';
 
 const MANAGE_URL = 'https://apps.apple.com/account/subscriptions';
 const LIMITS = ['options', 'ai', 'alerts', 'lessons', 'reset'] as const;
@@ -27,6 +27,11 @@ export default function SubscriptionScreen() {
   const active = !!pro?.active;
   const state = !active ? 'free' : pro?.trial ? 'trial' : pro?.willRenew ? 'active' : 'canceled';
   const date = proDate(pro?.expiresAt ?? null, true);
+
+  const openManage = async () => {
+    const shown = await manageSubscription().catch(() => false);
+    if (!shown) Linking.openURL(MANAGE_URL);
+  };
 
   const restorePurchases = async () => {
     if (!purchasesAvailable()) {
@@ -105,7 +110,7 @@ export default function SubscriptionScreen() {
 
           <View style={{ marginTop: 24, borderTopWidth: 1, borderTopColor: c.border }}>
             {active ? (
-              <Pressable style={[styles.linkRow, { borderBottomColor: c.border }]} onPress={() => Linking.openURL(MANAGE_URL)}>
+              <Pressable style={[styles.linkRow, { borderBottomColor: c.border }]} onPress={openManage}>
                 <View style={{ flex: 1, gap: 2 }}>
                   <AppText variant="body" color="brandText" style={{ fontWeight: '500' }}>{t('pro.sub.manage')}</AppText>
                   <AppText variant="caption" color="muted">{t('pro.sub.manageHint')}</AppText>

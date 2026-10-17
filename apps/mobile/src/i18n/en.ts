@@ -435,7 +435,7 @@ export const en: Messages = {
         reset: '—',
       },
       manage: 'Manage subscription',
-      manageHint: 'Opens in App Store settings',
+      manageHint: 'Change your plan or cancel',
     },
     welcome: {
       title: 'Welcome to Pro',

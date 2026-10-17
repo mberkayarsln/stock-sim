@@ -433,7 +433,7 @@ export const tr = {
         reset: '—',
       },
       manage: 'Aboneliği yönet',
-      manageHint: 'App Store ayarlarında açılır',
+      manageHint: 'Planını değiştir ya da iptal et',
     },
     welcome: {
       title: "Pro'ya hoş geldin",

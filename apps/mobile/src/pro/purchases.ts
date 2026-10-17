@@ -99,3 +99,11 @@ export async function restore(): Promise<boolean> {
   await rc.restorePurchases();
   return (await syncPro()).active;
 }
+
+export async function manageSubscription(): Promise<boolean> {
+  const rc = purchases();
+  if (!rc) return false;
+  await rc.showManageSubscriptions();
+  await syncPro().catch(() => undefined);
+  return true;
+}
