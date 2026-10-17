@@ -49,10 +49,8 @@ export function InsightCard({ symbol }: { symbol: string | undefined }) {
     return (
       <View style={[styles.card, { backgroundColor: c.surface, gap: 12 }]}>
         <View style={styles.gateHeader}>
-          <Svg width={18} height={18} viewBox="0 0 20 20" fill="none" stroke={c.brandText} strokeWidth={1.8} strokeLinejoin="round">
-            <Path d="M10 3l1.6 4.4L16 9l-4.4 1.6L10 15l-1.6-4.4L4 9l4.4-1.6z" />
-          </Svg>
-          <AppText variant="body" style={{ flex: 1, fontWeight: '600' }}>{t('pro.ai.title')}</AppText>
+          <Illustration name="insight-ai" style={styles.icon} />
+          <AppText variant="emphasis" style={{ flex: 1 }}>{t('insight.titleAi')}</AppText>
           {locked ? (
             <Svg width={16} height={16} viewBox="0 0 20 20" fill="none" stroke={c.muted} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
               <Path d="M6.5 9V7a3.5 3.5 0 0 1 7 0v2M5 9h10v7.5H5z" />
@@ -61,12 +59,9 @@ export function InsightCard({ symbol }: { symbol: string | undefined }) {
         </View>
         {locked ? (
           <>
-            <View style={styles.lockedRow}>
-              <Illustration name="pro-locked-ai" style={{ width: 48 }} />
-              <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
-                <AppText variant="body" style={{ fontWeight: '600' }}>{t('pro.ai.usedTitle', { total: quota?.limit ?? 3 })}</AppText>
-                <AppText variant="caption" color="muted" style={{ lineHeight: 18 }}>{t('pro.ai.usedBody')}</AppText>
-              </View>
+            <View style={{ gap: 2 }}>
+              <AppText variant="body" style={{ fontWeight: '600' }}>{t('pro.ai.usedTitle', { total: quota?.limit ?? 3 })}</AppText>
+              <AppText variant="caption" color="muted" style={{ lineHeight: 18 }}>{t('pro.ai.usedBody')}</AppText>
             </View>
             <Pressable style={[styles.gateButton, { borderColor: c.border, backgroundColor: c.bg }]} onPress={() => router.push('/(app)/pro')}>
               <AppText variant="body" color="brandText" style={{ fontWeight: '600' }}>{t('pro.explore')}</AppText>
@@ -200,7 +195,6 @@ const styles = StyleSheet.create({
   bullet: { width: 4, height: 4, borderRadius: 2, marginTop: 9 },
   lesson: { padding: 12, borderRadius: 12, gap: 4 },
   gateHeader: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  lockedRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   gateButton: { height: 44, borderRadius: 12, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   lessonRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
 });

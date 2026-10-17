@@ -12,7 +12,7 @@ import { ProGateContext } from '@/pro/pro-gate';
 
 const ART: Record<ProFeature, string> = {
   OPTIONS: 'pro-locked-options',
-  AI: 'pro-locked-ai',
+  AI: 'insight-ai',
   ALERTS: 'pro-locked-alerts',
   LESSONS: 'pro-locked-lessons',
   RESET: 'pro-reset',

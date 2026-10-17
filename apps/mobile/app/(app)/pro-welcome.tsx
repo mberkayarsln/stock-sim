@@ -12,7 +12,7 @@ import { proDate } from '@/pro/pro-dates';
 
 const PERKS = [
   { art: 'pro-perk-options', key: 'options' },
-  { art: 'pro-perk-ai', key: 'ai' },
+  { art: 'insight-ai', key: 'ai' },
   { art: 'pro-perk-alerts', key: 'alerts' },
   { art: 'pro-perk-lessons', key: 'lessons' },
   { art: 'pro-perk-reset', key: 'reset' },
