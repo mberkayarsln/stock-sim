@@ -5,11 +5,11 @@ import styles from './Page.module.css';
 export function DocPage({ lang, kind }: { lang: Lang; kind: 'privacy' | 'terms' }) {
   const p = messages[lang].pages;
   const doc = p[kind];
-  const sections = doc.sections.map(([heading, count], i) => ({
+  const sections = doc.sections.map(([heading, paragraphs], i) => ({
     id: `s${i + 1}`,
     n: i + 1,
     heading,
-    paragraphs: p.placeholder.slice(0, count),
+    paragraphs,
   }));
 
   return (

@@ -1,30 +1,7 @@
-const POINTS = [[14, 52], [36, 74], [52, 56], [63, 64], [84, 32]] as const;
+export const MARK_PATH = 'M348 740H548A114 114 0 0 0 548 512H476A114 114 0 0 1 476 284H590';
+export const MARK_ARROW = 'M580 196L718 284L580 372Z';
 
-export interface MarkGeometry {
-  d: string;
-  cx: number;
-  cy: number;
-  r: number;
-  strokeWidth: number;
-  ring: number;
-}
-
-export function markGeometry(scale = 1, ox = 0, oy = 0, strokeWidth = 11, ring = 5): MarkGeometry {
-  const d = POINTS.map(([x, y], i) => `${i ? 'L' : 'M'}${(ox + x * scale).toFixed(2)} ${(oy + y * scale).toFixed(2)}`).join(' ');
-  return {
-    d,
-    cx: ox + 84 * scale,
-    cy: oy + 32 * scale,
-    r: (ring ? 9 : 10) * scale,
-    strokeWidth: strokeWidth * scale,
-    ring: ring * scale,
-  };
-}
-
-export function appIconSvg(radius: number, small = false): string {
-  const m = small ? markGeometry(0.72, 13, 10, 18, 0) : markGeometry(0.62, 19, 18);
-  const dot = m.ring
-    ? `<circle cx="${m.cx}" cy="${m.cy}" r="${m.r}" fill="#FFFFFF" stroke="#00C4A7" stroke-width="${m.ring}"/>`
-    : `<circle cx="${m.cx}" cy="${m.cy}" r="${m.r}" fill="#FFFFFF"/>`;
-  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="${radius}" fill="#0D1421"/><path d="${m.d}" fill="none" stroke="#00C4A7" stroke-width="${m.strokeWidth}" stroke-linecap="round" stroke-linejoin="round"/>${dot}</svg>`;
+export function appIconSvg(radius: number): string {
+  const rx = (radius / 100) * 1024;
+  return `<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><rect width="1024" height="1024" rx="${rx}" fill="#0D1017"/><g transform="translate(0 23)"><path d="${MARK_PATH}" fill="none" stroke="#00C4A7" stroke-width="112" stroke-linecap="round"/><path d="${MARK_ARROW}" fill="#00C4A7" stroke="#00C4A7" stroke-width="28" stroke-linejoin="round"/></g></svg>`;
 }

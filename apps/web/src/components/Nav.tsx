@@ -9,6 +9,7 @@ export function Nav({ lang, page }: { lang: Lang; page: PageKey }) {
   const home = ROUTES.home[lang];
   const links = [
     { href: `${home}#features`, label: t.nav.features },
+    { href: `${home}#pro`, label: t.nav.pro },
     { href: `${home}#learn`, label: t.nav.learn },
     { href: `${home}#faq`, label: t.nav.faq },
   ];

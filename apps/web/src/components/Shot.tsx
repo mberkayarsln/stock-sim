@@ -1,4 +1,5 @@
 import { screenshotFile, screenshotSrc } from '../screenshots';
+import { Mark } from './Mark';
 import type { Lang } from '../site';
 import styles from './Shot.module.css';
 
@@ -13,9 +14,7 @@ export interface ShotProps {
   width: number;
 }
 
-const pct = (v: number) => Math.round(v * 100);
-
-export function Shot({ code, label, lang, mode = 'phone', from = 0, to = 1, note = '', width }: ShotProps) {
+export function Shot({ code, label, lang, mode = 'phone', from = 0, to = 1, width }: ShotProps) {
   const section = mode === 'section';
   const top = mode === 'top';
   const span = section ? to - from : top ? to : 1;
@@ -24,10 +23,6 @@ export function Shot({ code, label, lang, mode = 'phone', from = 0, to = 1, note
   const darkName = screenshotFile(code, lang, 'dark');
   const lightSrc = screenshotSrc(lightName);
   const darkSrc = screenshotSrc(darkName) ?? lightSrc;
-
-  let noteText = note;
-  if (top) noteText = `Kırpılır: üst %${pct(to)} görünür${note ? ` · ${note}` : ''}`;
-  if (section) noteText = `Kesit: %${pct(from)}–%${pct(to)}${note ? ` · ${note}` : ''}`;
 
   return (
     <figure className={`${styles.shot} ${styles[mode]}`} style={{ maxWidth: width }}>
@@ -46,17 +41,8 @@ export function Shot({ code, label, lang, mode = 'phone', from = 0, to = 1, note
             </picture>
           ) : (
             <div className={styles.placeholder} role="img" aria-label={label}>
-              {section && (
-                <div className={styles.map} aria-hidden="true">
-                  <div style={{ top: `${pct(from)}%`, height: `${pct(to - from)}%` }} />
-                </div>
-              )}
-              <div className={styles.title}>{code} · {label}</div>
-              <div className={styles.file}>
-                <span className="only-light">{lightName}</span>
-                <span className="only-dark">{darkName}</span>
-              </div>
-              {noteText && <div className={styles.note}>{noteText}</div>}
+              <Mark size={44} />
+              <div className={styles.title}>{label}</div>
             </div>
           )}
           {!section && <div className={styles.island} aria-hidden="true" />}

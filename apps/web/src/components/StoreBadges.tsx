@@ -19,11 +19,6 @@ function appStoreBadge(lang: Lang): Badge {
   return { src, width: 119.66407, height: 40, pad: [0, 0, 0, 0] };
 }
 
-const GOOGLE_PLAY: Record<Lang, Badge> = {
-  en: { src: '/badges/google-play-en.png', width: 646, height: 250, pad: [41, 41, 41, 41] },
-  tr: { src: '/badges/google-play-tr.png', width: 646, height: 250, pad: [29, 0, 29, 0] },
-};
-
 function BadgeImage({ badge, alt }: { badge: Badge; alt: string }) {
   const [top, right, bottom, left] = badge.pad;
   const scale = HEIGHT / (badge.height - top - bottom);
@@ -40,14 +35,11 @@ function BadgeImage({ badge, alt }: { badge: Badge; alt: string }) {
 }
 
 export function StoreBadges({ lang, id }: { lang: Lang; id?: string }) {
-  const [appStore, googlePlay] = messages[lang].badges;
+  const [appStore] = messages[lang].badges;
   return (
     <div className={styles.badges} id={id}>
       <a href="#">
         <BadgeImage badge={appStoreBadge(lang)} alt={appStore.aria} />
-      </a>
-      <a href="#">
-        <BadgeImage badge={GOOGLE_PLAY[lang]} alt={googlePlay.aria} />
       </a>
     </div>
   );

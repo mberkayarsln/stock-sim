@@ -23,7 +23,9 @@ interface FeatShot {
 const FEAT_SHOTS: FeatShot[][] = [
   [{ code: 'SS-02', key: 's02' }, { code: 'SS-03', key: 's03', mode: 'top', to: 0.55, drop: true }],
   [{ code: 'SS-04', key: 's04' }],
+  [{ code: 'SS-15', key: 's15' }, { code: 'SS-16', key: 's16', drop: true }],
   [{ code: 'SS-01', key: 's01', mode: 'section', from: 0.4, to: 0.82, note: 'holdings', wide: true }],
+  [{ code: 'SS-17', key: 's17' }],
   [
     { code: 'SS-08', key: 's08' },
     { code: 'SS-09', key: 's09', drop: true },
@@ -32,7 +34,8 @@ const FEAT_SHOTS: FeatShot[][] = [
   [{ code: 'SS-02', key: 's02', mode: 'section', from: 0.56, to: 0.8, note: 'insight', wide: true }],
 ];
 
-const LEVEL_COUNTS = [6, 6, 8, 8, 7, 6, 8, 8];
+const LEVEL_COUNTS = [13, 13, 12, 12, 13, 12, 13, 13, 12, 12, 11, 13, 13, 11, 12, 12];
+const FREE_LEVELS = 5;
 
 function shotWidths(group: FeatShot[], s: FeatShot): [number, number] {
   if (s.wide) return [460, 350];
@@ -82,7 +85,7 @@ export function HomePage({ lang }: { lang: Lang }) {
       <section className={cx(styles.block, styles.feats)} id="features">
         <h2 className={styles.featsTitle}>{h.feats.title}</h2>
         {h.feats.items.map((f, i) => (
-          <div key={f.title} className={cx(styles.feat, (i === 0 || i === 4) && styles.band, i % 2 === 1 && styles.flip)}>
+          <div key={f.title} className={cx(styles.feat, (i === 0 || i === h.feats.items.length - 1) && styles.band, i % 2 === 1 && styles.flip)}>
             <div className={styles.featText}>
               <h3>{f.title}</h3>
               <p className={styles.muted}>{f.body}</p>
@@ -125,11 +128,41 @@ export function HomePage({ lang }: { lang: Lang }) {
         </div>
       </section>
 
+      <section className={cx(styles.block, styles.pro)} id="pro">
+        <div className={styles.proHead}>
+          <h2>{h.pro.title}</h2>
+          <p className={styles.muted}>{h.pro.sub}</p>
+        </div>
+        <div className={styles.plans}>
+          <div className={styles.plan}>
+            <div className={styles.planName}>{h.pro.free.name}</div>
+            <div className={`${styles.planPrice} tabular`}>{h.pro.free.price}</div>
+            <ul className={styles.planItems}>
+              {h.pro.free.items.map((it) => <li key={it}>{it}</li>)}
+            </ul>
+          </div>
+          <div className={cx(styles.plan, styles.planPro)}>
+            <div className={styles.planName}>
+              {h.pro.plus.name}
+              <span className={styles.proBadge}>PRO</span>
+            </div>
+            <div className={`${styles.planPrice} tabular`}>{h.pro.plus.monthly}</div>
+            <div className={`${styles.planSub} tabular`}>{h.pro.plus.yearly}</div>
+            <div className={styles.trial}>{h.pro.plus.trial}</div>
+            <ul className={styles.planItems}>
+              {h.pro.plus.items.map((it) => <li key={it}>{it}</li>)}
+            </ul>
+          </div>
+        </div>
+        <p className={styles.proNote}>{h.pro.note}</p>
+      </section>
+
       <section className={cx(styles.block, styles.learn)} id="learn">
         <div className={styles.learnTop}>
           <div className={styles.learnText}>
             <h2>{h.learn.title}</h2>
             <p className={styles.muted}>{h.learn.sub}</p>
+            <p className={styles.proLine}><span className={styles.proBadge}>PRO</span>{h.learn.proNote}</p>
             <ol className={styles.levels}>
               {h.learn.levels.map(([name, topics], i) => (
                 <li key={name}>
@@ -138,7 +171,10 @@ export function HomePage({ lang }: { lang: Lang }) {
                     <span className={styles.lvName}>{name}</span>
                     <span className={styles.lvTopics}>{topics}</span>
                   </span>
-                  <span className={`${styles.lvCount} tabular`}>{h.learn.count(LEVEL_COUNTS[i])}</span>
+                  <span className={`${styles.lvCount} tabular`}>
+                    {i + 1 > FREE_LEVELS ? <span className={styles.proBadge}>PRO</span> : null}
+                    {h.learn.count(LEVEL_COUNTS[i])}
+                  </span>
                 </li>
               ))}
             </ol>
