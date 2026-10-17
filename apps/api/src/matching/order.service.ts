@@ -49,7 +49,7 @@ export class OrderService {
 
   optionBuysToday(userId: string, now = new Date()): Promise<number> {
     return this.prisma.order.count({
-      where: { userId, side: OrderSide.BUY, status: { not: 'REJECTED' }, createdAt: { gte: etDayStart(now) }, instrument: { type: 'OPTION' } },
+      where: { userId, side: OrderSide.BUY, status: { in: ['NEW', 'PENDING', 'FILLED'] }, createdAt: { gte: etDayStart(now) }, instrument: { type: 'OPTION' } },
     });
   }
 

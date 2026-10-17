@@ -146,6 +146,7 @@ export function useCancelOrder() {
     mutationFn: (id: string) => apiFetch<OrderView>(`/orders/${id}`, { method: 'DELETE' }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['orders'] });
+      qc.invalidateQueries({ queryKey: ['entitlements'] });
       qc.invalidateQueries({ queryKey: ['portfolio'] });
     },
   });

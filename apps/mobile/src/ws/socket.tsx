@@ -38,7 +38,7 @@ function onLeaderboardUpdated(): void {
 }
 
 function onAccountChanged(): void {
-  invalidate(['notifications', 'orders', 'portfolio', 'positions']);
+  invalidate(['notifications', 'orders', 'portfolio', 'positions', 'entitlements']);
 }
 
 const SocketContext = createContext<SocketContextValue | undefined>(undefined);

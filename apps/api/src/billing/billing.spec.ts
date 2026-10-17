@@ -59,7 +59,7 @@ describe('free plan limits', () => {
     expect(etDayStart(new Date('2026-12-16T03:00:00Z')).toISOString()).toBe('2026-12-15T05:00:00.000Z');
   });
 
-  it('allows three option buys a day on the free plan', async () => {
+  it('allows three open or filled option buys a day on the free plan', async () => {
     const service = Object.create(OrderService.prototype) as OrderService;
     const count = jest.fn();
     Object.assign(service, { prisma: { order: { count } }, entitlements: entitlements(true) });
@@ -68,7 +68,7 @@ describe('free plan limits', () => {
     count.mockResolvedValue(3);
     expect(await feature(service.assertOptionQuota('u1', now))).toBe('OPTIONS');
     expect(count).toHaveBeenLastCalledWith({
-      where: expect.objectContaining({ userId: 'u1', side: 'BUY', status: { not: 'REJECTED' }, createdAt: { gte: etDayStart(now) } }),
+      where: expect.objectContaining({ userId: 'u1', side: 'BUY', status: { in: ['NEW', 'PENDING', 'FILLED'] }, createdAt: { gte: etDayStart(now) } }),
     });
 
     Object.assign(service, { entitlements: entitlements(true, new Date('2026-11-01T00:00:00Z')) });
