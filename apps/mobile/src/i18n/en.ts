@@ -416,7 +416,6 @@ export const en: Messages = {
       trialMain: 'Trial ends on {{date}}',
       trialSub: 'Cancel before then if you do not want to be charged.',
       activeMain: 'Renews on {{date}}',
-      activeSub: 'Payment is taken through the App Store.',
       canceledMain: 'Pro stays active until {{date}} and will not renew',
       canceledSub: 'After that you move to the free plan. Your portfolio and lesson progress are kept.',
       trialCanceledPlan: '7-day free trial · cancelled',
@@ -441,15 +440,9 @@ export const en: Messages = {
       },
       manage: 'Manage subscription',
       manageHint: 'Change your plan or cancel',
-      planName: {
-        monthly: 'Monthly plan',
-        yearly: 'Yearly plan',
-        manual: 'Pro (manual)',
-      },
-      planDetail: {
-        trial: '7-day free trial',
-        trialCanceled: 'trial cancelled',
-        canceled: 'cancelled',
+      planTitle: {
+        monthly: 'Stock Sim Monthly',
+        yearly: 'Stock Sim Yearly',
       },
       toYearly: 'Switch to yearly',
       toYearlySub: '{{price}}/yr · {{monthly}}/month equivalent',

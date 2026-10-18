@@ -414,7 +414,6 @@ export const tr = {
       trialMain: 'Deneme {{date}} tarihinde bitiyor',
       trialSub: 'Ücretlendirilmek istemiyorsan bu tarihten önce iptal edebilirsin.',
       activeMain: '{{date}} tarihinde yenilenir',
-      activeSub: 'Ödeme App Store üzerinden alınır.',
       canceledMain: 'Pro {{date}} tarihine kadar aktif, yenilenmeyecek',
       canceledSub: 'Bu tarihten sonra ücretsiz plana geçersin. Portföyün ve ders ilerlemen korunur.',
       trialCanceledPlan: '7 gün ücretsiz deneme · iptal edildi',
@@ -439,15 +438,9 @@ export const tr = {
       },
       manage: 'Aboneliği yönet',
       manageHint: 'Planını değiştir ya da iptal et',
-      planName: {
-        monthly: 'Aylık plan',
-        yearly: 'Yıllık plan',
-        manual: 'Pro (manuel)',
-      },
-      planDetail: {
-        trial: '7 gün ücretsiz deneme',
-        trialCanceled: 'deneme iptal edildi',
-        canceled: 'iptal edildi',
+      planTitle: {
+        monthly: 'Stock Sim Aylık',
+        yearly: 'Stock Sim Yıllık',
       },
       toYearly: 'Yıllık plana geç',
       toYearlySub: '{{price}}/yıl · {{monthly}}/ay karşılığı',

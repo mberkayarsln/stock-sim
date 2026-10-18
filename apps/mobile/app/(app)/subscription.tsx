@@ -1,5 +1,6 @@
-import { Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { router } from 'expo-router';
+import { useCallback } from 'react';
+import { AppState, Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { router, useFocusEffect } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import { useTranslation } from 'react-i18next';
@@ -11,13 +12,13 @@ import { Illustration } from '@/illustrations/themed-svg';
 import { Skeleton } from '@/components/skeleton';
 import { useToast } from '@/components/toast';
 import { useEntitlements } from '@/api/hooks';
-import { ProBadge } from '@/pro/pro-badge';
 import { proDate } from '@/pro/pro-dates';
 import { loadPlans, manageSubscription, purchasesAvailable, refreshPro, restore, savingsPct } from '@/pro/purchases';
 
 const MANAGE_URL = 'https://apps.apple.com/account/subscriptions';
 const LIMITS = ['options', 'ai', 'alerts', 'lessons', 'reset'] as const;
 const TAG_INK = '#0D1421';
+const RECHECK_DELAYS = [0, 3000, 3000, 4000, 5000, 5000, 10000, 15000, 15000];
 
 export default function SubscriptionScreen() {
   const { colors: c } = useTheme();
@@ -36,15 +37,23 @@ export default function SubscriptionScreen() {
   const save = savingsPct(offers.data ?? []);
   const toYearly = active && pro?.plan === 'monthly' && !stopped;
 
+  const plan = pro?.plan === 'monthly' || pro?.plan === 'yearly' ? pro.plan : null;
+  const planTitle = !active ? t('pro.sub.free') : plan ? t(`pro.sub.planTitle.${plan}`) : 'Stock Sim Pro';
   const planLine = () => {
-    const plan = pro?.plan;
-    if (state === 'free' || !plan) return t(`pro.sub.${state}Plan`);
-    if (plan === 'manual') return t('pro.sub.planName.manual');
-    const name = t(`pro.sub.planName.${plan}`);
-    const own = offerOf(plan);
-    const detail = state !== 'active' ? t(`pro.sub.planDetail.${state}`) : own ? `${own.price}${t(plan === 'yearly' ? 'pro.perYear' : 'pro.perMonth')}` : null;
-    return detail ? `${name} · ${detail}` : name;
+    const own = plan ? offerOf(plan) : undefined;
+    if (state === 'active' && plan && own) return `${own.price}${t(plan === 'yearly' ? 'pro.perYear' : 'pro.perMonth')}`;
+    return t(`pro.sub.${state}Plan`);
   };
+
+  useFocusEffect(
+    useCallback(() => {
+      refreshPro().catch(() => undefined);
+      const sub = AppState.addEventListener('change', (next) => {
+        if (next === 'active') refreshPro().catch(() => undefined);
+      });
+      return () => sub.remove();
+    }, []),
+  );
 
   const openManage = async () => {
     const renewedBefore = !!pro?.willRenew;
@@ -53,7 +62,7 @@ export default function SubscriptionScreen() {
       Linking.openURL(MANAGE_URL);
       return;
     }
-    for (const wait of [0, 4000, 12000]) {
+    for (const wait of RECHECK_DELAYS) {
       if (wait) await new Promise((resolve) => setTimeout(resolve, wait));
       const status = await refreshPro().catch(() => null);
       if (!status) continue;
@@ -101,10 +110,7 @@ export default function SubscriptionScreen() {
               <Illustration name="pro-badge" style={{ width: 44 }} />
               <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
                 <AppText variant="caption" color="muted">{t('pro.sub.current')}</AppText>
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                  <AppText variant="section">{active ? 'Stock Sim Pro' : t('pro.sub.free')}</AppText>
-                  {active ? <ProBadge /> : null}
-                </View>
+                <AppText variant="section">{planTitle}</AppText>
               </View>
             </View>
             <AppText variant="body" color="muted" tabular>{planLine()}</AppText>
@@ -114,7 +120,9 @@ export default function SubscriptionScreen() {
                   <View style={[styles.dot, { backgroundColor: stopped ? c.muted : c.brand }]} />
                   <AppText variant="body" style={{ fontWeight: '600', flexShrink: 1 }}>{t(`pro.sub.${state}Main`, { date })}</AppText>
                 </View>
-                <AppText variant="caption" color="muted" style={{ paddingLeft: 16, lineHeight: 18 }}>{t(`pro.sub.${state}Sub`, { date })}</AppText>
+                {state === 'active' ? null : (
+                  <AppText variant="caption" color="muted" style={{ paddingLeft: 16, lineHeight: 18 }}>{t(`pro.sub.${state}Sub`, { date })}</AppText>
+                )}
               </View>
             ) : null}
           </View>
