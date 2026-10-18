@@ -9,6 +9,7 @@ coverage
 
 design/
 /*.md
+/docs/
 
 .next
 next-env.d.ts
