@@ -1,4 +1,4 @@
-import { EntitlementService } from './entitlement.service';
+import { EntitlementService, planOf } from './entitlement.service';
 import { ProRequiredException } from './pro-required.exception';
 import { PrismaService } from '../prisma/prisma.service';
 import { AppConfig } from '../config/app-config';
@@ -12,7 +12,7 @@ import { etDayStart } from '../common/time/et-date';
 const now = new Date('2026-10-16T18:00:00Z');
 
 function entitlements(enabled: boolean, expiresAt?: Date): EntitlementService {
-  const prisma = { subscription: { findUnique: jest.fn().mockResolvedValue(expiresAt ? { expiresAt, isTrial: false, willRenew: true } : null) } };
+  const prisma = { subscription: { findUnique: jest.fn().mockResolvedValue(expiresAt ? { productId: 'com.stocksim.app.pro.yearly', expiresAt, isTrial: false, willRenew: true } : null) } };
   return new EntitlementService(prisma as unknown as PrismaService, { PRO_LIMITS_ENABLED: enabled } as AppConfig);
 }
 
@@ -49,7 +49,14 @@ describe('EntitlementService', () => {
 
   it('reports the subscription status', async () => {
     const status = await entitlements(true, new Date('2026-10-20T00:00:00Z')).status('u1', now);
-    expect(status).toEqual({ active: true, trial: false, willRenew: true, expiresAt: '2026-10-20T00:00:00.000Z' });
+    expect(status).toEqual({ active: true, plan: 'yearly', trial: false, willRenew: true, expiresAt: '2026-10-20T00:00:00.000Z' });
+  });
+
+  it('reads the plan from the product id', () => {
+    expect(planOf('com.stocksim.app.pro.monthly')).toBe('monthly');
+    expect(planOf('com.stocksim.app.pro.yearly')).toBe('yearly');
+    expect(planOf('manual')).toBe('manual');
+    expect(planOf('something.else')).toBeNull();
   });
 });
 

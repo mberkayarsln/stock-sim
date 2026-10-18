@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import { useTranslation } from 'react-i18next';
+import { useQuery } from '@tanstack/react-query';
 import { useTheme } from '@/theme/theme-provider';
 import { AppText } from '@/components/app-text';
 import { PrimaryButton } from '@/components/primary-button';
@@ -12,10 +13,11 @@ import { useToast } from '@/components/toast';
 import { useEntitlements } from '@/api/hooks';
 import { ProBadge } from '@/pro/pro-badge';
 import { proDate } from '@/pro/pro-dates';
-import { manageSubscription, purchasesAvailable, refreshPro, restore } from '@/pro/purchases';
+import { loadPlans, manageSubscription, purchasesAvailable, refreshPro, restore, savingsPct } from '@/pro/purchases';
 
 const MANAGE_URL = 'https://apps.apple.com/account/subscriptions';
 const LIMITS = ['options', 'ai', 'alerts', 'lessons', 'reset'] as const;
+const TAG_INK = '#0D1421';
 
 export default function SubscriptionScreen() {
   const { colors: c } = useTheme();
@@ -28,6 +30,21 @@ export default function SubscriptionScreen() {
   const state = !active ? 'free' : pro?.trial ? (pro.willRenew ? 'trial' : 'trialCanceled') : pro?.willRenew ? 'active' : 'canceled';
   const stopped = state === 'canceled' || state === 'trialCanceled';
   const date = proDate(pro?.expiresAt ?? null, true);
+  const offers = useQuery({ queryKey: ['pro', 'plans'], queryFn: loadPlans, enabled: active && purchasesAvailable(), staleTime: 10 * 60_000 });
+  const offerOf = (id: 'monthly' | 'yearly') => offers.data?.find((o) => o.id === id);
+  const yearly = offerOf('yearly');
+  const save = savingsPct(offers.data ?? []);
+  const toYearly = active && pro?.plan === 'monthly' && !stopped;
+
+  const planLine = () => {
+    const plan = pro?.plan;
+    if (state === 'free' || !plan) return t(`pro.sub.${state}Plan`);
+    if (plan === 'manual') return t('pro.sub.planName.manual');
+    const name = t(`pro.sub.planName.${plan}`);
+    const own = offerOf(plan);
+    const detail = state !== 'active' ? t(`pro.sub.planDetail.${state}`) : own ? `${own.price}${t(plan === 'yearly' ? 'pro.perYear' : 'pro.perMonth')}` : null;
+    return detail ? `${name} · ${detail}` : name;
+  };
 
   const openManage = async () => {
     const renewedBefore = !!pro?.willRenew;
@@ -90,7 +107,7 @@ export default function SubscriptionScreen() {
                 </View>
               </View>
             </View>
-            <AppText variant="body" color="muted">{t(`pro.sub.${state}Plan`)}</AppText>
+            <AppText variant="body" color="muted" tabular>{planLine()}</AppText>
             {active ? (
               <View style={[styles.status, { borderTopColor: c.border }]}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
@@ -124,6 +141,26 @@ export default function SubscriptionScreen() {
           )}
 
           <View style={{ marginTop: 24, borderTopWidth: 1, borderTopColor: c.border }}>
+            {toYearly ? (
+              <Pressable style={[styles.linkRow, { borderBottomColor: c.border }]} onPress={openManage}>
+                <View style={{ flex: 1, gap: 2 }}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                    <AppText variant="body" color="brandText" style={{ fontWeight: '500' }}>{t('pro.sub.toYearly')}</AppText>
+                    {save !== null ? (
+                      <View style={styles.saveTag}>
+                        <AppText style={styles.saveText}>{t('pro.saveValue', { pct: save })}</AppText>
+                      </View>
+                    ) : null}
+                  </View>
+                  {yearly?.monthlyPrice ? (
+                    <AppText variant="caption" color="muted" tabular>{t('pro.sub.toYearlySub', { price: yearly.price, monthly: yearly.monthlyPrice })}</AppText>
+                  ) : null}
+                </View>
+                <Svg width={16} height={16} viewBox="0 0 20 20" fill="none" stroke={c.muted} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                  <Path d="M7 4l6 6-6 6" />
+                </Svg>
+              </Pressable>
+            ) : null}
             {active ? (
               <Pressable style={[styles.linkRow, { borderBottomColor: c.border }]} onPress={openManage}>
                 <View style={{ flex: 1, gap: 2 }}>
@@ -154,5 +191,7 @@ const styles = StyleSheet.create({
   dot: { width: 8, height: 8, borderRadius: 4 },
   groupTitle: { paddingHorizontal: 16, paddingTop: 24, paddingBottom: 8, fontWeight: '500' },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 44, paddingHorizontal: 16, borderBottomWidth: 1 },
+  saveTag: { height: 20, paddingHorizontal: 6, borderRadius: 6, backgroundColor: '#00C4A7', justifyContent: 'center' },
+  saveText: { fontSize: 11, fontWeight: '700', color: TAG_INK },
   linkRow: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 52, paddingHorizontal: 16, paddingVertical: 8, borderBottomWidth: 1 },
 });

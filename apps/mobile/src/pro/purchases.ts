@@ -19,6 +19,14 @@ export interface PlanOffer {
   trial: boolean;
 }
 
+export function savingsPct(plans: PlanOffer[]): number | null {
+  const yearly = plans.find((p) => p.id === 'yearly')?.pkg.product.price;
+  const monthly = plans.find((p) => p.id === 'monthly')?.pkg.product.price;
+  if (!yearly || !monthly) return null;
+  const pct = Math.round((1 - yearly / (monthly * 12)) * 100);
+  return pct > 0 ? pct : null;
+}
+
 let sdk: Purchases | null | undefined;
 let configuredFor: string | null = null;
 

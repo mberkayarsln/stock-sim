@@ -11,17 +11,9 @@ import { Illustration } from '@/illustrations/themed-svg';
 import { useToast } from '@/components/toast';
 import { useProfile } from '@/api/hooks';
 import { useQuery } from '@tanstack/react-query';
-import { buy, loadPlans, PlanOffer, purchasesAvailable, restore } from '@/pro/purchases';
+import { buy, loadPlans, purchasesAvailable, restore, savingsPct } from '@/pro/purchases';
 
 type Plan = 'yearly' | 'monthly';
-
-function savingsPct(plans: PlanOffer[]): number | null {
-  const yearly = plans.find((p) => p.id === 'yearly')?.pkg.product.price;
-  const monthly = plans.find((p) => p.id === 'monthly')?.pkg.product.price;
-  if (!yearly || !monthly) return null;
-  const pct = Math.round((1 - yearly / (monthly * 12)) * 100);
-  return pct > 0 ? pct : null;
-}
 
 const PERKS = [
   { art: 'pro-perk-options', key: 'options' },

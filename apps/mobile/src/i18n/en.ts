@@ -441,6 +441,18 @@ export const en: Messages = {
       },
       manage: 'Manage subscription',
       manageHint: 'Change your plan or cancel',
+      planName: {
+        monthly: 'Monthly plan',
+        yearly: 'Yearly plan',
+        manual: 'Pro (manual)',
+      },
+      planDetail: {
+        trial: '7-day free trial',
+        trialCanceled: 'trial cancelled',
+        canceled: 'cancelled',
+      },
+      toYearly: 'Switch to yearly',
+      toYearlySub: '{{price}}/yr · {{monthly}}/month equivalent',
     },
     welcome: {
       title: 'Welcome to Pro',

@@ -439,6 +439,18 @@ export const tr = {
       },
       manage: 'Aboneliği yönet',
       manageHint: 'Planını değiştir ya da iptal et',
+      planName: {
+        monthly: 'Aylık plan',
+        yearly: 'Yıllık plan',
+        manual: 'Pro (manuel)',
+      },
+      planDetail: {
+        trial: '7 gün ücretsiz deneme',
+        trialCanceled: 'deneme iptal edildi',
+        canceled: 'iptal edildi',
+      },
+      toYearly: 'Yıllık plana geç',
+      toYearlySub: '{{price}}/yıl · {{monthly}}/ay karşılığı',
     },
     welcome: {
       title: "Pro'ya hoş geldin",

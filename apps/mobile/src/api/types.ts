@@ -359,8 +359,11 @@ export interface TipView {
 
 export type ProFeature = 'OPTIONS' | 'AI' | 'ALERTS' | 'LESSONS' | 'RESET';
 
+export type ProPlan = 'monthly' | 'yearly' | 'manual';
+
 export interface ProStatus {
   active: boolean;
+  plan: ProPlan | null;
   trial: boolean;
   willRenew: boolean;
   expiresAt: string | null;
