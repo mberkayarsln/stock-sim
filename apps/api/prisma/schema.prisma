@@ -357,3 +357,12 @@ model InsightUsage {
   @@unique([userId, day, symbol])
   @@map("insight_usage")
 }
+
+model StockLogo {
+  symbol      String   @id
+  data        Bytes
+  contentType String
+  fetchedAt   DateTime @default(now())
+
+  @@map("stock_logos")
+}

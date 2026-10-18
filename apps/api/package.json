@@ -15,7 +15,8 @@
     "prisma:migrate": "prisma migrate dev",
     "prisma:deploy": "prisma migrate deploy",
     "sync:catalog": "ts-node scripts/sync-catalog.ts",
-    "pro:set": "ts-node scripts/set-pro.ts"
+    "pro:set": "ts-node scripts/set-pro.ts",
+    "logos:warm": "ts-node scripts/warm-logos.ts"
   },
   "dependencies": {
     "@msgpack/msgpack": "^3.1.3",
