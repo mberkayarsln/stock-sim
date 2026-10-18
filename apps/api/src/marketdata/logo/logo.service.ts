@@ -13,7 +13,6 @@ interface CacheEntry {
 
 const HIT_TTL_MS = 24 * 60 * 60 * 1000;
 const MISS_TTL_MS = 60 * 60 * 1000;
-const REFRESH_AFTER_MS = 30 * 24 * 60 * 60 * 1000;
 const SOURCE_URL = 'https://financialmodelingprep.com/image-stock';
 
 @Injectable()
@@ -21,7 +20,6 @@ export class LogoService {
   private readonly logger = new Logger(LogoService.name);
   private readonly cache = new Map<string, CacheEntry>();
   private readonly inflight = new Map<string, Promise<Logo | null>>();
-  private readonly refreshing = new Set<string>();
 
   constructor(private readonly prisma: PrismaService) {}
 
@@ -43,9 +41,8 @@ export class LogoService {
   private async load(sym: string, now: number): Promise<Logo | null> {
     const stored = await this.read(sym);
     if (stored) {
-      this.cache.set(sym, { logo: stored.logo, expires: now + HIT_TTL_MS });
-      if (now - stored.fetchedAt.getTime() > REFRESH_AFTER_MS) void this.refresh(sym, now);
-      return stored.logo;
+      this.cache.set(sym, { logo: stored, expires: now + HIT_TTL_MS });
+      return stored;
     }
     const logo = await this.fetchLogo(sym);
     this.cache.set(sym, { logo, expires: now + (logo ? HIT_TTL_MS : MISS_TTL_MS) });
@@ -53,23 +50,10 @@ export class LogoService {
     return logo;
   }
 
-  private async refresh(sym: string, now: number): Promise<void> {
-    if (this.refreshing.has(sym)) return;
-    this.refreshing.add(sym);
-    try {
-      const logo = await this.fetchLogo(sym);
-      if (!logo) return;
-      this.cache.set(sym, { logo, expires: now + HIT_TTL_MS });
-      await this.write(sym, logo);
-    } finally {
-      this.refreshing.delete(sym);
-    }
-  }
-
-  private async read(sym: string): Promise<{ logo: Logo; fetchedAt: Date } | null> {
+  private async read(sym: string): Promise<Logo | null> {
     try {
       const row = await this.prisma.stockLogo.findUnique({ where: { symbol: sym } });
-      return row ? { logo: { data: Buffer.from(row.data), contentType: row.contentType }, fetchedAt: row.fetchedAt } : null;
+      return row ? { data: Buffer.from(row.data), contentType: row.contentType } : null;
     } catch (err) {
       this.logger.warn(`Stored logo ${sym} unreadable: ${String(err)}`);
       return null;
