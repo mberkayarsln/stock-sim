@@ -32,11 +32,11 @@ describe('NotificationsService.onLeaderboardClosed', () => {
 
     const rows = prisma.notification.createMany.mock.calls[0][0].data;
     expect(rows).toHaveLength(2);
-    expect(rows[1]).toMatchObject({ userId: 'b', kind: 'LEADERBOARD_RESULT', leaderboardKey: '2026-W42', leaderboardRank: 12, body: 'Haftayı 12. sırada bitirdiniz · +%4,2' });
-    expect(rows[0].body).toBe('Tebrikler! Haftayı 2. sırada bitirdiniz · +%10,2');
+    expect(rows[1]).toMatchObject({ userId: 'b', kind: 'LEADERBOARD_RESULT', leaderboardKey: '2026-W42', leaderboardRank: 12, body: 'You finished the week at #12 · +4.2%' });
+    expect(rows[0].body).toBe('Congratulations! You finished the week at #2 · +10.2%');
 
     const build = push.sendToUser.mock.calls[1][1];
-    expect(build('en')).toEqual({ title: 'Weekly leaderboard', body: 'You finished the week at #12 · +4.2%' });
+    expect(build('tr')).toEqual({ title: 'Haftalık sıralama', body: 'Haftayı 12. sırada bitirdiniz · +%4,2' });
     expect(push.sendToUser.mock.calls[0][2]).toEqual({ type: 'leaderboard' });
     expect(events.notificationCreated).toHaveBeenCalledTimes(2);
   });

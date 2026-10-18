@@ -22,7 +22,7 @@ function resolve(pref: LanguagePref): Language {
 i18n.use(initReactI18next).init({
   resources: { tr: { translation: tr }, en: { translation: en } },
   lng: deviceLanguage(),
-  fallbackLng: 'tr',
+  fallbackLng: 'en',
   interpolation: { escapeValue: false },
 });
 

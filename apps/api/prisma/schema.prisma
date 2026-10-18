@@ -240,7 +240,7 @@ model PushToken {
   id        String   @id @default(uuid())
   userId    String
   token     String   @unique
-  language  String   @default("tr")
+  language  String   @default("en")
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 

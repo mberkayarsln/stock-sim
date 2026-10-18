@@ -11,7 +11,7 @@ export function pageMetadata(lang: Lang, page: PageKey, title?: string): Metadat
     description: t.meta.description,
     alternates: {
       canonical: routes[lang],
-      languages: { tr: routes.tr, en: routes.en, 'x-default': routes.tr },
+      languages: { en: routes.en, tr: routes.tr, 'x-default': routes.en },
     },
     openGraph: {
       type: 'website',

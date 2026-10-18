@@ -6,7 +6,7 @@ import { appIconSvg } from '../mark';
 import { EMAIL, NAME, type Lang } from '../site';
 import styles from './HomePage.module.css';
 
-type ShotKey = keyof (typeof messages)['tr']['shots'];
+type ShotKey = keyof (typeof messages)['en']['shots'];
 
 interface FeatShot {
   code: string;

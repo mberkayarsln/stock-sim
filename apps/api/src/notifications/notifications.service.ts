@@ -80,7 +80,7 @@ export class NotificationsService {
     if (!order) {
       return;
     }
-    const { title, body } = this.build(order, kind, 'tr');
+    const { title, body } = this.build(order, kind, 'en');
     await this.prisma.notification.create({
       data: { userId: order.userId, kind, title, body, orderId },
     });
@@ -96,7 +96,7 @@ export class NotificationsService {
     if (!alert || !alert.triggeredAt) {
       return;
     }
-    const { title, body } = this.buildAlert(alert, 'tr');
+    const { title, body } = this.buildAlert(alert, 'en');
     await this.prisma.notification.create({
       data: { userId: alert.userId, kind: NotificationKind.PRICE_ALERT, title, body, priceAlertId: alert.id },
     });
@@ -125,7 +125,7 @@ export class NotificationsService {
       data: fresh.map((r) => ({
         userId: r.userId,
         kind: NotificationKind.LEADERBOARD_RESULT,
-        ...this.buildLeaderboard(r.rank, new Prisma.Decimal(r.returnPct), 'tr'),
+        ...this.buildLeaderboard(r.rank, new Prisma.Decimal(r.returnPct), 'en'),
         leaderboardKey: event.key,
         leaderboardRank: r.rank,
         leaderboardReturn: new Prisma.Decimal(r.returnPct),

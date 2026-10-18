@@ -115,8 +115,8 @@ export default function SettingsScreen() {
                 value={languagePref}
                 onChange={setLanguagePref}
                 options={[
-                  { label: 'Türkçe', value: 'tr' },
                   { label: 'English', value: 'en' },
+                  { label: 'Türkçe', value: 'tr' },
                   { label: t('settings.system'), value: 'system' },
                 ]}
               />

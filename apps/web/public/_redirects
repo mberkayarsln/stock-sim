@@ -1,4 +1,6 @@
-/gizlilik/ /privacy/ 301
-/kosullar/ /terms/ 301
-/destek/ /support/ 301
-/hesap-silme/ /delete-account/ 301
+/en /  301
+/en/* /:splat 301
+/gizlilik/ /tr/privacy/ 301
+/kosullar/ /tr/terms/ 301
+/destek/ /tr/support/ 301
+/hesap-silme/ /tr/delete-account/ 301

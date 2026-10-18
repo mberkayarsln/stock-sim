@@ -2,8 +2,8 @@ import { ROUTES, type Lang, type PageKey } from '../site';
 import styles from './LangSwitch.module.css';
 
 const OPTIONS: { key: Lang; short: string; long: string }[] = [
-  { key: 'tr', short: 'TR', long: 'Türkçe' },
   { key: 'en', short: 'EN', long: 'English' },
+  { key: 'tr', short: 'TR', long: 'Türkçe' },
 ];
 
 export function LangSwitch({ lang, page, long = false }: { lang: Lang; page: PageKey; long?: boolean }) {
