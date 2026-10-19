@@ -6,7 +6,7 @@ const errors = (input: object) => validateSync(plainToInstance(UpdateProfileDto,
 
 describe('UpdateProfileDto', () => {
   it('accepts names with letters, spaces, hyphens and apostrophes', () => {
-    expect(errors({ firstName: 'Mehmet Berkay', lastName: 'Arslan' })).toEqual([]);
+    expect(errors({ firstName: 'Ayşe Nur', lastName: 'Yılmaz' })).toEqual([]);
     expect(errors({ firstName: 'Ayşe-Gül', lastName: "O'Neil" })).toEqual([]);
   });
 

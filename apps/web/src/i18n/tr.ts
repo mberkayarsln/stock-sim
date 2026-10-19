@@ -159,7 +159,7 @@ export const tr = {
       intro: (name: string) => `Bu politika, ${name} uygulamasını ve bu web sitesini kullandığınızda hangi kişisel verileri işlediğimizi, bunları neden ve nasıl kullandığımızı ve 6698 sayılı KVKK ile GDPR kapsamındaki haklarınızı açıklar.`,
       sections: [
         ['Veri sorumlusu', [
-          'Uygulamayı geliştiren ve işleten Mustafa Berkay Arslan veri sorumlusudur. Gizlilikle ilgili tüm sorularınız için support@stockmarketsimulator.app adresine yazabilirsiniz.',
+          'Bu politikada anlatılan kişisel verilerin veri sorumlusu Stock Sim’dir. Gizlilikle ilgili tüm sorularınız için support@stockmarketsimulator.app adresine yazabilirsiniz.',
         ]],
         ['Topladığımız veriler', [
           'Hesap verileri: e-posta adresi, giriş yöntemi (Apple, Google veya e-posta) ve isteğe bağlı olarak verdiğiniz ad, soyad, telefon ve doğum tarihi. Misafir olarak başladığınızda yalnızca anonim bir hesap kimliği oluşturulur.',

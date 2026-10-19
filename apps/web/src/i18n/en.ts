@@ -161,7 +161,7 @@ export const en: Messages = {
       intro: (name: string) => `This policy explains which personal data we process when you use the ${name} app and this website, why and how we use it, and your rights under the GDPR and Turkey’s KVKK (Law No. 6698).`,
       sections: [
         ['Data controller', [
-          'The app is developed and operated by Mustafa Berkay Arslan, who is the data controller. For any privacy question, write to support@stockmarketsimulator.app.',
+          'Stock Sim is the data controller for the personal data described in this policy. For any privacy question, write to support@stockmarketsimulator.app.',
         ]],
         ['Data we collect', [
           'Account data: email address, sign-in method (Apple, Google or email) and, if you provide them, first name, last name, phone number and date of birth. When you start as a guest, only an anonymous account ID is created.',

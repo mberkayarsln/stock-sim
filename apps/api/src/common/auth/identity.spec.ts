@@ -2,16 +2,16 @@ import { identityFromClaims } from './identity';
 
 describe('identityFromClaims', () => {
   it('prefers separate given and family names', () => {
-    expect(identityFromClaims('s', 'a@b.c', { given_name: 'Mehmet Berkay', family_name: 'Arslan', full_name: 'x y' })).toMatchObject({
-      firstName: 'Mehmet Berkay',
-      lastName: 'Arslan',
+    expect(identityFromClaims('s', 'a@b.c', { given_name: 'Ayşe Nur', family_name: 'Yılmaz', full_name: 'x y' })).toMatchObject({
+      firstName: 'Ayşe Nur',
+      lastName: 'Yılmaz',
     });
   });
 
   it('splits a full name so the last word is the surname', () => {
-    expect(identityFromClaims('s', 'a@b.c', { full_name: 'Mehmet Berkay Arslan' })).toMatchObject({
-      firstName: 'Mehmet Berkay',
-      lastName: 'Arslan',
+    expect(identityFromClaims('s', 'a@b.c', { full_name: 'Ayşe Nur Yılmaz' })).toMatchObject({
+      firstName: 'Ayşe Nur',
+      lastName: 'Yılmaz',
     });
     expect(identityFromClaims('s', 'a@b.c', { name: 'Ece' })).toMatchObject({ firstName: 'Ece', lastName: undefined });
   });
