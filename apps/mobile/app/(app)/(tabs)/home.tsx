@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, View } from 'react-native';
-import { ScrollView, type Swipeable } from 'react-native-gesture-handler';
+import { ScrollView } from 'react-native-gesture-handler';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
@@ -8,7 +8,7 @@ import { AppText } from '@/components/app-text';
 import { formatNumber, pct, separators, splitDecimal } from '@/format/money';
 import { currencySymbol } from '@/format/money';
 import { useEquityBaselines, useNotifications, usePortfolio, usePositions, useProfile, useWatchlist } from '@/api/hooks';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Avatar } from '@/components/avatar';
 import { useDisplayName } from '@/auth/use-display-name';
@@ -29,7 +29,7 @@ import { OptionKindBadge } from '@/options/option-kind-badge';
 import { optionTitle } from '@/format/option';
 import { direction, directionSign } from '@/format/money';
 import { trendColor } from '@/theme/trend';
-import { TradeSwipeRow } from '@/components/trade-swipe-row';
+import { TradeSwipeRow, useSwipeRows } from '@/components/trade-swipe-row';
 
 type ChangeRange = 'start' | 'day' | 'week' | 'month';
 
@@ -62,11 +62,7 @@ export default function HomeScreen() {
     p.option ? (liveOptions[p.symbol.toUpperCase()]?.mark ?? p.price) : priceOf(p.symbol, p.price);
 
   const guide = useTaskGuide((s) => s.active);
-  const openRow = useRef<Swipeable | null>(null);
-  const onRowOpen = (row: Swipeable) => {
-    if (openRow.current && openRow.current !== row) openRow.current.close();
-    openRow.current = row;
-  };
+  const swipeRows = useSwipeRows();
   const homePulseId =
     guide?.stepId === 'pickStock' && startsFromHoldings(guide)
       ? positions.find((p) => !p.option && (guide.type !== 'PARTIAL_SELL' || Number(p.quantity) >= 2))?.instrumentId
@@ -119,8 +115,8 @@ export default function HomeScreen() {
   const profile = useProfile();
 
   return (
-    <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
-      <ScrollView contentContainerStyle={{ paddingBottom: 24 }}>
+    <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }} onTouchStart={swipeRows.closeUnlessTouched}>
+      <ScrollView contentContainerStyle={{ paddingBottom: 24 }} onScrollBeginDrag={swipeRows.close}>
         <View style={styles.top}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
             <Pressable onPress={() => router.push('/(app)/(tabs)/profile')} hitSlop={6}>
@@ -237,7 +233,7 @@ export default function HomeScreen() {
               <GuideTarget key={p.instrumentId} step="pickStock" when={p.instrumentId === homePulseId} radius={0}>
               <TradeSwipeRow
                 enabled={!guide}
-                onOpen={onRowOpen}
+                rows={swipeRows}
                 onBuy={() => router.push(`/(app)/order/${p.instrumentId}?side=BUY`)}
                 onSell={() => router.push(`/(app)/order/${p.instrumentId}?side=SELL`)}
               >
