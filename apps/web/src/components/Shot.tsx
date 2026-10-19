@@ -19,10 +19,9 @@ export function Shot({ code, label, lang, mode = 'phone', from = 0, to = 1, widt
   const top = mode === 'top';
   const span = section ? to - from : top ? to : 1;
 
-  const lightName = screenshotFile(code, lang, 'light');
-  const darkName = screenshotFile(code, lang, 'dark');
-  const lightSrc = screenshotSrc(lightName);
-  const darkSrc = screenshotSrc(darkName) ?? lightSrc;
+  const pick = (theme: 'light' | 'dark') => screenshotSrc(screenshotFile(code, lang, theme)) ?? screenshotSrc(screenshotFile(code, 'en', theme));
+  const lightSrc = pick('light');
+  const darkSrc = pick('dark') ?? lightSrc;
 
   return (
     <figure className={`${styles.shot} ${styles[mode]}`} style={{ maxWidth: width }}>

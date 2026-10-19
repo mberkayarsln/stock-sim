@@ -31,7 +31,7 @@ const FEAT_SHOTS: FeatShot[][] = [
     { code: 'SS-09', key: 's09', drop: true },
     { code: 'SS-14', key: 's14', mode: 'top', to: 0.5, fullOnMobile: true },
   ],
-  [{ code: 'SS-02', key: 's02', mode: 'section', from: 0.56, to: 0.8, note: 'insight', wide: true }],
+  [{ code: 'SS-05', key: 's02', mode: 'section', from: 0.33, to: 0.87, note: 'insight', wide: true }],
 ];
 
 const LEVEL_COUNTS = [13, 13, 12, 12, 13, 12, 13, 13, 12, 12, 11, 13, 13, 11, 12, 12];
