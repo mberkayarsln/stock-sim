@@ -13,7 +13,7 @@ import { useToast } from '@/components/toast';
 import { useSymbolSubscription } from '@/ws/use-symbol-subscription';
 import { useLiveOptionQuote } from '@/ws/price-store';
 import { withLiveQuote } from '@/options/live-quote';
-import { formatNumber } from '@/format/money';
+import { formatNumber, pct } from '@/format/money';
 import { contractLabel, daysToExpiration } from '@/format/option';
 
 const OPTION_LESSON = 'l-15-6';
@@ -77,7 +77,7 @@ export default function OptionContractScreen() {
         { l: t('options.low'), v: usd(d.low) },
         { l: t('options.openInterest'), v: count(d.openInterest) },
         { l: t('options.mark'), v: usd(d.mark) },
-        { l: t('options.impliedVolatility'), v: d.impliedVolatility === null ? '—' : `%${formatNumber(d.impliedVolatility * 100)}` },
+        { l: t('options.impliedVolatility'), v: d.impliedVolatility === null ? '—' : pct(formatNumber(d.impliedVolatility * 100)) },
       ]
     : [];
 
