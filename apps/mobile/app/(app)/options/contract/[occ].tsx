@@ -120,12 +120,12 @@ export default function OptionContractScreen() {
             <View style={{ gap: 2 }}>
               <AppText variant="caption" color="muted">{t('options.bid')}</AppText>
               <AppText tabular style={[styles.sidePrice, { color: c.up }]}>{d ? usd(d.bid) : '—'}</AppText>
-              <AppText variant="caption" color="muted" tabular>{t('options.contracts', { n: count(d?.bidSize ?? null) })}</AppText>
+              <AppText variant="caption" color="muted" tabular>{t('options.contracts', { n: count(d?.bidSize ?? null), count: d?.bidSize ?? 0 })}</AppText>
             </View>
             <View style={{ gap: 2, alignItems: 'flex-end' }}>
               <AppText variant="caption" color="muted">{t('options.ask')}</AppText>
               <AppText tabular style={[styles.sidePrice, { color: c.down }]}>{d ? usd(d.ask) : '—'}</AppText>
-              <AppText variant="caption" color="muted" tabular>{t('options.contracts', { n: count(d?.askSize ?? null) })}</AppText>
+              <AppText variant="caption" color="muted" tabular>{t('options.contracts', { n: count(d?.askSize ?? null), count: d?.askSize ?? 0 })}</AppText>
             </View>
           </View>
           <View style={styles.bar}>

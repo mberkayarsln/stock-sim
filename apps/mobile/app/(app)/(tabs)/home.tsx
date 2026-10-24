@@ -199,7 +199,7 @@ export default function HomeScreen() {
               <Illustration name="home-options" style={{ width: 36 }} />
               <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
                 <AppText variant="bodyMedium" style={{ fontWeight: '500' }}>{t('options.title')}</AppText>
-                <AppText variant="caption" color="muted" tabular>{t('options.contracts', { n: formatNumber(contractCount, 0) })}</AppText>
+                <AppText variant="caption" color="muted" tabular>{t('options.contracts', { n: formatNumber(contractCount, 0), count: contractCount })}</AppText>
               </View>
               <AppText variant="bodyMedium" tabular style={{ fontWeight: '500' }}>
                 ${formatNumber(optionsValueUSD)}
