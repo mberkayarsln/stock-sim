@@ -5,9 +5,10 @@ import {
   useRef,
   useState,
 } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
+import { FullWindowOverlay } from 'react-native-screens';
 import Animated, {
   FadeInUp,
   runOnJS,
@@ -106,14 +107,26 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     [dismiss],
   );
 
+  const host = (
+    <View style={[styles.host, { top: insets.top + 8 }]} pointerEvents="box-none">
+      {toasts.map((t) => (
+        <ToastCard key={t.id} item={t} onDismiss={dismiss} />
+      ))}
+    </View>
+  );
+
   return (
     <ToastContext.Provider value={{ show }}>
       {children}
-      <View style={[styles.host, { top: insets.top + 8 }]} pointerEvents="box-none">
-        {toasts.map((t) => (
-          <ToastCard key={t.id} item={t} onDismiss={dismiss} />
-        ))}
-      </View>
+      {Platform.OS === 'ios' ? (
+        <FullWindowOverlay>
+          <GestureHandlerRootView style={StyleSheet.absoluteFill} pointerEvents="box-none">
+            {host}
+          </GestureHandlerRootView>
+        </FullWindowOverlay>
+      ) : (
+        host
+      )}
     </ToastContext.Provider>
   );
 }
