@@ -20,30 +20,33 @@ interface PriceChartProps {
   type: ChartType;
   dateMode: ScrubDateMode;
   height?: number;
+  onScrub?: (index: number | null) => void;
 }
 
 type DateFormat = ReturnType<typeof scrubDateFormatter>;
 
-function useScrubHaptics(index: SharedValue<number>) {
+function useScrub(index: SharedValue<number>, onScrub?: (index: number | null) => void) {
   useAnimatedReaction(
     () => index.value,
     (current, previous) => {
-      if (current >= 0 && previous !== null && current !== previous) runOnJS(scrubHaptic)();
+      if (current === previous) return;
+      if (current >= 0 && previous !== null) runOnJS(scrubHaptic)();
+      if (onScrub) runOnJS(onScrub)(current >= 0 ? current : null);
     },
   );
 }
 
-function LineScrubHaptics() {
+function LineScrub({ onScrub }: { onScrub?: (index: number | null) => void }) {
   const { currentIndex } = useLineChart();
-  useScrubHaptics(currentIndex);
+  useScrub(currentIndex, onScrub);
   return null;
 }
 
-function CandleScrubDate({ format, width }: { format: DateFormat; width: number }) {
+function CandleScrubDate({ format, width, onScrub }: { format: DateFormat; width: number; onScrub?: (index: number | null) => void }) {
   const theme = useTheme();
   const { currentX, currentIndex } = useCandlestickChart();
   const labelWidth = useSharedValue(0);
-  useScrubHaptics(currentIndex);
+  useScrub(currentIndex, onScrub);
 
   const animated = useAnimatedStyle(() => {
     const left = Math.min(Math.max(currentX.value - labelWidth.value / 2, 0), Math.max(width - labelWidth.value, 0));
@@ -63,7 +66,7 @@ function CandleScrubDate({ format, width }: { format: DateFormat; width: number 
   );
 }
 
-export function PriceChart({ candles, type, dateMode, height = 220 }: PriceChartProps) {
+export function PriceChart({ candles, type, dateMode, height = 220, onScrub }: PriceChartProps) {
   const theme = useTheme();
   const { t } = useTranslation();
   const language = useLanguage((s) => s.language);
@@ -136,11 +139,9 @@ export function PriceChart({ candles, type, dateMode, height = 220 }: PriceChart
                 positiveColor={theme.colors.up}
                 negativeColor={theme.colors.down}
               />
-              <CandlestickChart.Crosshair color={theme.colors.muted}>
-                <CandlestickChart.Tooltip textStyle={{ color: theme.colors.text }} />
-              </CandlestickChart.Crosshair>
+              <CandlestickChart.Crosshair color={theme.colors.muted} />
             </CandlestickChart>
-            <CandleScrubDate format={dateFormat} width={plotWidth} />
+            <CandleScrubDate format={dateFormat} width={plotWidth} onScrub={onScrub} />
           </CandlestickChart.Provider>
         ) : (
           <LineChart.Provider data={lineData} yRange={{ min, max }}>
@@ -148,12 +149,11 @@ export function PriceChart({ candles, type, dateMode, height = 220 }: PriceChart
               <LineChart.Path color={lineColor} width={2} />
               <LineChart.CursorCrosshair color={theme.colors.muted}>
                 <LineChart.Tooltip style={styles.lineTooltip}>
-                  <LineChart.PriceText style={{ color: theme.colors.text }} />
                   <LineChart.DatetimeText format={dateFormat} style={[styles.dateText, { color: theme.colors.muted }]} />
                 </LineChart.Tooltip>
               </LineChart.CursorCrosshair>
             </LineChart>
-            <LineScrubHaptics />
+            <LineScrub onScrub={onScrub} />
           </LineChart.Provider>
         )
       ) : null}

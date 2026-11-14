@@ -55,6 +55,7 @@ export default function InstrumentDetail() {
 
   const [timeframe, setTimeframe] = useState<Timeframe>('1G');
   const [chartType, setChartType] = useState<ChartType>('line');
+  const [scrubIndex, setScrubIndex] = useState<number | null>(null);
   const candlesQ = useCandles(marketSymbol, timeframe);
   usePrefetchCandles(marketSymbol, candlesQ.isSuccess);
   const quote = useQuote(marketSymbol);
@@ -120,6 +121,7 @@ export default function InstrumentDetail() {
 
   function selectTimeframe(tf: Timeframe) {
     setTimeframe(tf);
+    setScrubIndex(null);
     const g = useTaskGuide.getState().active;
     if (g?.type === 'CHANGE_TIMEFRAME' && g.stepId === 'timeframe' && tf === '1Y') finishGuide();
   }
@@ -142,7 +144,8 @@ export default function InstrumentDetail() {
   const candlesLoading = candlesQ.isLoading;
   const first = candles[0];
   const lastCandle = candles[candles.length - 1];
-  const price = live?.price ?? quote.data?.price ?? lastCandle?.c ?? null;
+  const scrubbed = scrubIndex != null ? candles[scrubIndex] : undefined;
+  const price = scrubbed?.c ?? live?.price ?? quote.data?.price ?? lastCandle?.c ?? null;
 
   const periodChange = first && price ? Number(price) - Number(first.c) : null;
   const periodPct = first && price && Number(first.c) !== 0 ? (Number(price) - Number(first.c)) / Number(first.c) * 100 : null;
@@ -232,7 +235,7 @@ export default function InstrumentDetail() {
             {candlesLoading ? (
               <ChartSkeleton />
             ) : (
-              <PriceChart candles={candles} type={chartType} dateMode={timeframe === '1G' ? 'time' : timeframe === '1H' ? 'dateTime' : 'date'} />
+              <PriceChart candles={candles} type={chartType} dateMode={timeframe === '1G' ? 'time' : timeframe === '1H' ? 'dateTime' : 'date'} onScrub={setScrubIndex} />
             )}
           </View>
 
