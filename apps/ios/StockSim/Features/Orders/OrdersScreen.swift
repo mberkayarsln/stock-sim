@@ -19,7 +19,12 @@ struct OrdersScreen: View {
         let lastPrice = Dictionary((quotesQ?.data ?? []).map { ($0.symbol.uppercased(), $0.price.value) }, uniquingKeysWith: { a, _ in a })
 
         List {
-            Group {
+            Section {
+                TipCard(screen: .orders)
+                    .padding(.horizontal, 16)
+                    .padding(.top, 16)
+                    .padding(.bottom, 4)
+                    .plainRow()
                 if ordersQ.isLoading {
                     ListRowSkeleton(count: 5).plainRow()
                 } else if tab == .pending {
@@ -37,22 +42,24 @@ struct OrdersScreen: View {
                         HistoryRow(order: order).orderRow()
                     }
                 }
+            } header: {
+                Picker("", selection: $tab) {
+                    Text(t("orders.pending") + (pending.isEmpty ? "" : " · \(pending.count)")).tag(Tab.pending)
+                    Text(t("orders.history")).tag(Tab.history)
+                }
+                .pickerStyle(.segmented)
+                .padding(.horizontal, 16)
+                .padding(.top, 4)
+                .padding(.bottom, 12)
+                .background(Palette.bg)
+                .textCase(nil)
+                .listRowInsets(EdgeInsets())
             }
         }
         .listStyle(.plain)
         .scrollContentBackground(.hidden)
         .background(Palette.bg)
         .environment(\.defaultMinListRowHeight, 0)
-        .safeAreaInset(edge: .top, spacing: 0) {
-            Picker("", selection: $tab) {
-                Text(t("orders.pending") + (pending.isEmpty ? "" : " · \(pending.count)")).tag(Tab.pending)
-                Text(t("orders.history")).tag(Tab.history)
-            }
-            .pickerStyle(.segmented)
-            .padding(.horizontal, 16)
-            .padding(.bottom, 12)
-            .background(.bar)
-        }
         .refreshable { await ordersQ.refetch() }
         .navigationTitle(t("orders.title"))
         .observe(ordersQ)

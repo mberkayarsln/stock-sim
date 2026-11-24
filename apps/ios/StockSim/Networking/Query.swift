@@ -130,7 +130,7 @@ private struct QueryObserver: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .task(id: queries.map(\.key)) {
+            .task(id: queries.map { ObjectIdentifier($0) }) {
                 queries.forEach { $0.attach() }
                 while !Task.isCancelled {
                     try? await Task.sleep(for: interval ?? .seconds(86_400))

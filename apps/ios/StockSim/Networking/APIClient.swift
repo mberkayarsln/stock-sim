@@ -81,7 +81,7 @@ final class APIClient: Sendable {
         guard (200..<300).contains(status) else {
             throw APIError(status: status, body: String(decoding: data, as: UTF8.self))
         }
-        if status == 204 || data.isEmpty, let empty = Empty() as? T {
+        if status == 204 || data.isEmpty, let type = T.self as? EmptyRepresentable.Type, let empty = type.emptyValue as? T {
             return empty
         }
         return try APIClient.decoder.decode(T.self, from: data)
@@ -97,6 +97,18 @@ final class APIClient: Sendable {
 }
 
 struct Empty: Codable, Sendable {}
+
+protocol EmptyRepresentable {
+    static var emptyValue: Self { get }
+}
+
+extension Empty: EmptyRepresentable {
+    static var emptyValue: Empty { Empty() }
+}
+
+extension Optional: EmptyRepresentable {
+    static var emptyValue: Optional<Wrapped> { nil }
+}
 
 enum ISO8601 {
     nonisolated(unsafe) private static let fractional: ISO8601DateFormatter = {

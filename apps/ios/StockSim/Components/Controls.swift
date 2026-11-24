@@ -60,6 +60,32 @@ extension View {
     }
 }
 
+extension View {
+    func bottomBar() -> some View {
+        padding(.horizontal, 16)
+            .padding(.top, 12)
+            .padding(.bottom, 8)
+            .background(Palette.bg)
+    }
+
+    @ViewBuilder
+    func circleSurface() -> some View {
+        if #available(iOS 26, *) {
+            glassEffect(.regular.interactive(), in: .circle)
+        } else {
+            background(Palette.surface, in: Circle())
+        }
+    }
+
+    func groupedBackground() -> some View {
+        scrollContentBackground(.hidden).background(Palette.bg)
+    }
+
+    func surfaceRows() -> some View {
+        listRowBackground(Palette.surface).listRowSeparatorTint(Palette.border)
+    }
+}
+
 struct FieldBox<Content: View>: View {
     let label: String
     var error: String?

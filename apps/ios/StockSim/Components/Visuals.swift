@@ -225,3 +225,63 @@ struct Hairline: View {
         Rectangle().fill(Palette.border).frame(height: 1)
     }
 }
+
+struct QuotaPips: View {
+    let left: Int
+    let total: Int
+    let label: String
+
+    var body: some View {
+        HStack(spacing: 8) {
+            HStack(spacing: 3) {
+                ForEach(0..<total, id: \.self) { i in
+                    Circle().fill(i < left ? Palette.brand : Palette.border).frame(width: 6, height: 6)
+                }
+            }
+            Text(label).textStyle(.caption, color: Palette.muted)
+        }
+    }
+}
+
+struct ProBadge: View {
+    var medium = false
+
+    var body: some View {
+        HStack(spacing: medium ? 4 : 3) {
+            Image(systemName: "sparkle").font(.system(size: medium ? 10 : 8, weight: .black))
+            Text("PRO").font(.system(size: medium ? 13 : 11, weight: .bold)).tracking(0.5)
+        }
+        .foregroundStyle(Color(uiColor: UIColor(css: "#0D1421")))
+        .padding(.leading, medium ? 7 : 5)
+        .padding(.trailing, medium ? 8 : 6)
+        .frame(height: medium ? 24 : 18)
+        .background(Color(uiColor: UIColor(css: "#00C4A7")), in: .rect(cornerRadius: medium ? 8 : 6))
+    }
+}
+
+struct EmptyState: View {
+    let art: String
+    let title: String
+    let desc: String
+
+    var body: some View {
+        VStack(spacing: 8) {
+            Illustration(name: art, width: 140).padding(.bottom, 8)
+            Text(title).textStyle(.emphasis).multilineTextAlignment(.center)
+            Text(desc).textStyle(.body, color: Palette.muted).multilineTextAlignment(.center)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 48)
+        .padding(.horizontal, 24)
+    }
+}
+
+enum ProError {
+    static func feature(of error: Error) -> String? {
+        guard let error = error as? APIError, error.status == 403,
+              let object = try? JSONSerialization.jsonObject(with: Data(error.body.utf8)) as? [String: Any],
+              object["code"] as? String == "PRO_REQUIRED"
+        else { return nil }
+        return object["feature"] as? String
+    }
+}

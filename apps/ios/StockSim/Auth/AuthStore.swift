@@ -88,6 +88,15 @@ final class AuthStore {
         try await client.auth.update(user: UserAttributes(password: password))
     }
 
+    func reauthenticate(password: String) async throws {
+        guard let email = session?.user.email else { return }
+        try await client.auth.signIn(email: email, password: password)
+    }
+
+    func finishUpgrade() async {
+        _ = try? await client.auth.refreshSession()
+    }
+
     func continueAsGuest() async throws {
         try await client.auth.signInAnonymously()
     }
@@ -121,7 +130,10 @@ final class AuthStore {
         try await client.auth.refreshSession()
     }
 
+    @ObservationIgnored var beforeSignOut: (@MainActor () async -> Void)?
+
     func signOut() async {
+        await beforeSignOut?()
         try? await client.auth.signOut()
     }
 

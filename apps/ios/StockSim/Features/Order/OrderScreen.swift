@@ -4,6 +4,8 @@ struct OrderScreen: View {
     let target: OrderTarget
 
     @Environment(AppData.self) private var data
+    @Environment(Router.self) private var router
+    @Environment(TaskGuide.self) private var guide
     @Environment(\.dismiss) private var dismiss
     @State private var side: OrderSide
     @State private var type: OrderType = .market
@@ -25,12 +27,14 @@ struct OrderScreen: View {
 
     var body: some View {
         let instrumentQ = data.instrument(target.instrumentId)
-        let quoteQ = instrumentQ.data.map { data.quote($0.symbol) }
+        let option = instrumentQ.data?.option
+        let quoteQ = option == nil ? instrumentQ.data.map { data.quote($0.symbol) } : nil
+        let optionQ = option != nil ? instrumentQ.data.map { data.optionDetail($0.symbol) } : nil
 
         NavigationStack {
             Group {
                 if let item = instrumentQ.data {
-                    form(item: item, quote: quoteQ?.data)
+                    form(item: item, quote: quoteQ?.data, optionDetail: optionQ?.data?.withLive(data.live.option(item.symbol)))
                 } else {
                     Color.clear
                 }
@@ -49,8 +53,14 @@ struct OrderScreen: View {
                 }
             }
         }
-        .observe(instrumentQ, data.portfolio, data.positions)
+        .guideBoundary()
+        .onChange(of: type) { _, value in
+            if guide.active?.step == .orderLimit, value == .limit { guide.advance(.orderSubmit) }
+        }
+        .observe(instrumentQ, data.portfolio, data.positions, data.entitlements)
         .observe(quoteQ, every: .seconds(15))
+        .observe(optionQ, every: .seconds(10))
+        .liveSymbols(instrumentQ.data.map { [$0.symbol] } ?? [])
         .sheet(isPresented: Binding(get: { rejection != nil }, set: { if !$0 { rejection = nil } })) {
             OrderRejectedSheet(reason: rejection ?? "") { rejection = nil }
         }
@@ -65,19 +75,32 @@ struct OrderScreen: View {
         limitInput.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: ",", with: ".")
     }
 
-    private func form(item: InstrumentView, quote: QuoteView?) -> some View {
+    private func form(item: InstrumentView, quote: QuoteView?, optionDetail: OptionDetailView?) -> some View {
+        let option = item.option
+        let optionPrice = (side == .buy ? optionDetail?.ask : optionDetail?.bid)?.value ?? 0
         let calc = OrderMath(
             side: side,
             type: type,
-            lastPrice: quote?.price.value ?? 0,
+            lastPrice: option != nil ? optionPrice : data.live.price(item.symbol)?.price ?? quote?.price.value ?? 0,
             limit: limit,
             bucket: (data.portfolio.data?.byCurrency ?? []).first { $0.currency == item.currency },
             position: (data.positions.data ?? []).first { $0.instrumentId == target.instrumentId },
-            rawQty: Int(qtyText) ?? 0
+            rawQty: Int(qtyText) ?? 0,
+            multiplier: Decimal(item.multiplier ?? 1),
+            option: option != nil
         )
         let sym = Fmt.currencySymbol(item.currency)
         let money = { (n: Decimal) in sym + Fmt.number(n) }
-        let qtyHint = side == .buy
+        let position = (data.positions.data ?? []).first { $0.instrumentId == target.instrumentId }
+        let optionLimit = data.entitlements.data?.options.limit
+        let quota: (left: Int, total: Int)? = option != nil && side == .buy && optionLimit != nil
+            ? (max(0, optionLimit! - (data.entitlements.data?.options.used ?? 0)), optionLimit!)
+            : nil
+        let qtyHint = option != nil
+            ? side == .buy
+                ? t("options.cashHint", ["cash": sym + Fmt.number(calc.cash, 0), "max": Fmt.number(Decimal(calc.maxQty), 0)])
+                : t("options.ownedHint", ["count": calc.sellable.int], count: calc.sellable.int)
+            : side == .buy
             ? t("order.cashHint", ["cash": money(calc.cash), "max": calc.maxQty], count: calc.maxQty)
             : calc.sellable < calc.owned
                 ? t("order.sellableHint", ["available": Fmt.number(calc.sellable, 0), "qty": Fmt.number(calc.owned, 0)])
@@ -85,12 +108,15 @@ struct OrderScreen: View {
 
         return ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Picker("", selection: $side) {
-                    Text(t("common.buy")).tag(OrderSide.buy)
-                    Text(t("common.sell")).tag(OrderSide.sell)
+                if option == nil {
+                    TipCard(screen: .order)
+                    Picker("", selection: $side) {
+                        Text(t("common.buy")).tag(OrderSide.buy)
+                        Text(t("common.sell")).tag(OrderSide.sell)
+                    }
+                    .pickerStyle(.segmented)
+                    .controlSize(.large)
                 }
-                .pickerStyle(.segmented)
-                .controlSize(.large)
 
                 VStack(spacing: 0) {
                     OrderRow(label: t("order.orderType")) {
@@ -100,6 +126,7 @@ struct OrderScreen: View {
                         }
                         .pickerStyle(.segmented)
                         .frame(width: 152)
+                        .guideTarget(.orderLimit, shape: .segment)
                     }
                     OrderRow(label: t("order.duration"), hint: tif == .day ? t("order.dayHint") : t("order.gtcHint")) {
                         Picker("", selection: $tif) {
@@ -109,11 +136,11 @@ struct OrderScreen: View {
                         .pickerStyle(.segmented)
                         .frame(width: 152)
                     }
-                    OrderRow(label: t("order.quantity"), hint: qtyHint, hintError: calc.overLimit) {
+                    OrderRow(label: option != nil ? t("options.contractsLabel") : t("order.quantity"), hint: qtyHint, hintError: calc.overLimit) {
                         QuantityStepper(text: $qtyText, qty: calc.qty, cap: calc.cap, focused: $focused, field: .quantity)
                     }
                     if type == .limit {
-                        OrderRow(label: t("order.limitPrice"), hint: t("order.last", ["price": calc.lastPrice > 0 ? money(calc.lastPrice) : "—"])) {
+                        OrderRow(label: option != nil ? t("options.limitPremium") : t("order.limitPrice"), hint: option != nil ? t("options.perShare") : t("order.last", ["price": calc.lastPrice > 0 ? money(calc.lastPrice) : "—"])) {
                             HStack(spacing: 4) {
                                 Text(sym).font(.system(size: 17)).foregroundStyle(Palette.muted)
                                 TextField("0", text: $limitInput)
@@ -127,20 +154,37 @@ struct OrderScreen: View {
                             .background(Palette.surface, in: .rect(cornerRadius: Radius.control))
                             .overlay(RoundedRectangle(cornerRadius: Radius.control).stroke(Palette.border))
                         }
+                        .guideSafe()
                     }
                 }
 
                 MarketClosedCard()
 
                 VStack(spacing: 0) {
-                    SummaryRow(label: t("order.estimated"), value: money(calc.notional))
-                    SummaryRow(label: t("order.commission", ["rate": Fmt.pct(Fmt.number(AppConstants.commissionRate * 100))]), value: money(calc.commission), border: true)
-                    SummaryRow(label: side == .buy ? t("order.totalPay") : t("order.netProceeds"), value: money(calc.total), strong: true)
+                    if option != nil {
+                        SummaryRow(label: t("options.premiumLine", ["price": money(calc.refPrice), "qty": Fmt.number(Decimal(calc.qty), 0)]), value: money(calc.notional))
+                        SummaryRow(label: t("options.commissionLine", ["qty": Fmt.number(Decimal(calc.qty), 0)]), value: side == .buy ? money(calc.commission) : Fmt.minus + money(calc.commission), border: true)
+                        SummaryRow(label: side == .buy ? t("order.totalPay") : t("options.estimatedProceeds"), value: money(calc.total), strong: true)
+                    } else {
+                        SummaryRow(label: t("order.estimated"), value: money(calc.notional))
+                        SummaryRow(label: t("order.commission", ["rate": Fmt.pct(Fmt.number(AppConstants.commissionRate * 100))]), value: money(calc.commission), border: true)
+                        SummaryRow(label: side == .buy ? t("order.totalPay") : t("order.netProceeds"), value: money(calc.total), strong: true)
+                    }
                 }
                 .padding(.horizontal, 16)
                 .background(Palette.surface, in: .rect(cornerRadius: Radius.card))
 
-                Text(type == .market ? t("order.marketNote") : side == .buy ? t("order.limitBuyNote") : t("order.limitSellNote"))
+                if let option, side == .buy {
+                    OptionBuyRiskBox(underlying: option.underlying, isCall: option.type == .call, breakEven: money(OptionFmt.breakEven(option, premium: calc.refPrice)), maxLoss: money(calc.total))
+                }
+                if option != nil, side == .sell, let position {
+                    let paid = position.avgCost.value * calc.multiplier * Decimal(calc.qty) + AppConstants.optionCommission * Decimal(calc.qty)
+                    OptionCloseResultBox(paid: money(paid), result: calc.total - paid, quantity: calc.qty)
+                }
+
+                Text(option != nil
+                    ? side == .sell ? t("options.indicativeLong") : type == .limit ? t("options.limitBuyNote", ["price": money(calc.refPrice)]) : t("options.marketNote")
+                    : type == .market ? t("order.marketNote") : side == .buy ? t("order.limitBuyNote") : t("order.limitSellNote"))
                     .textStyle(.caption, color: Palette.muted)
             }
             .padding(.horizontal, 16)
@@ -149,19 +193,37 @@ struct OrderScreen: View {
         .toolbar {
             ToolbarItem(placement: .principal) {
                 VStack(spacing: 0) {
-                    Text(t("order.title", ["symbol": item.symbol])).font(.headline)
-                    Text(t("order.lastPrice", ["price": calc.lastPrice > 0 ? money(calc.lastPrice) : "—"]))
+                    Text(option.map { side == .sell ? t("options.closeTitle", ["title": OptionFmt.title($0)]) : OptionFmt.title($0) } ?? t("order.title", ["symbol": item.symbol]))
+                        .font(.headline)
+                        .lineLimit(1)
+                    Text(option != nil
+                        ? t(side == .buy ? "options.askPrice" : "options.bidPrice", ["price": optionPrice > 0 ? money(optionPrice) : "—"])
+                        : t("order.lastPrice", ["price": calc.lastPrice > 0 ? money(calc.lastPrice) : "—"]))
                         .textStyle(.caption, color: Palette.muted, tabular: true)
                 }
             }
         }
         .safeAreaInset(edge: .bottom) {
-            PrimaryButton(
-                title: side == .buy ? t("order.submitBuy") : t("order.submitSell"),
-                loading: submitting,
-                disabled: !(calc.qty >= 1 && !calc.overLimit && !(type == .limit && !((limit ?? 0) > 0)))
-            ) {
-                Task { await submit(qty: calc.qty) }
+            VStack(spacing: 12) {
+                if let quota {
+                    QuotaPips(
+                        left: quota.left,
+                        total: quota.total,
+                        label: quota.left > 0 ? t("pro.quota.optionsLeft", ["count": quota.left], count: quota.left) : t("pro.quota.optionsUsed", ["total": quota.total])
+                    )
+                }
+                if let quota, quota.left == 0 {
+                    PrimaryButton(title: t("pro.quota.optionsUnlimited")) { router.showPaywall() }
+                } else {
+                    PrimaryButton(
+                        title: side == .buy ? t("order.submitBuy") : t("order.submitSell"),
+                        loading: submitting,
+                        disabled: !(calc.qty >= 1 && !calc.overLimit && !(type == .limit && !((limit ?? 0) > 0)))
+                    ) {
+                        Task { await submit(qty: calc.qty, option: option != nil) }
+                    }
+                    .guideTarget(.orderSubmit, tint: .light)
+                }
             }
             .padding(.horizontal, 16)
             .padding(.top, 12)
@@ -169,7 +231,7 @@ struct OrderScreen: View {
         }
     }
 
-    private func submit(qty: Int) async {
+    private func submit(qty: Int, option: Bool) async {
         guard !submitting else { return }
         submitting = true
         defer { submitting = false }
@@ -186,14 +248,44 @@ struct OrderScreen: View {
                 rejection = order.rejectReason.map(OrderScreen.reasonText) ?? ""
                 return
             }
+            if let g = guide.active, g.step == .orderSubmit, g.side == side, g.orderType == nil || g.orderType == type {
+                let positions = data.positions.data ?? []
+                let owned = positions.first { $0.instrumentId == target.instrumentId }?.quantity.value ?? 0
+                var ok = true
+                if g.type == "BUY_MORE" { ok = owned > 0 }
+                if g.type == "PARTIAL_SELL" { ok = Decimal(qty) < owned }
+                if g.type == "DIVERSIFY" {
+                    let held = positions.filter { $0.quantity.value > 0 }.count
+                    let after = held + (owned > 0 ? 0 : 1)
+                    let need = g.count ?? 3
+                    if after < need {
+                        guide.clear()
+                        ToastCenter.shared.show(t("order.diversifyProgress", ["after": after, "need": need]))
+                        dismiss()
+                        return
+                    }
+                }
+                if ok {
+                    dismiss()
+                    Task {
+                        try? await Task.sleep(for: .milliseconds(450))
+                        guide.finish()
+                    }
+                    return
+                }
+            }
             if order.status == .filled {
-                ToastCenter.shared.show(t(side == .buy ? "order.buyFilled" : "order.sellFilled", ["qty": qty], count: qty))
+                let key = option ? (side == .buy ? "options.buyFilled" : "options.sellFilled") : (side == .buy ? "order.buyFilled" : "order.sellFilled")
+                ToastCenter.shared.show(t(key, ["qty": qty], count: qty))
             } else {
                 ToastCenter.shared.show(t("order.submitted"))
             }
             dismiss()
         } catch let error as APIError {
-            if error.status == 429 {
+            if let feature = ProError.feature(of: error) {
+                data.entitlements.invalidate()
+                router.showPro(feature)
+            } else if error.status == 429 {
                 ToastCenter.shared.show(t("order.rateLimited"))
             } else if error.body.contains("Option has expired") {
                 ToastCenter.shared.show(t("options.expired"))
@@ -216,6 +308,7 @@ struct OrderScreen: View {
 }
 
 struct OrderMath {
+    let multiplier: Decimal
     let lastPrice: Decimal
     let refPrice: Decimal
     let cash: Decimal
@@ -229,13 +322,14 @@ struct OrderMath {
     let total: Decimal
     let overLimit: Bool
 
-    init(side: OrderSide, type: OrderType, lastPrice: Decimal, limit: Decimal?, bucket: CurrencyBucket?, position: PositionView?, rawQty: Int) {
+    init(side: OrderSide, type: OrderType, lastPrice: Decimal, limit: Decimal?, bucket: CurrencyBucket?, position: PositionView?, rawQty: Int, multiplier: Decimal = 1, option: Bool = false) {
+        self.multiplier = multiplier
         self.lastPrice = lastPrice
         refPrice = type == .limit && (limit ?? 0) > 0 ? limit! : lastPrice
         cash = (bucket?.cash.value ?? 0) - (bucket?.reserved.value ?? 0)
         owned = position?.quantity.value ?? 0
         sellable = position?.available?.value ?? owned
-        let unitCost = refPrice * (1 + AppConstants.commissionRate)
+        let unitCost = option ? refPrice * multiplier + AppConstants.optionCommission : refPrice * (1 + AppConstants.commissionRate)
         if side == .buy {
             maxQty = refPrice > 0 ? max(0, (cash / unitCost).floored.int) : 0
         } else {
@@ -244,8 +338,8 @@ struct OrderMath {
         let limitKnown = side == .sell || refPrice > 0
         cap = limitKnown ? max(1, maxQty) : nil
         qty = cap.map { min(rawQty, $0) } ?? rawQty
-        notional = refPrice * Decimal(qty)
-        commission = notional * AppConstants.commissionRate
+        notional = refPrice * Decimal(qty) * multiplier
+        commission = option ? AppConstants.optionCommission * Decimal(qty) : notional * AppConstants.commissionRate
         total = side == .buy ? notional + commission : notional - commission
         overLimit = limitKnown && qty > maxQty
     }

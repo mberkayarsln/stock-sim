@@ -15,6 +15,7 @@ struct PriceChart: View {
     static let axisGutter: CGFloat = 56
 
     @State private var rawSelection: Int?
+    @State private var plotWidth: CGFloat = 0
 
     var body: some View {
         if candles.isEmpty {
@@ -46,6 +47,7 @@ struct PriceChart: View {
 
             HStack(spacing: 0) {
                 chart(lineColor: lineColor, lower: lower, upper: upper)
+                    .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { plotWidth = $0 }
                 Spacer(minLength: 0)
             }
             .padding(.trailing, PriceChart.axisGutter)
@@ -70,6 +72,8 @@ struct PriceChart: View {
 
     private func chart(lineColor: Color, lower: Double, upper: Double) -> some View {
         let count = candles.count
+        let bodyWidth = max(1, plotWidth / CGFloat(max(count, 1)) * 0.7)
+        let minBody = (upper - lower) / Double(height)
         let xDomain: ClosedRange<Double> = kind == .candle ? -0.5...Double(count) - 0.5 : 0...Double(max(count - 1, 1))
         return Chart {
             switch kind {
@@ -85,11 +89,12 @@ struct PriceChart: View {
                     RuleMark(x: .value("i", index), yStart: .value("l", candle.l.value.double), yEnd: .value("h", candle.h.value.double))
                         .foregroundStyle(color)
                         .lineStyle(StrokeStyle(lineWidth: 1))
+                    let body = candleBody(candle, minimum: minBody, lower: lower, upper: upper)
                     RectangleMark(
                         x: .value("i", index),
-                        yStart: .value("o", candle.o.value.double),
-                        yEnd: .value("c", candle.c.value.double),
-                        width: .ratio(0.6)
+                        yStart: .value("o", body.lowerBound),
+                        yEnd: .value("c", body.upperBound),
+                        width: .fixed(bodyWidth)
                     )
                     .foregroundStyle(color)
                 }
@@ -120,6 +125,14 @@ struct PriceChart: View {
             .allowsHitTesting(false)
         }
     }
+}
+
+private func candleBody(_ candle: CandleView, minimum: Double, lower: Double, upper: Double) -> ClosedRange<Double> {
+    let low = min(candle.o.value.double, candle.c.value.double)
+    let high = max(candle.o.value.double, candle.c.value.double)
+    guard high - low < minimum else { return low...high }
+    let start = min(max((low + high) / 2 - minimum / 2, lower), upper - minimum)
+    return start...(start + minimum)
 }
 
 private struct ScrubDateLabel: View {

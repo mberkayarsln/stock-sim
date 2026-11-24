@@ -35,6 +35,7 @@ struct HomeScreen: View {
     @Environment(AppData.self) private var data
     @Environment(AuthStore.self) private var auth
     @Environment(Router.self) private var router
+    @Environment(TaskGuide.self) private var guide
     @AppStorage("home.changeRange") private var range: ChangeRange = .start
 
     var body: some View {
@@ -44,7 +45,12 @@ struct HomeScreen: View {
         let hasOptions = positions.contains { $0.option != nil }
 
         List {
+            TipCard(screen: .home)
+                .padding(.horizontal, 16)
+                .padding(.top, 8)
+                .plainRow()
             equitySection(portfolio: portfolio, positions: positions)
+            LeaderboardHomeCard().plainRow()
             cashRows(portfolio: portfolio, positions: positionsQ)
             holdings(positionsQ)
             lists
@@ -63,10 +69,12 @@ struct HomeScreen: View {
         .observe(portfolio, data.baselines, data.watchlist, data.notifications, data.profile)
         .observe(positionsQ, every: hasOptions ? .seconds(30) : nil)
         .observe(data.baselines, every: .seconds(600))
+        .liveSymbols(positions.map(\.symbol))
     }
 
     private func price(_ p: PositionView) -> Decimal? {
-        p.price?.value
+        if p.option != nil { return data.live.option(p.symbol)?.mark ?? p.price?.value }
+        return data.live.price(p.symbol)?.price ?? p.price?.value
     }
 
     @ToolbarContentBuilder
@@ -77,7 +85,7 @@ struct HomeScreen: View {
         .hiddenSharedBackground()
         ToolbarItem(placement: .topBarTrailing) {
             let unread = (data.notifications.data ?? []).contains { !$0.read }
-            Button {} label: {
+            Button { router.push(.notifications) } label: {
                 Image(systemName: "bell")
                     .overlay(alignment: .topTrailing) {
                         if unread {
@@ -88,6 +96,7 @@ struct HomeScreen: View {
                     }
             }
             .tint(Palette.text)
+            .tourTarget(.bell)
             .accessibilityLabel(t("notifications.title"))
         }
     }
@@ -146,6 +155,7 @@ struct HomeScreen: View {
                 .buttonStyle(.plain)
             }
         }
+        .tourTarget(.equity)
         .padding(.horizontal, 16)
         .padding(.top, 20)
         .padding(.bottom, 16)
@@ -156,11 +166,12 @@ struct HomeScreen: View {
     private func cashRows(portfolio: Query<PortfolioSummary>, positions: Query<[PositionView]>) -> some View {
         let buckets = portfolio.data?.byCurrency ?? []
         let totals = PortfolioTotals(positions.data ?? [], price: price)
-        ForEach(buckets, id: \.currency) { bucket in
+        ForEach(Array(buckets.enumerated()), id: \.element.currency) { index, bucket in
             SummaryLine(
                 title: t("currency.\(bucket.currency)"),
                 subtitle: t("home.cash"),
-                value: Fmt.currencySymbol(bucket.currency) + Fmt.number(bucket.cash.value)
+                value: Fmt.currencySymbol(bucket.currency) + Fmt.number(bucket.cash.value),
+                tour: index == 0 ? .cash : nil
             ) {
                 CurrencyFlag(currency: bucket.currency, size: 36)
             }
@@ -212,11 +223,19 @@ struct HomeScreen: View {
             .padding(.horizontal, 24)
             .plainRow()
         } else {
+            let pulseId = guide.active.flatMap { g in
+                g.step == .pickStock && g.startsFromHoldings
+                    ? positions.first { $0.option == nil && (g.type != "PARTIAL_SELL" || $0.quantity.value >= 2) }?.instrumentId
+                    : nil
+            }
             ForEach(positions) { position in
                 PositionRow(position: position, price: price(position))
                     .contentShape(Rectangle())
+                    .guideTarget(.pickStock, when: position.instrumentId == pulseId, shape: .rounded(12), outset: CGSize(width: 10, height: 10))
                     .onTapGesture {
-                        if position.option == nil {
+                        if position.option != nil {
+                            router.contract = ContractTarget(occ: position.symbol)
+                        } else {
                             router.openInstrument(id: position.instrumentId, symbol: position.symbol)
                         }
                     }
@@ -254,6 +273,8 @@ struct HomeScreen: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
+        .contentShape(Rectangle())
+        .onTapGesture { router.push(.watchlist) }
         .overlay(alignment: .top) { Hairline() }
         .overlay(alignment: .bottom) { Hairline() }
         .padding(.bottom, 24)
@@ -292,6 +313,7 @@ private struct SummaryLine<Icon: View>: View {
     let title: String
     let subtitle: String
     let value: String
+    var tour: TourTarget?
     @ViewBuilder let icon: () -> Icon
 
     var body: some View {
@@ -305,6 +327,7 @@ private struct SummaryLine<Icon: View>: View {
             Text(value).textStyle(.bodyMedium, tabular: true)
         }
         .frame(height: 60)
+        .tourTarget(tour)
         .padding(.horizontal, 16)
         .plainRow()
     }

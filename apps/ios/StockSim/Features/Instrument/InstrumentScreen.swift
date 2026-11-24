@@ -6,9 +6,12 @@ struct InstrumentScreen: View {
 
     @Environment(AppData.self) private var data
     @Environment(Router.self) private var router
+    @Environment(TaskGuide.self) private var guide
     @State private var timeframe: Timeframe = .day
     @State private var chartKind: ChartKind = .line
     @State private var scrub: Int?
+    @State private var tradeHeight: CGFloat = 50
+    @State private var liveSeries: (base: [CandleView], candles: [CandleView])?
 
     var body: some View {
         let instrumentQ = data.instrument(id)
@@ -28,15 +31,43 @@ struct InstrumentScreen: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             if let item {
-                ToolbarItem(placement: .topBarTrailing) { WatchButton(item: item) }
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    let hasAlerts = !(data.alerts(id).data ?? []).isEmpty
+                    Button { router.alert = AlertTarget(instrumentId: id, symbol: item.symbol) } label: {
+                        Image(systemName: hasAlerts ? "bell.fill" : "bell")
+                    }
+                    .tint(Palette.brand)
+                    WatchButton(item: item)
+                }
             }
         }
         .safeAreaInset(edge: .bottom) {
             if let item { tradeBar(item) }
         }
-        .observe(instrumentQ, data.positions)
+        .observe(instrumentQ, data.positions, data.alerts(id))
+        .liveSymbols(marketSymbol.map { [$0] } ?? [])
+        .onChange(of: data.live.price(marketSymbol)) { _, live in
+            guard let base = candlesQ?.data, let live else { return }
+            let current = liveSeries.flatMap { $0.base == base ? $0.candles : nil } ?? base
+            liveSeries = (base, LiveCandles.apply(current, live, timeframe))
+        }
         .observe(quoteQ, every: .seconds(15))
         .observe(candlesQ, every: timeframe == .day ? .seconds(300) : nil)
+        .onChange(of: item?.type == .option || OptionFmt.isOccSymbol(item?.symbol ?? symbol)) { _, isOption in
+            guard isOption, let occ = item?.symbol ?? symbol else { return }
+            router.paths[router.tab]?.removeLast()
+            router.contract = ContractTarget(occ: occ)
+        }
+        .onChange(of: item?.id, initial: true) { _, loaded in
+            guard loaded != nil, let g = guide.active, g.step == .pickStock else { return }
+            switch g.type {
+            case "VIEW_DETAIL": guide.finish()
+            case "WATCH_ADD": guide.advance(.watchStar)
+            case "TOGGLE_CHART": guide.advance(.chartToggle)
+            case "CHANGE_TIMEFRAME": guide.advance(.timeframe)
+            default: if g.isOrderTask { guide.advance(.tradeButton) }
+            }
+        }
         .onChange(of: candlesQ?.isSuccess ?? false) { _, ready in
             guard ready, let marketSymbol else { return }
             for tf in Timeframe.allCases { data.candles(marketSymbol, tf).load() }
@@ -56,10 +87,11 @@ struct InstrumentScreen: View {
     }
 
     private func content(item: InstrumentView, candlesQ: Query<[CandleView]>?, quote: QuoteView?) -> some View {
-        let candles = candlesQ?.data ?? []
+        let base = candlesQ?.data ?? []
+        let candles = liveSeries.flatMap { $0.base == base ? $0.candles : nil } ?? base
         let sym = Fmt.currencySymbol(item.currency)
         let scrubbed = scrub.flatMap { $0 < candles.count ? candles[$0] : nil }
-        let price = scrubbed?.c.value ?? quote?.price.value ?? candles.last?.c.value
+        let price = scrubbed?.c.value ?? data.live.price(item.symbol)?.price ?? quote?.price.value ?? candles.last?.c.value
         let first = candles.first?.c.value
         let change = first.flatMap { f in price.map { $0 - f } }
         let changePct = first.flatMap { f in change.flatMap { Fmt.percentChange($0, of: f) } }
@@ -117,8 +149,21 @@ struct InstrumentScreen: View {
                     }
                 }
                 .pickerStyle(.segmented)
+                .overlay {
+                    GeometryReader { proxy in
+                        let count = CGFloat(Timeframe.allCases.count)
+                        let index = CGFloat(Timeframe.allCases.firstIndex(of: .year) ?? 0)
+                        Color.clear
+                            .frame(width: proxy.size.width / count, height: proxy.size.height)
+                            .guideTarget(.timeframe, shape: .segment, outset: CGSize(width: -2, height: -2))
+                            .offset(x: proxy.size.width / count * index)
+                    }
+                    .allowsHitTesting(false)
+                }
                 Button {
+                    let wasLine = chartKind == .line
                     chartKind = chartKind == .candle ? .line : .candle
+                    if let g = guide.active, g.type == "TOGGLE_CHART", g.step == .chartToggle, wasLine { guide.finish() }
                 } label: {
                     Image(systemName: chartKind == .candle ? "chart.xyaxis.line" : "chart.bar.xaxis")
                         .font(.system(size: 14, weight: .semibold))
@@ -128,10 +173,14 @@ struct InstrumentScreen: View {
                 .buttonBorderShape(.capsule)
                 .tint(Palette.muted)
                 .accessibilityLabel(chartKind == .candle ? "Line" : "Candle")
+                .guideTarget(.chartToggle, shape: .capsule)
             }
             .padding(.horizontal, 16)
             .padding(.top, 12)
-            .onChange(of: timeframe) { scrub = nil }
+            .onChange(of: timeframe) { _, tf in
+                scrub = nil
+                if let g = guide.active, g.type == "CHANGE_TIMEFRAME", g.step == .timeframe, tf == .year { guide.finish() }
+            }
 
             LazyVGrid(columns: [GridItem(.flexible(), alignment: .leading), GridItem(.flexible(), alignment: .leading)], alignment: .leading, spacing: 16) {
                 Stat(label: t("instrument.range\(timeframe.rawValue)"), value: low.flatMap { l in high.map { "\(sym)\(Fmt.number(l)) – \(sym)\(Fmt.number($0))" } } ?? "—")
@@ -144,7 +193,12 @@ struct InstrumentScreen: View {
             .padding(.horizontal, 16)
             .padding(.top, 24)
 
+            TipCard(screen: .instrument)
+                .padding(.horizontal, 16)
+                .padding(.top, 24)
+
             MarketClosedCard(margin: EdgeInsets(top: 24, leading: 16, bottom: 0, trailing: 16))
+            InsightCard(symbol: item.symbol)
         }
         .padding(.bottom, 8)
     }
@@ -152,14 +206,38 @@ struct InstrumentScreen: View {
     private func tradeBar(_ item: InstrumentView) -> some View {
         let positionQty = (data.positions.data ?? []).first { $0.instrumentId == id }?.quantity.value ?? 0
         return HStack(spacing: 8) {
-            SecondaryButton { router.openOrder(id, side: .sell) } label: { Text(t("common.sell")) }
+            SecondaryButton { openOrder(.sell) } label: { Text(t("common.sell")) }
                 .disabled(positionQty <= 0)
-            PrimaryButton(title: t("common.buy")) { router.openOrder(id, side: .buy) }
+                .guideTarget(.tradeButton, when: guide.active?.side == .sell)
+            PrimaryButton(title: t("common.buy")) { openOrder(.buy) }
+                .guideTarget(.tradeButton, when: guide.active?.side == .buy, tint: .light)
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { tradeHeight = $0 }
+            if item.type == .stock || item.type == .etf {
+                Menu {
+                    Button(t("options.title"), systemImage: "list.bullet.rectangle") {
+                        router.push(.optionChain(symbol: item.symbol))
+                    }
+                } label: {
+                    Image(systemName: "ellipsis")
+                        .font(.system(size: 17, weight: .semibold))
+                        .foregroundStyle(Palette.text)
+                        .frame(width: tradeHeight, height: tradeHeight)
+                        .contentShape(Circle())
+                }
+                .menuStyle(.button)
+                .buttonStyle(.plain)
+                .circleSurface()
+                .accessibilityLabel(t("options.moreActions"))
+            }
         }
-        .padding(.horizontal, 16)
-        .padding(.top, 12)
-        .padding(.bottom, 8)
-        .background(.bar)
+        .bottomBar()
+    }
+
+    private func openOrder(_ side: OrderSide) {
+        if let g = guide.active, g.step == .tradeButton, g.side == side {
+            guide.advance(g.orderType == .limit ? .orderLimit : .orderSubmit)
+        }
+        router.openOrder(id, side: side)
     }
 
     private func formatVolume(_ v: Decimal, _ sym: String) -> String {
@@ -186,6 +264,7 @@ private struct Stat: View {
 private struct WatchButton: View {
     let item: InstrumentView
     @Environment(AppData.self) private var data
+    @Environment(TaskGuide.self) private var guide
 
     var body: some View {
         let watched = (data.watchlist.data ?? []).contains { $0.id == item.id }
@@ -196,6 +275,7 @@ private struct WatchButton: View {
                         try await data.removeWatch(item.id)
                     } else {
                         try await data.addWatch(item)
+                        if let g = guide.active, g.type == "WATCH_ADD", g.step == .watchStar { guide.finish() }
                     }
                 } catch {
                     ToastCenter.shared.show(t(watched ? "watchlist.removeFailed" : "watchlist.addFailed"))
@@ -203,6 +283,7 @@ private struct WatchButton: View {
             }
         } label: {
             Image(systemName: watched ? "star.fill" : "star")
+                .guideTarget(.watchStar, shape: .circle(36), outset: CGSize(width: 12, height: 12))
         }
         .tint(Palette.brand)
         .sensoryFeedback(.selection, trigger: watched)

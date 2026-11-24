@@ -58,6 +58,21 @@ enum OptionFmt {
         "\(terms.underlying) \(contractLabel(terms))"
     }
 
+    static func daysToExpiration(_ expiration: String, now: Date = Date()) -> Int {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "America/New_York")!
+        let today = calendar.dateComponents([.year, .month, .day], from: now)
+        let parts = expiration.split(separator: "-").compactMap { Int($0) }
+        guard parts.count == 3, let y = today.year, let m = today.month, let d = today.day else { return 0 }
+        var utc = Calendar(identifier: .gregorian)
+        utc.timeZone = TimeZone(identifier: "UTC")!
+        guard
+            let start = utc.date(from: DateComponents(year: y, month: m, day: d)),
+            let end = utc.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2]))
+        else { return 0 }
+        return max(0, Int((end.timeIntervalSince(start) / 86_400).rounded()))
+    }
+
     static func breakEven(_ terms: OptionTerms, premium: Decimal) -> Decimal {
         terms.type == .call ? terms.strike.value + premium : terms.strike.value - premium
     }
