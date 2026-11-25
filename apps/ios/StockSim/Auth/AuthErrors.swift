@@ -27,6 +27,11 @@ enum AuthErrors {
         return nil
     }
 
+    static func isPermanent(_ error: Error) -> Bool {
+        guard let status = status(of: error) else { return false }
+        return (400..<500).contains(status) && status != 408 && status != 429
+    }
+
     static func isCancel(_ error: Error) -> Bool {
         if let auth = error as? ASAuthorizationError, auth.code == .canceled { return true }
         if let web = error as? ASWebAuthenticationSessionError, web.code == .canceledLogin { return true }

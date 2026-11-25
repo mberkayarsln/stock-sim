@@ -187,7 +187,7 @@ final class AppData {
     @discardableResult
     func syncPro() async throws -> ProStatus {
         let status: ProStatus = try await api.post("/billing/sync", body: Empty())
-        queries.invalidate("entitlements")
+        await entitlements.reload()
         return status
     }
 

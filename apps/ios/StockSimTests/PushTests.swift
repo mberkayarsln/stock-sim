@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 @testable import StockSim
 
@@ -8,5 +9,32 @@ struct PushTests {
         #expect(PushTarget(userInfo: ["type": "order"]) == .order)
         #expect(PushTarget(userInfo: ["body": ["type": "priceAlert", "symbol": "AAPL"]]) == nil)
         #expect(PushTarget(userInfo: [:]) == nil)
+    }
+
+    @Test func installationIdReusesTheExpoKeychainEntry() throws {
+        let suite = "installation-\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        let installation = InstallationId(service: suite, defaults: defaults)
+        defer {
+            installation.remove()
+            defaults.removePersistentDomain(forName: suite)
+        }
+        defaults.set("OWN-ID", forKey: InstallationId.defaultsKey)
+        installation.store("EXPO-ID")
+        #expect(installation.value() == "expo-id")
+    }
+
+    @Test func installationIdIsStableAndSurvivesClearedDefaults() throws {
+        let suite = "installation-\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        let installation = InstallationId(service: suite, defaults: defaults)
+        defer {
+            installation.remove()
+            defaults.removePersistentDomain(forName: suite)
+        }
+        let first = installation.value()
+        defaults.removePersistentDomain(forName: suite)
+        #expect(installation.value() == first)
+        #expect(first == first.lowercased())
     }
 }

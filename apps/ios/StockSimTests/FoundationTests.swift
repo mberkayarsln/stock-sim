@@ -1,4 +1,5 @@
 import Foundation
+import Supabase
 import Testing
 @testable import StockSim
 
@@ -107,6 +108,21 @@ struct DecimalStringTests {
     }
 }
 
+struct SignUpOutcomeTests {
+    private func outcome(_ identities: String) throws -> SignUpOutcome {
+        let json = """
+        {"id":"7d3d5d96-b309-4211-8d9b-481e5ae55f43","aud":"authenticated","email":"a@example.com","app_metadata":{},"user_metadata":{},"created_at":"2026-11-25T12:00:00Z","updated_at":"2026-11-25T12:00:00Z"\(identities)}
+        """
+        return SignUpOutcome(try AuthClient.Configuration.jsonDecoder.decode(AuthResponse.self, from: Data(json.utf8)))
+    }
+
+    @Test func emptyIdentitiesMeanTheAddressIsTaken() throws {
+        #expect(try outcome(",\"identities\":[]") == .alreadyRegistered)
+        #expect(try outcome(",\"identities\":[{\"id\":\"1\",\"identity_id\":\"7d3d5d96-b309-4211-8d9b-481e5ae55f44\",\"user_id\":\"7d3d5d96-b309-4211-8d9b-481e5ae55f43\",\"provider\":\"email\"}]") == .needsCode)
+        #expect(try outcome("") == .needsCode)
+    }
+}
+
 struct LegacyStorageTests {
     @Test func readsInlineAndFileValues() throws {
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
@@ -122,6 +138,19 @@ struct LegacyStorageTests {
         #expect(storage.value(for: "missing") == nil)
         let json = try #require(storage.value(for: sessionKey))
         #expect(LegacyStorage.refreshToken(fromSession: json) == "r123")
+    }
+
+    @Test func onlyRejectedTokensEndTheMigration() throws {
+        func error(_ status: Int) throws -> AuthError {
+            let url = try #require(URL(string: "https://example.com"))
+            let response = try #require(HTTPURLResponse(url: url, statusCode: status, httpVersion: nil, headerFields: nil))
+            return .api(message: "", errorCode: .unknown, underlyingData: Data(), underlyingResponse: response)
+        }
+        #expect(AuthErrors.isPermanent(try error(400)))
+        #expect(AuthErrors.isPermanent(try error(403)))
+        #expect(!AuthErrors.isPermanent(try error(429)))
+        #expect(!AuthErrors.isPermanent(try error(503)))
+        #expect(!AuthErrors.isPermanent(URLError(.notConnectedToInternet)))
     }
 
     @Test func md5MatchesAsyncStorage() {

@@ -7,6 +7,7 @@ struct RootView: View {
     @Environment(Router.self) private var router
     @Environment(TaskGuide.self) private var guide
     @Environment(TourStore.self) private var tour
+    @Environment(\.scenePhase) private var scenePhase
     @State private var onboarded: String?
 
     private static func onboardingKey(_ userId: String) -> String { "onboarding_done:\(userId)" }
@@ -49,7 +50,10 @@ struct RootView: View {
             data.live.start(token: auth.isSignedIn ? auth.session?.accessToken : nil)
         }
         .task(id: auth.isSignedIn ? auth.session?.user.id : nil) {
-            await Billing.identify(auth.isSignedIn ? auth.session?.user.id.uuidString : nil)
+            await Billing.identify(auth.isSignedIn ? auth.session?.user.id : nil)
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { Task { await auth.retryMigration() } }
         }
         .onChange(of: auth.session?.user.id) {
             data.reset()

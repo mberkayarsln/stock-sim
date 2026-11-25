@@ -15,6 +15,7 @@ final class AuthStore {
     private(set) var loading = true
     var recovering = false
     @ObservationIgnored private var started = false
+    @ObservationIgnored private var migrating = false
 
     init(client: SupabaseClient? = nil) {
         let supabase = client ?? SupabaseClient(
@@ -47,6 +48,11 @@ final class AuthStore {
         }
     }
 
+    func retryMigration() async {
+        guard !loading, session == nil else { return }
+        await migrateLegacySession()
+    }
+
     func handle(url: URL) {
         client.auth.handle(url)
     }
@@ -55,7 +61,7 @@ final class AuthStore {
         try await client.auth.signIn(email: email, password: password)
     }
 
-    func signUp(email: String, password: String, firstName: String, lastName: String) async throws -> Bool {
+    func signUp(email: String, password: String, firstName: String, lastName: String) async throws -> SignUpOutcome {
         let response = try await client.auth.signUp(
             email: email,
             password: password,
@@ -65,7 +71,7 @@ final class AuthStore {
                 "full_name": .string("\(firstName) \(lastName)"),
             ]
         )
-        return response.session != nil
+        return SignUpOutcome(response)
     }
 
     func verifySignup(email: String, code: String) async throws {
@@ -143,8 +149,9 @@ final class AuthStore {
 
     private func migrateLegacySession() async {
         let defaults = UserDefaults.standard
-        guard !defaults.bool(forKey: AuthStore.migratedKey) else { return }
-        defer { defaults.set(true, forKey: AuthStore.migratedKey) }
+        guard !migrating, !defaults.bool(forKey: AuthStore.migratedKey) else { return }
+        migrating = true
+        defer { migrating = false }
         let ref = AppConfig.supabaseURL.host?.split(separator: ".").first.map(String.init) ?? ""
         let key = "sb-\(ref)-auth-token"
         for storage in LegacyStorage.candidates() {
@@ -157,8 +164,25 @@ final class AuthStore {
                 let json = storage.value(for: key),
                 let refreshToken = LegacyStorage.refreshToken(fromSession: json)
             else { continue }
-            _ = try? await client.auth.refreshSession(refreshToken: refreshToken)
-            return
+            do {
+                try await client.auth.refreshSession(refreshToken: refreshToken)
+            } catch {
+                guard AuthErrors.isPermanent(error) else { return }
+            }
+            break
+        }
+        defaults.set(true, forKey: AuthStore.migratedKey)
+    }
+}
+
+enum SignUpOutcome: Equatable {
+    case signedIn, needsCode, alreadyRegistered
+
+    init(_ response: AuthResponse) {
+        if response.session != nil {
+            self = .signedIn
+        } else {
+            self = response.user.identities?.isEmpty == true ? .alreadyRegistered : .needsCode
         }
     }
 }

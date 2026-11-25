@@ -25,9 +25,11 @@ enum Billing {
 
     static var available: Bool { !AppConfig.revenueCatKey.isEmpty }
 
-    static func identify(_ userId: String?) async {
+    static func appUserId(_ id: UUID) -> String { id.uuidString.lowercased() }
+
+    static func identify(_ user: UUID?) async {
         guard available else { return }
-        guard let userId else {
+        guard let userId = user.map(appUserId) else {
             if configuredFor != nil {
                 configuredFor = nil
                 cachedPlans = nil

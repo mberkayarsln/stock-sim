@@ -53,7 +53,6 @@ final class Push {
     @ObservationIgnored private var registeredKey: String?
 
     private static let tokenKey = "push_token"
-    private static let installationKey = "push_installation_id"
     private static let projectId = "25de4df7-28e8-4cb8-a99a-c91a41cfe104"
     private static let expoURL = URL(string: "https://exp.host/--/api/v2/push/getExpoPushToken")!
 
@@ -65,11 +64,9 @@ final class Push {
         #endif
     }
 
-    private static var installationId: String {
-        if let id = UserDefaults.standard.string(forKey: installationKey) { return id }
-        let id = UUID().uuidString.lowercased()
-        UserDefaults.standard.set(id, forKey: installationKey)
-        return id
+    private static var storedToken: String? {
+        UserDefaults.standard.string(forKey: tokenKey)
+            ?? LegacyStorage.candidates().lazy.compactMap { $0.value(for: tokenKey) }.first
     }
 
     func register(api: APIClient, key: String) async {
@@ -85,8 +82,12 @@ final class Push {
         guard let device = await deviceToken() else { return }
         do {
             let token = try await expoToken(device)
+            let previous = Self.storedToken
             let _: Empty = try await api.post("/notifications/push-token", body: PushTokenBody(token: token))
             UserDefaults.standard.set(token, forKey: Self.tokenKey)
+            if let previous, previous != token {
+                let _: Empty? = try? await api.send("DELETE", "/notifications/push-token", body: PushTokenBody(token: previous))
+            }
         } catch {
             registeredKey = nil
         }
@@ -94,7 +95,7 @@ final class Push {
 
     func unregister(api: APIClient) async {
         registeredKey = nil
-        guard let token = UserDefaults.standard.string(forKey: Self.tokenKey) else { return }
+        guard let token = Self.storedToken else { return }
         let _: Empty? = try? await api.send("DELETE", "/notifications/push-token", body: PushTokenBody(token: token))
         UserDefaults.standard.removeObject(forKey: Self.tokenKey)
     }
@@ -114,7 +115,7 @@ final class Push {
 
     private func expoToken(_ device: Data) async throws -> String {
         let body = ExpoTokenRequest(
-            deviceId: Self.installationId,
+            deviceId: InstallationId().value(),
             development: Self.development,
             appId: Bundle.main.bundleIdentifier ?? "com.stocksim.app",
             deviceToken: device.map { String(format: "%02x", $0) }.joined(),
@@ -150,8 +151,11 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         [.banner, .list]
     }
 
-    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
+    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping @Sendable () -> Void) {
         let target = PushTarget(userInfo: response.notification.request.content.userInfo)
-        await MainActor.run { Push.shared.pending = target }
+        Task { @MainActor in
+            Push.shared.pending = target
+            completionHandler()
+        }
     }
 }

@@ -71,8 +71,16 @@ final class Query<T: Sendable>: AnyQuery {
         }
         inFlight = task
         await task.value
+        guard gen == generation else { return }
         inFlight = nil
         fetching = false
+    }
+
+    func reload() async {
+        generation += 1
+        inFlight?.cancel()
+        inFlight = nil
+        await refetch()
     }
 
     func invalidate() {

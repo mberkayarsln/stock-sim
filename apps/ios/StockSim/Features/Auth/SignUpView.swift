@@ -169,15 +169,20 @@ struct SignUpView: View {
         Task {
             defer { loading = false }
             do {
-                let signedIn = try await auth.signUp(
+                let outcome = try await auth.signUp(
                     email: address,
                     password: password,
                     firstName: Validation.cleanName(firstName),
                     lastName: Validation.cleanName(lastName)
                 )
-                if !signedIn {
+                switch outcome {
+                case .signedIn:
+                    break
+                case .needsCode:
                     path.removeLast()
                     path.append(.verify(email: address))
+                case .alreadyRegistered:
+                    ToastCenter.shared.show(t("authError.userExists"))
                 }
             } catch {
                 ToastCenter.shared.show(AuthErrors.message(error))
