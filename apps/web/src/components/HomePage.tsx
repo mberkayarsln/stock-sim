@@ -24,14 +24,14 @@ const FEAT_SHOTS: FeatShot[][] = [
   [{ code: 'SS-02', key: 's02' }, { code: 'SS-03', key: 's03', mode: 'top', to: 0.55, drop: true }],
   [{ code: 'SS-04', key: 's04' }],
   [{ code: 'SS-15', key: 's15' }, { code: 'SS-16', key: 's16', drop: true }],
-  [{ code: 'SS-01', key: 's01', mode: 'section', from: 0.4, to: 0.82, note: 'holdings', wide: true }],
+  [{ code: 'SS-01', key: 's01', mode: 'section', from: 0.57, to: 0.908, note: 'holdings', wide: true }],
   [{ code: 'SS-17', key: 's17' }],
   [
     { code: 'SS-08', key: 's08' },
     { code: 'SS-09', key: 's09', drop: true },
     { code: 'SS-14', key: 's14', mode: 'top', to: 0.5, fullOnMobile: true },
   ],
-  [{ code: 'SS-05', key: 's02', mode: 'section', from: 0.33, to: 0.87, note: 'insight', wide: true }],
+  [{ code: 'SS-05', key: 's02', mode: 'section', from: 0.4, to: 0.815, note: 'insight', wide: true }],
 ];
 
 const LEVEL_COUNTS = [13, 13, 12, 12, 13, 12, 13, 13, 12, 12, 11, 13, 13, 11, 12, 12];
