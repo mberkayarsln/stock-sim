@@ -1,6 +1,8 @@
 export const NAME = 'Stock Sim';
 export const SITE_URL = 'https://stockmarketsimulator.app';
 export const EMAIL = 'support@stockmarketsimulator.app';
+export const APP_STORE_ID = '6822006932';
+export const APP_STORE_URL = `https://apps.apple.com/app/id${APP_STORE_ID}`;
 
 export type Lang = 'en' | 'tr';
 

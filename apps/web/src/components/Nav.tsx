@@ -1,7 +1,7 @@
 import { Mark } from './Mark';
 import { LangSwitch } from './LangSwitch';
 import { messages } from '../i18n';
-import { NAME, ROUTES, type Lang, type PageKey } from '../site';
+import { APP_STORE_URL, NAME, ROUTES, type Lang, type PageKey } from '../site';
 import styles from './Nav.module.css';
 
 export function Nav({ lang, page }: { lang: Lang; page: PageKey }) {
@@ -25,7 +25,7 @@ export function Nav({ lang, page }: { lang: Lang; page: PageKey }) {
             <a key={l.href} className={styles.link} href={l.href}>{l.label}</a>
           ))}
           <LangSwitch lang={lang} page={page} />
-          <a className={styles.cta} href={`${home}#download`}>{t.nav.cta}</a>
+          <a className={styles.cta} href={APP_STORE_URL}>{t.nav.cta}</a>
         </nav>
         <details className={styles.mobile}>
           <summary aria-label={t.nav.menu}>
@@ -37,7 +37,7 @@ export function Nav({ lang, page }: { lang: Lang; page: PageKey }) {
             ))}
             <div className={styles.panelFoot}>
               <LangSwitch lang={lang} page={page} />
-              <a className={styles.cta} href={`${home}#download`}>{t.nav.cta}</a>
+              <a className={styles.cta} href={APP_STORE_URL}>{t.nav.cta}</a>
             </div>
           </nav>
         </details>

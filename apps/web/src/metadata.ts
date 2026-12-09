@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { messages } from './i18n';
-import { NAME, ROUTES, type Lang, type PageKey } from './site';
+import { APP_STORE_ID, NAME, ROUTES, type Lang, type PageKey } from './site';
 
 export function pageMetadata(lang: Lang, page: PageKey, title?: string): Metadata {
   const t = messages[lang];
@@ -24,5 +24,6 @@ export function pageMetadata(lang: Lang, page: PageKey, title?: string): Metadat
       images: [image],
     },
     twitter: { card: 'summary_large_image', images: [image.url] },
+    itunes: { appId: APP_STORE_ID },
   };
 }

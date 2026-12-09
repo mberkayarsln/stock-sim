@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { messages } from '../i18n';
-import type { Lang } from '../site';
+import { APP_STORE_URL, type Lang } from '../site';
 import styles from './StoreBadges.module.css';
 
 const HEIGHT = 48;
@@ -38,7 +38,7 @@ export function StoreBadges({ lang, id }: { lang: Lang; id?: string }) {
   const [appStore] = messages[lang].badges;
   return (
     <div className={styles.badges} id={id}>
-      <a href="#">
+      <a href={APP_STORE_URL}>
         <BadgeImage badge={appStoreBadge(lang)} alt={appStore.aria} />
       </a>
     </div>
